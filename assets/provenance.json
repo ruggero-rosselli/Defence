@@ -1,0 +1,137 @@
+{
+  "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
+  "figures": [
+    {
+      "asset": "assets/adjoint/adjoint_convergence.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_path": "figures/adjoint_freefem/adjoint_convergence.pdf",
+      "sha256": "462d132d609c1770d79e0ba339e72cf5239c6433776ba5b052e38f09008739a6"
+    },
+    {
+      "asset": "assets/adjoint/fields/Tstar.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_path": "figures/adjoint_freefem/fields/Tstar.pdf",
+      "sha256": "53076aedbb9642b2315bade38d9d9606aca78ce9dc14ea70441de38505d658be"
+    },
+    {
+      "asset": "assets/adjoint/fields/neutron_fluxes.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_path": "figures/adjoint_freefem/fields/neutron_fluxes.pdf",
+      "sha256": "0b75f6b7699c10157488558e500f1622388153128be6987ef0c5d9b0df4e2361"
+    },
+    {
+      "asset": "assets/adjoint/fields/precursors.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_path": "figures/adjoint_freefem/fields/precursors.pdf",
+      "sha256": "9d38b47b4e94cce2e109186cbd75876cb08b3ce2a43633d72daa292f0cee27a3"
+    },
+    {
+      "asset": "assets/adjoint/fields/streamlines.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_path": "figures/adjoint_freefem/fields/streamlines.pdf",
+      "sha256": "09c00dc90804c6924f6f03c8b07799d2bcfd8ae5a239fd9025c213d9faff82f9"
+    },
+    {
+      "asset": "assets/adjoint/sensitivities/delayed_neutron_decay_constants.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_path": "figures/adjoint_freefem/sensitivities/delayed_neutron_decay_constants.pdf",
+      "sha256": "b85aeadaad4f9a8687bd49f6aec8e8b0ca49c15f2dc4ba39c01cf9904de603a5"
+    },
+    {
+      "asset": "assets/adjoint/sensitivities/delayed_neutron_fractions.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_path": "figures/adjoint_freefem/sensitivities/delayed_neutron_fractions.pdf",
+      "sha256": "6c987325735927c91ac059b17102a29a3cfeed1cad2844132daaff6384934cd4"
+    },
+    {
+      "asset": "assets/adjoint/sensitivities/diffusion_coefficients.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_path": "figures/adjoint_freefem/sensitivities/diffusion_coefficients.pdf",
+      "sha256": "e505f5522a448b8a3e09429c2ac5da4fe530efb9751f4884818903c13a9e9872"
+    },
+    {
+      "asset": "assets/adjoint/sensitivities/fission_cross_sections.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_path": "figures/adjoint_freefem/sensitivities/fission_cross_sections.pdf",
+      "sha256": "d12edc69d98635e81e9e3338b07fc2c38214a54906a05ea0ad8571ca2b56da9e"
+    },
+    {
+      "asset": "assets/adjoint/sensitivities/neutron_yield.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_path": "figures/adjoint_freefem/sensitivities/neutron_yield.pdf",
+      "sha256": "596caf253a7f1bc2d9e283cf4e778b87e2475d62b02ebb9f93a3ac5145a4f64d"
+    },
+    {
+      "asset": "assets/adjoint/sensitivities/total_cross_sections.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_path": "figures/adjoint_freefem/sensitivities/total_cross_sections.pdf",
+      "sha256": "216b638bf6bf68b959107895c6f2f8860507a2ab580601e5b5420b8a92adcab1"
+    },
+    {
+      "asset": "assets/cavity/12/step12_temperature_profiles.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_path": "figures/benchmark/12/step12_temperature_profiles.pdf",
+      "sha256": "130ceb3105e9af09c70b57865281e527b512f43fbfd2f0c679fed58430ac7965"
+    },
+    {
+      "asset": "assets/cavity/14/FF_vs_CEA-diff.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_path": "figures/benchmark/14/FF_vs_CEA-diff.pdf",
+      "sha256": "b541215799ef4e3fa0e9164f2fdb41e6f193196aa72d625b66fdac5086195c7d"
+    },
+    {
+      "asset": "assets/cavity/14/FF_vs_TUD-S6.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_path": "figures/benchmark/14/FF_vs_TUD-S6.pdf",
+      "sha256": "4c3fbc63f4a654b5728d617a70d0c721394e61027129482da64d739aa778290c"
+    },
+    {
+      "asset": "assets/cavity/14/direct/T.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_path": "figures/benchmark/14/direct/T.pdf",
+      "sha256": "d6be0e348279752aa8f713818811d31f6a3f23c5d1b92f13f3f362c79b7af156"
+    },
+    {
+      "asset": "assets/cavity/14/direct/streamlines.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_path": "figures/benchmark/14/direct/streamlines.pdf",
+      "sha256": "6585d1b8b271de8f7a7df03415a5d76a0b12bb2712503552929e91143550199b"
+    },
+    {
+      "asset": "assets/cavity/benchmark_cavity.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_path": "figures/benchmark/benchmark_cavity.pdf",
+      "sha256": "79ad63455d48e00e0ced37f77f05f17a168493605f5910afcd80e5cd5bf912d9"
+    },
+    {
+      "asset": "assets/cavity/coupling_hierarchy.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_path": "figures/benchmark/coupling_hierarchy.pdf",
+      "sha256": "8e01e813944243a64c74fa13a243f5d5594d9b35bd23307bb8e0cebaabf38305"
+    },
+    {
+      "asset": "assets/fuel_circuit.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_path": "figures/background/fuel_circuit.pdf",
+      "sha256": "9a31f6e802a0ee671550bb8eb6cc0b8572553bffbbff50c9cfe93ebbf31811c3"
+    },
+    {
+      "asset": "assets/loop/loop.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_path": "figures/msr1D/loop.pdf",
+      "sha256": "aa10348cc9737f656a43f8c821678810bc9bb3b3340fa049239594d1dc2bdb50"
+    },
+    {
+      "asset": "assets/loop/msr1d_all_dnp_groups.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_path": "figures/msr1D/msr1d_all_dnp_groups.pdf",
+      "sha256": "af3f1d46b9e6262da676c3ffe2c3a009727cc0f4f3b702c822cc8ead62a5fc6c"
+    },
+    {
+      "asset": "assets/loop/msr1d_coupled_power_temperature.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_path": "figures/msr1D/msr1d_coupled_power_temperature.pdf",
+      "sha256": "481d871714682b06b0ff33564b996296ef31f5240b5e6f88a03f09724ba30278"
+    }
+  ]
+}

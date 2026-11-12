@@ -1,0 +1,81 @@
+\section{Spatial direct model}
+\begin{frame}{A laminar cavity with solved flow}
+\begin{columns}[T]
+\column{0.47\textwidth}\centering\fig{assets/cavity/benchmark_cavity.pdf}
+\column{0.49\textwidth}
+\begin{itemize}
+\item $2\,\mathrm m\times2\,\mathrm m$ homogeneous fuel cavity.
+\item Six neutron groups and eight precursor groups.
+\item Incompressible Navier--Stokes with buoyancy.
+\item Density feedback and volumetric cooling.
+\end{itemize}
+\par\medskip
+Reference: $u_{\mathrm{lid}}=0.5\,\mathrm{m\,s^{-1}}$, $P_{\mathrm{fis}}=1\,\mathrm{GW}$.
+\end{columns}
+\src{CNRS benchmark: Tiberga et al., Annals of Nuclear Energy 142 (2020), 107428}
+\note{About 1.5 minutes. Reference forced flow Reynolds number is 40. This is a benchmark core domain, not a primary circuit. Relative to the loop, velocity and pressure are now unknowns, while separate decay-heat inventories are omitted and fission heat is deposited locally.}
+\end{frame}
+
+\begin{frame}{The direct coupled problem}
+\[\begin{aligned}
+A(T,u)\varphi&=\frac{1}{\keff}F(T)\varphi, &\varphi&=(\phi,c),\\[3pt]
+\rho(u\cdot\nabla)u-\nabla\cdot\sigma&=f_b(T), &\nabla\cdot u&=0,\\[3pt]
+-\nabla\cdot(k\nabla T)+\rho c_pu\cdot\nabla T
+&=p_{\mathrm{fis}}-\gamma(T-T_{\mathrm{HX}}),\\[3pt]
+\int_\Omega p_{\mathrm{fis}}\dd x&=P_{\mathrm{fis}}.
+\end{aligned}\]
+\par\medskip
+FreeFEM implements the weak forms and their couplings.
+\par\medskip
+
+Temperature modifies the nuclear data and buoyancy. Velocity transports heat and precursors.
+\note{About 1.5 minutes. Define stress as viscous stress minus pressure; k in the heat equation is conductivity. The compound neutron field includes precursors. Boussinesq buoyancy and density-only nuclear feedback follow the benchmark. Avoid expanding all group equations.}
+\end{frame}
+
+\begin{frame}{Verification through successive coupling stages}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Stage & Added physical interactions \\
+\midrule
+0.1--0.3 & Flow, neutronics and heat as separate problems \\
+1.1 & Advection, diffusion and decay of precursors \\
+1.2 & Neutronics--temperature feedback, fixed velocity \\
+1.3 & Buoyancy-driven coupled flow, stationary walls \\
+1.4 & Fully coupled sweep of lid velocity and power \\
+\bottomrule
+\end{tabular}
+\end{center}
+\par\bigskip
+Compare with independent codes before using the direct state for sensitivities.
+\src{Tiberga et al. (2020); thesis, FreeFEM benchmark results}
+\note{About 1 minute. Emphasise the logic of progressive coupling, rather than walking through every case. The thesis uses P1 scalar fields with SUPG and P2/P1 velocity-pressure. The original paper's unstabilised P2 scalar results are earlier numerical material.}
+\end{frame}
+
+\begin{frame}{Direct-model comparison}
+\begin{columns}[T]
+\column{0.63\textwidth}\centering\fig{assets/cavity/12/step12_temperature_profiles.pdf}
+\column{0.33\textwidth}
+Across the reported steps:
+\begin{itemize}
+\item Temperature profile discrepancies $\leq0.37\%$.
+\item Most other profile discrepancies $<2\%$.
+\item Reactivity comparisons within $3.2$ pcm of CEA diffusion.
+\end{itemize}
+\par\medskip
+These are code-to-code discrepancies.
+\end{columns}
+\src{Thesis, updated P1--SUPG results; plotted example: Step 1.2}
+\note{About 1.5 minutes. Different methods and meshes prevent treating another code as an exact reference. Stated exceptions include fission-rate change up to 3.42 percent and selected velocity and precursor profiles above 2 percent. The comparisons verify the implementation, not a physical reactor against experiments.}
+\end{frame}
+
+\begin{frame}{The reference state for the adjoint}
+\begin{columns}[T]
+\column{0.48\textwidth}\centering\fig{assets/cavity/14/direct/streamlines.pdf}\\Velocity and streamlines
+\column{0.48\textwidth}\centering\fig{assets/cavity/14/direct/T.pdf}\\Temperature
+\end{columns}
+\par\medskip
+\centering $100\times100$ mesh, P1--SUPG scalar fields, $\react=-726.7$ pcm.
+\src{Thesis, Step 1.4 at $u_{\mathrm{lid}}=0.5\,\mathrm{m\,s^{-1}}$, $P_{\mathrm{fis}}=1\,\mathrm{GW}$}
+\note{About 1 minute. Point out how the temperature and flow coexist in the reference solution. The adjoint is a linear system evaluated at this fixed converged state. The 103 sensitivities concern this point, not all 30 sweep states.}
+\end{frame}

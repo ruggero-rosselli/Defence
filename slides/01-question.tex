@@ -1,0 +1,80 @@
+\section{Physical question}
+\begin{frame}{Circulating liquid fuel}
+\begin{columns}[T]
+\column{0.55\textwidth}\centering\fig{assets/fuel_circuit.pdf}
+\column{0.41\textwidth}
+The salt carries both fuel and heat.
+\par\medskip
+\begin{itemize}
+\item Fission heats the salt in the core.
+\item Circulation transfers heat to the exchanger.
+\item Radioactive precursors move before decaying.
+\end{itemize}
+\par\medskip
+Flow and temperature therefore affect the neutron balance.
+\end{columns}
+\src{Thesis, introduction and circulating-fuel model}
+\note{About 1.5 minutes. Explain the circuit without a history of reactor concepts. Distinguish circulating fuel from solid fuel cooled by salt. Precursors are fission products that emit delayed neutrons. Source: thesis figures/background/fuel_circuit.pdf.}
+\end{frame}
+
+\begin{frame}{Coupled fields and a response}
+\begin{columns}[T]
+\column{0.58\textwidth}\centering\fig{assets/cavity/coupling_hierarchy.pdf}
+\column{0.38\textwidth}
+\textbf{Inputs}\\Nuclear data, material properties, operating conditions, geometry.
+\par\medskip
+
+\textbf{State}\\Neutron flux, precursors, temperature, velocity and pressure.
+\par\medskip
+
+\textbf{Demonstration response}
+\[\react=1-\frac{1}{\keff}.\]
+\end{columns}
+\src{Thesis, stationary core model}
+\note{About 1.5 minutes. Follow one feedback path: flux changes heating, temperature changes nuclear properties and buoyancy, flow changes transport. The diagram's relative coupling strengths concern the modeled configurations. Introduce reactivity without suggesting that peak temperatures were calculated as sensitivity responses.}
+\end{frame}
+
+\begin{frame}{A sensitivity at prescribed power}
+\[F(\alpha,y_\alpha)=0,\qquad \mathcal{J}(\alpha)=J(\alpha,y_\alpha).\]
+\par\medskip
+\begin{itemize}
+\item The parameter $\alpha$ changes the mutually consistent coupled state $y_\alpha$.
+\item Total fission power is prescribed: $\displaystyle\int_\Omega p_{\mathrm{fis}}\dd x=P_{\mathrm{fis}}$.
+\item The multiplication factor $\keff$ is solved together with the fields.
+\end{itemize}
+\par\medskip
+\[\delta\react\simeq\frac{\mathrm d\react}{\mathrm d\alpha}\,\delta\alpha.\]
+The derivative is local to this reference state and these operating constraints.
+\note{About 1.5 minutes. The power condition is part of the question, not a numerical afterthought. If power itself is the perturbed input, it is prescribed at its new value in the perturbed solve. Do not confuse stationary eigenvalue calculations with time evolution at noncritical conditions.}
+\end{frame}
+
+\begin{frame}{Many inputs, few responses}
+\begin{tabular}{p{0.23\linewidth}p{0.65\linewidth}}
+\toprule
+Method & Additional calculation \\
+\midrule
+Finite differences & One or two coupled state solves per input direction \\[8pt]
+Tangent sensitivity & One linearised state solve per input direction \\[8pt]
+Adjoint sensitivity & One coupled adjoint per scalar response, then parameter-specific integrals \\
+\bottomrule
+\end{tabular}
+\par\bigskip
+The adjoint is attractive when a small set of responses depends on many inputs.
+\src{Thesis, sensitivity methods; Giles and Pierce (2000)}
+\note{About 1 minute. Recycle the method comparison from the earlier talks in a more readable table. FD is also our verification tool. One adjoint means one coupled problem, which may itself require block iterations. Postprocessing and parameter differentiation remain necessary.}
+\end{frame}
+
+\begin{frame}{Scope of the contribution}
+\begin{itemize}
+\item Constrained coupled-criticality adjoints: Perk\'o et al. (2013).
+\item Circulating-fuel loop sensitivities: Jeong et al. (2020).
+\item Jeong's spatial sensitivity model holds the direct velocity fixed.
+\end{itemize}
+\par\bigskip
+\textbf{This work:} a continuous Lagrangian formulation with prescribed power, extended to a spatial sensitivity system that includes momentum and incompressibility.
+\par\medskip
+
+Periodic loop verification, followed by a coupled laminar cavity application.
+\src{Perk\'o et al., NSE 173 (2013); Jeong et al., IJER (2020); Jeong, PhD thesis (2019), pp. 63, 128}
+\note{About 1.5 minutes. Acknowledge the established adjoint principle. The particular advance concerns the differentiated coupled model, especially flow response in the spatial system. Announce the logical sequence rather than listing thesis chapters.}
+\end{frame}

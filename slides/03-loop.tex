@@ -1,0 +1,70 @@
+\section{Periodic loop}
+\begin{frame}{A periodic loop with prescribed circulation}
+\begin{columns}[T]
+\column{0.55\textwidth}\centering\fig{assets/loop/loop.pdf}
+\column{0.41\textwidth}
+\begin{itemize}
+\item Multigroup neutron diffusion.
+\item Delayed-neutron and decay-heat transport.
+\item Temperature feedback and heat removal.
+\item Prescribed, uniform circulation velocity.
+\end{itemize}
+\par\medskip
+Finite volumes in Python, using MSFR-based inputs.
+\end{columns}
+\src{Thesis, 1D model application}
+\note{About 1.5 minutes. The loop isolates the coupled sensitivity construction before a momentum adjoint is introduced. Fission is restricted to the active region, cooling to the exchanger. Periodic boundary conditions close the circuit.}
+\end{frame}
+
+\begin{frame}{Heat production, transport and removal}
+\begin{columns}[T]
+\column{0.64\textwidth}\centering\fig{assets/loop/msr1d_coupled_power_temperature.pdf}
+\column{0.32\textwidth}
+Fission heats the core.
+\par\medskip
+
+Decay heat continues to heat the moving salt outside the core.
+\par\medskip
+
+The exchanger cools the salt before it returns.
+\end{columns}
+\src{Thesis, 1D direct reference solution}
+\note{About 1.5 minutes. Orient the audience on the spatial coordinate, then explain each change in temperature. Nuclear data depend on temperature, closing the neutronic feedback. The plot is the committed thesis figure, not a new calculation.}
+\end{frame}
+
+\begin{frame}{Sixteen sensitivities checked against finite differences}
+\[S_\alpha=\alpha\,\frac{\mathrm d\react}{\mathrm d\alpha}\qquad\text{(reported in pcm).}\]
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Parameter & Centred FD & Adjoint \\
+\midrule
+Core length & $6738.916$ & $6738.916$ \\
+Exchanger temperature & $-1156.003$ & $-1156.002$ \\
+Prescribed power & $-143.6614$ & $-143.6613$ \\
+Heat-transfer coefficient & $121.7699$ & $121.7697$ \\
+Circulation velocity & $9.47760$ & $9.47784$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\par\medskip
+All 16 relative discrepancies are below $0.01\%$ at the chosen discretisation.
+\src{Thesis, 1D sensitivity tables; all sensitivities evaluated at the same reference state}
+\note{About 2 minutes. Values are scaled derivatives, not response changes for a 100 percent perturbation. FD perturbations were selected from plateaus. Signs of power, exchanger temperature and heat transfer illustrate negative temperature feedback. The full set also includes six delayed-neutron and three delayed-heat fractions. FD required 32 perturbed direct solves.}
+\end{frame}
+
+\begin{frame}{A geometric sensitivity: moving the core outlet}
+\[\ell_{\mathrm{core}}=x_{\mathrm{out}}-x_{\mathrm{in}},\qquad
+\frac{\partial}{\partial\ell_{\mathrm{core}}}=\frac{\partial}{\partial x_{\mathrm{out}}}.\]
+\begin{itemize}
+\item Hold the inlet, total loop length, exchanger and power fixed.
+\item Moving the outlet displaces discontinuities in fission data and diffusion coefficients.
+\item Differentiate the interface contributions using one-sided traces.
+\end{itemize}
+\par\medskip
+\[S_{\ell_{\mathrm{core}}}^{\mathrm{Adj}}=6738.9161\ \mathrm{pcm},
+\qquad \text{relative discrepancy}=5.10\times10^{-6}\%.\]
+\par\medskip
+The formulation handles this specified interface displacement as well as material and operating inputs.
+\note{About 2 minutes. This is a worked example of differentiating explicit parameter dependence, not a claim of general shape optimisation. The finite difference moves the outlet by three cells in each direction. End by identifying the next question: how to include a velocity field that changes with the parameter.}
+\end{frame}

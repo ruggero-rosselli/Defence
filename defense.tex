@@ -1,0 +1,32 @@
+\documentclass[t,10pt,aspectratio=169]{beamer}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[english]{babel}
+\usetheme{CEA23}
+\setbeamertemplate{navigation symbols}{}
+\newcommand{\keff}{k_{\mathrm{eff}}}
+\newcommand{\react}{\varrho}
+\newcommand{\Lag}{\mathcal{L}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\src}[1]{\par\vfill{\tiny\color{gray}#1\par}}
+\newcommand{\fig}[2][0.92]{\includegraphics[width=#1\linewidth,height=0.62\textheight,keepaspectratio]{#2}}
+\title{Adjoint sensitivity method for the multiphysics modelling of a molten salt reactor}
+\subtitle{Stationary circulating-fuel models}
+\author{Ruggero Rosselli}
+\date[7 December 2026]{7 December 2026}
+\seminar[PhD defense]{Doctoral defense -- Institut Polytechnique de Paris}
+\titlepagelogo{\includegraphics[height=20mm]{graphics/ORIGINAL/ISAS.png}}
+\hypersetup{pdftitle={PhD defense -- Adjoint sensitivity methods},pdfauthor={Ruggero Rosselli}}
+\begin{document}
+\begin{frame}[plain,noframenumbering]
+\titlepage
+\note{Introduce the research question: derivatives of a coupled stationary reactor response. Title and date follow the thesis cover metadata. The talk demonstrates reactivity sensitivities.}
+\end{frame}
+\input{slides/01-question}
+\input{slides/02-method}
+\input{slides/03-loop}
+\input{slides/04-direct}
+\input{slides/05-adjoint}
+\input{slides/06-conclusion}
+\appendix
+\input{slides/backup}
+\end{document}

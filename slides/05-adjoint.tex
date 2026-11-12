@@ -1,0 +1,171 @@
+\section{Coupled spatial sensitivities}
+\begin{frame}{The momentum response in the adjoint}
+\[\begin{aligned}
+s_{u,p}(\delta u)={}&-\int_\Omega\sum_i c_i^*\,\delta u\cdot\nabla c_i\dd x\\
+&-\int_\Omega\rho c_p T^*\,\delta u\cdot\nabla T\dd x.
+\end{aligned}\]
+\par\medskip
+\begin{itemize}
+\item Velocity changes affect both precursor and heat transport.
+\item Their contribution to reactivity drives the momentum adjoint.
+\item Temperature variations also couple through nuclear feedback and buoyancy.
+\end{itemize}
+\par\medskip
+The differentiated state includes velocity and pressure.
+\src{Thesis, coupled adjoint source terms}
+\note{About 2 minutes. Interpret each term physically before discussing algorithms. The flow adjoint is driven even though the chosen response is explicitly a function of keff only. The coupling reaches it through the other equations. These terms distinguish the formulation from freezing velocity in sensitivity analysis.}
+\end{frame}
+
+\begin{frame}{A partitioned adjoint solve}
+\begin{columns}[T]
+\column{0.52\textwidth}
+\begin{enumerate}
+\item Solve the thermal-hydraulic adjoints.
+\item Update the power multiplier $P^*$.
+\item Solve the adjoint neutron-flux equations.
+\item Solve the adjoint precursor equations.
+\item Normalise and check convergence.
+\end{enumerate}
+\column{0.44\textwidth}
+\textbf{Flux--precursor splitting}
+\par\medskip
+
+The complete neutronics operator is singular at the direct eigenvalue.
+\par\medskip
+
+Splitting the source updates gives smaller systems and avoids its direct inversion.
+\end{columns}
+\par\bigskip
+Block matrices depend on the fixed direct state and can be reused.
+\note{About 2 minutes. Reuses the solution-sequence explanation in the older talks, updated to the thesis implementation. One preliminary homogeneous adjoint eigenproblem initialises the iteration. The source iteration contains no auxiliary eigenvalue shift. Do not imply that the entire coupled Jacobian is singular.}
+\end{frame}
+
+\begin{frame}{Convergence of the coupled adjoint}
+\begin{columns}[T]
+\column{0.66\textwidth}\centering\fig{assets/adjoint/adjoint_convergence.pdf}
+\column{0.30\textwidth}
+About ten coupled iterations at the reference state.
+\par\medskip
+
+Linear block solves exchange the coupling information.
+\par\medskip
+
+Subsequent sensitivities require integrals, with no further state solve.
+\end{columns}
+\src{Thesis, adjoint convergence at the cavity reference state}
+\note{About 1 minute. Direct and adjoint iteration counts are not wall-clock measurements. Explain that Pstar and thermal updates are linked by the compatibility relation. The adjoint is linear but the partitioned solution still iterates.}
+\end{frame}
+
+\begin{frame}{Spatial adjoint fields}
+\begin{columns}[T]
+\column{0.48\textwidth}\centering\fig{assets/adjoint/fields/streamlines.pdf}\\Adjoint velocity
+\column{0.48\textwidth}\centering\fig{assets/adjoint/fields/Tstar.pdf}\\Thermal adjoint
+\end{columns}
+\par\medskip
+The fields weight how local changes in the equations affect the selected response.
+\src{Thesis, coupled adjoint fields; convention $\Lag=J+R$}
+\note{About 1.5 minutes. These are response weights, not physical flow and temperature. Their signs depend on the residual convention. The positive thermal multiplier corresponds to a decrease in reactivity when a heating source is added under this convention. Avoid a tour of all groups.}
+\end{frame}
+
+\begin{frame}{Gravity tests the flow contribution}
+Gravity enters the momentum equation through buoyancy.
+\par\medskip
+
+Its reactivity sensitivity therefore passes through the velocity response and the resulting heat and precursor transport.
+\par\bigskip
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Scaled sensitivity $g\,\mathrm d\react/\mathrm dg$ & Finite differences & Adjoint \\
+\midrule
+Value in pcm & $12.5888$ & $12.5732$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\par\bigskip
+Relative discrepancy: $0.124\%$ at the reference state.
+\src{Thesis, scalar cavity sensitivity table; dimensionless reactivity converted to pcm}
+\note{About 2 minutes. This gives concrete evidence for a differentiated momentum path. It is not a paired measurement of the error caused by freezing flow. The finite difference uses a relative parameter perturbation of 1e-4. Source scaled values are 0.000125888131 and 0.000125732186 in dimensionless reactivity.}
+\end{frame}
+
+\begin{frame}{Sensitivity to nuclear data}
+\begin{columns}[T]
+\column{0.48\textwidth}\centering\fig{assets/adjoint/sensitivities/diffusion_coefficients.pdf}
+\column{0.48\textwidth}\centering\fig{assets/adjoint/sensitivities/total_cross_sections.pdf}
+\end{columns}
+\par\medskip
+Maximum relative discrepancy for diffusion, total and fission cross-sections, and scattering transfers: $0.0582\%$.
+\src{Thesis, neutron-operator sensitivity comparisons; plots show dimensional derivatives}
+\note{About 1.5 minutes. These plots show dimensional derivatives, while the gravity frame uses scaled sensitivities. State explicitly that the maximum is for the listed families. It does not apply to all 103 comparisons. Other nuclear-data families are available in backup.}
+\end{frame}
+
+\begin{frame}{Operating and thermophysical inputs}
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Input & Adjoint $S_\alpha$ (pcm) & Relative FD discrepancy \\
+\midrule
+Prescribed power $P_{\mathrm{fis}}$ & $-1198.30$ & $0.000074\%$ \\
+Expansion coefficient $\alpha_V$ & $-1198.30$ & $0.000017\%$ \\
+Heat removal $\gamma$ & $1141.24$ & $0.0122\%$ \\
+Volumetric heat capacity $\rho c_p$ & $57.09$ & $0.0331\%$ \\
+Kinematic viscosity $\nu$ & $-12.08$ & $0.262\%$ \\
+Lid velocity $u_{\mathrm{lid}}$ & $14.22$ & $5.045\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\par\medskip
+\[S_\alpha=\alpha\,\frac{\mathrm d\react}{\mathrm d\alpha}.\]
+The lid velocity is a distinct numerical difficulty.
+\src{Thesis, scalar cavity sensitivity table; FD is forward, normally $\delta\alpha/\alpha=10^{-4}$}
+\note{About 1.5 minutes. Explain signs through heating and cooling. Power and expansion have nearly identical scaled sensitivities at this reference state; the thesis interprets this through their combined feedback scale. This is not a universal equality. Move directly to the lid exception.}
+\end{frame}
+
+\begin{frame}{The lid-velocity discrepancy}
+\[\frac{\mathrm d\react}{\mathrm du_{\mathrm{lid}}}
+=\mu\int_{\Gamma_{\mathrm{lid}}}e_1\cdot\nabla u^*\cdot n\dd s.\]
+\par\medskip
+\begin{itemize}
+\item The prescribed velocity jumps at the two upper corners.
+\item The sensitivity uses adjoint velocity gradients on the lid.
+\item A discrepancy persists in refined, uncoupled flow tests.
+\end{itemize}
+\par\bigskip
+Corner singularities are a plausible contributor to the approximately $5\%$ discrepancy. Their contribution has not been isolated.
+\src{Thesis, cavity sensitivity assessment; uncoupled tests on $100^2$, $200^2$ and $300^2$ meshes}
+\note{About 2 minutes. Present the issue candidly. Persistence in an uncoupled flow calculation narrows the investigation but does not establish a unique cause. The boundary multiplier recovers the traction needed when imposed velocity data vary. Do not bring uncommitted cavity developments into this result.}
+\end{frame}
+
+\begin{frame}{Interpreting the remaining discrepancies}
+\begin{itemize}
+\item Some weak sensitivities have larger relative discrepancies.
+\item Delayed-neutron fractions also require further checks.
+\item The continuous adjoint is stabilised after its derivation.
+\item Sensitivity integrals omit explicit parameter derivatives of SUPG terms.
+\end{itemize}
+\par\bigskip
+Comparison with finite differences probes both the implementation and consistency with the discretised response.
+\par\medskip
+
+The continuous/discrete distinction alone does not explain every discrepancy.
+\note{About 1.5 minutes. Distinguish a relative difference on a weak derivative from a large physical response error. Neither dismiss all differences as small-sensitivity noise nor attribute them all to SUPG. The omitted derivatives and corner treatment deserve separate investigations.}
+\end{frame}
+
+\begin{frame}{One adjoint for 103 input sensitivities}
+\begin{center}
+\begin{tabular}{p{0.38\linewidth}p{0.47\linewidth}}
+\toprule
+Forward finite differences & Coupled adjoint \\
+\midrule
+103 additional direct calculations & One coupled adjoint solution \\[8pt]
+One perturbation per input & 103 parameter-specific sensitivity evaluations \\
+\bottomrule
+\end{tabular}
+\end{center}
+\par\bigskip
+At the same reference state and for the same reactivity response.
+\par\medskip
+
+The demonstrated advantage concerns the number of solves. Evaluation of explicit parameter derivatives remains necessary.
+\note{About 1 minute. No wall-clock speedup factor is claimed. Each new response requires its own adjoint. Large parameter changes also require re-evaluating the state and potentially the adjoint. This is the final result before conclusions.}
+\end{frame}

@@ -1,0 +1,20 @@
+{
+  "prepared_on": "2026-11-13",
+  "engine": "XeTeX 3.141592653-2.6-0.999998 (TeX Live 2026)",
+  "main_content_slides": 31,
+  "title_pages": 1,
+  "backup_slides": 8,
+  "language": "English",
+  "sha256": "122fb3a29dba51dfda1e809c20871abdb756675169810606faa1930d3f74bbef",
+  "source_files": {
+    "defense.tex": "21af15a1354fa40214cbb3d22093ccc36aad08a4e36638829399959371b9dc96",
+    "beamerthemeCEA23.sty": "83984eed3a6e4236363c153ea7bb1df5459cc54dba52c90c821dc71e11d16e0a",
+    "slides/01-question.tex": "d184016a61f75c70bc38fd5b95706a2d4400867aa8fe853ce00ac045a006f19b",
+    "slides/02-method.tex": "cca4e7254ab3f756c0ff7d851010f269607535b22fc8acf76095257610b4d5f4",
+    "slides/03-loop.tex": "c0c0839d7e18b132b21c63113b7ee71a5a158b186aa8f5b8894bd4f7d3ace073",
+    "slides/04-direct.tex": "95307e9a96193b1fe83e391280d99cc50e8df32d8c0bbecc0a01084abcf1bd81",
+    "slides/05-adjoint.tex": "27a313dc8da70c1d57447da835f680da674e4845b621ae585eab56cda3cf0938",
+    "slides/06-conclusion.tex": "6692205d25246c2021e28a350d7353cfb30ca4cbd204f3d2f220601c8b503dab",
+    "slides/backup.tex": "e9d1958d057586b2a777f34e325f414550ec7da049ebdf1d13e0527fddb38705"
+  }
+}

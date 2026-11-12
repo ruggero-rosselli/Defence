@@ -1,0 +1,42 @@
+\section{Conclusions}
+\begin{frame}{Contributions and demonstrated scope}
+\begin{itemize}
+\item A continuous Lagrangian formulation treats coupled fields, multiplication factor and prescribed power together.
+\item A periodic-loop implementation verifies sixteen sensitivities, including a core-interface displacement.
+\item A FreeFEM spatial adjoint includes momentum and incompressibility and evaluates 103 reactivity sensitivities.
+\end{itemize}
+\par\bigskip
+The numerical comparisons support the formulation and identify specific cases where accuracy needs improvement.
+\src{Thesis, conclusions}
+\note{About 2 minutes. Return to the original question: which dependencies belong in the derivative? Distinguish formulation, implementation and numerical evidence. The applications remain simplified and stationary. Do not call this industrial validation or completed reactor optimisation.}
+\end{frame}
+
+\begin{frame}{Additional responses and reactor applications}
+\textbf{Additional responses}
+\par\medskip
+
+Power peaking and maximum temperature require their own adjoint sources and scalar conditions. Responses involving maxima also require an appropriate differentiable treatment.
+\par\bigskip
+\textbf{Further applications}
+\begin{itemize}
+\item Use derivatives in optimisation and covariance-based uncertainty propagation.
+\item Adapt the formulation to detailed reactor solvers and coupling interfaces.
+\item Extend physical scope beyond the stationary laminar demonstrations.
+\end{itemize}
+\src{Thesis, perspectives}
+\note{About 2 minutes. These are perspectives, not completed response-sensitivity results. New verified results may replace or precede this frame near the end without altering the earlier method and verification narrative. For a general state-dependent response, the homogeneous-rescaling solution procedure must be adapted to enforce the scalar side condition.}
+\end{frame}
+
+\begin{frame}{Coupled derivatives alongside the reactor state}
+\Large
+A reactor calculation gives a state.
+\par\bigskip
+
+Its coupled adjoint gives local response derivatives that account for the interactions defining that state.
+\par\bigskip
+\normalsize
+The present formulations and implementations provide a basis for using those derivatives in reactor analysis.
+\par\bigskip
+\centering Thank you
+\note{About 1 minute. Finish on the purpose, then invite questions. Total target is approximately 50--55 minutes before discussion, to be calibrated by rehearsal.}
+\end{frame}
