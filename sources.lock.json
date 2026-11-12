@@ -1,0 +1,55 @@
+{
+  "recorded_on": "2026-11-12",
+  "purpose": "Source revisions consulted for the first defense narrative",
+  "repositories": [
+    {
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "url": "https://github.com/ruggero-rosselli/adjoint-msr-thesis.git",
+      "branch": "master",
+      "commit": "908ad274f0b8bc67385f776739121b214c4cdda9",
+      "local_path": "C:\\Users\\admin-local\\Documents\\Defense-sources\\adjoint-msr-thesis"
+    },
+    {
+      "repository": "ruggero-rosselli/beamercea",
+      "url": "https://github.com/ruggero-rosselli/beamercea.git",
+      "branch": "main",
+      "commit": "9c749778e0c4ddbd8392aaae2e4391d00f680685",
+      "local_path": "C:\\Users\\admin-local\\Documents\\Defense-sources\\beamercea"
+    },
+    {
+      "repository": "ruggero-rosselli/GT_SELTICS_26",
+      "url": "https://github.com/ruggero-rosselli/GT_SELTICS_26.git",
+      "branch": "main",
+      "commit": "3467da68dfe88f923528aca007d5f9906d5cc40b",
+      "local_path": "C:\\Users\\admin-local\\Documents\\Defense-sources\\GT_SELTICS_26"
+    },
+    {
+      "repository": "ruggero-rosselli/SINET_26",
+      "url": "https://github.com/ruggero-rosselli/SINET_26.git",
+      "branch": "main",
+      "commit": "f9c9ce8726a6f5001d834dff788b2975d706a619",
+      "local_path": "C:\\Users\\admin-local\\Documents\\Defense-sources\\SINET_26"
+    },
+    {
+      "repository": "ruggero-rosselli/PHYSOR_2026",
+      "url": "https://github.com/ruggero-rosselli/PHYSOR_2026.git",
+      "branch": "main",
+      "commit": "f22f49a9a97c1d9f6ba38eab7b2e2dc1a2ccca86",
+      "local_path": "C:\\Users\\admin-local\\Documents\\Defense-sources\\PHYSOR_2026"
+    }
+  ],
+  "remote_checkouts": [
+    {
+      "host": "fisso",
+      "path": "/home/ruggero/studies/adjoint-msr-thesis",
+      "commit": "908ad274f0b8bc67385f776739121b214c4cdda9",
+      "working_tree": "clean"
+    },
+    {
+      "host": "fisso",
+      "path": "/home/ruggero/studies/Cavity_FreeFEM",
+      "branch": "reform/repository-simplification-20260907",
+      "working_tree": "modified; left untouched; not used as new numerical evidence"
+    }
+  ]
+}
