@@ -1,46 +1,135 @@
 \section{Introduction}
-\begin{frame}{Circulating liquid fuel}
-  \begin{columns}[T]
-    \begin{column}{0.57\textwidth}
-      \includegraphics[width=\linewidth]{assets/fuel_circuit.pdf}
+\subsection{Molten salt reactors and renewed interest}
+
+\begin{frame}{Renewed interest in molten salt reactors}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.43\textwidth}
+      \includegraphics[width=\linewidth,height=4.05cm,keepaspectratio]{assets/background/msre_primary_rosenthal.jpg}
+      \vspace{4pt}
+
+      {\small\textbf{MSRE, Oak Ridge, 1965--1969}\\
+      Experience with circulating radioactive fuel.}
     \end{column}
-    \begin{column}{0.40\textwidth}
-      \begin{block}{Fuel dissolved in the salt}
-        \begin{itemize}
-          \item Fission heats the salt in the core.
-          \item Circulation carries heat to an exchanger.
-          \item The cooled salt returns to the core.
-        \end{itemize}
-      \end{block}
-      \begin{block}{Transported fission products}
-        Delayed-neutron and decay-heat precursors move with the fuel before decaying.
-      \end{block}
+    \begin{column}{0.52\textwidth}
+      {\large\color{CEAred}\textbf{A new research effort in the 2000s}}\par
+      \vspace{7pt}
+      Generation IV includes molten salt reactors among the systems for future development.
+      \vspace{13pt}
+
+      \textbf{Motivations}\par\vspace{5pt}
+      \begin{itemize}
+        \setlength{\itemsep}{7pt}
+        \item Low-carbon electricity and industrial heat.
+        \item High temperatures at low primary pressure.
+        \item Thorium fuel cycles or recycling of spent-fuel actinides.
+      \end{itemize}
     \end{column}
   \end{columns}
-  \note{Introduce the circulating liquid-fuel architecture, then explain why transporting the fuel also transports neutron and heat sources. Source: thesis introduction and figures/background/fuel_circuit.pdf.}
+  \vfill
+  {\scriptsize\color{CEAlightgrey}Sources: IAEA, TRS~489 (2023), and Rosenthal, ORNL/TM-2009/181 (2010). Photo: Rosenthal, Fig.~25.}
+  \note{75 seconds. Nuclear fission supplies heat, which can produce electricity or serve industrial processes. Introduce molten salt reactors as a family of reactor concepts rather than a single design. Explain that molten means liquid at operating temperature. The Oak Ridge experiment shows that circulating fuel has an experimental history. Research returned in the 2000s through Generation IV, with interest in high-temperature heat, low pressure and fuel use. Actinides are heavy elements such as uranium and plutonium. These are motivations, not demonstrated benefits of every design. Sources: thesis background, context/architectures.tex and context/fast_spectrum.tex, citing Rosenthal (2010), IAEA (2023) and Tiberga (2020).}
 \end{frame}
-% Adapted directly from GT_SELTICS_26, frame index 2.
-\begin{frame}{Molten Salt Reactors}
-  
-  \begin{minipage}[c]{0.49\textwidth}
-    \begin{figure}
-      \centering
-      \includegraphics[width=0.8\textwidth]{assets/gt/MSFR.png}
-      \caption{Molten Salt Fast Reactor (MSFR).}
-    \end{figure}
-  \end{minipage}\hfill
-  \begin{minipage}[c]{0.49\textwidth}
-    \begin{block}{Sensitivity applications}
-      \begin{itemize}
-        \item Coupled \textbf{neutronics} and \textbf{thermal hydraulics} in the fuel salt.
-        \item Jeong's spatial adjoint holds the velocity fixed (2019).
-      \end{itemize}
-    \end{block}
-  \end{minipage}
-  \begin{alertblock}{\centering Purpose of the PhD}
-    \centering Establish the \underline{mathematical framework} and \underline{computational tools} for adjoint sensitivity analysis of coupled MSR models.
-  \end{alertblock}
+
+\begin{frame}{Circulating liquid fuel}
+  \textbf{The nuclear fuel is dissolved in a salt that is liquid during operation.}
+  \vspace{10pt}
+  \begin{center}
+    \introfuelcircuit{0}
+  \end{center}
+  \vspace{2pt}
+  \centering The same liquid generates heat in the core and carries it to the heat exchanger.
+  \note{90 seconds. Define fission as splitting a heavy nucleus, releasing heat and neutrons that can sustain further fissions. In the liquid-fuel designs considered here the fissile material is dissolved in the salt. Follow the circuit slowly: fission heats the liquid in the core, the moving salt carries the heat to an exchanger, heat crosses to a separate circuit, and the cooled fuel returns. The pump sets circulation. The heat can ultimately supply electricity or industrial processes. Fuel salt and secondary fluid remain separate. This is a functional schematic, not the geometry of a particular reactor. Salt-cooled solid-fuel concepts also exist but are outside the thesis scope. Source: thesis introduction and background, fuel_circuit.tex.}
 \end{frame}
+
+\begin{frame}{The Molten Salt Fast Reactor}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.63\textwidth}
+      \includegraphics[width=\linewidth,height=5.3cm,keepaspectratio]{assets/background/msfr_iaea.png}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \vspace{8pt}
+      {\large\color{CEAred}\textbf{An open fuel cavity}}\par\vspace{5pt}
+      Fuel salt fills a common core volume, without fuel assemblies or a graphite moderator.
+      \vspace{18pt}
+
+      {\large\color{CEAred}\textbf{Fuel circulation}}\par\vspace{5pt}
+      Pumps circulate the fuel through heat exchangers around the core.
+    \end{column}
+  \end{columns}
+  \vfill
+  {\scriptsize\color{CEAlightgrey}MSFR reference concept. E.~Merle / LPSC, reproduced in IAEA, TRS~489 (2023), Fig.~107.}
+  \note{70 seconds. Connect the simple loop to the reference MSFR: the core is the central common volume and the pumps and heat exchangers are arranged around it. Fast means that the neutron population is not deliberately slowed by a moderator such as graphite. Only explain enough to identify this reactor family. The open cavity permits spatial circulation and mixing, so heat and neutron sources need not be uniform. The thesis develops methods motivated by this configuration and tests them in simpler models. Do not present the 1D loop or the square cavity as a full MSFR simulation. Source: thesis background, context/fast_spectrum.tex and figures/background/msfr_iaea_source.md.}
+\end{frame}
+
+\begin{frame}{Development challenges}
+  \vspace{7pt}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.46\textwidth}
+      {\large\color{CEAred}\textbf{Materials and operation}}\par
+      \vspace{12pt}
+      \textbf{Salt chemistry and corrosion}\par\vspace{4pt}
+      Vessels, pipes and exchangers must withstand hot fuel salt and irradiation.
+      \vspace{15pt}
+
+      \textbf{Radioactive equipment}\par\vspace{4pt}
+      Fuel handling, inspection and maintenance involve salt outside the core.
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      {\large\color{CEAred}\textbf{Predicting reactor behaviour}}\par
+      \vspace{12pt}
+      The early experiments provide operating experience.
+      \vspace{13pt}
+
+      Large fast-spectrum cavities still require demonstration.
+      \vspace{13pt}
+
+      Coupled numerical models help examine design choices before a complete experiment is available.
+    \end{column}
+  \end{columns}
+  \vfill
+  {\scriptsize\color{CEAlightgrey}Source: IAEA, Status of Molten Salt Reactor Technology, TRS~489 (2023), pp.~18--23.}
+  \note{65 seconds. The four opening slides total five minutes. Describe corrosion as the hot salt attacking structural materials, requiring compatible alloys and control of salt chemistry. Moving radioactive fuel also changes maintenance and handling. Historical moderated experiments do not demonstrate a large fast cavity. Calculations therefore help develop and compare designs, alongside the experimental work still needed. This is the transition to the thesis: what must a model include when the fuel itself moves? Source: thesis background, context/advantages_challenges.tex, and thesis introduction.}
+\end{frame}
+
+\subsection{Coupled behaviour of circulating fuel}
+\begin{frame}{Heat, temperature and fuel motion}
+  \begin{center}
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\normalsize,
+    physics/.style={draw=CEAgrey,line width=0.8pt,align=center,
+      minimum width=3.5cm,minimum height=1.0cm,fill=white},
+    transfer/.style={-{Stealth[length=2.6mm]},line width=1.2pt},
+    label/.style={fill=white,align=center,inner sep=3pt}]
+    \node[physics,fill=CEAred!5] (fission) at (0,0) {\textbf{Neutron balance}\\Fission power};
+    \node[physics,fill=CEAred!5] (thermal) at (7.5,0) {\textbf{Energy balance}\\Salt temperature};
+    \node[physics,fill=CEAblue!5] (flow) at (7.5,-3.1) {\textbf{Fluid motion}\\Circulation and mixing};
+    \draw[transfer,CEAred] ([yshift=3mm]fission.east)
+      -- node[label,above]{Fission heat} ([yshift=3mm]thermal.west);
+    \draw[transfer,CEAblue] ([yshift=-3mm]thermal.west)
+      -- node[label,below]{Temperature changes\\the neutron balance} ([yshift=-3mm]fission.east);
+    \draw[transfer,CEAred] ([xshift=-8mm]thermal.south)
+      -- node[label,left]{Buoyancy} ([xshift=-8mm]flow.north);
+    \draw[transfer,CEAblue] ([xshift=8mm]flow.north)
+      -- node[label,right]{Heat transport} ([xshift=8mm]thermal.south);
+    \node[align=left,text width=4.1cm,anchor=north west] at (-1.75,-1.7)
+      {Changing the cooling can change the temperature, the flow and the neutron balance.};
+  \end{tikzpicture}
+  \end{center}
+  \note{60 seconds. First explain heat generation. Temperature changes alter the nuclear coefficients, through density and, where represented, Doppler effects. Then follow the thermal-hydraulic pair: hotter salt can drive buoyancy, and motion redistributes heat. These paths form feedback, so a change in heat removal affects more than the temperature alone. The sketch identifies coupling paths, not their relative strength or sign. The 1D application later prescribes the velocity, whereas the cavity solves the momentum balance. Sources: thesis introduction, coupled-physics description and modelling scope.}
+\end{frame}
+
+\begin{frame}{Radioactive products move with the fuel}
+  Some fission products decay later, releasing \textbf{delayed neutrons} or \textbf{decay heat}.
+  \vspace{8pt}
+  \begin{center}
+    \introfuelcircuit{1}
+  \end{center}
+  \vspace{2pt}
+  \centering Fuel motion changes where these neutron and heat sources act.
+  \note{60 seconds. A precursor is a radioactive product that later decays. A small part of the neutron source comes from delayed decays, and radioactive decays also release heat. The fuel can carry these products away from their production sites before they decay. A delayed neutron emitted outside the core does not contribute in the same way as one emitted inside. This makes circulation relevant to the neutron balance, even in a stationary calculation. The 1D application includes separate delayed-neutron and decay-heat inventories. The cavity retains its benchmark assumption of local heat deposition, so it has no separate decay-heat inventory. Sources: thesis introduction and coupled-physics model.}
+\end{frame}
+
+\subsection{Sensitivity analysis and thesis objectives}
+
 % Adapted directly from GT_SELTICS_26, frame index 1.
 \begin{frame}{Sensitivity Analysis}
   
@@ -162,16 +251,16 @@
 
 % Adapted directly from GT_SELTICS_26, frame index 3.
 \begin{frame}{Overview of the PhD Work}
-  
+  \textbf{Objective:} Reactivity sensitivities with physical couplings and the power constraint.
+  \vspace{5pt}
   \begin{columns}[T]
     \begin{column}{0.6\linewidth}
-      \vspace{0.5cm}
       \begin{block}{1D circulating-fuel model}
         \begin{itemize}
           \item Adjoint of simplified stationary 1D MSR~\cite{rosselli2026nse}.
           \item Prescribed flow, precursor transport and thermal feedback.
         \end{itemize}
-      \end{block}\vspace{0.5cm}
+      \end{block}\vspace{5pt}
       \begin{block}{2D spatial model}
         \begin{itemize}
           \item CNRS benchmark in FreeFEM,
@@ -221,7 +310,7 @@
       \end{figure}
       \begin{figure}
         \centering
-        \includegraphics[width=0.52\linewidth]{assets/gt/Cavity/benchmark_cavity_small}
+        \includegraphics[width=0.43\linewidth]{assets/gt/Cavity/benchmark_cavity_small}
       \end{figure}
     \end{column}
   \end{columns}

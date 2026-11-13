@@ -71,11 +71,18 @@
       "sha256": "216b638bf6bf68b959107895c6f2f8860507a2ab580601e5b5420b8a92adcab1"
     },
     {
-      "asset": "assets/fuel_circuit.pdf",
+      "asset": "assets/background/msfr_iaea.png",
       "repository": "ruggero-rosselli/adjoint-msr-thesis",
       "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
-      "source_path": "figures/background/fuel_circuit.pdf",
-      "sha256": "9a31f6e802a0ee671550bb8eb6cc0b8572553bffbbff50c9cfe93ebbf31811c3"
+      "source_path": "figures/background/msfr_iaea.png",
+      "sha256": "f35f4d9d70efdd5e440614b5b528bd7e3a1a47fc9e333fccfa155c3380374da8"
+    },
+    {
+      "asset": "assets/background/msre_primary_rosenthal.jpg",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
+      "source_path": "figures/background/msre_primary_rosenthal.jpg",
+      "sha256": "0256a74868dc96bbd431b2294604ef7ac98c1120ff57e9864c7ba75843ac8d53"
     },
     {
       "asset": "assets/gt/Cavity/Adjoint/Tstar.pdf",
@@ -251,13 +258,6 @@
       "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
       "source_path": "Figures/Cavity/benchmark_cavity_small.pdf",
       "sha256": "dc37151054a6e1f7164367e7261a1c949a003decc7c354f0b9b70b4e0fcf09bc"
-    },
-    {
-      "asset": "assets/gt/MSFR.png",
-      "repository": "ruggero-rosselli/GT_SELTICS_26",
-      "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
-      "source_path": "Figures/MSFR.png",
-      "sha256": "4a569111b273241d9ba216853e69156531acc3135116d9f5a1ad038b10d970cf"
     },
     {
       "asset": "assets/gt/image.png",

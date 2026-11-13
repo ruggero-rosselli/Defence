@@ -3,13 +3,6 @@
   "base_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
   "frames": [
     {
-      "source_frame_index": 2,
-      "destination": "slides/01-introduction.tex",
-      "title": "Molten Salt Reactors",
-      "source": "GT_SELTICS_26/gt_seltics_26.tex",
-      "adapted": true
-    },
-    {
       "source_frame_index": 1,
       "destination": "slides/01-introduction.tex",
       "title": "Sensitivity Analysis",

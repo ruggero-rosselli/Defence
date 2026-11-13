@@ -1,4 +1,5 @@
 \section{1D circulating-fuel model}
+\subsection{Model and physical balances}
 \begin{frame}{1D circulating-fuel model}
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
@@ -55,6 +56,7 @@
   \note{The loop includes transported decay heat. H is active in the exchanger, fission in the core. The simple temperature law is the one used in this numerical application. Source: thesis msr1D model and numerical application.}
 \end{frame}
 
+\subsection{Coupled adjoint formulation}
 \begin{frame}{Lagrangian formulation of the loop adjoint}
   \begingroup\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
   For $y=(\keff,\varphi,d,T)$, collect the equations and power constraint in $R$:
@@ -83,6 +85,7 @@
   \note{Explain the cancellation of the induced state variation, with the explicit parameter derivative evaluated at fixed direct and adjoint solutions. The power multiplier enforces compatibility of the singular neutronics source problem. The spatial application later expands the same construction using the original GT slides.}
 \end{frame}
 
+\subsection{Results and sensitivity checks}
 \begin{frame}{1D results: heat and precursor transport}
   \begin{columns}[T]
     \begin{column}{0.54\textwidth}

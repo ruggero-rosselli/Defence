@@ -27,7 +27,7 @@ for step in range(3):
         if bibliography.returncode:
             print(bibliography.stdout.decode(errors='replace'))
             sys.exit(bibliography.returncode)
-target = OUT / 'phd-defense-draft-v0.2.pdf'
+target = OUT / 'phd-defense-draft-v0.3.pdf'
 shutil.copy2(BUILD / 'defense.pdf', target)
 checksum = hashlib.sha256(target.read_bytes()).hexdigest()
 (OUT / 'SHA256SUMS').write_text(''.join(

@@ -20,6 +20,10 @@ for relative in sorted(used):
         repository='GT_SELTICS_26'
         revision='3467da68dfe88f923528aca007d5f9906d5cc40b'
         source_path=Path('Figures')/Path(*parts[2:])
+    elif parts[1]=='background':
+        repository='adjoint-msr-thesis'
+        revision='908ad274f0b8bc67385f776739121b214c4cdda9'
+        source_path=Path('figures/background')/Path(*parts[2:])
     else:
         repository='adjoint-msr-thesis'
         revision='908ad274f0b8bc67385f776739121b214c4cdda9'
@@ -30,9 +34,9 @@ for relative in sorted(used):
     records.append({'asset':asset.relative_to(ROOT).as_posix(),'repository':'ruggero-rosselli/'+repository,
                     'source_revision':revision,'source_path':source_path.as_posix(),'sha256':digest})
 (ROOT/'assets/provenance.json').write_text(json.dumps({'figures':records},indent=2)+'\n',encoding='utf-8')
-notes=['# Speaking notes for draft v0.2', '',
+notes=['# Speaking notes for draft v0.3', '',
        'The deck retains GT SELTICS slides and their progressive reveals. These notes are preparation material, hidden from the audience PDF.', '',
-       'Working pacing: introduction 7 minutes, 1D application 10 minutes, direct cavity model 13 minutes, spatial adjoint 18 minutes, conclusion 5 minutes. This is a 53-minute planning allocation, subject to rehearsal. Contents pages mark each section transition. Backup slides are outside that allocation.', '']
+       'Working pacing: introduction 11 minutes, 1D application 10 minutes, direct cavity model 13 minutes, spatial adjoint 18 minutes, conclusion 5 minutes. This is a 57-minute planning allocation, subject to rehearsal. The first four scientific slides allocate exactly 5 minutes to the public-facing explanation (75 + 90 + 70 + 65 seconds). The two coupling slides then take about 2 minutes, leaving 4 minutes for sensitivity methods and the thesis objectives. Roadmaps update at every subsection and are outside those speaking allocations. Backup slides are outside the main allocation.', '']
 for file in sorted((ROOT/'slides').glob('*.tex')):
     for frame in re.findall(r'\\begin\{frame\}(.*?)\\end\{frame\}',file.read_text(encoding='utf-8'),re.S):
         title=re.match(r'(?:\[[^]]*\])?\{([^}]+)\}',frame)

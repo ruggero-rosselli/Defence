@@ -1,0 +1,42 @@
+% Editable adaptation of thesis figures/background/fuel_circuit.tex.
+% #1 = 0: heat circuit; #1 = 1: precursor transport on the same circuit.
+\newcommand{\introfuelcircuit}[1]{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\normalsize,
+  component/.style={draw=CEAgrey,line width=0.9pt,align=center,
+    minimum width=2.5cm,minimum height=1.3cm,fill=white},
+  hot/.style={draw=CEAred,line width=3pt,rounded corners=7pt},
+  cold/.style={draw=CEAblue,line width=3pt,rounded corners=7pt},
+  hotarrow/.style={-{Stealth[length=3mm]},draw=CEAred,line width=1.5pt},
+  coldarrow/.style={-{Stealth[length=3mm]},draw=CEAblue,line width=1.5pt}]
+  \draw[hot] (1.5,0) -- (1.5,1.6) -- (7.9,1.6) -- (7.9,0);
+  \draw[cold] (7.9,0) -- (7.9,-1.7) -- (1.5,-1.7) -- (1.5,0);
+  \node[component,fill=CEAred!6] (core) at (1.5,0)
+    {\textbf{Core}\\[3pt]Fission heats the salt};
+  \node[component,fill=CEAblue!6] (hx) at (7.9,0)
+    {\textbf{Heat exchanger}\\[3pt]Heat leaves the fuel};
+  \draw[hotarrow] (4.2,1.6) -- (5.1,1.6);
+  \draw[coldarrow] (6.7,-1.7) -- (5.8,-1.7);
+  \draw[coldarrow] (3.6,-1.7) -- (2.7,-1.7);
+  \node[draw=CEAblue,line width=1pt,circle,fill=white,
+    minimum size=0.6cm,inner sep=0pt] (pump) at (4.7,-1.7) {};
+  \draw[coldarrow] (4.88,-1.7) -- (4.52,-1.7);
+  \node[below=5pt,align=center] at (pump.south) {Pump};
+  \draw[-{Stealth[length=3mm]},line width=1.4pt,CEAgrey]
+    (hx.east) -- (10.3,0);
+  \node[anchor=west,align=left,text width=2.25cm] at (10.45,0)
+    {Heat to a\\separate\\circuit};
+  \ifnum#1=0
+    \node[above=6pt,text=CEAred] at (4.7,1.6) {Hot fuel salt};
+    \node[below=5pt,text=CEAblue] at (7,-1.7) {Cooled fuel salt};
+  \else
+    \node[above=6pt,text=CEAred] at (4.7,1.6) {Moving fuel carries radioactive products};
+    \fill[CEAglycine] (2.6,1.6) circle (3pt);
+    \fill[CEAglycine] (6.4,1.6) circle (3pt);
+    \draw[draw=CEAglycine,-{Stealth[length=2.2mm]},line width=1pt]
+      (6.4,1.6) -- (6.4,0.8);
+    \node[align=center,text width=3.2cm,font=\small] at (4.7,0.05)
+      {Decay after\\leaving the core};
+  \fi
+  \path[use as bounding box] (0,-2.5) rectangle (12.8,2.15);
+\end{tikzpicture}%
+}

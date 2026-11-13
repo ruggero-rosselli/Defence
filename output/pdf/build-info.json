@@ -1,17 +1,18 @@
 {
   "engine": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)",
   "language": "English",
-  "sha256": "e7241b8a0152f33a75b766994241122ca0d7ed5fac33ece54691931b09f9c21c",
+  "sha256": "05ce6421275b909cde19971ff5b643e718e06b16bf0b83fb27a3dc7f620965aa",
   "source_files": {
-    "defense.tex": "e7da3f45fada07703cfc18b95ba84774de639e6e46fd792db3e6d7a6767583c9",
+    "defense.tex": "656053759490cdf72cec568d3442096db7d5a3b822cb96f397614ef3bbfe42eb",
     "preamble.tex": "7815872121eb0ff6b9665f9967ce61ab94543a2f0a4202044e760415db00b122",
     "references.bib": "60002557f5f117f74f344592db7b3b0314ab34b122ffd96d8654a473bca4e6f8",
     "beamerthemeCEA23.sty": "83984eed3a6e4236363c153ea7bb1df5459cc54dba52c90c821dc71e11d16e0a",
-    "slides/01-introduction.tex": "fbbbb8acbe698874705e967660dfda6a59632be45163766ace33dc7f47b3bd09",
-    "slides/02-loop.tex": "23e622d60ddb2b0fb6163efd45bb0bac108eb93cbea6e2815b0715f59ceb4fa4",
-    "slides/03-cavity.tex": "7592cff03e248493968dafe4388ba4d9be78822f450477d120ead3c4146d2393",
-    "slides/04-adjoint.tex": "b03d05767459ef8dd38d8314d7464e686f75cdb15e37f55324993d4abb1b6db9",
-    "slides/05-conclusions.tex": "3aa64c442f2d72699a9d919c538cc083a124cff82c58d7550d357e09addd0dee",
-    "slides/backup.tex": "3b31d13bfe5b51523d9dea9fc27f91c0f20e2216cf8c423cddba879c375a0d80"
+    "slides/01-introduction.tex": "59435740c527313434af2f75a6c25f54d2e20e8833a91e8a6f235aeb5c90c516",
+    "slides/02-loop.tex": "3ee3219733a78fbf52ba8dc67c47bd6e714dc677c67fd852b8f65a2943bbf689",
+    "slides/03-cavity.tex": "5b48c49749fed6bc6d5f5f0ca939d2d12b588a45d5a3ce0b06e26a6003233953",
+    "slides/04-adjoint.tex": "ba7b32084b0e97133f954be9daece739ef4ceb32ebfcb595e2dbecb97f0c4aaa",
+    "slides/05-conclusions.tex": "0f0dc4d273d84daadfaca7ddc5c4aad1af29ad8050726541109393efd59bd79f",
+    "slides/backup.tex": "3b31d13bfe5b51523d9dea9fc27f91c0f20e2216cf8c423cddba879c375a0d80",
+    "slides/intro-circuit.tex": "ff5c975692190d088c638f56c5ae0977a547717e4dae2408b388a05e0dbf8165"
   }
 }

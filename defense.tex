@@ -6,6 +6,7 @@
 \usetikzlibrary{arrows.meta,positioning,fit,calc}
 
 \input{preamble.tex}
+\input{slides/intro-circuit.tex}
 
 \AtBeginDocument{\RenewCommandCopy\qty\SI}
 
@@ -22,11 +23,22 @@
     \begin{tikzpicture}[remember picture,overlay]
       \node[at=(current page.center)] {\includegraphics[width=\paperwidth]{graphics/background-toc}};
     \end{tikzpicture}
-    \tableofcontents[currentsection,hideallsubsections,sectionstyle=show/shaded]
+    \tableofcontents[currentsection,currentsubsection,
+      sectionstyle=show/shaded,subsectionstyle=show/shaded/hide]
   \end{frame}
 }
-\AtBeginSection[]{\defenseroadmap}
+% The first subsection opens each section, avoiding duplicate roadmap pages.
+\AtBeginSection[]{}
+\AtBeginSubsection[]{\defenseroadmap}
 \setbeamertemplate{section in toc shaded}[default][60]
+\setbeamertemplate{subsection in toc shaded}[default][65]
+\setbeamerfont{subsection in toc}{size=\normalsize}
+\setbeamertemplate{subsection in toc}{%
+  \leavevmode\leftskip=3.5em\color{CEAred}%
+  \inserttocsectionnumber.\inserttocsubsectionnumber\hspace{0.7em}%
+  \usebeamercolor[fg]{normal text}%
+  \ifnum\inserttocsubsectionnumber=\value{subsection}\bfseries\fi
+  \inserttocsubsection\par\vspace{4pt}}
 \hypersetup{pdftitle={PhD defense -- Adjoint sensitivity methods},pdfauthor={Ruggero Rosselli}}
 
 \begin{document}
@@ -55,6 +67,7 @@
 \input{slides/04-adjoint}
 \input{slides/05-conclusions}
 \AtBeginSection[]{}
+\AtBeginSubsection[]{}
 \appendix
 \input{slides/backup}
 \end{document}
