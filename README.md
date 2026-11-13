@@ -2,12 +2,13 @@
 
 Preparation of Ruggero Rosselli's 45–60 minute doctoral defense on adjoint sensitivity methods for coupled molten-salt-reactor models.
 
-The first slide draft follows the agreed scientific argument. It uses the CEA Beamer theme, thesis figures and adapted explanations from earlier presentations.
+The current draft uses GT SELTICS as its presentation base, with a circulating-fuel introduction, a dedicated 1D section and updating contents pages at every section transition.
 
-- [Review PDF](output/pdf/phd-defense-draft-v0.1.pdf)
+- [Review PDF](output/pdf/phd-defense-draft-v0.2.pdf)
 - [Slide source](defense.tex) and the section files under `slides/`
 - [Speaking notes](docs/speaker-notes.md)
-- [Draft provenance and build information](docs/draft-v0.1.md)
+- [Draft provenance and build information](docs/draft-v0.2.md)
+- [Slide reuse map](docs/reuse-map.json)
 
 - [Proposed narrative](docs/narrative.md): message, logical progression, timing and omissions.
 - [Evidence and source notes](docs/evidence.md): supporting results, numerical qualifications and reuse decisions.
@@ -29,11 +30,11 @@ Documents/
 
 The source clones retain their own histories and remotes. They are not nested repositories or submodules of `Defense`. The defense repository will contain its own authored material and the source assets actually used, with their provenance recorded.
 
-The CEA Beamer structure comes from `beamercea`. The current draft is in English, with 31 main content slides, a title page and eight backup slides. It targets approximately 50–55 minutes before questions, subject to rehearsal. Additional response sensitivities can be incorporated near the end when results are available.
+The CEA Beamer structure comes from `beamercea`. The English draft retains the original progressive reveals and ten backup slides. Its five sections cover the introduction, 1D loop, spatial direct model, spatial adjoint and conclusion. It targets approximately 50–55 minutes before questions, subject to rehearsal. Additional response sensitivities can be incorporated near the end when results are available.
 
 ## Build the slides
 
-Run `python tools/build.py`. XeLaTeX produces a self-contained PDF under `output/pdf/`, alongside `SHA256SUMS`. The sibling source clones are not needed to build the deck.
+Run `python tools/build.py`. pdfLaTeX and Biber produce a self-contained PDF under `output/pdf/`, alongside `SHA256SUMS`. The sibling source clones are not needed to build the deck. The earlier v0.1 PDF remains available as a versioned draft.
 
 Calculation repositories stay on `fisso`. Changes in working calculation trees do not automatically become defense results: results used in the talk must be identified and checked separately.
 

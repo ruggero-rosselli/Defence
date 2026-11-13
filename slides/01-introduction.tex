@@ -1,0 +1,228 @@
+\section{Introduction}
+\begin{frame}{Circulating liquid fuel}
+  \begin{columns}[T]
+    \begin{column}{0.57\textwidth}
+      \includegraphics[width=\linewidth]{assets/fuel_circuit.pdf}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{block}{Fuel dissolved in the salt}
+        \begin{itemize}
+          \item Fission heats the salt in the core.
+          \item Circulation carries heat to an exchanger.
+          \item The cooled salt returns to the core.
+        \end{itemize}
+      \end{block}
+      \begin{block}{Transported fission products}
+        Delayed-neutron and decay-heat precursors move with the fuel before decaying.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \note{Introduce the circulating liquid-fuel architecture, then explain why transporting the fuel also transports neutron and heat sources. Source: thesis introduction and figures/background/fuel_circuit.pdf.}
+\end{frame}
+% Adapted directly from GT_SELTICS_26, frame index 2.
+\begin{frame}{Molten Salt Reactors}
+  
+  \begin{minipage}[c]{0.49\textwidth}
+    \begin{figure}
+      \centering
+      \includegraphics[width=0.8\textwidth]{assets/gt/MSFR.png}
+      \caption{Molten Salt Fast Reactor (MSFR).}
+    \end{figure}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.49\textwidth}
+    \begin{block}{Sensitivity applications}
+      \begin{itemize}
+        \item Coupled \textbf{neutronics} and \textbf{thermal hydraulics} in the fuel salt.
+        \item Jeong's spatial adjoint holds the velocity fixed (2019).
+      \end{itemize}
+    \end{block}
+  \end{minipage}
+  \begin{alertblock}{\centering Purpose of the PhD}
+    \centering Establish the \underline{mathematical framework} and \underline{computational tools} for adjoint sensitivity analysis of coupled MSR models.
+  \end{alertblock}
+\end{frame}
+% Adapted directly from GT_SELTICS_26, frame index 1.
+\begin{frame}{Sensitivity Analysis}
+  
+  \begin{tikzpicture}[
+      >=Latex,
+      data/.style={
+          draw,very thick,rectangle,rounded corners=0pt,
+          align=center,inner sep=4pt
+        },
+      process/.style={
+          draw,very thick,rectangle,rounded corners=2mm,
+          align=center,inner sep=4pt
+        },
+      arrow/.style={->,very thick},
+      typelabel/.style={font=\scriptsize,inner sep=0.5pt}
+    ]
+
+    \node[data] (alpha) {
+      \textbf{Inputs}\\
+      $\displaystyle\boxed{\p{\alpha_k}_{k=1,\dots,m}}$\\
+      Properties of\\the system
+    };
+    \node[process,right=of alpha] (solver) {
+      \underline{Physics}
+      \\Governing\\equations
+      \\+ B.C.
+    };
+    \node[data,right=of solver] (u) {
+      \textbf{State}\\
+      $\displaystyle\boxed{u}$\\
+      Problem\\solution
+    };
+    \node[process,right=of u] (resp) {\underline{Condense}};
+    \node[data,right=of resp] (J) {
+      \textbf{Responses}\\
+      $\displaystyle\boxed{\p{J_i}_{i=1,\dots,n}}$\\
+      Quantities\\
+      of interest
+    };
+
+    \draw[arrow] (alpha) -- (solver);
+    \draw[arrow] (solver) -- (u);
+    \draw[arrow] (u) -- (resp);
+    \draw[arrow] (resp) -- (J);
+
+    \only<-2>{
+      \node[typelabel,below=2pt of alpha,align=left] {e.g. nuclear data,\\material properties,\\geometry, \dots};
+      \node[typelabel,below=2pt of solver, align=left] {e.g. neutron transport,\\fluid mechanics,\\heat transfer, \dots};
+      \node[typelabel,below=2pt of u, align=left] {e.g. neutron flux,\\velocity field,\\temperature field, \dots};
+      \node[typelabel,below=2pt of resp, align=left] {e.g. $\int_\Omega j\p{u}\dd{x}$};
+      \node[typelabel,below=2pt of J, align=left] {e.g. reactivity, PPF,\\control rod worth, \dots};
+    }
+
+  \end{tikzpicture}
+  \only<2->{
+    \vspace{-0.45cm}
+    \begin{center}
+      {\setlength{\fboxrule}{1.2pt}%
+        \fcolorbox{CEAred}{white}{\begin{minipage}{0.75\linewidth}\centering
+            \textbf{Goal:} Compute the sensitivities $\displaystyle\dv{J_i}{\alpha_k}$.
+          \end{minipage}}}
+    \end{center}
+  }
+\end{frame}
+
+% The original GT method comparison, separated for legibility.
+\begin{frame}{Sensitivity analysis methods}
+\begin{block}{\centering Methods}
+      
+      \begin{columns}[T]
+        \begin{column}{0.36\linewidth}
+          \begin{center}
+            \textbf{Finite differences}
+            
+            \begin{equation*}
+              \dv{J_i}{\alpha_k} \approx \frac{J\p{\alpha_k + \delta\alpha_k} - J\p{\alpha_k}}{\delta\alpha_k}
+            \end{equation*}
+            
+            \begin{itemize}
+              \item Non-intrusive
+              \item Accuracy depends on $\norm{\delta\alpha_k}$
+              \item Cost $\propto\mathcal{O}\p{m}$ (\# parameters)
+            \end{itemize}
+          \end{center}
+        \end{column}
+        \begin{column}{0.26\linewidth}
+          \begin{center}
+            \textbf{Direct methods}
+            
+            \begin{equation*}
+              \dv{J_i}{\alpha_k} = \pdv{J_i}{\alpha_k}+\pdv{J_i}{u} \dv{u}{\alpha_k}
+            \end{equation*}
+            
+            \begin{itemize}
+              \item Intrusive
+              \item Linearised state
+              \item Cost $\propto\mathcal{O}\p{m}$
+            \end{itemize}
+          \end{center}
+        \end{column}
+        \begin{column}{0.38\linewidth}
+          \begin{center}
+            \textbf{Adjoint methods}
+            
+            \begin{equation*}
+              \dv{J_i}{\alpha_k} = \pdv{\Lagr_i}{\alpha_k}
+            \end{equation*}
+            
+            \begin{itemize}
+              \item ``Intrusive''
+              \item Avoid $\dv{u}{\alpha_k}$ calculation
+              \item Cost $\propto\mathcal{O}\p{n}$ (\# responses)
+            \end{itemize}
+          \end{center}
+        \end{column}
+      \end{columns}
+    \end{block}
+\end{frame}
+
+% Adapted directly from GT_SELTICS_26, frame index 3.
+\begin{frame}{Overview of the PhD Work}
+  
+  \begin{columns}[T]
+    \begin{column}{0.6\linewidth}
+      \vspace{0.5cm}
+      \begin{block}{1D circulating-fuel model}
+        \begin{itemize}
+          \item Adjoint of simplified stationary 1D MSR~\cite{rosselli2026nse}.
+          \item Prescribed flow, precursor transport and thermal feedback.
+        \end{itemize}
+      \end{block}\vspace{0.5cm}
+      \begin{block}{2D spatial model}
+        \begin{itemize}
+          \item CNRS benchmark in FreeFEM,
+          \item Coupled adjoint including velocity and pressure.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.4\linewidth}
+      \begin{figure}
+        \centering
+        \begin{tikzpicture}[font=\sffamily,<->|,>=stealth',thick,black,inner sep=5pt,scale=0.4]
+          \newdimen\XCoord
+          \newdimen\YCoord
+
+          \pgfmathsetmacro{\radiusi}{2.25}
+          \pgfmathsetmacro{\radiusj}{1.2*\radiusi}
+          \pgfmathsetmacro{\radiusk}{1.1*\radiusj}
+          \pgfmathsetmacro{\ang}{20}
+
+          \coordinate (O) at (0,0);
+          \pgfgetlastxy{\XCoord}{\YCoord}
+          \coordinate (P) at ({\radiusj*cos(90-\ang)}, {\radiusj*sin(90-\ang)});
+          \coordinate (Q) at (-{\radiusj*cos(\ang)}, {-\radiusj*sin(\ang)});
+          \coordinate (R) at ({-\radiusk}, 0);
+
+          \draw[line width=3pt] (O) circle[radius=\radiusi];
+          \node[anchor=south west] at (P) {};
+          \node[anchor=north east, text width=30pt, align=right] at (Q) {$x=0$};
+
+          \draw[thin,-latex] (R) arc[radius=\radiusk,
+              start angle={180},
+              end angle={180-\ang}]
+          node[midway, left=-1pt] {$x$};
+
+          \draw (P) arc[radius=\radiusj,
+              start angle={90-\ang},
+              end angle={180+\ang}]
+          node[midway, above left=0pt]
+            {Core};
+
+          \draw[dash dot] (Q) arc[radius=\radiusj,
+              start angle={180+\ang},
+              end angle={450-\ang}]
+          node[midway, right=-5pt, text width=50pt, align=center]
+            {HX};
+        \end{tikzpicture}
+      \end{figure}
+      \begin{figure}
+        \centering
+        \includegraphics[width=0.52\linewidth]{assets/gt/Cavity/benchmark_cavity_small}
+      \end{figure}
+    \end{column}
+  \end{columns}
+\end{frame}

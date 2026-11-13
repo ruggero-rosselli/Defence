@@ -1,161 +1,181 @@
-# Speaking notes for draft v0.1
+# Speaking notes for draft v0.2
 
-Working language: English. The notes and pacing estimates are preparation material, not audience-facing slide text.
+The deck retains GT SELTICS slides and their progressive reveals. These notes are preparation material, hidden from the audience PDF.
 
-The title and date follow the thesis cover metadata. Main material targets approximately 50–55 minutes before questions. Rehearsal determines the final pacing.
+Working pacing: introduction 7 minutes, 1D application 10 minutes, direct cavity model 13 minutes, spatial adjoint 18 minutes, conclusion 5 minutes. This is a 53-minute planning allocation, subject to rehearsal. Contents pages mark each section transition. Backup slides are outside that allocation.
 
-## 1. Circulating liquid fuel
+## Circulating liquid fuel
 
-About 1.5 minutes. Explain the circuit without a history of reactor concepts. Distinguish circulating fuel from solid fuel cooled by salt. Precursors are fission products that emit delayed neutrons. Source: thesis figures/background/fuel_circuit.pdf.
+Introduce the circulating liquid-fuel architecture, then explain why transporting the fuel also transports neutron and heat sources. Source: thesis introduction and figures/background/fuel_circuit.pdf.
 
-## 2. Coupled fields and a response
+## Molten Salt Reactors
 
-About 1.5 minutes. Follow one feedback path: flux changes heating, temperature changes nuclear properties and buoyancy, flow changes transport. The diagram's relative coupling strengths concern the modeled configurations. Introduce reactivity without suggesting that peak temperatures were calculated as sensitivity responses.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## 3. A sensitivity at prescribed power
+## Sensitivity Analysis
 
-About 1.5 minutes. The power condition is part of the question, not a numerical afterthought. If power itself is the perturbed input, it is prescribed at its new value in the perturbed solve. Do not confuse stationary eigenvalue calculations with time evolution at noncritical conditions.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## 4. Many inputs, few responses
+## Sensitivity analysis methods
 
-About 1 minute. Recycle the method comparison from the earlier talks in a more readable table. FD is also our verification tool. One adjoint means one coupled problem, which may itself require block iterations. Postprocessing and parameter differentiation remain necessary.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## 5. Scope of the contribution
+## Overview of the PhD Work
 
-About 1.5 minutes. Acknowledge the established adjoint principle. The particular advance concerns the differentiated coupled model, especially flow response in the spatial system. Announce the logical sequence rather than listing thesis chapters.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## 6. The unknown variation of the state
+## 1D circulating-fuel model
 
-About 2 minutes. Use y for the full state so u remains velocity later. Subscripts denote partial derivatives at the reference state. This is the chain rule in compact operator notation. Pairings in the next frame also cover weak PDE residuals.
+The loop is the first implementation of the coupled constrained sensitivity problem. The MSFR-based data define a simplified model rather than a resolved reactor. Source: thesis, 1D model.
 
-## 7. The Lagrangian removes the state variation
+## 1D model: neutronics and precursors
 
-About 2.5 minutes. Derive the cancellation aloud. The adjoint weights the residual contribution to the selected response. All direct and adjoint fields are fixed when taking the explicit parameter derivative. The star denotes an adjoint operator, not complex conjugation here. Source: thesis optimisation/sections/sensitivity.tex.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## 8. The power constraint enters the adjoint
+## 1D model: decay heat and temperature
 
-About 2.5 minutes. Rn includes flux and precursor balances. TH collects flow and heat. Explain why the isolated critical neutronics operator has a kernel. The scalar conditions come from the same construction, so normalisation is not chosen independently of the response. Full compatibility algebra is in reserve.
+The loop includes transported decay heat. H is active in the exchanger, fission in the core. The simple temperature law is the one used in this numerical application. Source: thesis msr1D model and numerical application.
 
-## 9. Continuous formulation and numerical verification
+## Lagrangian formulation of the loop adjoint
 
-About 2 minutes. Continuous equations make coupling terms and boundaries explicit and support different discretisations. Their discretisation need not reproduce the derivative of the numerical response exactly. This point will matter for SUPG and the remaining discrepancies.
+Explain the cancellation of the induced state variation, with the explicit parameter derivative evaluated at fixed direct and adjoint solutions. The power multiplier enforces compatibility of the singular neutronics source problem. The spatial application later expands the same construction using the original GT slides.
 
-## 10. A periodic loop with prescribed circulation
+## 1D results: heat and precursor transport
 
-About 1.5 minutes. The loop isolates the coupled sensitivity construction before a momentum adjoint is introduced. Fission is restricted to the active region, cooling to the exchanger. Periodic boundary conditions close the circuit.
+Use the original large paired-plot layout. Point out delayed heating outside the core and the short-lived versus long-lived precursor profiles. Figures are reused from the active thesis reference calculation.
 
-## 11. Heat production, transport and removal
+## 1D results: coupled adjoint solution
 
-About 1.5 minutes. Orient the audience on the spatial coordinate, then explain each change in temperature. Nuclear data depend on temperature, closing the neutronic feedback. The plot is the committed thesis figure, not a new calculation.
+The 1D source iteration uses an eigenvalue shift. Distinguish this from the flux-precursor splitting in the later FreeFEM application. A homogeneous adjoint eigenmode initialises the iteration. Source: thesis numerical application.
 
-## 12. Sixteen sensitivities checked against finite differences
+## 1D results: reactivity sensitivities
 
-About 2 minutes. Values are scaled derivatives, not response changes for a 100 percent perturbation. FD perturbations were selected from plateaus. Signs of power, exchanger temperature and heat transfer illustrate negative temperature feedback. The full set also includes six delayed-neutron and three delayed-heat fractions. FD required 32 perturbed direct solves.
+Core length means moving only the outlet while inlet, total loop length, exchanger and power are held fixed. The comparison verifies sensitivities at the chosen mesh, not spatial convergence. Negative power and exchanger-temperature sensitivities reflect negative temperature feedback. Source: active thesis tables. Transition to a model that solves the velocity response.
 
-## 13. A geometric sensitivity: moving the core outlet
+## The FreeFEM Code
 
-About 2 minutes. This is a worked example of differentiating explicit parameter dependence, not a claim of general shape optimisation. The finite difference moves the outlet by three cells in each direction. End by identifying the next question: how to include a velocity field that changes with the parameter.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## 14. A laminar cavity with solved flow
+## CNRS Benchmark Description
 
-About 1.5 minutes. Reference forced flow Reynolds number is 40. This is a benchmark core domain, not a primary circuit. Relative to the loop, velocity and pressure are now unknowns, while separate decay-heat inventories are omitted and fission heat is deposited locally.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## 15. The direct coupled problem
+## Neutronics Model Equations
 
-About 1.5 minutes. Define stress as viscous stress minus pressure; k in the heat equation is conductivity. The compound neutron field includes precursors. Boussinesq buoyancy and density-only nuclear feedback follow the benchmark. Avoid expanding all group equations.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## 16. Verification through successive coupling stages
+## Thermal Hydraulics Model Equations
 
-About 1 minute. Emphasise the logic of progressive coupling, rather than walking through every case. The thesis uses P1 scalar fields with SUPG and P2/P1 velocity-pressure. The original paper's unstabilised P2 scalar results are earlier numerical material.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## 17. Direct-model comparison
+## Variational Formulation of the Problem
 
-About 1.5 minutes. Different methods and meshes prevent treating another code as an exact reference. Stated exceptions include fission-rate change up to 3.42 percent and selected velocity and precursor profiles above 2 percent. The comparisons verify the implementation, not a physical reactor against experiments.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## 18. The reference state for the adjoint
+## FreeFEM implementation
 
-About 1 minute. Point out how the temperature and flow coexist in the reference solution. The adjoint is a linear system evaluated at this fixed converged state. The 103 sensitivities concern this point, not all 30 sweep states.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## 19. The momentum response in the adjoint
+## Overview of the benchmark results
 
-About 2 minutes. Interpret each term physically before discussing algorithms. The flow adjoint is driven even though the chosen response is explicitly a function of keff only. The coupling reaches it through the other equations. These terms distinguish the formulation from freezing velocity in sensitivity analysis.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## 20. A partitioned adjoint solve
+## Overview of the benchmark results
 
-About 2 minutes. Reuses the solution-sequence explanation in the older talks, updated to the thesis implementation. One preliminary homogeneous adjoint eigenproblem initialises the iteration. The source iteration contains no auxiliary eigenvalue shift. Do not imply that the entire coupled Jacobian is singular.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## 21. Convergence of the coupled adjoint
+## Overview of the benchmark results
 
-About 1 minute. Direct and adjoint iteration counts are not wall-clock measurements. Explain that Pstar and thermal updates are linked by the compatibility relation. The adjoint is linear but the partitioned solution still iterates.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## 22. Spatial adjoint fields
+## The Lagrangian Functional
 
-About 1.5 minutes. These are response weights, not physical flow and temperature. Their signs depend on the residual convention. The positive thermal multiplier corresponds to a decrease in reactivity when a heating source is added under this convention. Avoid a tour of all groups.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## 23. Gravity tests the flow contribution
+## Adjoint Equations
 
-About 2 minutes. This gives concrete evidence for a differentiated momentum path. It is not a paired measurement of the error caused by freezing flow. The finite difference uses a relative parameter perturbation of 1e-4. Source scaled values are 0.000125888131 and 0.000125732186 in dimensionless reactivity.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## 24. Sensitivity to nuclear data
+## Sensitivity Calculation
 
-About 1.5 minutes. These plots show dimensional derivatives, while the gravity frame uses scaled sensitivities. State explicitly that the maximum is for the listed families. It does not apply to all 103 comparisons. Other nuclear-data families are available in backup.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## 25. Operating and thermophysical inputs
+## Adjoint Solution Scheme
 
-About 1.5 minutes. Explain signs through heating and cooling. Power and expansion have nearly identical scaled sensitivities at this reference state; the thesis interprets this through their combined feedback scale. This is not a universal equality. Move directly to the lid exception.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## 26. The lid-velocity discrepancy
+## Results: Six-Groups Adjoint Fluxes
 
-About 2 minutes. Present the issue candidly. Persistence in an uncoupled flow calculation narrows the investigation but does not establish a unique cause. The boundary multiplier recovers the traction needed when imposed velocity data vary. Do not bring uncommitted cavity developments into this result.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## 27. Interpreting the remaining discrepancies
+## Results: Eight-Groups Adjoint DNPs
 
-About 1.5 minutes. Distinguish a relative difference on a weak derivative from a large physical response error. Neither dismiss all differences as small-sensitivity noise nor attribute them all to SUPG. The omitted derivatives and corner treatment deserve separate investigations.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## 28. One adjoint for 103 input sensitivities
+## Results: Adjoint Thermal Hydraulics
 
-About 1 minute. No wall-clock speedup factor is claimed. Each new response requires its own adjoint. Large parameter changes also require re-evaluating the state and potentially the adjoint. This is the final result before conclusions.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## 29. Contributions and demonstrated scope
+## Results: Sensitivities to Scalar Parameters
 
-About 2 minutes. Return to the original question: which dependencies belong in the derivative? Distinguish formulation, implementation and numerical evidence. The applications remain simplified and stationary. Do not call this industrial validation or completed reactor optimisation.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## 30. Additional responses and reactor applications
+## Results: sensitivities through the flow
 
-About 2 minutes. These are perspectives, not completed response-sensitivity results. New verified results may replace or precede this frame near the end without altering the earlier method and verification narrative. For a general state-dependent response, the homogeneous-rescaling solution procedure must be adapted to enforce the scalar side condition.
+Gravity provides evidence for the differentiated flow path. No paired frozen-flow error measurement is claimed. Lid discrepancies also persist in refined uncoupled tests. Both results come from the thesis scalar table and results discussion.
 
-## 31. Coupled derivatives alongside the reactor state
+## Assessment of the coupled sensitivities
 
-About 1 minute. Finish on the purpose, then invite questions. Total target is approximately 50--55 minutes before discussion, to be calibrated by rehearsal.
+The 0.0582 percent bound applies only to the listed operator-data families. The continuous/discrete distinction does not by itself explain the remaining differences. There is no measured wall-clock speedup in the manuscript. Source: thesis adjoint results.
 
-## Backup. Neutronics compatibility and normalisation
+## Conclusion and perspectives
 
-Additional technical material for questions; no main-talk time allocated.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## Backup. Neutron-flux adjoints
+## Relevant publications
 
-Additional technical material for questions; no main-talk time allocated.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## Backup. Precursor adjoints
+## Closing page
 
-Additional technical material for questions; no main-talk time allocated.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## Backup. Further nuclear-data comparisons
+## Sensitivity: Diffusion coefficients
 
-Additional technical material for questions; no main-talk time allocated.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## Backup. Delayed-neutron data
+## Sensitivity: Total cross-sections
 
-Additional technical material for questions; no main-talk time allocated.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## Backup. The fully coupled direct parameter sweep
+## Sensitivity: Scattering transfers
 
-Additional technical material for questions; no main-talk time allocated.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## Backup. Loop transport of delayed neutrons
+## Sensitivity: Fission cross-sections
 
-Additional technical material for questions; no main-talk time allocated.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
 
-## Backup. Selected references
+## Sensitivity: Prompt neutron spectrum
 
-Additional technical material for questions; no main-talk time allocated.
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
+
+## Sensitivity: Delayed neutron spectrum
+
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
+
+## Sensitivity: Neutron yield
+
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
+
+## Sensitivity: Fission energy
+
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
+
+## Sensitivity: Delayed-neutron fractions
+
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.
+
+## Sensitivity: Delayed-neutron decay constants
+
+Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.

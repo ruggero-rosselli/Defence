@@ -1,32 +1,60 @@
 \documentclass[t,10pt,aspectratio=169]{beamer}
-\usepackage{amsmath,amssymb,booktabs,graphicx}
-\usepackage[english]{babel}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+
+\input{preamble.tex}
+
+\AtBeginDocument{\RenewCommandCopy\qty\SI}
+
 \usetheme{CEA23}
-\setbeamertemplate{navigation symbols}{}
-\newcommand{\keff}{k_{\mathrm{eff}}}
-\newcommand{\react}{\varrho}
-\newcommand{\Lag}{\mathcal{L}}
-\newcommand{\dd}{\,\mathrm{d}}
-\newcommand{\src}[1]{\par\vfill{\tiny\color{gray}#1\par}}
-\newcommand{\fig}[2][0.92]{\includegraphics[width=#1\linewidth,height=0.62\textheight,keepaspectratio]{#2}}
-\title{Adjoint sensitivity method for the multiphysics modelling of a molten salt reactor}
-\subtitle{Stationary circulating-fuel models}
-\author{Ruggero Rosselli}
-\date[7 December 2026]{7 December 2026}
-\seminar[PhD defense]{Doctoral defense -- Institut Polytechnique de Paris}
-\titlepagelogo{\includegraphics[height=20mm]{graphics/ORIGINAL/ISAS.png}}
+\def\otherlogos{\includegraphics[height=0.9cm]{graphics/logo_ipp.png}}
+
+\usepackage[english]{babel}
+\usetikzlibrary{babel}
+
+
+
+\newcommand{\defenseroadmap}{%
+  \begin{frame}[plain,noframenumbering]{Table of contents}
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[at=(current page.center)] {\includegraphics[width=\paperwidth]{graphics/background-toc}};
+    \end{tikzpicture}
+    \tableofcontents[currentsection,hideallsubsections,sectionstyle=show/shaded]
+  \end{frame}
+}
+\AtBeginSection[]{\defenseroadmap}
+\setbeamertemplate{section in toc shaded}[default][60]
 \hypersetup{pdftitle={PhD defense -- Adjoint sensitivity methods},pdfauthor={Ruggero Rosselli}}
+
 \begin{document}
+\title{Adjoint sensitivity analysis of a multiphysics model of Molten Salt Reactor}
+\subtitle{Stationary coupled models with circulating fuel}
+\date[07/12/2026]{December 7, 2026}
+\author{Ruggero Rosselli}
+\titlepagelogo{\includegraphics[height=24mm]{graphics/ORIGINAL/ISAS.png}}
+\seminar[PhD defense]{PhD defense}
+\CEAmerci{Thank you}
+\CEAcenter{CEA SACLAY}
+\addr{91\,191 Gif-sur-Yvette Cedex\\France}
+\CEAemail{}
 \begin{frame}[plain,noframenumbering]
-\titlepage
-\note{Introduce the research question: derivatives of a coupled stationary reactor response. Title and date follow the thesis cover metadata. The talk demonstrates reactivity sensitivities.}
+  \titlepage
+  \begin{textblock*}{0.52\paperwidth}(0.43\paperwidth,0.68\paperheight)
+    \usebeamerfont{author}\fontsize{10pt}{12}\selectfont
+    \textbf{Director:} Gr\'egoire Allaire \\
+    \textbf{Supervisors:} Cyril Patricot, Maria Adela Puscas, \\
+    Fran\c{c}ois Madiot, Nathan Greiner
+  \end{textblock*}
 \end{frame}
-\input{slides/01-question}
-\input{slides/02-method}
-\input{slides/03-loop}
-\input{slides/04-direct}
-\input{slides/05-adjoint}
-\input{slides/06-conclusion}
+\input{slides/01-introduction}
+\input{slides/02-loop}
+\input{slides/03-cavity}
+\input{slides/04-adjoint}
+\input{slides/05-conclusions}
+\AtBeginSection[]{}
 \appendix
 \input{slides/backup}
 \end{document}

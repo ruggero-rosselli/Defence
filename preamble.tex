@@ -1,0 +1,134 @@
+% Math packages
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{dsfont}
+\usepackage{mathtools}
+\usepackage{physics}
+\usepackage{empheq}
+\usepackage{siunitx}
+\usepackage{multirow}
+\usepackage{cancel}
+\renewcommand{\CancelColor}{\color{red}}
+
+% Graphics and hyperlinks
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{csquotes}
+
+% Bibliography
+\usepackage[
+  backend=biber,
+  style=numeric,
+  sorting=none,
+  giveninits=true,
+  maxbibnames=99,
+  doi=true,
+  url=true,
+  isbn=true
+]{biblatex}
+\addbibresource{references.bib}
+
+% Cross-referencing
+\usepackage{cleveref}
+
+% Acronyms
+\usepackage{acro}
+\DeclareAcronym{MSR}{short=MSR,long=Molten Salt Reactor}
+\DeclareAcronym{MSFR}{short=MSR,long=Molten Salt Fast Reactor}
+\DeclareAcronym{TH}{short=TH,long=Thermal-Hydraulics}
+\DeclareAcronym{CFD}{short=CFD,long=Computational Fluid Dynamics}
+\DeclareAcronym{FSE}{short=FSE,long=Forward Sensitivity Equation}
+\DeclareAcronym{ASE}{short=ASE,long=Adjoint Sensitivity Equation}
+\DeclareAcronym{FSAP}{short=FSAP,long=Forward Sensitivity Analysis Procedure}
+\DeclareAcronym{ASAP}{short=ASAP,long=Adjoint Sensitivity Analysis Procedure}
+\DeclareAcronym{DNP}{short=DNP,long=Delayed Neutron Precursor}
+\DeclareAcronym{DHP}{short=DHP,long=Decay Heat Precursor}
+
+% Bold math roman letters
+\newcommand{\Rb}{\mathbf{R}}
+\newcommand{\xb}{\mathbf{x}}
+\newcommand{\yb}{\mathbf{y}}
+\newcommand{\Fb}{\mathbf{F}}
+\newcommand{\Ab}{\mathbf{A}}
+\newcommand{\Nb}{\mathbf{N}}
+\newcommand{\bb}{\mathbf{b}}
+\newcommand{\Pb}{\mathbf{P}}
+\newcommand{\Lb}{\mathbf{L}}
+\newcommand{\Qb}{\mathbf{Q}}
+\newcommand{\ub}{\mathbf{u}}
+\newcommand{\eb}{\mathbf{e}}
+\newcommand{\Bb}{\mathbf{B}}
+\newcommand{\hb}{\mathbf{h}}
+
+% Bold math greek letters
+\newcommand{\lambdab}{\boldsymbol{\lambda}}
+\newcommand{\alphab}{\boldsymbol{\alpha}}
+\newcommand{\psib}{\boldsymbol{\psi}}
+
+% Bold math numbers
+\newcommand{\zerob}{\textbf{0}}
+
+% Define the transposed symbol
+\newcommand{\transp}{\mathsf{T}}
+
+% Automatic height-adjusted paired delimiters creator
+\newcommand{\DeclareAutoPairedDelimiter}[3]%
+{
+    \expandafter\DeclarePairedDelimiter\csname Auto\string#1\endcsname{#2}{#3}%
+    \begingroup\edef\x%
+    {
+        \endgroup\noexpand\DeclareRobustCommand{\noexpand#1}%
+        {
+            \expandafter\noexpand\csname Auto\string#1\endcsname*
+        }
+    }
+    \x
+}
+
+% Delimiters
+\DeclareAutoPairedDelimiter{\p}{(}{)}
+\DeclareAutoPairedDelimiter{\a}{<}{>}
+\DeclareAutoPairedDelimiter{\b}{[}{]}
+\DeclareAutoPairedDelimiter{\cb}{\{}{\}}
+
+% Scalar product
+\newcommand{\sprod}[2]{\a{#1,#2}}
+
+% Extended vector notation
+\newcommand{\longvec}[3][\relax]{%
+    \ifx#1\relax
+        \p{{#2}_1, \dots, {#2}_{#3}}%
+    \else
+        \p{{#2}_1\p{#1}, \dots, {#2}_{#3}\p{#1}}%
+    \fi
+}
+
+% Variables
+\newcommand{\keff}{k_\text{eff}}
+\newcommand{\Lagr}{\mathcal{L}}
+\newcommand{\intvol}{\int_{\Omega} \dd{x}}
+\newcommand{\intbnd}{\int_{\partial\Omega} \dd{s}}
+\newcommand{\intbndD}{\int_{\Gamma_D} \dd{s}}
+\newcommand{\intbndN}{\int_{\Gamma_N} \dd{s}}
+\newcommand{\Id}{\mathds{1}}
+\newcommand{\symgrad}[1]{\grad{#1} + \grad^\transp{#1}}
+\newcommand{\jvol}{j_{\Omega}}
+\newcommand{\jbnd}{j_{\partial\Omega}}
+
+% Math operators
+\DeclareMathOperator{\Ima}{Im}
+\DeclareMathOperator{\spn}{span}
+
+\DeclareSIUnit\pcm{pcm}
+
+
+
+\usetikzlibrary{shapes.geometric}
+\usetikzlibrary{arrows.meta}
+\usetikzlibrary{calc}
+\usetikzlibrary{patterns}
+\usetikzlibrary{fit}
+
+\usetikzlibrary{positioning}
+\usetikzlibrary{arrows}

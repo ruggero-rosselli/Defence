@@ -1,56 +1,80 @@
-\section{Additional material}
-\begin{frame}{Neutronics compatibility and normalisation}
-For the cavity's reactivity response:
-\[f(\varphi,\varphi^*)=-1,\qquad
-P^*=\frac{1}{P_{\mathrm{fis}}}\int_\Omega T^*p_{\mathrm{fis}}\dd x.\]
-\par\medskip
-\begin{itemize}
-\item The second relation makes the source compatible with the isolated singular neutronics equation.
-\item The first follows from stationarity with respect to $\keff$.
-\item General state-dependent responses introduce inhomogeneous sources and require appropriate scalar side conditions.
-\end{itemize}
-\src{Thesis, coupled adjoint derivation and 1D normalisation discussion}
+% Adapted directly from GT_SELTICS_26, frame index 24.
+\begin{frame}{Sensitivity: Diffusion coefficients}
+  
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.88\linewidth,height=0.70\textheight,keepaspectratio]{assets/adjoint/sensitivities/diffusion_coefficients.pdf}
+  \end{figure}
 \end{frame}
-\begin{frame}{Neutron-flux adjoints}
-\centering\fig[0.9]{assets/adjoint/fields/neutron_fluxes.pdf}
-\src{Thesis, six-group flux adjoints; sign convention $\Lag=J+R$}
+% Adapted directly from GT_SELTICS_26, frame index 25.
+\begin{frame}{Sensitivity: Total cross-sections}
+  
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.88\linewidth,height=0.70\textheight,keepaspectratio]{assets/adjoint/sensitivities/total_cross_sections.pdf}
+  \end{figure}
 \end{frame}
-\begin{frame}{Precursor adjoints}
-\centering\fig[0.9]{assets/adjoint/fields/precursors.pdf}
-\src{Thesis, eight precursor adjoints; reversed advection in the adjoint operator}
+% Adapted directly from GT_SELTICS_26, frame index 26.
+\begin{frame}{Sensitivity: Scattering transfers}
+  
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.88\linewidth,height=0.70\textheight,keepaspectratio]{assets/adjoint/sensitivities/sigma_s_matrix_3d.pdf}
+  \end{figure}
 \end{frame}
-\begin{frame}{Further nuclear-data comparisons}
-\begin{columns}
-\column{0.48\textwidth}\fig{assets/adjoint/sensitivities/fission_cross_sections.pdf}
-\column{0.48\textwidth}\fig{assets/adjoint/sensitivities/neutron_yield.pdf}
-\end{columns}
-\src{Thesis, cavity sensitivity comparisons}
+% Adapted directly from GT_SELTICS_26, frame index 27.
+\begin{frame}{Sensitivity: Fission cross-sections}
+  
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.88\linewidth,height=0.70\textheight,keepaspectratio]{assets/adjoint/sensitivities/fission_cross_sections.pdf}
+  \end{figure}
 \end{frame}
-\begin{frame}{Delayed-neutron data}
-\begin{columns}
-\column{0.48\textwidth}\fig{assets/adjoint/sensitivities/delayed_neutron_fractions.pdf}
-\column{0.48\textwidth}\fig{assets/adjoint/sensitivities/delayed_neutron_decay_constants.pdf}
-\end{columns}
-\src{Thesis, cavity sensitivity comparisons; discrepancies require further assessment}
+% Adapted directly from GT_SELTICS_26, frame index 28.
+\begin{frame}{Sensitivity: Prompt neutron spectrum}
+  
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.88\linewidth,height=0.70\textheight,keepaspectratio]{assets/adjoint/sensitivities/prompt_spectrum.pdf}
+  \end{figure}
 \end{frame}
-\begin{frame}{The fully coupled direct parameter sweep}
-\begin{columns}
-\column{0.48\textwidth}\fig{assets/cavity/14/FF_vs_CEA-diff.pdf}
-\column{0.48\textwidth}\fig{assets/cavity/14/FF_vs_TUD-S6.pdf}
-\end{columns}
-\src{Thesis, Step 1.4: signed FreeFEM minus comparison-code reactivity changes, in pcm}
+% Adapted directly from GT_SELTICS_26, frame index 29.
+\begin{frame}{Sensitivity: Delayed neutron spectrum}
+  
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.88\linewidth,height=0.70\textheight,keepaspectratio]{assets/adjoint/sensitivities/delayed_spectrum.pdf}
+  \end{figure}
 \end{frame}
-\begin{frame}{Loop transport of delayed neutrons}
-\centering\fig[0.8]{assets/loop/msr1d_all_dnp_groups.pdf}
-\src{Thesis, 1D reference solution; short-lived groups remain more localised}
+% Adapted directly from GT_SELTICS_26, frame index 30.
+\begin{frame}{Sensitivity: Neutron yield}
+  
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.88\linewidth,height=0.70\textheight,keepaspectratio]{assets/adjoint/sensitivities/neutron_yield.pdf}
+  \end{figure}
 \end{frame}
-\begin{frame}{Selected references}
-\small
-\begin{itemize}
-\item Perk\'o et al. (2013), Adjoint-Based Sensitivity Analysis of Coupled Criticality Problems. \emph{Nuclear Science and Engineering} 173, 118--138. DOI: 10.13182/NSE12-18.
-\item Jeong et al. (2020), Adjoint-based sensitivity analysis of circulating liquid fuel system for the multiphysics model of molten salt reactor. DOI: 10.1002/er.5195.
-\item Jeong (2019), \emph{Study on the Multiphysics Modeling of Molten Salt Reactor Using Adjoint-based Sensitivity Analysis Method}. PhD thesis, UNIST.
-\item Tiberga et al. (2020), Results from a multi-physics numerical benchmark for codes dedicated to molten salt fast reactors. DOI: 10.1016/j.anucene.2020.107428.
-\end{itemize}
-\src{Full references and numerical provenance are available in the thesis and defense source inventory}
+% Adapted directly from GT_SELTICS_26, frame index 31.
+\begin{frame}{Sensitivity: Fission energy}
+  
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.88\linewidth,height=0.70\textheight,keepaspectratio]{assets/adjoint/sensitivities/fission_energy.pdf}
+  \end{figure}
+\end{frame}
+% Adapted directly from GT_SELTICS_26, frame index 32.
+\begin{frame}{Sensitivity: Delayed-neutron fractions}
+  
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.88\linewidth,height=0.70\textheight,keepaspectratio]{assets/adjoint/sensitivities/delayed_neutron_fractions.pdf}
+  \end{figure}
+\end{frame}
+% Adapted directly from GT_SELTICS_26, frame index 33.
+\begin{frame}{Sensitivity: Delayed-neutron decay constants}
+  
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.88\linewidth,height=0.70\textheight,keepaspectratio]{assets/adjoint/sensitivities/delayed_neutron_decay_constants.pdf}
+  \end{figure}
 \end{frame}

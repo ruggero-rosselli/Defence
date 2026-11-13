@@ -1,135 +1,303 @@
 {
-  "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
   "figures": [
-    {
-      "asset": "assets/adjoint/adjoint_convergence.pdf",
-      "repository": "ruggero-rosselli/adjoint-msr-thesis",
-      "source_path": "figures/adjoint_freefem/adjoint_convergence.pdf",
-      "sha256": "462d132d609c1770d79e0ba339e72cf5239c6433776ba5b052e38f09008739a6"
-    },
-    {
-      "asset": "assets/adjoint/fields/Tstar.pdf",
-      "repository": "ruggero-rosselli/adjoint-msr-thesis",
-      "source_path": "figures/adjoint_freefem/fields/Tstar.pdf",
-      "sha256": "53076aedbb9642b2315bade38d9d9606aca78ce9dc14ea70441de38505d658be"
-    },
-    {
-      "asset": "assets/adjoint/fields/neutron_fluxes.pdf",
-      "repository": "ruggero-rosselli/adjoint-msr-thesis",
-      "source_path": "figures/adjoint_freefem/fields/neutron_fluxes.pdf",
-      "sha256": "0b75f6b7699c10157488558e500f1622388153128be6987ef0c5d9b0df4e2361"
-    },
-    {
-      "asset": "assets/adjoint/fields/precursors.pdf",
-      "repository": "ruggero-rosselli/adjoint-msr-thesis",
-      "source_path": "figures/adjoint_freefem/fields/precursors.pdf",
-      "sha256": "9d38b47b4e94cce2e109186cbd75876cb08b3ce2a43633d72daa292f0cee27a3"
-    },
-    {
-      "asset": "assets/adjoint/fields/streamlines.pdf",
-      "repository": "ruggero-rosselli/adjoint-msr-thesis",
-      "source_path": "figures/adjoint_freefem/fields/streamlines.pdf",
-      "sha256": "09c00dc90804c6924f6f03c8b07799d2bcfd8ae5a239fd9025c213d9faff82f9"
-    },
     {
       "asset": "assets/adjoint/sensitivities/delayed_neutron_decay_constants.pdf",
       "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
       "source_path": "figures/adjoint_freefem/sensitivities/delayed_neutron_decay_constants.pdf",
       "sha256": "b85aeadaad4f9a8687bd49f6aec8e8b0ca49c15f2dc4ba39c01cf9904de603a5"
     },
     {
       "asset": "assets/adjoint/sensitivities/delayed_neutron_fractions.pdf",
       "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
       "source_path": "figures/adjoint_freefem/sensitivities/delayed_neutron_fractions.pdf",
       "sha256": "6c987325735927c91ac059b17102a29a3cfeed1cad2844132daaff6384934cd4"
     },
     {
+      "asset": "assets/adjoint/sensitivities/delayed_spectrum.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
+      "source_path": "figures/adjoint_freefem/sensitivities/delayed_spectrum.pdf",
+      "sha256": "f8fb67ac372723e729dcacbcbe5407597ccecce5dae8879249a1eb5bb4e25b11"
+    },
+    {
       "asset": "assets/adjoint/sensitivities/diffusion_coefficients.pdf",
       "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
       "source_path": "figures/adjoint_freefem/sensitivities/diffusion_coefficients.pdf",
       "sha256": "e505f5522a448b8a3e09429c2ac5da4fe530efb9751f4884818903c13a9e9872"
     },
     {
       "asset": "assets/adjoint/sensitivities/fission_cross_sections.pdf",
       "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
       "source_path": "figures/adjoint_freefem/sensitivities/fission_cross_sections.pdf",
       "sha256": "d12edc69d98635e81e9e3338b07fc2c38214a54906a05ea0ad8571ca2b56da9e"
     },
     {
+      "asset": "assets/adjoint/sensitivities/fission_energy.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
+      "source_path": "figures/adjoint_freefem/sensitivities/fission_energy.pdf",
+      "sha256": "092359f6d5a85f73fb256cdbdc5403b74ec33f273548d2912cf2d470e5d5e4e8"
+    },
+    {
       "asset": "assets/adjoint/sensitivities/neutron_yield.pdf",
       "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
       "source_path": "figures/adjoint_freefem/sensitivities/neutron_yield.pdf",
       "sha256": "596caf253a7f1bc2d9e283cf4e778b87e2475d62b02ebb9f93a3ac5145a4f64d"
     },
     {
+      "asset": "assets/adjoint/sensitivities/prompt_spectrum.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
+      "source_path": "figures/adjoint_freefem/sensitivities/prompt_spectrum.pdf",
+      "sha256": "7d8396a81383904d6028a296183d894e6cb1276332e4b8b8095ddded2e549f4f"
+    },
+    {
+      "asset": "assets/adjoint/sensitivities/sigma_s_matrix_3d.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
+      "source_path": "figures/adjoint_freefem/sensitivities/sigma_s_matrix_3d.pdf",
+      "sha256": "e2d243110b7625cadeff8afacf9dc7bee454d2130557c865d101358b233abcee"
+    },
+    {
       "asset": "assets/adjoint/sensitivities/total_cross_sections.pdf",
       "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
       "source_path": "figures/adjoint_freefem/sensitivities/total_cross_sections.pdf",
       "sha256": "216b638bf6bf68b959107895c6f2f8860507a2ab580601e5b5420b8a92adcab1"
     },
     {
-      "asset": "assets/cavity/12/step12_temperature_profiles.pdf",
-      "repository": "ruggero-rosselli/adjoint-msr-thesis",
-      "source_path": "figures/benchmark/12/step12_temperature_profiles.pdf",
-      "sha256": "130ceb3105e9af09c70b57865281e527b512f43fbfd2f0c679fed58430ac7965"
-    },
-    {
-      "asset": "assets/cavity/14/FF_vs_CEA-diff.pdf",
-      "repository": "ruggero-rosselli/adjoint-msr-thesis",
-      "source_path": "figures/benchmark/14/FF_vs_CEA-diff.pdf",
-      "sha256": "b541215799ef4e3fa0e9164f2fdb41e6f193196aa72d625b66fdac5086195c7d"
-    },
-    {
-      "asset": "assets/cavity/14/FF_vs_TUD-S6.pdf",
-      "repository": "ruggero-rosselli/adjoint-msr-thesis",
-      "source_path": "figures/benchmark/14/FF_vs_TUD-S6.pdf",
-      "sha256": "4c3fbc63f4a654b5728d617a70d0c721394e61027129482da64d739aa778290c"
-    },
-    {
-      "asset": "assets/cavity/14/direct/T.pdf",
-      "repository": "ruggero-rosselli/adjoint-msr-thesis",
-      "source_path": "figures/benchmark/14/direct/T.pdf",
-      "sha256": "d6be0e348279752aa8f713818811d31f6a3f23c5d1b92f13f3f362c79b7af156"
-    },
-    {
-      "asset": "assets/cavity/14/direct/streamlines.pdf",
-      "repository": "ruggero-rosselli/adjoint-msr-thesis",
-      "source_path": "figures/benchmark/14/direct/streamlines.pdf",
-      "sha256": "6585d1b8b271de8f7a7df03415a5d76a0b12bb2712503552929e91143550199b"
-    },
-    {
-      "asset": "assets/cavity/benchmark_cavity.pdf",
-      "repository": "ruggero-rosselli/adjoint-msr-thesis",
-      "source_path": "figures/benchmark/benchmark_cavity.pdf",
-      "sha256": "79ad63455d48e00e0ced37f77f05f17a168493605f5910afcd80e5cd5bf912d9"
-    },
-    {
-      "asset": "assets/cavity/coupling_hierarchy.pdf",
-      "repository": "ruggero-rosselli/adjoint-msr-thesis",
-      "source_path": "figures/benchmark/coupling_hierarchy.pdf",
-      "sha256": "8e01e813944243a64c74fa13a243f5d5594d9b35bd23307bb8e0cebaabf38305"
-    },
-    {
       "asset": "assets/fuel_circuit.pdf",
       "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
       "source_path": "figures/background/fuel_circuit.pdf",
       "sha256": "9a31f6e802a0ee671550bb8eb6cc0b8572553bffbbff50c9cfe93ebbf31811c3"
     },
     {
+      "asset": "assets/gt/Cavity/Adjoint/Tstar.pdf",
+      "repository": "ruggero-rosselli/GT_SELTICS_26",
+      "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
+      "source_path": "Figures/Cavity/Adjoint/Tstar.pdf",
+      "sha256": "ac804c234b20b982680237c6dd1bb6b934d16dfe99d7a0bbfc2ff37b03894008"
+    },
+    {
+      "asset": "assets/gt/Cavity/Adjoint/cstar_1.pdf",
+      "repository": "ruggero-rosselli/GT_SELTICS_26",
+      "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
+      "source_path": "Figures/Cavity/Adjoint/cstar_1.pdf",
+      "sha256": "ff60b4fb11f4ff225e322f85d1cf5ca7b41bfa4e0cc32e15702b90df19ab5780"
+    },
+    {
+      "asset": "assets/gt/Cavity/Adjoint/cstar_2.pdf",
+      "repository": "ruggero-rosselli/GT_SELTICS_26",
+      "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
+      "source_path": "Figures/Cavity/Adjoint/cstar_2.pdf",
+      "sha256": "889cff9b94a30ac6bfb76794f0c008a2f755fbf146c56e8e2bef4b607d5e4abd"
+    },
+    {
+      "asset": "assets/gt/Cavity/Adjoint/cstar_3.pdf",
+      "repository": "ruggero-rosselli/GT_SELTICS_26",
+      "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
+      "source_path": "Figures/Cavity/Adjoint/cstar_3.pdf",
+      "sha256": "6c6248b990b6a2c25b3365f22150d4cb9b399ef263035fdd6ccbcbb5936920ff"
+    },
+    {
+      "asset": "assets/gt/Cavity/Adjoint/cstar_4.pdf",
+      "repository": "ruggero-rosselli/GT_SELTICS_26",
+      "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
+      "source_path": "Figures/Cavity/Adjoint/cstar_4.pdf",
+      "sha256": "0dd7b0e61764f71b77fc40f97a3fa25b64e0e4a8f8a06322a784c2cd01854d03"
+    },
+    {
+      "asset": "assets/gt/Cavity/Adjoint/cstar_5.pdf",
+      "repository": "ruggero-rosselli/GT_SELTICS_26",
+      "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
+      "source_path": "Figures/Cavity/Adjoint/cstar_5.pdf",
+      "sha256": "8177cdfbefde93413d6525ef5f5b7bfe5cf176718800df05ed3c66b58c061a09"
+    },
+    {
+      "asset": "assets/gt/Cavity/Adjoint/cstar_6.pdf",
+      "repository": "ruggero-rosselli/GT_SELTICS_26",
+      "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
+      "source_path": "Figures/Cavity/Adjoint/cstar_6.pdf",
+      "sha256": "cb2c37ea9383540bfae297649545b9438f5745714a3b8ab3359e1753732b634d"
+    },
+    {
+      "asset": "assets/gt/Cavity/Adjoint/cstar_7.pdf",
+      "repository": "ruggero-rosselli/GT_SELTICS_26",
+      "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
+      "source_path": "Figures/Cavity/Adjoint/cstar_7.pdf",
+      "sha256": "fbd24f349ee80ca58ee4bce2417c9ee759410d23a755639d643c8f42e2593780"
+    },
+    {
+      "asset": "assets/gt/Cavity/Adjoint/cstar_8.pdf",
+      "repository": "ruggero-rosselli/GT_SELTICS_26",
+      "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
+      "source_path": "Figures/Cavity/Adjoint/cstar_8.pdf",
+      "sha256": "480cff5ad123b6095c769b749bed78cdeb6ebc95d0339d419eec5e1f8012d141"
+    },
+    {
+      "asset": "assets/gt/Cavity/Adjoint/phistar_1.pdf",
+      "repository": "ruggero-rosselli/GT_SELTICS_26",
+      "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
+      "source_path": "Figures/Cavity/Adjoint/phistar_1.pdf",
+      "sha256": "e544e816506c55a5dd87215b639fff6b9bb43ee9e964084ba15eb8d554fd421b"
+    },
+    {
+      "asset": "assets/gt/Cavity/Adjoint/phistar_2.pdf",
+      "repository": "ruggero-rosselli/GT_SELTICS_26",
+      "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
+      "source_path": "Figures/Cavity/Adjoint/phistar_2.pdf",
+      "sha256": "00a427abdb23e58834b81f6174e6c0914cb6d30da1ebcb611110f265a677d8f9"
+    },
+    {
+      "asset": "assets/gt/Cavity/Adjoint/phistar_3.pdf",
+      "repository": "ruggero-rosselli/GT_SELTICS_26",
+      "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
+      "source_path": "Figures/Cavity/Adjoint/phistar_3.pdf",
+      "sha256": "e8e6ee9ddccb07186a1b10b013ed172e7dd1fd73770a7b934fba1a9edd4d6c96"
+    },
+    {
+      "asset": "assets/gt/Cavity/Adjoint/phistar_4.pdf",
+      "repository": "ruggero-rosselli/GT_SELTICS_26",
+      "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
+      "source_path": "Figures/Cavity/Adjoint/phistar_4.pdf",
+      "sha256": "74db3735989c746954233d9f8bdf76bb7d4b9420584d35e7f43939eef33ef553"
+    },
+    {
+      "asset": "assets/gt/Cavity/Adjoint/phistar_5.pdf",
+      "repository": "ruggero-rosselli/GT_SELTICS_26",
+      "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
+      "source_path": "Figures/Cavity/Adjoint/phistar_5.pdf",
+      "sha256": "e8d80dd88fee33bd26c87a24b21ffa1178d1f2e63783940ed6ab07fd3c026e20"
+    },
+    {
+      "asset": "assets/gt/Cavity/Adjoint/phistar_6.pdf",
+      "repository": "ruggero-rosselli/GT_SELTICS_26",
+      "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
+      "source_path": "Figures/Cavity/Adjoint/phistar_6.pdf",
+      "sha256": "171a47f7e63635112ca3e7c49c0ce5e198edc50a03c400d9870d91525e734392"
+    },
+    {
+      "asset": "assets/gt/Cavity/Adjoint/pstar.pdf",
+      "repository": "ruggero-rosselli/GT_SELTICS_26",
+      "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
+      "source_path": "Figures/Cavity/Adjoint/pstar.pdf",
+      "sha256": "a39a74782ee386132bd135e13d7f2f0de0649be3631e875b179332bd5a44dafa"
+    },
+    {
+      "asset": "assets/gt/Cavity/Adjoint/streamlines.pdf",
+      "repository": "ruggero-rosselli/GT_SELTICS_26",
+      "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
+      "source_path": "Figures/Cavity/Adjoint/streamlines.pdf",
+      "sha256": "83fac6b6dbbf441264f0a6dfd0f13d193f8837c7141301166601ce2ac2c1e4d7"
+    },
+    {
+      "asset": "assets/gt/Cavity/Step_0.3/T_BB_SUPG_comparison.pdf",
+      "repository": "ruggero-rosselli/GT_SELTICS_26",
+      "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
+      "source_path": "Figures/Cavity/Step_0.3/T_BB_SUPG_comparison.pdf",
+      "sha256": "c81a7bba6b328c674fac7fe08386a82f43a58c04162266351724d4a9535d72ef"
+    },
+    {
+      "asset": "assets/gt/Cavity/Step_1.1/lambdaC_BB_SUPG_comparison.pdf",
+      "repository": "ruggero-rosselli/GT_SELTICS_26",
+      "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
+      "source_path": "Figures/Cavity/Step_1.1/lambdaC_BB_SUPG_comparison.pdf",
+      "sha256": "12be2a6f2ecc316b5a23c3910960c28189a97935815b7f8c19c5e2529260b57b"
+    },
+    {
+      "asset": "assets/gt/Cavity/Step_1.4/T.pdf",
+      "repository": "ruggero-rosselli/GT_SELTICS_26",
+      "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
+      "source_path": "Figures/Cavity/Step_1.4/T.pdf",
+      "sha256": "13e497c1873adaa39b6b382f8da6f94ef12ec6d95ef698cd651e4ac3bd6bc0cb"
+    },
+    {
+      "asset": "assets/gt/Cavity/Step_1.4/lambdaC.pdf",
+      "repository": "ruggero-rosselli/GT_SELTICS_26",
+      "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
+      "source_path": "Figures/Cavity/Step_1.4/lambdaC.pdf",
+      "sha256": "e703fe4a7c04c51cb72fb9be05396dc8b31a810cb1c170eaf574f15806be3b3d"
+    },
+    {
+      "asset": "assets/gt/Cavity/Step_1.4/power.pdf",
+      "repository": "ruggero-rosselli/GT_SELTICS_26",
+      "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
+      "source_path": "Figures/Cavity/Step_1.4/power.pdf",
+      "sha256": "b57fdd10a8379bbc9c6f9f3c530c649820d2ac5491c4c28bdb1f06dd1a7c0c8c"
+    },
+    {
+      "asset": "assets/gt/Cavity/Step_1.4/streamlines.pdf",
+      "repository": "ruggero-rosselli/GT_SELTICS_26",
+      "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
+      "source_path": "Figures/Cavity/Step_1.4/streamlines.pdf",
+      "sha256": "16454adf7e86f8472ac5e5d18b95e08ea99d034677e64347fbb23c9cb98b7808"
+    },
+    {
+      "asset": "assets/gt/Cavity/benchmark_cavity_big.pdf",
+      "repository": "ruggero-rosselli/GT_SELTICS_26",
+      "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
+      "source_path": "Figures/Cavity/benchmark_cavity_big.pdf",
+      "sha256": "b5e3ad4ee47d5053c0c76228e5cc2394b68fac12aa86e2cdbd66cd5719660c27"
+    },
+    {
+      "asset": "assets/gt/Cavity/benchmark_cavity_small.pdf",
+      "repository": "ruggero-rosselli/GT_SELTICS_26",
+      "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
+      "source_path": "Figures/Cavity/benchmark_cavity_small.pdf",
+      "sha256": "dc37151054a6e1f7164367e7261a1c949a003decc7c354f0b9b70b4e0fcf09bc"
+    },
+    {
+      "asset": "assets/gt/MSFR.png",
+      "repository": "ruggero-rosselli/GT_SELTICS_26",
+      "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
+      "source_path": "Figures/MSFR.png",
+      "sha256": "4a569111b273241d9ba216853e69156531acc3135116d9f5a1ad038b10d970cf"
+    },
+    {
+      "asset": "assets/gt/image.png",
+      "repository": "ruggero-rosselli/GT_SELTICS_26",
+      "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
+      "source_path": "Figures/image.png",
+      "sha256": "a6fe727d1a9515467b154dbe2ad02cbab83a96bbe1a56c9c4dd1592720079d62"
+    },
+    {
       "asset": "assets/loop/loop.pdf",
       "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
       "source_path": "figures/msr1D/loop.pdf",
       "sha256": "aa10348cc9737f656a43f8c821678810bc9bb3b3340fa049239594d1dc2bdb50"
     },
     {
+      "asset": "assets/loop/msr1d_adjoint_results.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
+      "source_path": "figures/msr1D/msr1d_adjoint_results.pdf",
+      "sha256": "f076f9e35a0c69f5ea8b0890fc288eb4f926a43eae8f2abb9a92e5d05a97df26"
+    },
+    {
+      "asset": "assets/loop/msr1d_all_adjoint_flux_groups.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
+      "source_path": "figures/msr1D/msr1d_all_adjoint_flux_groups.pdf",
+      "sha256": "8a3b129c3e613ecc11c69e3b0acd13191790174f09cf22fdb1eefe494df70639"
+    },
+    {
       "asset": "assets/loop/msr1d_all_dnp_groups.pdf",
       "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
       "source_path": "figures/msr1D/msr1d_all_dnp_groups.pdf",
       "sha256": "af3f1d46b9e6262da676c3ffe2c3a009727cc0f4f3b702c822cc8ead62a5fc6c"
     },
     {
       "asset": "assets/loop/msr1d_coupled_power_temperature.pdf",
       "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
       "source_path": "figures/msr1D/msr1d_coupled_power_temperature.pdf",
       "sha256": "481d871714682b06b0ff33564b996296ef31f5240b5e6f88a03f09724ba30278"
     }
