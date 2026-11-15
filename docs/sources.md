@@ -31,4 +31,4 @@ The PHYSOR paper and the thesis describe different scalar discretisations: the p
 
 The upstream theme entry point is `beamercea/beamerthemeCEA23.sty`, with supporting files under `graphics/` and usage examples in `slides_example.tex`. The theme contains relative `graphics/` paths. Its integration must preserve those paths or explicitly adapt them.
 
-The README's engine and font guidance should be checked against the actual theme when integrating it. No compiler choice or font installation is required at the narrative stage.
+The local build uses pdfLaTeX, matching GT SELTICS. Theme fixes preserve package-level `@` command names, close the subtitle conditional before author metadata, remove stray semicolons after PGF text commands, and use Beamer's native appendix counters. The original theme README remains available in the sibling `beamercea` checkout. Local title-page adaptations are described in the project README.

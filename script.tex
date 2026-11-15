@@ -1,0 +1,122 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[british]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{accent}{HTML}{A51C30}
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.7em}{}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small PhD defence / talk script}
+\fancyhead[R]{\small Ruggero Rosselli}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={PhD defence: talk script},pdfauthor={Ruggero Rosselli}}
+\setlist{nosep,leftmargin=*}
+\begin{document}
+{\LARGE\bfseries Defence talk script}\par
+{\color{accent}Working draft / 15 November 2026}\par
+\smallskip
+The spoken argument determines the presentation. This is an authored rehearsal
+script, developed before its accompanying slides. Only the opening is drafted.
+
+\section{From nuclear reactors to open fuel cavities}
+\textit{Target: about five minutes, to be checked aloud.}
+
+\subsection{What a nuclear reactor does}
+
+A nuclear reactor produces heat by controlling a chain reaction. When a heavy atomic nucleus, such as uranium-235, splits, it releases energy and neutrons. Some of those neutrons can cause other nuclei to split. In a reactor operating at steady power, this process sustains itself at a controlled rate.
+
+The energy released becomes heat, which has to be removed. In a nuclear power station, this heat is used to produce electricity. It can also be supplied to industrial processes. So there are two basic functions to keep in mind: sustaining the nuclear reaction, and carrying the resulting heat to where it can be used.
+
+\subsection{What changes in a molten salt reactor}
+
+In many familiar reactors, the nuclear fuel is solid and a separate fluid carries the heat away. A molten salt reactor uses a salt that is liquid at its operating temperature. The salt transports the heat produced by fission.
+
+This name covers several different reactor arrangements. Some still use solid fuel. In the designs considered in my work, however, the nuclear fuel is dissolved in the liquid salt itself. The same liquid therefore contains the fuel and carries away its heat.
+
+We can follow it around a simple circuit. The salt passes through the core, where the chain reaction produces most of the fission heat. The heated fuel then flows to a heat exchanger. There, it transfers heat to a separate fluid, and the cooled fuel returns to the core. The two fluids exchange heat without mixing.
+
+This is the feature to remember for the rest of the talk: the fuel itself moves.
+
+\clearpage
+\subsection{Why these reactors attract interest}
+
+One attraction is that suitable molten salts can operate at high temperature while the salt circuit remains at low pressure. High-temperature heat can improve the efficiency of electricity generation and serve industrial processes. Low pressure also reduces the pressure loads that components must withstand.
+
+Liquid fuel offers other possibilities. Its composition can be adjusted during operation, and different reactor designs can be developed for different fuel-management objectives, including producing new fissile material or consuming actinides recovered from spent fuel. These possibilities depend on the chosen design and fuel cycle.
+
+The idea has an experimental history: circulating-fuel reactors operated at Oak Ridge in the 1950s and 1960s. Interest returned in the 2000s through research on future reactor systems. But developing these reactors still involves substantial challenges, including corrosion, salt chemistry and the handling of radioactive fuel. Understanding their physical behaviour is one part of that development effort.
+
+\subsection{Which kind this thesis concerns, and why}
+
+My work concerns reactors in which the fuel circulates through a common, open core cavity. A representative concept is the Molten Salt Fast Reactor, or MSFR. Its core contains a large volume of fuel salt, without a lattice of graphite moderator blocks or fuel assemblies dividing that volume into channels. It uses a fast neutron spectrum, meaning that the design avoids deliberately slowing the neutrons with a moderator.
+
+The MSFR provides a documented reference for this reactor family, with published design studies and a simplified cavity benchmark for comparing calculation tools. Related open-cavity concepts also give this modelling work a broader relevance.
+
+For this thesis, the important consequence is the interaction between the nuclear reaction and the moving liquid. Fission heats the salt. The flow redistributes that heat, while the temperature changes the salt properties and affects the neutron balance. Temperature differences can also change the flow through buoyancy. The moving fuel additionally carries radioactive products that can emit neutrons after a delay.
+
+These interactions motivate the coupled models used in my work. I develop and test the methods in a simplified circulating loop and a two-dimensional cavity. These models let us examine the interactions without calculating a complete MSFR.
+
+
+\clearpage
+\section*{Preparation notes}
+\small
+\textit{This section is for preparation, not for delivery.}
+
+\subsection*{Opening: sources and emphasis}
+The opening follows four questions: what a reactor does, what changes in an MSR,
+why these reactors attract interest, and why this work concerns open fuel cavities.
+These are units of explanation rather than a prescribed number of slides.
+
+The source is the active thesis in the sibling \texttt{adjoint-msr-thesis} checkout:
+\begin{itemize}
+  \item Chapter 1, ``Molten salt reactors'' and ``Multiphysics modelling'':
+        reactor operation, circulating liquid fuel, motivations and physical interactions.
+  \item Chapter 2, ``Historical Perspective'' and ``Advantages and Challenges of
+        Fast Cavity Reactors'': experimental history, potential benefits and development challenges.
+  \item Chapter 2, ``Renewed Interest and the MSFR'' and ``Scope of this thesis'':
+        open cavities, the MSFR reference and the CNRS benchmark.
+\end{itemize}
+Keep the detailed history, catalogue of developers and fuel-cycle explanations
+for questions. Distinguish the attraction of the reactor technology from the
+reasons for choosing this class as a setting for coupled sensitivity methods.
+Check that a non-specialist can explain where the fuel is, how its heat is removed,
+and why fuel motion matters before proceeding.
+
+\subsection*{Remaining argument: provisional outline}
+The sensitivity-analysis introduction will be discussed next. The remaining
+script is still to be written. The present deck provides material, not a fixed
+speaking sequence.
+\begin{enumerate}
+  \item Introduce inputs, a coupled stationary state and responses. Explain the
+        sensitivity question and why many inputs motivate an adjoint method.
+        Prescribed total fission power defines the family of states being differentiated.
+  \item Explain the Lagrangian construction: cancel the induced state variation,
+        retain the explicit parameter derivative, and include the power constraint.
+  \item Use the periodic 1D loop as a first implementation with prescribed
+        circulation, temperature feedback and transported inventories. Select physical
+        examples and explain the finite-difference verification.
+  \item Introduce the CNRS cavity and establish the direct model through benchmark
+        comparisons. Explain the solved flow and the changed modelling assumptions.
+  \item Develop the spatial coupled adjoint. Use gravity to illustrate the path
+        through momentum, then discuss the broader sensitivity comparisons and their limits.
+  \item Close with the contribution, unresolved numerical discrepancies and
+        further responses or applications. New calculations can be added here when available.
+\end{enumerate}
+The full talk must fit 45--60 minutes. Rehearsal will determine the allocation
+beyond the approximately five-minute public opening. Retain the power constraint,
+the evidential role of the loop, the gravity example and the lid discrepancy.
+Reserve complete derivations, field galleries, benchmark tables and parameter
+catalogues for questions. Optimisation, uncertainty propagation and industrial
+integration remain future applications. Scientific checks are in
+\texttt{docs/evidence.md}.
+\end{document}

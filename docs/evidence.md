@@ -49,3 +49,15 @@ Before reusing presentation material:
 The cavity working tree on `fisso` contains ongoing convergence and finite-difference work. It was inspected only for Git status. Its uncommitted results or methods have not been incorporated into this argument. If later calculations resolve a discrepancy, record the code revision, settings and output before updating the defense claim.
 
 No new simulations, slide compilation or figure reproduction was needed for this narrative draft. Detailed proofs, all appendices, and excluded thesis drafts have not been exhaustively audited.
+
+## Corrections retained from the earlier presentations
+
+- The prompt fission source includes the factor `1 - sum(beta_i)`.
+- The generic tangent-method chain rule includes explicit parameter dependence of the response.
+- The adjoint coupling equation uses the signs obtained from the inherited Lagrangian. Its power contribution is a derivative of the power constraint.
+- The volumetric heat-capacity input is labelled `rho c_p`, and the thermal expansion coefficient is labelled `alpha_V`.
+- The scalar table uses the thesis's updated Prandtl and Schmidt finite-difference values. The Schmidt FD uses a relative step of 0.01; the ordinary nonzero-parameter step is 0.0001.
+- Selected FreeFEM reactivity-sweep values follow the active thesis. The paper citation is not used to attribute unpublished updated P1-SUPG numbers.
+- Earlier project-status and internship wording is replaced by the stationary thesis scope. The former CEA email address is omitted.
+
+Main inherited field and benchmark plots preserve the GT exports and their original axes and units. The ten nuclear-data backup plots use the corresponding updated thesis figures within the inherited slide layouts, avoiding obscured legends in the earlier exports. Numerical summary claims and explicitly updated tables are also taken from the active thesis. The source of every reused figure is recorded in `assets/provenance.json`.

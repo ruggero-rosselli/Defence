@@ -6,15 +6,14 @@ The current draft uses GT SELTICS as its presentation base, with a five-minute g
 
 - [Review PDF](output/pdf/defense.pdf)
 - [Slide source](defense.tex) and the section files under `slides/`
-- [Talk script](docs/talk-script.md): the spoken argument, developed before the accompanying slides.
-- [Slide-specific speaking cues](docs/speaker-notes.md)
-- [Draft provenance and build information](docs/draft-v0.3.md)
+- [Rehearsal script PDF](output/pdf/script.pdf) and [LaTeX source](script.tex): the spoken argument, developed before the accompanying slides, with preparation notes and the remaining outline.
 - [Slide reuse map](docs/reuse-map.json)
 
-- [Proposed narrative](docs/narrative.md): message, logical progression, timing and omissions.
 - [Evidence and source notes](docs/evidence.md): supporting results, numerical qualifications and reuse decisions.
 - [Repository inventory](docs/sources.md): what belongs locally and what stays on `fisso`.
 - [Source revisions](sources.lock.json): exact Git revisions used for this first reading.
+
+`docs/` contains only the scientific evidence record, source inventory and slide reuse map. The script holds the current narrative and preparation notes. Superseded draft reports and Markdown notes remain available in Git history. Slide-specific cues also remain embedded in the Beamer sources.
 
 ## Workspace
 
@@ -50,7 +49,9 @@ The build wrapper first runs `latexindent` on changed authored TeX sources, usin
 
 The versioned `latexmkrc` selects pdfLaTeX, enables SyncTeX and lets latexmk run Biber and repeat LaTeX until references and the contents converge. Auxiliary files go to `build/latex/`. The PDF and SyncTeX file go to `output/pdf/`. The wrapper also refreshes `SHA256SUMS` and `build-info.json`. Requirements: Python 3 and a TeX installation providing latexmk, latexindent, pdfLaTeX and Biber (tested with TeX Live 2026).
 
-In VS Code, open this repository folder, then `defense.tex`. Use **LaTeX Workshop: Build LaTeX project** (`Ctrl+Alt+B`). The workspace recipe **Defense (project latexmk recipe)** runs the same Python entry point. **View LaTeX PDF** (`Ctrl+Alt+V`) opens the stable PDF in an editor tab and supports SyncTeX. The extension is recommended in `.vscode/extensions.json`.
+For the rehearsal script, run `python tools/build.py script`. This compiles `script.tex` to the stable `output/pdf/script.pdf`, using the same formatter and latexmk configuration. Its source hashes are recorded in `output/pdf/script-build-info.json`; `SHA256SUMS` covers both PDFs. The opening is drafted, while the rest is a provisional outline in the preparation section.
+
+In VS Code, open this repository folder, then `defense.tex` or `script.tex`. Use **LaTeX Workshop: Build LaTeX project** (`Ctrl+Alt+B`). The workspace recipe **Defense or script (current LaTeX root)** passes the current document root to the same Python entry point. **View LaTeX PDF** (`Ctrl+Alt+V`) opens that document's stable PDF in an editor tab and supports SyncTeX. The extension is recommended in `.vscode/extensions.json`.
 
 The underlying command is `latexmk -norc -r latexmkrc defense.tex`. `-norc` excludes machine-specific rc files. Running that directly builds the same PDF but does not refresh the wrapper's checksum/build metadata. The sibling source clones are not needed to compile. Git tracks source and recipe revisions, so PDF filenames no longer need version numbers.
 

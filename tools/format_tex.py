@@ -4,7 +4,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-AUTHORED = [ROOT / 'defense.tex', ROOT / 'preamble.tex',
+AUTHORED = [ROOT / 'defense.tex', ROOT / 'script.tex', ROOT / 'preamble.tex',
             *sorted((ROOT / 'slides').glob('*.tex'))]
 
 

@@ -4,7 +4,7 @@
   "latex-workshop.latex.recipe.default": "first",
   "latex-workshop.latex.recipes": [
     {
-      "name": "Defense (project latexmk recipe)",
+      "name": "Defense or script (current LaTeX root)",
       "tools": [
         "defense-build"
       ]
@@ -15,7 +15,8 @@
       "name": "defense-build",
       "command": "python",
       "args": [
-        "%DIR%/tools/build.py"
+        "%DIR%/tools/build.py",
+        "%DOC%"
       ]
     }
   ],

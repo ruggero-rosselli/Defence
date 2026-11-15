@@ -1,4 +1,4 @@
-"""Record figure provenance and refresh notes without changing source repositories."""
+"""Record figure provenance without changing source repositories or authored notes."""
 from pathlib import Path
 import hashlib
 import json
@@ -34,14 +34,4 @@ for relative in sorted(used):
     records.append({'asset':asset.relative_to(ROOT).as_posix(),'repository':'ruggero-rosselli/'+repository,
                     'source_revision':revision,'source_path':source_path.as_posix(),'sha256':digest})
 (ROOT/'assets/provenance.json').write_text(json.dumps({'figures':records},indent=2)+'\n',encoding='utf-8')
-notes=['# Speaking notes for draft v0.3', '',
-       'The deck retains GT SELTICS slides and their progressive reveals. These notes are preparation material, hidden from the audience PDF.', '',
-       'Working pacing: introduction 11 minutes, 1D application 10 minutes, direct cavity model 13 minutes, spatial adjoint 18 minutes, conclusion 5 minutes. This is a 57-minute planning allocation, subject to rehearsal. The first four scientific slides allocate exactly 5 minutes to the public-facing explanation (75 + 90 + 70 + 65 seconds). The two coupling slides then take about 2 minutes, leaving 4 minutes for sensitivity methods and the thesis objectives. Roadmaps update at every subsection and are outside those speaking allocations. Backup slides are outside the main allocation.', '']
-for file in sorted((ROOT/'slides').glob('*.tex')):
-    for frame in re.findall(r'\\begin\{frame\}(.*?)\\end\{frame\}',file.read_text(encoding='utf-8'),re.S):
-        title=re.match(r'(?:\[[^]]*\])?\{([^}]+)\}',frame)
-        notes += ['## '+(title.group(1) if title else 'Closing page'), '']
-        note=re.search(r'\\note\{([^{}]*)\}',frame,re.S)
-        notes += [note.group(1) if note else 'Retained from GT SELTICS. Follow the existing equations, plots and overlay sequence. See reuse-map.json for the source frame and draft-v0.2.md for numerical corrections.', '']
-(ROOT/'docs/speaker-notes.md').write_text('\n'.join(notes),encoding='utf-8')
-print(f'{len(records)} reused figures verified byte-for-byte; notes refreshed.')
+print(f'{len(records)} reused figures verified byte-for-byte.')

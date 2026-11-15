@@ -1,4 +1,4 @@
-"""Build the self-contained CEA Beamer defense from the repository root."""
+"""Build the defence deck or rehearsal script using the shared LaTeX recipe."""
 from pathlib import Path
 import hashlib
 import json
@@ -7,19 +7,30 @@ import sys
 from format_tex import format_sources
 
 ROOT = Path(__file__).resolve().parents[1]
+name = Path(sys.argv[1]).stem if len(sys.argv) == 2 else 'defense'
+if len(sys.argv) > 2 or name not in {'defense', 'script'}:
+    sys.exit('Usage: python tools/build.py [defense|script|path-to-root.tex]')
 BUILD = ROOT / 'build' / 'latex'
 OUT = ROOT / 'output' / 'pdf'
 BUILD.mkdir(parents=True, exist_ok=True)
 OUT.mkdir(parents=True, exist_ok=True)
 format_sources()
-command = ['latexmk', '-norc', '-r', 'latexmkrc', 'defense.tex']
+command = ['latexmk', '-norc', '-r', 'latexmkrc', f'{name}.tex']
 result = subprocess.run(command, cwd=ROOT)
 if result.returncode:
     sys.exit(result.returncode)
-target = OUT / 'defense.pdf'
+target = OUT / f'{name}.pdf'
 checksum = hashlib.sha256(target.read_bytes()).hexdigest()
 (OUT / 'SHA256SUMS').write_text(''.join(
-    f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n' for p in [target]), encoding='utf-8')
+    f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n'
+    for p in [OUT / f'{stem}.pdf' for stem in ('defense', 'script')]
+    if p.exists()), encoding='utf-8')
+sources = [ROOT/f'{name}.tex', ROOT/'latexmkrc', ROOT/'tools/build.py',
+           ROOT/'tools/format_tex.py', ROOT/'.latexindent.yaml',
+           ROOT/'AGENTS.md', ROOT/'.vscode/settings.json']
+if name == 'defense':
+    sources += [ROOT/'preamble.tex', ROOT/'references.bib',
+                ROOT/'beamerthemeCEA23.sty', *sorted((ROOT/'slides').glob('*.tex'))]
 metadata = {
     'engine': subprocess.check_output(['pdflatex', '--version'], text=True).splitlines()[0],
     'language': 'British English',
@@ -28,9 +39,10 @@ metadata = {
     'sha256': checksum,
     'source_files': {
         str(p.relative_to(ROOT)).replace('\\', '/'): hashlib.sha256(p.read_bytes()).hexdigest()
-        for p in [ROOT/'defense.tex', ROOT/'preamble.tex', ROOT/'references.bib', ROOT/'beamerthemeCEA23.sty', ROOT/'latexmkrc', ROOT/'tools/build.py', ROOT/'tools/format_tex.py', ROOT/'.latexindent.yaml', ROOT/'AGENTS.md', ROOT/'.vscode/settings.json', *sorted((ROOT/'slides').glob('*.tex'))]
+        for p in sources
     },
 }
-(OUT / 'build-info.json').write_text(json.dumps(metadata, indent=2)+'\n', encoding='utf-8')
+info = 'build-info.json' if name == 'defense' else 'script-build-info.json'
+(OUT / info).write_text(json.dumps(metadata, indent=2)+'\n', encoding='utf-8')
 print(target)
 print(f'SHA-256: {checksum}')
