@@ -4,7 +4,7 @@ Preparation of Ruggero Rosselli's 45–60 minute doctoral defense on adjoint sen
 
 The current draft uses GT SELTICS as its presentation base, with a five-minute general introduction drawn from the thesis, a dedicated 1D section and updating contents pages at every subsection transition.
 
-- [Review PDF](output/pdf/phd-defense-draft-v0.3.pdf)
+- [Review PDF](output/pdf/defense.pdf)
 - [Slide source](defense.tex) and the section files under `slides/`
 - [Speaking notes](docs/speaker-notes.md)
 - [Draft provenance and build information](docs/draft-v0.3.md)
@@ -34,7 +34,19 @@ The CEA Beamer structure comes from `beamercea`. The English draft retains the o
 
 ## Build the slides
 
-Run `python tools/build.py`. pdfLaTeX and Biber produce a self-contained PDF under `output/pdf/`, alongside `SHA256SUMS`. The sibling source clones are not needed to build the deck. Earlier PDFs remain available as versioned drafts.
+The single current PDF is `output/pdf/defense.pdf`. Every build updates that file. Earlier draft PDFs remain in Git history.
+
+From the repository root, run:
+
+```powershell
+python tools/build.py
+```
+
+The versioned `latexmkrc` selects pdfLaTeX, enables SyncTeX and lets latexmk run Biber and repeat LaTeX until references and the contents converge. Auxiliary files go to `build/latex/`. The PDF and SyncTeX file go to `output/pdf/`. The wrapper also refreshes `SHA256SUMS` and `build-info.json`. Requirements: Python 3 and a TeX installation providing latexmk, pdfLaTeX and Biber (tested with TeX Live 2026).
+
+In VS Code, open this repository folder, then `defense.tex`. Use **LaTeX Workshop: Build LaTeX project** (`Ctrl+Alt+B`). The workspace recipe **Defense (project latexmk recipe)** runs the same Python entry point. **View LaTeX PDF** (`Ctrl+Alt+V`) opens the stable PDF in an editor tab and supports SyncTeX. The extension is recommended in `.vscode/extensions.json`.
+
+The underlying command is `latexmk -norc -r latexmkrc defense.tex`. `-norc` excludes machine-specific rc files. Running that directly builds the same PDF but does not refresh the wrapper's checksum/build metadata. The sibling source clones are not needed to compile. Git tracks source and recipe revisions, so PDF filenames no longer need version numbers.
 
 Calculation repositories stay on `fisso`. Changes in working calculation trees do not automatically become defense results: results used in the talk must be identified and checked separately.
 
