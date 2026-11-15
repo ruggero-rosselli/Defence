@@ -6,7 +6,8 @@ The current draft uses GT SELTICS as its presentation base, with a five-minute g
 
 - [Review PDF](output/pdf/defense.pdf)
 - [Slide source](defense.tex) and the section files under `slides/`
-- [Speaking notes](docs/speaker-notes.md)
+- [Talk script](docs/talk-script.md): the spoken argument, developed before the accompanying slides.
+- [Slide-specific speaking cues](docs/speaker-notes.md)
 - [Draft provenance and build information](docs/draft-v0.3.md)
 - [Slide reuse map](docs/reuse-map.json)
 

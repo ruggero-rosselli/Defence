@@ -1,5 +1,9 @@
 # Proposed defense argument
 
+## Opening revision — 15 November 2026
+
+Develop the talk from the spoken script in `talk-script.md`; the slides accompany that message. The opening now proceeds through what a nuclear reactor does, what a molten salt reactor is, why these concepts attract interest, and why this thesis concerns open fuel cavities represented by the MSFR. Allow about five minutes for this public-facing explanation, including a gentle transition to the physical interactions. Agree it before developing the sensitivity-analysis introduction. This replaces the earlier instruction below to begin immediately with circulating liquid fuel. The remaining narrative and timing allocations are provisional until the script is developed further.
+
 Version 0.1 — 12 November 2026
 
 ## Central message
