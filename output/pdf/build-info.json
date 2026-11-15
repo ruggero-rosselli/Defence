@@ -9,7 +9,7 @@
     "defense.tex"
   ],
   "latexmk": "Initial Win CP for (console input, console output, system): (CP850, CP65001, CP1252)\nI changed them all to CP1252\nLatexmk, John Collins, 9 March 2026. Version 4.88",
-  "sha256": "59701c99ecaccff21b8fddfd111fa3aaafacd9c457929aedcfd1f95afa823730",
+  "sha256": "d181766793e014a432cd3167deb4b2f420c422a99e6c80fc28930a59b138593f",
   "source_files": {
     "defense.tex": "5b23fc8959bbb7ae83ea5abb810e183853d1ff28de2a0800e376a74b5278f81c",
     "preamble.tex": "7815872121eb0ff6b9665f9967ce61ab94543a2f0a4202044e760415db00b122",
@@ -25,6 +25,6 @@
     "slides/05-conclusions.tex": "0f0dc4d273d84daadfaca7ddc5c4aad1af29ad8050726541109393efd59bd79f",
     "slides/backup.tex": "3b31d13bfe5b51523d9dea9fc27f91c0f20e2216cf8c423cddba879c375a0d80",
     "slides/intro-circuit.tex": "ff5c975692190d088c638f56c5ae0977a547717e4dae2408b388a05e0dbf8165",
-    "slides/titlepage.tex": "8b7fcde02a91abc7bf3d491d1d8d5682f03c23add76e3a9fa9f5f8cee71b7b0c"
+    "slides/titlepage.tex": "71d26c4a088cf297b4c51bd484248cb358dc595f9a697dc0d10f5caedc84c594"
   }
 }
