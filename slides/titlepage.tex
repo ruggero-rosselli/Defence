@@ -1,47 +1,44 @@
-% Original CEA cover background and logo placements, with a compact jury column.
-% Names and invitation roles: thesis frontmatter/covers/metadata.tex.
+% Original CEA graphics and logo placements, with a full-width title.
+% Jury names and invitation roles: thesis frontmatter/covers/metadata.tex.
 \begingroup
 \begin{frame}[plain,noframenumbering]
-  % Same logo element, size and positioning as the CEA title-page template.
   \begin{textblock*}{\widthof{\inserttitlepagelogo}}[0,2.2](\textleftmargin,\paperheight)
     \vfill \inserttitlepagelogo \vspace*{12.5mm}
   \end{textblock*}
-  \begin{textblock*}{9.2cm}(0.9cm,3.80cm)
+  \begin{textblock*}{4.2cm}(7.4cm,1.6cm)
+    \includegraphics[height=1.1cm]{graphics/logo_ipp.png}
+  \end{textblock*}
+  \begin{textblock*}{14.2cm}(0.9cm,3.80cm)
     \color{black}\fontsize{15pt}{17pt}\selectfont\bfseries\inserttitle
   \end{textblock*}
-  \begin{textblock*}{9.2cm}(0.9cm,5.70cm)
+  \begin{textblock*}{14.2cm}(0.9cm,5.10cm)
     \color{black}\fontsize{9.5pt}{11.5pt}\selectfont\insertsubtitle
   \end{textblock*}
-  \begin{textblock*}{9.2cm}(0.9cm,6.65cm)
+  \begin{textblock*}{5cm}(0.9cm,5.65cm)
     \color{black}\fontsize{11pt}{13pt}\selectfont\insertauthor
   \end{textblock*}
-  \begin{textblock*}{9.2cm}(0.9cm,7.15cm)
-    \color{black}\fontsize{8pt}{10pt}\selectfont
-    PhD defense, \insertdate\\[3pt]
-    \defenseplace
+  \begin{textblock*}{8.5cm}(6.6cm,5.65cm)
+    \raggedleft\color{black}\fontsize{8pt}{10pt}\selectfont
+    PhD defense, \insertdate\\[2pt]\defenseplace
   \end{textblock*}
-  % Same institutional-logo element and positioning as the CEA template.
-  \begin{textblock*}{\titlepagebannerwidth}[0,-1](\textleftmargin,0.8\paperheight)
-    \otherlogos
+  \begin{textblock*}{14.2cm}(0.9cm,6.40cm)
+    {\color{CEAred}\fontsize{9pt}{11pt}\selectfont\textbf{Jury}}
   \end{textblock*}
-  \begin{textblock*}{4.35cm}(10.75cm,3.30cm)
-    \color{black}\fontsize{7pt}{8.2pt}\selectfont
-    {\color{CEAred}\fontsize{9pt}{11pt}\selectfont\textbf{Jury}}\par\vspace{4pt}
-    {\color{CEAgrey}\textbf{Reviewers}}\par
-    \textbf{Jean Ragusa}, Texas A\&M\par
-    \textbf{Adrien Bidaud}, Grenoble INP--UGA\par\vspace{3pt}
-    {\color{CEAgrey}\textbf{Examiners}}\par
-    \textbf{Anca Belme}, Sorbonne Universit\'e\par
-    \textbf{Romain Le Tellier}, CEA Cadarache\par
-    \textbf{Patrick Blaise}, Framatome\par
-    \textbf{Marco Tiberga}, EDF R\&D\par\vspace{3pt}
-    {\color{CEAgrey}\textbf{Thesis supervisor}}\par
-    \textbf{Gr\'egoire Allaire}, \'Ecole polytechnique\par\vspace{3pt}
-    {\color{CEAgrey}\textbf{Co-supervisor}}\par
-    \textbf{Maria-Adela Puscas}, CEA/STMF\par\vspace{3pt}
-    {\color{CEAgrey}\textbf{Invited members}}\par
-    \textbf{Cyril Patricot}, CEA/SERMA\par
-    \textbf{Fran\c{c}ois Madiot}, CEA/SERMA
+  \begin{textblock*}{6.9cm}(0.9cm,6.85cm)
+    \color{black}\fontsize{7pt}{8.5pt}\selectfont
+    \textbf{Jean Ragusa}, Texas A\&M\hfill Reviewer\par
+    \textbf{Adrien Bidaud}, Grenoble INP--UGA\hfill Reviewer\par
+    \textbf{Anca Belme}, Sorbonne Universit\'e\hfill Examiner\par
+    \textbf{Romain Le Tellier}, CEA Cadarache\hfill Examiner\par
+    \textbf{Patrick Blaise}, Framatome\hfill Examiner
+  \end{textblock*}
+  \begin{textblock*}{6.9cm}(8.2cm,6.85cm)
+    \color{black}\fontsize{7pt}{8.5pt}\selectfont
+    \textbf{Marco Tiberga}, EDF R\&D\hfill Examiner\par
+    \textbf{Gr\'egoire Allaire}, \'Ecole polytechnique\hfill Supervisor\par
+    \textbf{Maria-Adela Puscas}, CEA/STMF\hfill Co-supervisor\par
+    \textbf{Cyril Patricot}, CEA/SERMA\hfill Invited\par
+    \textbf{Fran\c{c}ois Madiot}, CEA/SERMA\hfill Invited
   \end{textblock*}
 \end{frame}
 \endgroup
