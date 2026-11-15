@@ -1,4 +1,4 @@
-% Original CEA graphics and logo placements, with a full-width title.
+% Cover test: original CEA logo/title positions and title size, jury below.
 % Jury names: thesis frontmatter/covers/metadata.tex.
 % Presentation role labels follow Ruggero's requested simplification.
 \begingroup
@@ -6,30 +6,30 @@
   \begin{textblock*}{\widthof{\inserttitlepagelogo}}[0,2.2](\textleftmargin,\paperheight)
     \vfill \inserttitlepagelogo \vspace*{12.5mm}
   \end{textblock*}
-  \begin{textblock*}{2.4cm}(7.4cm,0.95cm)
+  \begin{textblock*}{2.4cm}(7.4cm,0.97cm)
     \includegraphics[height=2.4cm]{graphics/branding/ipp-emblem.pdf}
   \end{textblock*}
-  \begin{textblock*}{14.2cm}(0.9cm,3.80cm)
-    \color{black}\fontsize{15pt}{17pt}\selectfont\bfseries\inserttitle
+  \begin{textblock*}{14.2cm}(0.9cm,4.00cm)
+    \color{black}\fontsize{14pt}{16pt}\selectfont\bfseries\inserttitle
   \end{textblock*}
-  \begin{textblock*}{14.2cm}(0.9cm,5.10cm)
+  \begin{textblock*}{14.2cm}(0.9cm,5.15cm)
     \color{black}\fontsize{9.5pt}{11.5pt}\selectfont\insertsubtitle
   \end{textblock*}
-  \begin{textblock*}{5cm}(0.9cm,5.65cm)
+  \begin{textblock*}{5cm}(0.9cm,5.70cm)
     \color{black}\fontsize{11pt}{13pt}\selectfont\insertauthor
   \end{textblock*}
-  \begin{textblock*}{8.5cm}(6.6cm,5.65cm)
-    \raggedleft\color{black}\fontsize{8pt}{10pt}\selectfont
-    PhD defense, \insertdate\\[2pt]\defenseplace
+  \begin{textblock*}{14.2cm}(0.9cm,6.15cm)
+    \color{black}\fontsize{8pt}{10pt}\selectfont
+    PhD defense, \insertdate\enspace---\enspace\defenseplace
   \end{textblock*}
-  \begin{textblock*}{14.2cm}(0.9cm,6.40cm)
+  \begin{textblock*}{14.2cm}(0.9cm,6.75cm)
     {\color{CEAred}\fontsize{9pt}{11pt}\selectfont\textbf{Jury}}
   \end{textblock*}
-  \begin{textblock*}{14.2cm}(0.9cm,6.85cm)
+  \begin{textblock*}{14.2cm}(0.9cm,7.20cm)
     \color{black}\fontsize{7pt}{8.5pt}\selectfont
     \setlength{\tabcolsep}{2pt}
-    \begin{columns}[T,onlytextwidth]
-      \begin{column}{0.455\linewidth}
+    \begin{columns}[T,onlytextwidth,totalwidth=13.8cm]
+      \begin{column}{6.461cm}
         \begin{tabular}{@{}l@{\hspace{1.8em}}l@{}}
           \textbf{Jean Ragusa} (Texas A\&M) & Reviewer\\
           \textbf{Adrien Bidaud} (Grenoble INP--UGA) & Reviewer\\
@@ -38,7 +38,7 @@
           \textbf{Patrick Blaise} (Framatome) & Examiner
         \end{tabular}
       \end{column}
-      \begin{column}{0.455\linewidth}
+      \begin{column}{6.461cm}
         \begin{tabular}{@{}l@{\hspace{1.8em}}l@{}}
           \textbf{Marco Tiberga} (EDF R\&D) & Examiner\\
           \textbf{Gr\'egoire Allaire} (\'Ecole polytechnique) & Thesis director\\
