@@ -34,6 +34,8 @@ The CEA Beamer structure comes from `beamercea`. The English draft retains the o
 
 ## Build the slides
 
+The title, subtitle, author, date and venue (`\defenseplace`) are set in `defense.tex`. The cover layout and full jury list are in `slides/titlepage.tex`, following the English title and invitation roles recorded in the thesis's `frontmatter/covers/metadata.tex`. Affiliations are shortened for projection. The CEA theme itself has no dedicated venue field.
+
 The single current PDF is `output/pdf/defense.pdf`. Every build updates that file. Earlier draft PDFs remain in Git history.
 
 From the repository root, run:
