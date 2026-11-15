@@ -1,48 +1,47 @@
-% Title and jury follow adjoint-msr-thesis/frontmatter/covers/metadata.tex.
-% Affiliations are shortened for projection. Invitation roles are preserved.
+% Original CEA cover background and logo placements, with a compact jury column.
+% Names and invitation roles: thesis frontmatter/covers/metadata.tex.
 \begingroup
-\setbeamertemplate{background}{%
-  \includegraphics[width=\paperwidth,height=\paperheight]{graphics/background-white-forphoto}}
 \begin{frame}[plain,noframenumbering]
-  \begin{textblock*}{4cm}(0.9cm,0.45cm)
-    \includegraphics[height=0.95cm]{graphics/ORIGINAL/ISAS.png}
+  % Same logo element, size and positioning as the CEA title-page template.
+  \begin{textblock*}{\widthof{\inserttitlepagelogo}}[0,2.2](\textleftmargin,\paperheight)
+    \vfill \inserttitlepagelogo \vspace*{12.5mm}
   \end{textblock*}
-  \begin{textblock*}{3.3cm}(10.5cm,0.45cm)
-    \includegraphics[height=0.85cm]{graphics/logo_ipp.png}
+  \begin{textblock*}{9.2cm}(0.9cm,3.80cm)
+    \color{black}\fontsize{15pt}{17pt}\selectfont\bfseries\inserttitle
   \end{textblock*}
-  \begin{textblock*}{14.2cm}(0.9cm,1.75cm)
-    \fontsize{17pt}{20pt}\selectfont\bfseries\inserttitle
+  \begin{textblock*}{9.2cm}(0.9cm,5.70cm)
+    \color{black}\fontsize{9.5pt}{11.5pt}\selectfont\insertsubtitle
   \end{textblock*}
-  \begin{textblock*}{14.2cm}(0.9cm,3.05cm)
-    {\color{CEAred}\fontsize{10pt}{12pt}\selectfont\insertsubtitle}
+  \begin{textblock*}{9.2cm}(0.9cm,6.65cm)
+    \color{black}\fontsize{11pt}{13pt}\selectfont\insertauthor
   \end{textblock*}
-  \begin{textblock*}{6cm}(0.9cm,3.75cm)
-    \color{black}
-    \fontsize{12pt}{14pt}\selectfont\textbf{\insertauthor}\\[3pt]
-    \fontsize{9pt}{11pt}\selectfont PhD defense
+  \begin{textblock*}{9.2cm}(0.9cm,7.15cm)
+    \color{black}\fontsize{8pt}{10pt}\selectfont
+    PhD defense, \insertdate\\[3pt]
+    \defenseplace
   \end{textblock*}
-  \begin{textblock*}{7.5cm}(7.6cm,3.75cm)
-    \color{black}
-    \raggedleft\fontsize{10pt}{12pt}\selectfont\insertdate\\[4pt]
-    \fontsize{9pt}{11pt}\selectfont\defenseplace
+  % Same institutional-logo element and positioning as the CEA template.
+  \begin{textblock*}{\titlepagebannerwidth}[0,-1](\textleftmargin,0.8\paperheight)
+    \otherlogos
   \end{textblock*}
-  \begin{textblock*}{14.2cm}(0.9cm,4.75cm)
-    {\color{CEAred}\fontsize{11pt}{13pt}\selectfont\textbf{Jury}}\par\vspace{5pt}
-    \color{black}\fontsize{8.5pt}{10.5pt}\selectfont
-    \setlength{\tabcolsep}{0pt}
-    \renewcommand{\arraystretch}{0.90}
-    \begin{tabular}{@{}p{3.5cm}p{7.0cm}p{3.7cm}@{}}
-      \textbf{Jean Ragusa} & Texas A\&M University & Reviewer \\
-      \textbf{Adrien Bidaud} & Grenoble INP--UGA, LPSC & Reviewer \\
-      \textbf{Anca Belme} & Sorbonne Universit\'e, Institut d'Alembert & Examiner \\
-      \textbf{Romain Le Tellier} & CEA Cadarache, IRESNE/LMAG & Examiner \\
-      \textbf{Patrick Blaise} & Framatome & Examiner \\
-      \textbf{Marco Tiberga} & EDF R\&D, Paris-Saclay & Examiner \\
-      \textbf{Gr\'egoire Allaire} & \'Ecole polytechnique, CMAP & Thesis supervisor \\
-      \textbf{Maria-Adela Puscas} & CEA Saclay, STMF & Co-supervisor \\
-      \textbf{Cyril Patricot} & CEA Saclay, SERMA & Invited member \\
-      \textbf{Fran\c{c}ois Madiot} & CEA Saclay, SERMA & Invited member
-    \end{tabular}
+  \begin{textblock*}{4.35cm}(10.75cm,3.30cm)
+    \color{black}\fontsize{7pt}{8.2pt}\selectfont
+    {\color{CEAred}\fontsize{9pt}{11pt}\selectfont\textbf{Jury}}\par\vspace{4pt}
+    {\color{CEAgrey}\textbf{Reviewers}}\par
+    \textbf{Jean Ragusa}, Texas A\&M\par
+    \textbf{Adrien Bidaud}, Grenoble INP--UGA\par\vspace{3pt}
+    {\color{CEAgrey}\textbf{Examiners}}\par
+    \textbf{Anca Belme}, Sorbonne Universit\'e\par
+    \textbf{Romain Le Tellier}, CEA Cadarache\par
+    \textbf{Patrick Blaise}, Framatome\par
+    \textbf{Marco Tiberga}, EDF R\&D\par\vspace{3pt}
+    {\color{CEAgrey}\textbf{Thesis supervisor}}\par
+    \textbf{Gr\'egoire Allaire}, \'Ecole polytechnique\par\vspace{3pt}
+    {\color{CEAgrey}\textbf{Co-supervisor}}\par
+    \textbf{Maria-Adela Puscas}, CEA/STMF\par\vspace{3pt}
+    {\color{CEAgrey}\textbf{Invited members}}\par
+    \textbf{Cyril Patricot}, CEA/SERMA\par
+    \textbf{Fran\c{c}ois Madiot}, CEA/SERMA
   \end{textblock*}
 \end{frame}
 \endgroup
