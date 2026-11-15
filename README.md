@@ -44,7 +44,9 @@ From the repository root, run:
 python tools/build.py
 ```
 
-The versioned `latexmkrc` selects pdfLaTeX, enables SyncTeX and lets latexmk run Biber and repeat LaTeX until references and the contents converge. Auxiliary files go to `build/latex/`. The PDF and SyncTeX file go to `output/pdf/`. The wrapper also refreshes `SHA256SUMS` and `build-info.json`. Requirements: Python 3 and a TeX installation providing latexmk, pdfLaTeX and Biber (tested with TeX Live 2026).
+The build wrapper first runs `latexindent` on changed authored TeX sources, using the shared two-space configuration in `.latexindent.yaml`. VS Code uses the same configuration and formats LaTeX on save. Run `python tools/format_tex.py` to format changed sources separately, or pass specific source paths. Formatter logs stay in `build/format/`. British English is the project convention, saved in `AGENTS.md`.
+
+The versioned `latexmkrc` selects pdfLaTeX, enables SyncTeX and lets latexmk run Biber and repeat LaTeX until references and the contents converge. Auxiliary files go to `build/latex/`. The PDF and SyncTeX file go to `output/pdf/`. The wrapper also refreshes `SHA256SUMS` and `build-info.json`. Requirements: Python 3 and a TeX installation providing latexmk, latexindent, pdfLaTeX and Biber (tested with TeX Live 2026).
 
 In VS Code, open this repository folder, then `defense.tex`. Use **LaTeX Workshop: Build LaTeX project** (`Ctrl+Alt+B`). The workspace recipe **Defense (project latexmk recipe)** runs the same Python entry point. **View LaTeX PDF** (`Ctrl+Alt+V`) opens the stable PDF in an editor tab and supports SyncTeX. The extension is recommended in `.vscode/extensions.json`.
 

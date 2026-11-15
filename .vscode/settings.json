@@ -5,15 +5,32 @@
   "latex-workshop.latex.recipes": [
     {
       "name": "Defense (project latexmk recipe)",
-      "tools": ["defense-build"]
+      "tools": [
+        "defense-build"
+      ]
     }
   ],
   "latex-workshop.latex.tools": [
     {
       "name": "defense-build",
       "command": "python",
-      "args": ["%DIR%/tools/build.py"]
+      "args": [
+        "%DIR%/tools/build.py"
+      ]
     }
   ],
-  "latex-workshop.view.pdf.viewer": "tab"
+  "latex-workshop.view.pdf.viewer": "tab",
+  "[latex]": {
+    "editor.defaultFormatter": "James-Yu.latex-workshop",
+    "editor.formatOnSave": true,
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2
+  },
+  "latex-workshop.formatting.latex": "latexindent",
+  "latex-workshop.formatting.latexindent.args": [
+    "-c",
+    "%DIR%/build/format/",
+    "-l=%DIR%/.latexindent.yaml",
+    "%TMPFILE%"
+  ]
 }
