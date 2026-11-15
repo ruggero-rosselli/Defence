@@ -1,0 +1,18 @@
+{
+  "source_page": "https://www.ip-paris.fr/presse/charte-graphique-et-logos-ip-paris",
+  "archive_url": "https://www.ip-paris.fr/sites/default/files/Charte%20Graphique%202025/LOGOTYPE_IP-PARIS_VERTICAL_PRINT.zip",
+  "archive_sha256": "5d1ad3e48d2a9ef546f3dafd3d6b52de070e26574fa1d2dadd35e03a132f7de9",
+  "archive_entry": "LOGOTYPE_IP-PARIS_VERTICAL_PRINT/Noir/Logotype-6-Ecoles-Vertical-Noir.ai",
+  "source_file": "ipp-official-source.pdf",
+  "source_format": "PDF-compatible Illustrator file, unchanged bytes",
+  "source_sha256": "5d0b71b51c333eca1839d9468d528bf3628a695aa07638730d96f1137a1afbf5",
+  "emblem_file": "ipp-emblem.pdf",
+  "emblem_sha256": "ddd1bc68a3cf4f8fe57ddeb50749bae9af3fb015e7c141725916b2b31e7b5528",
+  "crop_points_top_left": [
+    170.0,
+    279.0,
+    331.0,
+    440.0
+  ],
+  "operation": "Vector-preserving PDF crop of the circular emblem, excluding the adjacent wordmark and member-school logos. No rasterisation or redrawing."
+}
