@@ -1,15 +1,15 @@
 # Material and locations
 
-Inventory checked on 12 November 2026. Git revisions are recorded in [sources.lock.json](../sources.lock.json).
+Inventory checked on 12 November 2026. Local paths are relative to the Defense repository root. Git revisions are recorded in [sources.lock.json](../sources.lock.json).
 
 | Repository | Location | Role |
 | --- | --- | --- |
-| `Defense` | `C:\Users\admin-local\Documents\Defense` | Defense argument, subsequent presentation and selected assets; private GitHub repository |
-| `adjoint-msr-thesis` | `C:\Users\admin-local\Documents\Defense-sources\adjoint-msr-thesis` | Primary scientific and numerical source |
-| `beamercea` | `C:\Users\admin-local\Documents\Defense-sources\beamercea` | CEA Beamer structure, theme and institutional graphics |
-| `GT_SELTICS_26` | `C:\Users\admin-local\Documents\Defense-sources\GT_SELTICS_26` | Existing presentation, including sensitivity plots in its appendix |
-| `SINET_26` | `C:\Users\admin-local\Documents\Defense-sources\SINET_26` | Existing presentation and poster material |
-| `PHYSOR_2026` | `C:\Users\admin-local\Documents\Defense-sources\PHYSOR_2026` | Cavity paper, posters and an additional SINET source version |
+| `Defense` | `.` | Defense argument, subsequent presentation and selected assets; private GitHub repository |
+| `adjoint-msr-thesis` | `../adjoint-msr-thesis` | Primary scientific and numerical source |
+| `beamercea` | `../beamercea` | CEA Beamer structure, theme and institutional graphics |
+| `GT_SELTICS_26` | `../GT_SELTICS_26` | Existing presentation, including sensitivity plots in its appendix |
+| `SINET_26` | `../SINET_26` | Existing presentation and poster material |
+| `PHYSOR_2026` | `../PHYSOR_2026` | Cavity paper, posters and an additional SINET source version |
 | `adjoint-msr-thesis` | `fisso:~/studies/adjoint-msr-thesis` | Existing thesis checkout; clean and at the same commit as the new local clone |
 | `Cavity_FreeFEM` | `fisso:~/studies/Cavity_FreeFEM` | Calculation environment; existing uncommitted work left untouched |
 

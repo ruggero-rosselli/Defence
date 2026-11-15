@@ -19,13 +19,14 @@ The current draft uses GT SELTICS as its presentation base, with a five-minute g
 
 ```text
 Documents/
-  Defense/                         # This repository
-  Defense-sources/                 # Independent source clones
-    adjoint-msr-thesis/
-    beamercea/
-    GT_SELTICS_26/
-    SINET_26/
-    PHYSOR_2026/
+  Projects/
+    PhD/
+      Defense/                     # This repository
+      adjoint-msr-thesis/
+      beamercea/
+      GT_SELTICS_26/
+      PHYSOR_2026/
+      SINET_26/
 ```
 
 The source clones retain their own histories and remotes. They are not nested repositories or submodules of `Defense`. The defense repository will contain its own authored material and the source assets actually used, with their provenance recorded.
@@ -56,4 +57,4 @@ Calculation repositories stay on `fisso`. Changes in working calculation trees d
 
 ## Source checkout
 
-On another machine, create a sibling `Defense-sources` directory and clone the five repositories listed in `sources.lock.json` from `https://github.com/ruggero-rosselli/<repository>.git`. The lock records the revisions used for the initial narrative; later source updates should be recorded when they affect the argument or results.
+On another machine, clone the five repositories as siblings of `Defense`. Use the clone URLs in `sources.lock.json`. The local paths are relative to the directory containing the lock file. The lock records the revisions used for the initial narrative; later source updates should be recorded when they affect the argument or results.

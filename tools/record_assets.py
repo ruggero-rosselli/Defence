@@ -5,7 +5,7 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCES = ROOT.parent/'Defense-sources'
+SOURCES = ROOT.parent
 files = [ROOT/'defense.tex', *sorted((ROOT/'slides').glob('*.tex'))]
 tex = '\n'.join(p.read_text(encoding='utf-8') for p in files)
 used = set(re.findall(r'\{(assets/[^{}]+)\}', tex))
