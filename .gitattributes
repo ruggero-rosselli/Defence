@@ -1,0 +1,2 @@
+# Preserve PDF bytes, including PDF-compatible Illustrator source artwork.
+*.pdf binary
