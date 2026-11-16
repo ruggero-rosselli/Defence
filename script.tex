@@ -28,16 +28,17 @@
 The spoken argument determines the presentation. This is an authored rehearsal
 script, developed before its accompanying slides. Only the opening is drafted.
 
-\section{From nuclear reactors to open fuel cavities}
+\section{Introduction}
+\subsection{Molten salt reactors and renewed interest}
 \textit{Target: about five minutes, to be checked aloud.}
 
-\subsection{What a nuclear reactor does}
+\subsubsection*{What a nuclear reactor does}
 
 A nuclear reactor produces heat by controlling a chain reaction. When a heavy atomic nucleus, such as uranium-235, splits, it releases energy and neutrons. Some of those neutrons can cause other nuclei to split. In a reactor operating at steady power, this process sustains itself at a controlled rate.
 
 The energy released becomes heat, which has to be removed. In a nuclear power station, this heat is used to produce electricity. It can also be supplied to industrial processes. So there are two basic functions to keep in mind: sustaining the nuclear reaction, and carrying the resulting heat to where it can be used.
 
-\subsection{What changes in a molten salt reactor}
+\subsubsection*{What changes in a molten salt reactor}
 
 In many familiar reactors, the nuclear fuel is solid and a separate fluid carries the heat away. A molten salt reactor uses a salt that is liquid at its operating temperature. The salt transports the heat produced by fission.
 
@@ -48,7 +49,7 @@ We can follow it around a simple circuit. The salt passes through the core, wher
 This is the feature to remember for the rest of the talk: the fuel itself moves.
 
 \clearpage
-\subsection{Why these reactors attract interest}
+\subsubsection*{Why these reactors attract interest}
 
 The idea has an experimental history. Circulating-fuel reactors operated at Oak Ridge in the 1950s and 1960s, including the Molten Salt Reactor Experiment shown here. Interest returned in the 2000s through Generation IV research.
 
@@ -58,7 +59,7 @@ Liquid fuel also offers possibilities for adjusting the composition during opera
 
 Developing these reactors still requires compatible materials and control of salt chemistry to limit corrosion. Equipment must also withstand irradiation, and radioactive fuel has to be handled and maintained outside the core. These challenges require experiments, qualification and numerical studies alongside design development.
 
-\subsection{Which kind this thesis concerns, and why}
+\subsubsection*{Which kind this thesis concerns, and why}
 
 My work concerns fast-spectrum reactors in which the fuel circulates through a common, open core cavity. Their active volume is not divided into graphite-moderator channels. Fast means that the design avoids deliberately slowing the neutrons with a moderator. Avoiding graphite also avoids having to replace an irradiated moderator.
 
@@ -69,7 +70,7 @@ The extensively studied MSFR provides a documented reference for this reactor cl
 To model these reactors, we need to understand how the nuclear reaction interacts with the moving liquid.
 
 \clearpage
-\section{Coupled behaviour of circulating fuel}
+\subsection{Coupled behaviour of circulating fuel}
 \textit{Target: about 90 seconds, to be checked aloud.}
 
 The neutron population determines where fissions occur and heat is produced. We call this part of the physics \emph{neutronics}. The salt flow carries heat towards the cooling system, which determines the temperature together with heat production. Fluid motion and heat transfer form the \emph{thermal hydraulics}.
@@ -80,6 +81,8 @@ The salt also carries radioactive fission products. Some emit neutrons after a d
 
 These interactions matter even at steady power. The neutron population, temperature and transported radioactive products must remain consistent with the fuel flow. In this thesis, I represent these couplings first in a simplified circulating loop, then in a two-dimensional cavity.
 
+\subsection{Sensitivity analysis and thesis objectives}
+\textit{Script to be drafted.}
 
 \clearpage
 \section*{Preparation notes}
@@ -127,19 +130,27 @@ The sensitivity-analysis introduction will be discussed next. The remaining
 script is still to be written. The present deck provides material, not a fixed
 speaking sequence.
 \begin{enumerate}
-  \item Introduce inputs, a coupled stationary state and responses. Explain the
+  \item \textbf{Introduction / Sensitivity analysis and thesis objectives.}
+        Introduce inputs, a coupled stationary state and responses. Explain the
         sensitivity question and why many inputs motivate an adjoint method.
         Prescribed total fission power defines the family of states being differentiated.
-  \item Explain the Lagrangian construction: cancel the induced state variation,
-        retain the explicit parameter derivative, and include the power constraint.
-  \item Use the periodic 1D loop as a first implementation with prescribed
-        circulation, temperature feedback and transported inventories. Select physical
-        examples and explain the finite-difference verification.
-  \item Introduce the CNRS cavity and establish the direct model through benchmark
+  \item \textbf{1D circulating-fuel model.} Follow the model and physical balances,
+        coupled adjoint formulation, then results and sensitivity checks.
+        Use the periodic loop with prescribed circulation, temperature feedback
+        and transported inventories. Explain the Lagrangian construction: cancel
+        the induced state variation, retain the explicit parameter derivative,
+        and include the power constraint. Select physical examples and explain
+        the finite-difference verification.
+  \item \textbf{CNRS benchmark in FreeFEM.} Follow the benchmark and physical models,
+        finite element implementation, then direct results and code comparisons.
+        Introduce the CNRS cavity and establish the direct model through benchmark
         comparisons. Explain the solved flow and the changed modelling assumptions.
-  \item Develop the spatial coupled adjoint. Use gravity to illustrate the path
+  \item \textbf{Adjoint method application.} Follow the coupled adjoint formulation,
+        adjoint fields, then sensitivity results and numerical assessment.
+        Develop the spatial coupled adjoint. Use gravity to illustrate the path
         through momentum, then discuss the broader sensitivity comparisons and their limits.
-  \item Close with the contribution, unresolved numerical discrepancies and
+  \item \textbf{Conclusion.} Close with conclusions and perspectives, then publications.
+        Summarise the contribution, unresolved numerical discrepancies and
         further responses or applications. New calculations can be added here when available.
 \end{enumerate}
 The full talk must fit 45--60 minutes. Rehearsal will determine the allocation
