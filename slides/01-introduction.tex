@@ -1,6 +1,59 @@
 \section{Introduction}
 \subsection{Molten salt reactors and renewed interest}
 
+\begin{frame}{What a nuclear reactor does}
+  {\large A controlled chain reaction produces heat.}
+  \vspace{12pt}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.53\textwidth}
+      {\color{CEAred}\textbf{1\quad Sustain the nuclear reaction}}
+      \begin{center}
+        \begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+            neutron/.style={circle,fill=CEAblue,inner sep=0pt,minimum size=5pt},
+            path/.style={-{Stealth[length=2mm]},thick,CEAblue}]
+          \path[use as bounding box] (-0.6,-1.2) rectangle (6.0,2.7);
+          \node[neutron] (incoming) at (0,1.3) {};
+          \node[below=5pt,align=center] at (incoming) {Neutron};
+          \node[circle,draw=CEAred,fill=CEAred!10,thick,
+            minimum size=15mm,align=center] (fuel) at (1.8,1.3) {Uranium\\235};
+          \draw[path] (incoming) -- (fuel);
+          \draw[-{Stealth[length=2mm]},thick,CEAgrey] (fuel.east) -- (3.0,1.3);
+          \node[circle,fill=CEAred!25,draw=CEAred,minimum size=8mm] at (3.45,1.65) {};
+          \node[circle,fill=CEAred!25,draw=CEAred,minimum size=6mm] at (3.6,0.9) {};
+          \node[align=center] at (3.45,2.45) {Smaller\\nuclei};
+          \node[neutron] (n1) at (4.5,1.7) {};
+          \node[neutron] (n2) at (4.8,1.1) {};
+          \node[neutron] (n3) at (4.3,0.5) {};
+          \draw[path] (3.8,1.5) -- (n1);
+          \draw[path] (3.95,1.15) -- (n2);
+          \draw[path] (3.85,0.85) -- (n3);
+          \draw[path] (n3) -- (4.3,-0.15);
+          \node[align=center] at (4.3,-0.55) {Can cause\\further fissions};
+          \node[align=center,text=CEAblue] at (5.1,2.45) {Neutrons};
+        \end{tikzpicture}
+      \end{center}
+      \centering At steady power, the reaction sustains itself\newline at a controlled rate.
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      {\color{CEAred}\textbf{2\quad Remove and use the heat}}
+      \begin{center}
+        \begin{tikzpicture}[x=1cm,y=1cm,font=\normalsize,
+            stage/.style={draw=CEAred,fill=CEAred!5,rounded corners=2pt,
+                minimum width=4.3cm,minimum height=0.85cm,align=center},
+            energy/.style={-{Stealth[length=3mm]},line width=2pt,CEAred}]
+          \node[stage] (fission) at (0,1.6) {Energy released by fission};
+          \node[stage] (heat) at (0,-0.1) {Heat carried out of the core};
+          \node[stage,draw=CEAblue,fill=CEAblue!5] (use) at (0,-1.8) {Electricity\\or industrial heat};
+          \draw[energy] (fission) -- (heat);
+          \draw[energy] (heat) -- (use);
+        \end{tikzpicture}
+      \end{center}
+    \end{column}
+  \end{columns}
+  \note{Opening, about one minute. Follow script.tex, subsection What a nuclear reactor does. Start with fission, follow the neutrons that sustain further fissions, then turn to heat removal and its uses. The drawing is schematic, not an isotope-specific reaction or a neutron balance. Leave coolant and fuel arrangements for the next part.}
+\end{frame}
+
 \begin{frame}{Renewed interest in molten salt reactors}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.43\textwidth}
@@ -8,7 +61,7 @@
       \vspace{4pt}
 
       {\small\textbf{MSRE, Oak Ridge, 1965--1969}\\
-      Experience with circulating radioactive fuel.}
+        Experience with circulating radioactive fuel.}
     \end{column}
     \begin{column}{0.52\textwidth}
       {\large\color{CEAred}\textbf{A new research effort in the 2000s}}\par
@@ -94,25 +147,25 @@
 \subsection{Coupled behaviour of circulating fuel}
 \begin{frame}{Heat, temperature and fuel motion}
   \begin{center}
-  \begin{tikzpicture}[x=1cm,y=1cm,font=\normalsize,
-    physics/.style={draw=CEAgrey,line width=0.8pt,align=center,
-      minimum width=3.5cm,minimum height=1.0cm,fill=white},
-    transfer/.style={-{Stealth[length=2.6mm]},line width=1.2pt},
-    label/.style={fill=white,align=center,inner sep=3pt}]
-    \node[physics,fill=CEAred!5] (fission) at (0,0) {\textbf{Neutron balance}\\Fission power};
-    \node[physics,fill=CEAred!5] (thermal) at (7.5,0) {\textbf{Energy balance}\\Salt temperature};
-    \node[physics,fill=CEAblue!5] (flow) at (7.5,-3.1) {\textbf{Fluid motion}\\Circulation and mixing};
-    \draw[transfer,CEAred] ([yshift=3mm]fission.east)
-      -- node[label,above]{Fission heat} ([yshift=3mm]thermal.west);
-    \draw[transfer,CEAblue] ([yshift=-3mm]thermal.west)
-      -- node[label,below]{Temperature changes\\the neutron balance} ([yshift=-3mm]fission.east);
-    \draw[transfer,CEAred] ([xshift=-8mm]thermal.south)
-      -- node[label,left]{Buoyancy} ([xshift=-8mm]flow.north);
-    \draw[transfer,CEAblue] ([xshift=8mm]flow.north)
-      -- node[label,right]{Heat transport} ([xshift=8mm]thermal.south);
-    \node[align=left,text width=4.1cm,anchor=north west] at (-1.75,-1.7)
+    \begin{tikzpicture}[x=1cm,y=1cm,font=\normalsize,
+        physics/.style={draw=CEAgrey,line width=0.8pt,align=center,
+            minimum width=3.5cm,minimum height=1.0cm,fill=white},
+        transfer/.style={-{Stealth[length=2.6mm]},line width=1.2pt},
+        label/.style={fill=white,align=center,inner sep=3pt}]
+      \node[physics,fill=CEAred!5] (fission) at (0,0) {\textbf{Neutron balance}\\Fission power};
+      \node[physics,fill=CEAred!5] (thermal) at (7.5,0) {\textbf{Energy balance}\\Salt temperature};
+      \node[physics,fill=CEAblue!5] (flow) at (7.5,-3.1) {\textbf{Fluid motion}\\Circulation and mixing};
+      \draw[transfer,CEAred] ([yshift=3mm]fission.east)
+        -- node[label,above]{Fission heat} ([yshift=3mm]thermal.west);
+      \draw[transfer,CEAblue] ([yshift=-3mm]thermal.west)
+        -- node[label,below]{Temperature changes\\the neutron balance} ([yshift=-3mm]fission.east);
+      \draw[transfer,CEAred] ([xshift=-8mm]thermal.south)
+        -- node[label,left]{Buoyancy} ([xshift=-8mm]flow.north);
+      \draw[transfer,CEAblue] ([xshift=8mm]flow.north)
+        -- node[label,right]{Heat transport} ([xshift=8mm]thermal.south);
+      \node[align=left,text width=4.1cm,anchor=north west] at (-1.75,-1.7)
       {Changing the cooling can change the temperature, the flow and the neutron balance.};
-  \end{tikzpicture}
+    \end{tikzpicture}
   \end{center}
   \note{60 seconds. First explain heat generation. Temperature changes alter the nuclear coefficients, through density and, where represented, Doppler effects. Then follow the thermal-hydraulic pair: hotter salt can drive buoyancy, and motion redistributes heat. These paths form feedback, so a change in heat removal affects more than the temperature alone. The sketch identifies coupling paths, not their relative strength or sign. The 1D application later prescribes the velocity, whereas the cavity solves the momentum balance. Sources: thesis introduction, coupled-physics description and modelling scope.}
 \end{frame}
@@ -132,7 +185,7 @@
 
 % Adapted directly from GT_SELTICS_26, frame index 1.
 \begin{frame}{Sensitivity Analysis}
-  
+
   \begin{tikzpicture}[
       >=Latex,
       data/.style={
@@ -176,77 +229,77 @@
     \draw[arrow] (resp) -- (J);
 
     \only<-2>{
-      \node[typelabel,below=2pt of alpha,align=left] {e.g. nuclear data,\\material properties,\\geometry, \dots};
-      \node[typelabel,below=2pt of solver, align=left] {e.g. neutron transport,\\fluid mechanics,\\heat transfer, \dots};
-      \node[typelabel,below=2pt of u, align=left] {e.g. neutron flux,\\velocity field,\\temperature field, \dots};
-      \node[typelabel,below=2pt of resp, align=left] {e.g. $\int_\Omega j\p{u}\dd{x}$};
-      \node[typelabel,below=2pt of J, align=left] {e.g. reactivity, PPF,\\control rod worth, \dots};
-    }
+        \node[typelabel,below=2pt of alpha,align=left] {e.g. nuclear data,\\material properties,\\geometry, \dots};
+        \node[typelabel,below=2pt of solver, align=left] {e.g. neutron transport,\\fluid mechanics,\\heat transfer, \dots};
+        \node[typelabel,below=2pt of u, align=left] {e.g. neutron flux,\\velocity field,\\temperature field, \dots};
+        \node[typelabel,below=2pt of resp, align=left] {e.g. $\int_\Omega j\p{u}\dd{x}$};
+        \node[typelabel,below=2pt of J, align=left] {e.g. reactivity, PPF,\\control rod worth, \dots};
+      }
 
   \end{tikzpicture}
   \only<2->{
-    \vspace{-0.45cm}
-    \begin{center}
-      {\setlength{\fboxrule}{1.2pt}%
-        \fcolorbox{CEAred}{white}{\begin{minipage}{0.75\linewidth}\centering
-            \textbf{Goal:} Compute the sensitivities $\displaystyle\dv{J_i}{\alpha_k}$.
-          \end{minipage}}}
-    \end{center}
-  }
+      \vspace{-0.45cm}
+      \begin{center}
+        {\setlength{\fboxrule}{1.2pt}%
+          \fcolorbox{CEAred}{white}{\begin{minipage}{0.75\linewidth}\centering
+              \textbf{Goal:} Compute the sensitivities $\displaystyle\dv{J_i}{\alpha_k}$.
+            \end{minipage}}}
+      \end{center}
+    }
 \end{frame}
 
 % The original GT method comparison, separated for legibility.
 \begin{frame}{Sensitivity analysis methods}
-\begin{block}{\centering Methods}
-      
-      \begin{columns}[T]
-        \begin{column}{0.36\linewidth}
-          \begin{center}
-            \textbf{Finite differences}
-            
-            \begin{equation*}
-              \dv{J_i}{\alpha_k} \approx \frac{J\p{\alpha_k + \delta\alpha_k} - J\p{\alpha_k}}{\delta\alpha_k}
-            \end{equation*}
-            
-            \begin{itemize}
-              \item Non-intrusive
-              \item Accuracy depends on $\norm{\delta\alpha_k}$
-              \item Cost $\propto\mathcal{O}\p{m}$ (\# parameters)
-            \end{itemize}
-          \end{center}
-        \end{column}
-        \begin{column}{0.26\linewidth}
-          \begin{center}
-            \textbf{Direct methods}
-            
-            \begin{equation*}
-              \dv{J_i}{\alpha_k} = \pdv{J_i}{\alpha_k}+\pdv{J_i}{u} \dv{u}{\alpha_k}
-            \end{equation*}
-            
-            \begin{itemize}
-              \item Intrusive
-              \item Linearised state
-              \item Cost $\propto\mathcal{O}\p{m}$
-            \end{itemize}
-          \end{center}
-        \end{column}
-        \begin{column}{0.38\linewidth}
-          \begin{center}
-            \textbf{Adjoint methods}
-            
-            \begin{equation*}
-              \dv{J_i}{\alpha_k} = \pdv{\Lagr_i}{\alpha_k}
-            \end{equation*}
-            
-            \begin{itemize}
-              \item ``Intrusive''
-              \item Avoid $\dv{u}{\alpha_k}$ calculation
-              \item Cost $\propto\mathcal{O}\p{n}$ (\# responses)
-            \end{itemize}
-          \end{center}
-        \end{column}
-      \end{columns}
-    \end{block}
+  \begin{block}{\centering Methods}
+
+    \begin{columns}[T]
+      \begin{column}{0.36\linewidth}
+        \begin{center}
+          \textbf{Finite differences}
+
+          \begin{equation*}
+            \dv{J_i}{\alpha_k} \approx \frac{J\p{\alpha_k + \delta\alpha_k} - J\p{\alpha_k}}{\delta\alpha_k}
+          \end{equation*}
+
+          \begin{itemize}
+            \item Non-intrusive
+            \item Accuracy depends on $\norm{\delta\alpha_k}$
+            \item Cost $\propto\mathcal{O}\p{m}$ (\# parameters)
+          \end{itemize}
+        \end{center}
+      \end{column}
+      \begin{column}{0.26\linewidth}
+        \begin{center}
+          \textbf{Direct methods}
+
+          \begin{equation*}
+            \dv{J_i}{\alpha_k} = \pdv{J_i}{\alpha_k}+\pdv{J_i}{u} \dv{u}{\alpha_k}
+          \end{equation*}
+
+          \begin{itemize}
+            \item Intrusive
+            \item Linearised state
+            \item Cost $\propto\mathcal{O}\p{m}$
+          \end{itemize}
+        \end{center}
+      \end{column}
+      \begin{column}{0.38\linewidth}
+        \begin{center}
+          \textbf{Adjoint methods}
+
+          \begin{equation*}
+            \dv{J_i}{\alpha_k} = \pdv{\Lagr_i}{\alpha_k}
+          \end{equation*}
+
+          \begin{itemize}
+            \item ``Intrusive''
+            \item Avoid $\dv{u}{\alpha_k}$ calculation
+            \item Cost $\propto\mathcal{O}\p{n}$ (\# responses)
+          \end{itemize}
+        \end{center}
+      \end{column}
+    \end{columns}
+  \end{block}
 \end{frame}
 
 % Adapted directly from GT_SELTICS_26, frame index 3.
@@ -293,18 +346,18 @@
           \draw[thin,-latex] (R) arc[radius=\radiusk,
               start angle={180},
               end angle={180-\ang}]
-          node[midway, left=-1pt] {$x$};
+            node[midway, left=-1pt] {$x$};
 
           \draw (P) arc[radius=\radiusj,
               start angle={90-\ang},
               end angle={180+\ang}]
-          node[midway, above left=0pt]
+            node[midway, above left=0pt]
             {Core};
 
           \draw[dash dot] (Q) arc[radius=\radiusj,
               start angle={180+\ang},
               end angle={450-\ang}]
-          node[midway, right=-5pt, text width=50pt, align=center]
+            node[midway, right=-5pt, text width=50pt, align=center]
             {HX};
         \end{tikzpicture}
       \end{figure}
