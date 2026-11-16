@@ -42,7 +42,13 @@
   \par{\large\bfseries\color{CEAred}#1}\par\smallskip}
 \newcommand{\sourcecredit}[1]{%
   \par\smallskip{\scriptsize\color{defenseMuted}#1\par}}
+\newcommand{\openingcaption}[1]{%
+  \par\smallskip{\small #1\par}}
 \newcommand{\historyphoto}[1]{%
-  \includegraphics[width=\linewidth,height=3.45cm,keepaspectratio]{#1}}
+  \includegraphics[width=\linewidth]{#1}}
 \newcommand{\conceptimage}[1]{%
   \par\centering\includegraphics[width=\linewidth,height=3.35cm,keepaspectratio]{#1}\par}
+
+\newenvironment{openingitems}{%
+  \begin{itemize}\setlength{\itemsep}{3pt}%
+}{\end{itemize}}
