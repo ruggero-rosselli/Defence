@@ -1,11 +1,12 @@
 {
-  "source_sha256": "7baf6c277425c517aca3a6906b192cacea6697524c0fb96aad93de4275cff372",
+  "source_sha256": "0118da08080be5a72ecf5437edeb59e9266aa17a8532a8f29b84332e3c67c993",
   "matplotlib": "3.11.2",
   "tex_engine": "pdflatex",
   "font": "Helvetica via LaTeX helvet",
   "outputs": {
-    "fission.pdf": "2e8676e8c1e11ed91b31b3081571215b533a90eb7b52949660091100d069b8ad",
-    "heat-use.pdf": "81209421f279362c26132bb91950355e983896d80573aabcc78283bac458cfe7",
-    "fuel-circuit.pdf": "c1fe1ca8445d7a463f725ad3e591e8e4eb72433e2ecf6cd798a3c58cd6169703"
+    "fission.pdf": "b4b28fbe469964611fa78b6ed94d63ced7b54be15649fefbd15b19d02cfdd35e",
+    "heat-use.pdf": "db4918cd6c935391995fc4a2137898f798726a8df5f897cf72f42daf04016546",
+    "fuel-circuit.pdf": "b77b71655dda92beb03f8e385fa73c3311b541e58a5f0f4ba3a9438191695fb1",
+    "fuel-arrangements.pdf": "bc2bb12afb06581f987bef14231575f61a2a97abb1af90aed31a66b084bb9942"
   }
 }

@@ -12,7 +12,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets' / 'authored' / 'opening'
-NAMES = ('fission.pdf', 'heat-use.pdf', 'fuel-circuit.pdf')
+NAMES = ('fission.pdf', 'heat-use.pdf', 'fuel-circuit.pdf', 'fuel-arrangements.pdf')
 RED, BLUE, INK = '#e3001a', '#3d4a82', '#262626'
 
 
@@ -40,7 +40,7 @@ def generate():
     import matplotlib as mpl
     mpl.use('pgf')
     import matplotlib.pyplot as plt
-    from matplotlib.patches import Circle, FancyArrowPatch, Rectangle, PathPatch
+    from matplotlib.patches import Circle, FancyArrowPatch, Rectangle, PathPatch, FancyBboxPatch
     from matplotlib.path import Path as MplPath
 
     mpl.rcParams.update({
@@ -134,12 +134,50 @@ def generate():
     text(ax, 10.9, 2, 'Heat to a\nseparate\ncircuit', fontsize=9.5)
     save(fig, 'fuel-circuit.pdf')
 
+    # Longitudinal cutaway of a water-cooled fuel rod beside flowing fuel salt.
+    # This is an illustrative fuel arrangement, not a dimensioned reactor design.
+    fig, ax = canvas(14.2, 4.3)
+    ax.add_patch(Rectangle((.55, .65), 5.65, 2.90,
+                           facecolor='#edf5fb', edgecolor='none'))
+    # The metal sleeve surrounds a stack of separate ceramic pellets.
+    ax.add_patch(Rectangle((2.50, .65), 1.10, 2.90,
+                           facecolor='#bfc5cc', edgecolor='#777777', lw=.8))
+    ax.add_patch(Rectangle((2.64, .65), .82, 2.90,
+                           facecolor='white', edgecolor='none'))
+    for y in [.70, 1.40, 2.10, 2.80]:
+        ax.add_patch(FancyBboxPatch((2.68, y), .74, .62,
+                                   boxstyle='round,pad=0,rounding_size=0.06',
+                                   facecolor='#676b73', edgecolor='#41464e', lw=.7))
+    for x in [1.25, 5.50]:
+        arrow(ax, (x, 1.0), (x, 3.12), BLUE, 1.6)
+    # Heat passes from the solid fuel through the cladding to the water.
+    arrow(ax, (2.84, 1.75), (1.87, 1.75), RED, 1.2)
+    arrow(ax, (3.27, 1.75), (4.27, 1.75), RED, 1.2)
+    text(ax, 1.30, 3.96, 'Water flow', color=BLUE, fontsize=10)
+    text(ax, 4.65, 3.96, 'Cladding', fontsize=10)
+    ax.plot([4.13, 3.56, 3.56], [3.80, 3.80, 3.25], color=INK, lw=.7)
+    text(ax, 3.05, .20, 'Solid fuel pellets', fontsize=10)
+
+    # Fuel is distributed throughout the flowing liquid rather than in pellets.
+    ax.add_patch(Rectangle((8.15, .65), 5.30, 2.90,
+                           facecolor='#fff1f3', edgecolor='none'))
+    for x in [8.15, 13.45]:
+        ax.plot([x, x], [.65, 3.55], color='#777777', lw=1.0)
+    for x, y in [(8.70, 1.05), (9.40, 1.55), (8.90, 2.45),
+                 (9.60, 3.10), (11.65, 1.05), (12.50, 1.75),
+                 (11.75, 2.55), (12.85, 3.15), (9.85, 2.15), (12.95, 1.05)]:
+        ax.add_patch(Circle((x, y), .045, facecolor=RED, edgecolor='none'))
+    arrow(ax, (10.80, 1.0), (10.80, 3.12), RED, 1.6)
+    text(ax, 10.80, 3.96, 'Fuel salt flow', color=RED, fontsize=10)
+    text(ax, 10.80, .20, 'Fuel dissolved in the salt', fontsize=10)
+    save(fig, 'fuel-arrangements.pdf')
+
     record = {'source_sha256': source_hash(), 'matplotlib': mpl.__version__,
               'tex_engine': 'pdflatex', 'font': 'Helvetica via LaTeX helvet',
               'outputs': {name: hashlib.sha256((OUT / name).read_bytes()).hexdigest()
                           for name in NAMES}}
     (OUT / 'build.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
-    print('Opening figures: generated three vector PDFs', flush=True)
+    print(f'Opening figures: generated {len(NAMES)} vector PDFs', flush=True)
 
 
 if __name__ == '__main__':

@@ -1,2 +1,4 @@
 # Preserve PDF bytes, including PDF-compatible Illustrator source artwork.
 *.pdf binary
+tools/opening_figures.py text eol=lf
+requirements-figures.txt text eol=lf
