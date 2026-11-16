@@ -15,6 +15,8 @@ The current draft uses GT SELTICS as its presentation base, with a five-minute g
 
 `docs/` contains only the scientific evidence record, source inventory and slide reuse map. The script holds the current narrative and preparation notes. Superseded draft reports and Markdown notes remain available in Git history. Slide-specific cues also remain embedded in the Beamer sources.
 
+The `\note{...}` commands inside frames contain short delivery cues, timings and technical reminders. Beamer hides them in the normal audience PDF. Read or edit them alongside the slide source; the full rehearsal text belongs in `script.tex`. Beamer can also compile note pages (`\setbeameroption{show notes}`), notes only (`\setbeameroption{show only notes}`), or paired slide/notes pages (`\setbeameroption{show notes on second screen=right}`, with `\usepackage{pgfpages}`). The paired format requires suitable presenter software for separate audience and presenter views. These optional modes are not enabled in the shared build, so its stable audience PDF stays slide-only.
+
 ## Workspace
 
 ```text

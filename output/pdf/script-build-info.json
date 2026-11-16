@@ -16,7 +16,7 @@
     "tools/build.py": "ae3ce7669477ccea67150a62fc7822211f55a9917566975027a5e7e6019e68a0",
     "tools/format_tex.py": "c5be033a74ac35d0027a78c64f9b04e4548b20ff38e41baa47afa5671bed919c",
     ".latexindent.yaml": "00ac7be92523b8824570baa19721bc82ce3f217e0a34249f9c470a87bebcbf06",
-    "AGENTS.md": "d9cab6eede072e9b116c811e657884dade89a3033eb8fa2d4ead68c1ef42f372",
+    "AGENTS.md": "cd646e2d1f1332dff4ea0ba83d5fc056f9e9ce3411b51a593803899c0bd51574",
     ".vscode/settings.json": "d05929546e6f824cd224eff5ca4ee663460f175c46334195a5317476527cfb7c"
   }
 }
