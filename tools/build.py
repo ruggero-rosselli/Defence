@@ -36,6 +36,7 @@ if name == 'defense':
                 ROOT/'beamerthemeCEA23.sty', ROOT/'defensestyle.sty', ROOT/'tools/opening_figures.py',
                 ROOT/'requirements-figures.txt',
                 *sorted((ROOT/'assets/authored/opening').glob('*')),
+                *sorted((ROOT/'assets/external').glob('*')),
                 *sorted((ROOT/'slides').glob('*.tex'))]
 metadata = {
     'engine': subprocess.check_output(['pdflatex', '--version'], text=True).splitlines()[0],

@@ -47,7 +47,15 @@
 \newcommand{\historyphoto}[1]{%
   \includegraphics[width=\linewidth]{#1}}
 \newcommand{\conceptimage}[1]{%
-  \par\centering\includegraphics[width=\linewidth,height=3.35cm,keepaspectratio]{#1}\par}
+  \par\noindent\begin{minipage}[c][3.4cm][c]{\linewidth}
+    \centering\includegraphics[width=\linewidth,height=3.35cm,keepaspectratio]{#1}
+  \end{minipage}\par}
+\newcommand{\concepttitle}[2]{%
+  \par\centering\textbf{#1}\par{\small #2\par}}
+\newcommand{\conceptdescription}[1]{%
+  \par\noindent\parbox[t][0.65cm]{\linewidth}{\centering\small #1}\par}
+\newcommand{\openingmessage}[1]{%
+  \par\smallskip{\centering\color{CEAred}#1\par}}
 
 \newenvironment{openingitems}{%
   \begin{itemize}\setlength{\itemsep}{3pt}%

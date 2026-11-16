@@ -1,0 +1,29 @@
+{
+  "figures": [
+    {
+      "asset": "assets/external/aramis-a.jpeg",
+      "credit": "Framatome",
+      "source_title": "ENDURANCE D1.1, Review of the EU MSR designs, v2.1 (2025)",
+      "source_url": "https://www.endurance-msr-project.eu/wp-content/uploads/2025/05/ENDURANCE_101164896_D1.1_Review-of-the-EU-MSR-designs_v2.1.pdf",
+      "source_sha256": "c511fcd1cebb6a0dc44f027e9b50fd67f263e6e8b86db2caf50e5373ed063c07",
+      "physical_page": 9,
+      "printed_page": 8,
+      "figure": 2,
+      "image_xref": 235,
+      "extraction": "Native embedded image bytes; no resampling or redrawing.",
+      "sha256": "490abf601ca82ebc50e9d87214fd36f214a3159dcd8e5d23d5977fa93d55a096"
+    },
+    {
+      "asset": "assets/external/stellarium.jpeg",
+      "credit": "Stellaria",
+      "source_title": "IAEA, Advances in Small Modular Reactor Technology Developments (2024)",
+      "source_url": "https://conferences.iaea.org/event/399/attachments/18645/31481/SMR_catalogue_2024.pdf",
+      "source_sha256": "a234fb20ba25b2d8413d656eeddd8630a2481e34b9960e78aaf7ad9c2a315232",
+      "physical_page": 297,
+      "printed_page": 289,
+      "image_xref": 1553,
+      "extraction": "Native embedded image bytes; no resampling or redrawing.",
+      "sha256": "7b98b9ac9978858cefb2733145b36bae50c3928e508d14a7ecc1e1db353b197f"
+    }
+  ]
+}

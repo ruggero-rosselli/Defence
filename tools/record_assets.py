@@ -14,11 +14,18 @@ for name in re.findall(r'\\focusfigure(?:<[^>]*>)?\{([^{}]+)\}', tex):
 mapping = {'loop':'msr1D', 'cavity':'benchmark', 'adjoint':'adjoint_freefem'}
 records = []
 authored = 0
+external = 0
+external_manifest = ROOT/'assets/external/provenance.json'
+external_records = {r['asset']: r for r in json.loads(external_manifest.read_text(encoding='utf-8'))['figures']} if external_manifest.exists() else {}
 for relative in sorted(used):
     asset = ROOT/relative
     if not asset.suffix:
         asset=asset.with_suffix('.pdf')
     parts=asset.relative_to(ROOT).parts
+    if parts[1]=='external':
+        assert hashlib.sha256(asset.read_bytes()).hexdigest()==external_records[relative]['sha256'],relative
+        external += 1
+        continue
     if parts[1]=='authored':
         # Generated originals have their own manifest, not an upstream clone.
         manifest=json.loads((asset.parent/'build.json').read_text(encoding='utf-8'))
@@ -43,4 +50,4 @@ for relative in sorted(used):
     records.append({'asset':asset.relative_to(ROOT).as_posix(),'repository':'ruggero-rosselli/'+repository,
                     'source_revision':revision,'source_path':source_path.as_posix(),'sha256':digest})
 (ROOT/'assets/provenance.json').write_text(json.dumps({'figures':records},indent=2)+'\n',encoding='utf-8')
-print(f'{len(records)} reused figures verified byte-for-byte; {authored} authored figures verified against their manifest.')
+print(f'{len(records)} reused figures verified byte-for-byte; {authored} authored and {external} external figures verified against their manifests.')
