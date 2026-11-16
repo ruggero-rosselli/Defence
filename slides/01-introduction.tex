@@ -111,41 +111,56 @@
 
 
 \subsection{Coupled behaviour of circulating fuel}
-\begin{frame}{Heat, temperature and fuel motion}
-  \begin{center}
-    \begin{tikzpicture}[x=1cm,y=1cm,font=\normalsize,
-        physics/.style={draw=CEAgrey,line width=0.8pt,align=center,
-            minimum width=3.5cm,minimum height=1.0cm,fill=white},
-        transfer/.style={-{Stealth[length=2.6mm]},line width=1.2pt},
-        label/.style={fill=white,align=center,inner sep=3pt}]
-      \node[physics,fill=CEAred!5] (fission) at (0,0) {\textbf{Neutron balance}\\Fission power};
-      \node[physics,fill=CEAred!5] (thermal) at (7.5,0) {\textbf{Energy balance}\\Salt temperature};
-      \node[physics,fill=CEAblue!5] (flow) at (7.5,-3.1) {\textbf{Fluid motion}\\Circulation and mixing};
-      \draw[transfer,CEAred] ([yshift=3mm]fission.east)
-        -- node[label,above]{Fission heat} ([yshift=3mm]thermal.west);
-      \draw[transfer,CEAblue] ([yshift=-3mm]thermal.west)
-        -- node[label,below]{Temperature changes\\the neutron balance} ([yshift=-3mm]fission.east);
-      \draw[transfer,CEAred] ([xshift=-8mm]thermal.south)
-        -- node[label,left]{Buoyancy} ([xshift=-8mm]flow.north);
-      \draw[transfer,CEAblue] ([xshift=8mm]flow.north)
-        -- node[label,right]{Heat transport} ([xshift=8mm]thermal.south);
-      \node[align=left,text width=4.1cm,anchor=north west] at (-1.75,-1.7)
-      {Changing the cooling can change the temperature, the flow and the neutron balance.};
-    \end{tikzpicture}
-  \end{center}
-  \note{60 seconds. First explain heat generation. Temperature changes alter the nuclear coefficients, through density and, where represented, Doppler effects. Then follow the thermal-hydraulic pair: hotter salt can drive buoyancy, and motion redistributes heat. These paths form feedback, so a change in heat removal affects more than the temperature alone. The sketch identifies coupling paths, not their relative strength or sign. The 1D application later prescribes the velocity, whereas the cavity solves the momentum balance. Sources: thesis introduction, coupled-physics description and modelling scope.}
-\end{frame}
+\begin{openingstyle}
+  \begin{frame}{From evolution to stationary neutronics}
+    Neutron flux $\phi$ and delayed-neutron precursor concentrations $c$ evolve in time.
 
-\begin{frame}{Radioactive products move with the fuel}
-  Some fission products decay later, releasing \textbf{delayed neutrons} or \textbf{decay heat}.
-  \vspace{8pt}
-  \begin{center}
-    \introfuelcircuit{1}
-  \end{center}
-  \vspace{2pt}
-  \centering Fuel motion changes where these neutron and heat sources act.
-  \note{60 seconds. A precursor is a radioactive product that later decays. A small part of the neutron source comes from delayed decays, and radioactive decays also release heat. The fuel can carry these products away from their production sites before they decay. A delayed neutron emitted outside the core does not contribute in the same way as one emitted inside. This makes circulation relevant to the neutron balance, even in a stationary calculation. The 1D application includes separate delayed-neutron and decay-heat inventories. The cavity retains its benchmark assumption of local heat deposition, so it has no separate decay-heat inventory. Sources: thesis introduction and coupled-physics model.}
-\end{frame}
+    \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.47\textwidth}
+        \begin{block}{Fields and operators}
+          Collect the neutron and precursor fields:
+          \[
+            \varphi=(\phi,c).
+          \]
+          \textbf{$A(T,u)$}: neutron leakage, absorption and scattering; precursor transport, decay and delayed-neutron emission.
+
+          \medskip
+          \textbf{$F(T)$}: fission production of prompt neutrons and new precursors.
+        \end{block}
+      \end{column}
+      \begin{column}{0.49\textwidth}
+        \begin{block}{Stationary calculation}
+          Set time derivatives to zero.
+
+          \medskip
+          Scale fission production to balance losses:
+          \[
+            A(T,u)\varphi=\frac{1}{\keff}F(T)\varphi.
+          \]
+          Solve for the distribution and $\keff$.
+
+          \medskip
+          $\keff=1$: critical, without rescaling.
+        \end{block}
+      \end{column}
+    \end{columns}
+    \begin{exampleblock}{Power fixes the amplitude}
+      Prescribe total fission power $P_{\mathrm{fis}}$; the multiplication factor $\keff$ remains an output.
+    \end{exampleblock}
+    \note{Follow script.tex, From evolution to stationary neutronics. Introduce flux and delayed-neutron precursor concentrations, then explain A and F as grouped processes. A contains the precursor transport/decay operator and the delayed-neutron coupling; it is not simply a positive loss operator. At fixed T and u, the stationary neutron/precursor problem is homogeneous. A nonzero physical stationary population without an external source requires criticality. The eigenproblem instead scales both prompt and precursor production by 1/keff. An eigenmode at keff different from one diagnoses the specified state; it is not an unmodified physical steady operation. Fix total fission power to set the amplitude and, through thermal feedback, define the coupled state. Source: thesis Chapter 2, Stationary Calculations, Criticality and Power.}
+  \end{frame}
+
+  \begin{frame}{Coupled physics of circulating fuel}
+    \begin{center}
+      \couplingfigure{assets/cavity/coupling_hierarchy.pdf}
+    \end{center}
+    \openingcaption{$u,p$: salt velocity and pressure; $T$: temperature; $p_{\mathrm{fis}}$: fission power density.\\
+      $d$: transported decay-heat inventories in the 1D loop, outside this diagram.}
+    \openingmessage{Heat, flow and neutron balance remain coupled at steady state.}
+    \sourcecredit{Thesis: couplings in the stationary core model. Influence hierarchy is qualitative and specific to the cavity model.}
+    \note{Follow script.tex, Following the physical couplings. Use the thesis diagram directly: flux to fission heat; velocity to heat transport; temperature to buoyancy and nuclear coefficients; velocity to precursor redistribution and thus neutron sources. Explain u,p as the fluid unknowns and T from the energy balance. The dependence of A on velocity enters through precursor transport, not neutron advection. These exchanges persist with time-independent fields. The diagram represents the cavity model, with local heat deposition and no separate decay-heat inventory. Briefly introduce transported decay-heat inventories d for the loop, without adding them to this diagram. Line styles indicate the qualitative hierarchy used for cavity initialisation, not universal coupling strengths. The loop prescribes circulation; the cavity solves the momentum balance. Source: thesis figure Couplings in the stationary core model.}
+  \end{frame}
+\end{openingstyle}
 
 \subsection{Sensitivity analysis and thesis objectives}
 

@@ -85,6 +85,13 @@
       "sha256": "0256a74868dc96bbd431b2294604ef7ac98c1120ff57e9864c7ba75843ac8d53"
     },
     {
+      "asset": "assets/cavity/coupling_hierarchy.pdf",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
+      "source_path": "figures/benchmark/coupling_hierarchy.pdf",
+      "sha256": "8e01e813944243a64c74fa13a243f5d5594d9b35bd23307bb8e0cebaabf38305"
+    },
+    {
       "asset": "assets/gt/Cavity/Adjoint/Tstar.pdf",
       "repository": "ruggero-rosselli/GT_SELTICS_26",
       "source_revision": "3467da68dfe88f923528aca007d5f9906d5cc40b",
