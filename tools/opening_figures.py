@@ -12,7 +12,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets' / 'authored' / 'opening'
-NAMES = ('fission.pdf', 'heat-use.pdf', 'fuel-circuit.pdf', 'solid-fuel.pdf',
+NAMES = ('fission.pdf', 'npp-schematic.pdf', 'fuel-circuit.pdf', 'solid-fuel.pdf',
          'solid-fuel-muted.pdf', 'liquid-fuel.pdf', 'liquid-fuel-muted.pdf')
 RED, BLUE, INK = '#e3001a', '#3d4a82', '#262626'
 PALETTE = {'fuel_tint': '#fff1f3', 'fuel_fragments': '#f9cdd2', 'cool_tint': '#f3f4f9', 'outline': '#777777', 'coolant': '#edf5fb', 'cladding': '#bfc5cc', 'pellet': '#676b73', 'pellet_outline': '#41464e'}
@@ -44,7 +44,7 @@ def generate():
     import matplotlib as mpl
     mpl.use('pgf')
     import matplotlib.pyplot as plt
-    from matplotlib.patches import Circle, FancyArrowPatch, Rectangle, PathPatch, FancyBboxPatch
+    from matplotlib.patches import Circle, FancyArrowPatch, Rectangle, PathPatch, FancyBboxPatch, Polygon
     from matplotlib.path import Path as MplPath
 
     mpl.rcParams.update({
@@ -98,15 +98,60 @@ def generate():
     text(ax, 4.85, .37, 'Can cause\nfurther fissions')
     save(fig, 'fission.pdf')
 
-    # Heat generation, removal and use: matching line weights and label sizes.
-    fig, ax = canvas(5.8, 3.9)
-    for y, label, colour in [(3.30, 'Energy released by fission', INK),
-                              (2.00, 'Heat carried out of the core', INK),
-                              (.65, 'Electricity\nor industrial heat', BLUE)]:
-        text(ax, 2.9, y, label, color=colour, fontsize=9.5)
-    arrow(ax, (2.9, 2.90), (2.9, 2.42), RED, 1.6)
-    arrow(ax, (2.9, 1.59), (2.9, 1.10), RED, 1.6)
-    save(fig, 'heat-use.pdf')
+    # Illustrative PWR plant: separate primary water and steam/water circuits.
+    # Functional layout checked against the NRC educational PWR schematic.
+    fig, ax = canvas(6.9, 4.3)
+
+    def line(points, colour, width=1.3):
+        ax.plot(*zip(*points), color=colour, lw=width,
+                solid_capstyle='round', solid_joinstyle='round')
+
+    # Primary circuit between the reactor vessel and the steam generator.
+    line([(1.25, 2.45), (2.1, 2.45)], RED)
+    line([(2.1, 1.55), (1.25, 1.55)], BLUE)
+    arrow(ax, (1.55, 2.45), (1.92, 2.45), RED)
+    arrow(ax, (1.92, 1.55), (1.55, 1.55), BLUE)
+    ax.add_patch(FancyBboxPatch((.30, 1.30), .95, 1.45,
+                               boxstyle='round,pad=0,rounding_size=0.22',
+                               facecolor=PALETTE['fuel_tint'], edgecolor=INK, lw=1.0))
+    for x in [.55, .76, .97]:
+        line([(x, 1.60), (x, 2.35)], RED, 2.3)
+    text(ax, .78, .98, 'Reactor', fontsize=9)
+
+    ax.add_patch(FancyBboxPatch((2.1, 1.30), .65, 1.65,
+                               boxstyle='round,pad=0,rounding_size=0.18',
+                               facecolor=PALETTE['cool_tint'], edgecolor=INK, lw=1.0))
+    # A small coil indicates heat exchange, without joining the fluids.
+    line([(2.10, 2.45), (2.48, 2.45), (2.32, 2.23),
+          (2.48, 2.00), (2.32, 1.78), (2.48, 1.55), (2.10, 1.55)], RED, 1.0)
+    text(ax, 2.40, 3.69, 'Steam\ngenerator', fontsize=9)
+
+    # Steam drives the turbine, which drives the electrical generator.
+    line([(2.42, 2.95), (2.42, 3.10), (3.70, 3.10)], RED)
+    arrow(ax, (3.02, 3.10), (3.48, 3.10), RED)
+    ax.add_patch(Polygon([(3.70, 3.32), (4.45, 3.56),
+                          (4.45, 2.64), (3.70, 2.88)],
+                         facecolor=PALETTE['cool_tint'], edgecolor=INK, lw=1))
+    text(ax, 3.94, 4.02, 'Turbine', fontsize=8.5)
+    line([(4.45, 3.10), (5.02, 3.10)], INK, 1.8)
+    ax.add_patch(Circle((5.37, 3.10), .35, facecolor='white', edgecolor=INK, lw=1))
+    text(ax, 5.37, 3.10, r'\textbf{G}', fontsize=9)
+    text(ax, 5.45, 4.02, 'Generator', fontsize=8.5)
+    arrow(ax, (5.75, 3.10), (6.55, 3.10), BLUE, 1.4)
+    text(ax, 6.05, 2.60, 'Electricity', color=BLUE, fontsize=9)
+
+    # Exhaust steam condenses; feedwater returns to the steam generator.
+    line([(4.12, 2.74), (4.12, 1.50)], RED)
+    arrow(ax, (4.12, 2.30), (4.12, 1.83), RED)
+    ax.add_patch(Rectangle((3.47, .67), 1.30, .83,
+                           facecolor=PALETTE['cool_tint'], edgecolor=INK, lw=1))
+    line([(3.62, 1.09), (4.62, 1.09)], BLUE, 1)
+    text(ax, 4.12, .26, 'Condenser', fontsize=9)
+    line([(3.47, .92), (2.42, .92), (2.42, 1.30)], BLUE)
+    arrow(ax, (3.16, .92), (2.73, .92), BLUE)
+    arrow(ax, (4.90, 1.09), (6.12, 1.09), INK, 1.1)
+    text(ax, 5.88, .63, 'Cooling', fontsize=9)
+    save(fig, 'npp-schematic.pdf')
 
     # Functional circulating-fuel circuit. Heat transfer is a separate grey arrow.
     fig, ax = canvas(12.0, 4.3)

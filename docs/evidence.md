@@ -72,3 +72,7 @@ Primary references checked on 16 November 2026:
 - [GIF sodium fast reactors](https://www.gen-4.org/generation-iv-criteria-and-technologies/sodium-fast-reactor-sfr): sodium coolant; mixed-oxide or metallic fuel.
 - [GIF lead fast reactors](https://www.gen-4.org/generation-iv-criteria-and-technologies/lead-fast-reactors-lfr): lead/lead-bismuth coolant; MOX or nitride fuel; fuel pins and cladding.
 - [GIF very high temperature reactors](https://www.gen-4.org/generation-iv-criteria-and-technologies/very-high-temperature-reactor-vhtr): TRISO fuel with helium cooling.
+
+## Opening power-plant schematic
+
+The authored Python sketch is an illustrative pressurised-water plant: primary water transfers heat through a steam generator to a separate steam/water circuit, a turbine drives an electrical generator, and exhaust steam condenses before water returns. The condenser rejects heat to cooling. Pumps and auxiliary systems are omitted at this introductory level. This is an example of using reactor heat for electricity generation, not a layout claimed for every reactor type. Functional reference: [NRC, Pressurized Water Reactors](https://www.nrc.gov/reactors/power/pwrs).
