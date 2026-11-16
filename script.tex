@@ -72,29 +72,49 @@ To model these reactors, we need to understand how the nuclear reaction interact
 
 \clearpage
 \subsection{Coupled behaviour of circulating fuel}
-\textit{Target: about three minutes, to be checked aloud.}
+\textit{Target: about four to five minutes, to be checked aloud. The eight numbered steps follow the overlays of the model slide.}
 
-\subsubsection*{From evolution to stationary neutronics}
+\subsubsection*{1. Start with neutron diffusion}
 
-Neutronics describes the neutron population through the flux $\phi$, which determines reaction rates and fission power. We also track the concentrations $c$ of delayed-neutron precursors: radioactive fission products that emit neutrons after a delay. Both vary with position and, in a transient, with time.
+Let us build the model one physical process at a time. The neutron flux $\phi_g(x,t)$ determines reaction rates for neutrons in energy group $g$. For now, assume that all fission neutrons appear immediately. Read the balance from left to right: time variation, leakage by diffusion and interactions with matter are balanced by scattering into the group and production by fission. The cross-sections $\Sigma$ describe the interaction rates, while $\nu$ gives the neutron yield per fission.
 
-I collect them in $\varphi=(\phi,c)$. The operator $A(T,u)$ depends on salt temperature $T$ and velocity $u$. It combines neutron leakage, absorption and scattering with precursor transport, decay and the delayed-neutron source. The operator $F(T)$ describes production by fission, both prompt neutrons and new precursors.
+\subsubsection*{2. Separate prompt and delayed neutrons}
 
-My calculations seek stationary fields, so the time derivatives vanish. For a given configuration, however, fission production need not exactly balance neutron losses. We therefore divide fission production by an unknown effective multiplication factor, $k_{\mathrm{eff}}$, and solve
+Most fission neutrons are prompt, but a fraction $\beta$ appears after radioactive products decay. We therefore multiply the prompt source by $1-\beta$ and add the delayed source. The concentrations $c_i$ count these delayed-neutron precursors, and $\lambda_i c_i$ gives their decay rate. The factors $\chi_p^g$ and $\chi_d^g$ distribute the emitted neutrons among energy groups.
+
+\subsubsection*{3. Transport the delayed-neutron precursors}
+
+The precursor equation balances production by fission against decay, while accounting for storage, transport by the salt velocity $u$ and diffusive mixing. A precursor can therefore emit its neutron somewhere other than its production site, including outside the core. This couples the neutron source to fuel motion. The species diffusivity $D$ is distinct from the neutron diffusion coefficients $D^g$.
+
+\subsubsection*{4. Calculate the flow}
+
+The mass and momentum balances determine velocity $u$ and pressure $p$. They account for acceleration, viscosity, pressure forces and buoyancy. Hotter salt is less dense, so temperature differences can drive the flow. We represent this effect through the temperature-dependent body force $f(T)$.
+
+\subsubsection*{5. Calculate the temperature}
+
+The energy balance gives the salt temperature $T$. Heat is stored, carried by the flow and redistributed by conduction. Fission supplies energy, while cooling removes it. The fission power density $p_{\mathrm{fis}}$ follows from the flux and the recoverable energy per fission. Initially, we deposit all that energy where fission occurs.
+
+\subsubsection*{6. Transport delayed heat}
+
+Some energy is released later by radioactive decay. We introduce the decay-heat inventories $d_i$: energy stored per unit volume in products that move with the salt. Their equation has the same transport-and-decay structure as the neutron-precursor equation. The heat source now combines prompt heating with $\sum_i\lambda_i^h d_i$, released where these inventories decay.
+
+\subsubsection*{7. Collect the operators}
+
+We can now group the processes into operators. $L-H$ collects neutron leakage and interactions, $F_p$ and $F_d$ describe prompt-neutron and precursor production, and $S_d$ supplies delayed neutrons. $B$ and $B_h$ collect transport and decay of the two inventories. $F_h$ produces decay-energy inventories, while $\Theta$ groups heat transport and cooling. These are compact versions of the same balances.
+
+\subsubsection*{8. Seek a stationary state and prescribe its power}
+
+My calculations seek fields that do not change with time, so all time derivatives vanish. Advection remains: fuel still moves through these stationary fields. Collecting $\phi$ and $c$ in $\varphi$, the neutron and precursor operators become the blocks $A$ and $F$.
+
+For a given configuration, unmodified fission production need not balance neutron losses. We divide prompt-neutron and precursor production by the unknown multiplication factor $k_{\mathrm{eff}}$:
 \[
   A(T,u)\varphi=\frac{1}{k_{\mathrm{eff}}}F(T)\varphi.
 \]
-This eigenvalue problem gives a stationary distribution and measures the departure from criticality. At $k_{\mathrm{eff}}=1$, the balance requires no rescaling and the configuration is critical. We fix the amplitude by prescribing total fission power, $P_{\mathrm{fis}}$. The multiplication factor remains an output.
+This eigenproblem gives a stationary distribution and measures departure from criticality. At $k_{\mathrm{eff}}=1$, no rescaling is needed. We fix the amplitude by prescribing total fission power, $P_{\mathrm{fis}}$. The multiplication factor remains an output, and the stationary flow, heat and decay-heat balances complete the coupled problem.
 
-\subsubsection*{Following the physical couplings}
+\subsubsection*{Follow the complete coupling diagram}
 
-The diagram connects neutronics to the salt temperature $T$, velocity $u$ and pressure $p$. The energy balance determines temperature from heat production, transport and cooling. The fluid equations determine velocity and pressure from mass and momentum conservation.
-
-Follow the arrows from neutronics. The flux determines the fission power density, $p_{\mathrm{fis}}$, which supplies heat. Velocity transports that heat, while temperature differences drive buoyancy and can change the flow. Heating also expands the salt, changing the nuclear coefficients and feeding back on the neutron balance. This explains the temperature dependence of $A$ and $F$.
-
-Velocity also transports the precursors before they decay, changing where delayed neutrons are emitted, including outside the core. This is why $A$ depends on $u$, even though neutrons themselves are not carried by the liquid. Radioactive products also release decay heat. When this transport is represented, we track energy inventories $d$ to determine where that heat appears.
-
-These exchanges remain present when the fields are stationary: fuel still moves through them. The coupled calculation must satisfy all the balances together. I first use a prescribed-flow loop, then a cavity in which the flow is also solved.
+The diagram brings these exchanges together. Neutronics supplies prompt heat and produces decay-heat inventories. Velocity transports heat and both inventories. Temperature acts back through buoyancy and the nuclear coefficients. The delayed heat is therefore deposited according to both production and fuel motion. The loop and cavity applications retain different parts of this common physical picture; I will specify those choices when introducing each model.
 
 \subsection{Sensitivity analysis and thesis objectives}
 \textit{Script to be drafted.}
@@ -125,20 +145,28 @@ Check that a non-specialist can explain where the fuel is, how its heat is remov
 and why fuel motion matters before proceeding.
 
 \subsection*{Coupled physics: scope and emphasis}
-The spoken passage follows Chapter 1, ``Multiphysics modelling'', and Chapter 2's
-reactor-physics descriptions, especially ``Stationary Calculations, Criticality
-and Power''. Introduce the variables and the block operators $A$ and $F$ through
-their physical roles. Show only the compact eigenproblem here. Keep expanded
-equations, energy groups, precursor families and numerical methods for the
-applications. The density-feedback explanation is sufficient here.
+The equations follow Chapter 2's neutron balance, DNP transport, fluid conservation,
+heat balance and stationary-criticality descriptions. Follow the eight overlay
+stages, explaining each new source or transported quantity before introducing
+operator notation. The first stage deliberately takes $\beta=0$; the second
+restores delayed production. Use incompressible advection and the constant-property,
+Boussinesq assumptions of the thesis. Boundary and initial conditions are required
+for a complete calculation but need not be catalogued in this introduction.
 
-The diagram is the thesis figure ``Couplings in the stationary core model'',
-from Chapter 5. Its strong/weak/weaker hierarchy is qualitative and applies to
-the cavity configurations discussed there; it is not a universal ranking for
-all MSRs. It uses local heat deposition, so $d$ does not appear in that figure.
-The eigenproblem rescales both prompt neutron and precursor production. An
-eigenmode with $k_{\mathrm{eff}}\ne1$ is a criticality calculation, rather than an
-unmodified, source-free physical steady operating state.
+The compact slide uses $V^{-1}=\mathrm{diag}(1/v^g)$ and
+$\Theta(u)T=-\nabla\cdot(k\nabla T)+\rho c_pu\cdot\nabla T+\gamma T$.
+The loop chapter writes the volumetric cooling coefficient as $H$; here use the
+background chapter's $\gamma$ to avoid confusion with the scattering operator.
+DHP production remains tied to unscaled fission power when the eigenvalue is
+introduced into prompt-neutron and DNP production. An eigenmode with
+$k_{\mathrm{eff}}\ne1$ diagnoses criticality rather than unmodified, source-free
+physical steady operation.
+
+The complete diagram is Chapter 2, Fig.~2.9, ``Neutronic - thermal hydraulic
+couplings in a circulating-fuel MSR model''. It includes the separate decay-heat
+block. Its native figure source is reflowed vertically for the slide, preserving
+the physics, labels and coupling paths. The line-style
+hierarchy is qualitative and depends on configuration and operating point.
 
 The applications retain different parts of this picture. The 1D loop prescribes
 the circulation and transports both delayed-neutron and decay-heat inventories.

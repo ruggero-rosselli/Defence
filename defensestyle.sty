@@ -27,7 +27,26 @@
 \newcommand{\plantfigure}[1]{%
   \includegraphics[width=\linewidth,height=4.3cm,keepaspectratio]{#1}}
 \newcommand{\couplingfigure}[1]{%
-  \includegraphics[width=\linewidth,height=4.3cm,keepaspectratio]{#1}}
+  \includegraphics[width=\linewidth,height=5.6cm,keepaspectratio]{#1}}
+\newcommand<>{\modelstep}[2]{%
+    \begingroup
+    \alt#3{\setbeamercolor{model step}{fg=white,bg=CEAred}}%
+    {\setbeamercolor{model step}{fg=defenseMuted,bg=black!5}}%
+    \begin{beamercolorbox}[wd=.116\linewidth,ht=.65cm,dp=.12cm,center]{model step}%
+      \scriptsize\strut #1\\#2
+    \end{beamercolorbox}\endgroup}
+\newcommand{\modelprogress}{%
+  \noindent\hbox to\linewidth{%
+    \modelstep<1>{1}{Fluxes}\hfill
+    \modelstep<2>{2}{Sources}\hfill
+    \modelstep<3>{3}{DNP}\hfill
+    \modelstep<4>{4}{Flow}\hfill
+    \modelstep<5>{5}{Temperature}\hfill
+    \modelstep<6>{6}{DHP}\hfill
+    \modelstep<7>{7}{Operators}\hfill
+    \modelstep<8>{8}{Stationary}}\par\smallskip}
+\newcommand{\modelheading}[1]{\par{\large\bfseries #1}\par\smallskip}
+\newcommand{\modelcue}[1]{\par\smallskip{\centering\color{CEAblue}#1\par}}
 \newcommand{\fuelgraphic}[1]{%
   \par\centering
   \includegraphics[width=\linewidth,height=3.45cm,keepaspectratio]{assets/authored/opening/#1.pdf}\par}

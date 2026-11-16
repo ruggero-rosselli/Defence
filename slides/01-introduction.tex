@@ -112,53 +112,131 @@
 
 \subsection{Coupled behaviour of circulating fuel}
 \begin{openingstyle}
-  \begin{frame}{From evolution to stationary neutronics}
-    Neutron flux $\phi$ and delayed-neutron precursor concentrations $c$ evolve in time.
-
-    \begin{columns}[T,onlytextwidth]
-      \begin{column}{0.47\textwidth}
-        \begin{block}{Fields and operators}
-          Collect the neutron and precursor fields:
+  \begin{frame}{Building the coupled model}
+    \modelprogress
+    \begin{overlayarea}{\textwidth}{5.3cm}
+      \only<1>{
+          \modelheading{Start with neutron diffusion: all fission neutrons are prompt}
           \[
-            \varphi=(\phi,c).
+            \begin{aligned}
+              \underbrace{\frac{1}{v^g}\frac{\partial\phi_g}{\partial t}}_{\text{time variation}}
+              \underbrace{-\nabla\!\cdot(D^g\nabla\phi_g)}_{\text{leakage}}
+              +\underbrace{\Sigma_t^g\phi_g}_{\text{interactions}}
+               & =\underbrace{\sum_{g'}\Sigma_{s,0}^{g'\to g}\phi_{g'}}_{\text{scattering}}                   \\[8pt]
+               & \quad+\underbrace{\chi_p^g\sum_{g'}(\nu\Sigma_f)^{g'}\phi_{g'}}_{\text{fission production}}.
+            \end{aligned}
           \]
-          \textbf{$A(T,u)$}: neutron leakage, absorption and scattering; precursor transport, decay and delayed-neutron emission.
-
-          \medskip
-          \textbf{$F(T)$}: fission production of prompt neutrons and new precursors.
-        \end{block}
-      \end{column}
-      \begin{column}{0.49\textwidth}
-        \begin{block}{Stationary calculation}
-          Set time derivatives to zero.
-
-          \medskip
-          Scale fission production to balance losses:
+          \modelcue{The fluxes $\phi_g(x,t)$ determine reaction rates in each energy group.}
+        }
+      \only<2>{
+          \modelheading{Separate prompt and delayed neutron production}
           \[
-            A(T,u)\varphi=\frac{1}{\keff}F(T)\varphi.
+            \begin{aligned}
+              \frac{1}{v^g}\frac{\partial\phi_g}{\partial t}
+              -\nabla\!\cdot(D^g\nabla\phi_g)+\Sigma_t^g\phi_g
+               & =\sum_{g'}\Sigma_{s,0}^{g'\to g}\phi_{g'}                                                                 \\[8pt]
+               & \quad+\underbrace{\alert{(1-\beta)}\chi_p^g\sum_{g'}(\nu\Sigma_f)^{g'}\phi_{g'}}_{\text{prompt neutrons}}
+              +\underbrace{\alert{\chi_d^g\sum_i\lambda_i c_i}}_{\text{delayed neutrons}}.
+            \end{aligned}
           \]
-          Solve for the distribution and $\keff$.
-
-          \medskip
-          $\keff=1$: critical, without rescaling.
-        \end{block}
-      \end{column}
-    \end{columns}
-    \begin{exampleblock}{Power fixes the amplitude}
-      Prescribe total fission power $P_{\mathrm{fis}}$; the multiplication factor $\keff$ remains an output.
-    \end{exampleblock}
-    \note{Follow script.tex, From evolution to stationary neutronics. Introduce flux and delayed-neutron precursor concentrations, then explain A and F as grouped processes. A contains the precursor transport/decay operator and the delayed-neutron coupling; it is not simply a positive loss operator. At fixed T and u, the stationary neutron/precursor problem is homogeneous. A nonzero physical stationary population without an external source requires criticality. The eigenproblem instead scales both prompt and precursor production by 1/keff. An eigenmode at keff different from one diagnoses the specified state; it is not an unmodified physical steady operation. Fix total fission power to set the amplitude and, through thermal feedback, define the coupled state. Source: thesis Chapter 2, Stationary Calculations, Criticality and Power.}
+          \modelcue{$\beta=\sum_i\beta_i$; precursors $c_i$ emit delayed neutrons when they decay.}
+        }
+      \only<3>{
+          \modelheading{Track delayed-neutron precursors in the moving fuel}
+          \[
+            \underbrace{\frac{\partial c_i}{\partial t}}_{\text{storage}}
+            +\underbrace{\alert{u\!\cdot\nabla c_i}}_{\text{advection}}\quad
+            \underbrace{-\nabla\!\cdot(D\nabla c_i)}_{\text{mixing}}
+            +\underbrace{\lambda_i c_i}_{\text{decay}}
+            =\underbrace{\beta_i\sum_g(\nu\Sigma_f)^g\phi_g}_{\text{production}}.
+          \]
+          \bigskip
+          \[
+            \text{Fission}\ \longrightarrow\ c_i\ \xrightarrow{\ \lambda_i\ }\ \text{delayed neutrons}
+          \]
+          \modelcue{The salt can carry precursors away before their neutrons are emitted.}
+        }
+      \only<4>{
+          \modelheading{Determine the fuel velocity $u$ and pressure $p$}
+          \[
+            \rho\left(\frac{\partial u}{\partial t}+(u\!\cdot\nabla)u\right)
+            \underbrace{-\mu\Delta u}_{\text{viscosity}}
+            +\underbrace{\nabla p}_{\text{pressure}}=\alert{f(T)},
+            \qquad \nabla\!\cdot u=0.
+          \]
+          \[
+            f(T)=\rho g-\underbrace{\alert{\rho\alpha_V(T-T_{\mathrm{ref}})g}}_{\text{temperature-dependent buoyancy}}.
+          \]
+          \modelcue{Temperature changes density; density differences can drive the flow.}
+        }
+      \only<5>{
+          \modelheading{Transport heat and calculate the salt temperature $T$}
+          \[
+            \rho c_p\left(\underbrace{\frac{\partial T}{\partial t}}_{\text{storage}}
+            +\underbrace{u\!\cdot\nabla T}_{\text{advection}}\right)
+            \underbrace{-\nabla\!\cdot(k\nabla T)}_{\text{conduction}}
+            =\underbrace{q_{\mathrm{heat}}}_{\text{heating}}
+            -\underbrace{\gamma(T-T_{\mathrm{HX}})}_{\text{cooling}}.
+          \]
+          \[
+            p_{\mathrm{fis}}=\sum_g(\kappa\Sigma_f)^g\phi_g.
+          \]
+          \modelcue{First take $q_{\mathrm{heat}}=p_{\mathrm{fis}}$: all heat deposited at the fission site.}
+        }
+      \only<6>{
+          \modelheading{Let radioactive products carry energy before releasing it}
+          \[
+            \frac{\partial d_i}{\partial t}
+            +u\!\cdot\nabla d_i-\nabla\!\cdot(D\nabla d_i)
+            +\lambda_i^h d_i=\underbrace{\beta_i^h p_{\mathrm{fis}}}_{\text{stored decay energy}}.
+          \]
+          \[
+            q_{\mathrm{heat}}=
+            \underbrace{\left(1-\sum_i\beta_i^h\right)p_{\mathrm{fis}}}_{\text{prompt heat}}
+            +\underbrace{\alert{\sum_i\lambda_i^h d_i}}_{\text{transported decay heat}}.
+          \]
+          \modelcue{The DHP variables $d_i$ are energy inventories per unit volume.}
+        }
+      \only<7>{
+          \modelheading{Group the same processes into operators}
+          \[
+            \begin{aligned}
+              V^{-1}\partial_t\phi+(L-H)\phi                             & =F_p\phi+S_dc,                             \\
+              \partial_t c+B(u)c                                         & =F_d\phi,                                  \\
+              \partial_t d+B_h(u)d                                       & =F_h\phi,                                  \\
+              \rho c_p\partial_tT+\Theta(u)T                             & =q_{\mathrm{heat}}+\gamma T_{\mathrm{HX}}, \\
+              \rho\partial_tu+\rho(u\!\cdot\nabla)u-\mu\Delta u+\nabla p & =f(T),
+              \quad\nabla\!\cdot u=0.
+            \end{aligned}
+          \]
+          \modelcue{$B,B_h$: transport and decay; $\Theta$: heat transport and cooling.}
+        }
+      \only<8>{
+          \modelheading{Stationary fields: set all time derivatives to zero}
+          \[
+            \varphi=\begin{pmatrix}\phi\\c\end{pmatrix},\qquad
+            A=\begin{pmatrix}L-H&-S_d\\0&B\end{pmatrix},\qquad
+            F=\begin{pmatrix}F_p&0\\F_d&0\end{pmatrix}.
+          \]
+          \[
+            \boxed{A(T,u)\varphi=\frac{1}{\keff}F(T)\varphi}
+            \qquad \keff=1:\ \text{critical}.
+          \]
+          \[
+            \underbrace{\int_\Omega p_{\mathrm{fis}}(\phi)\,\mathrm{d}x=P_{\mathrm{fis}}}_{\text{prescribed power fixes the amplitude}}.
+          \]
+          \modelcue{Solve with the stationary flow, heat and DHP balances; $\keff$ remains an output.}
+        }
+    \end{overlayarea}
+    \note{Follow the eight stages of script.tex. Begin with multigroup diffusion and all fission neutrons prompt, then split the neutron source, introduce DNP transport, flow, temperature, and DHP energy inventories. Equations assume no imposed external neutron source, incompressible Newtonian flow, constant fluid coefficients and a common precursor diffusivity. Nuclear coefficients depend on temperature. D is a species diffusivity, distinct from neutron diffusion coefficients Dg. The constant-viscosity momentum equation uses Boussinesq buoyancy. Gamma is the thesis background volumetric cooling coefficient. V inverse is the diagonal inverse neutron-speed matrix. Theta groups advection, conduction and gamma T; the 1D chapter writes the cooling coefficient as H. In the physical time-dependent balances production is unscaled. Only at the eigenproblem stage divide prompt-neutron and DNP production by keff. DHP production remains tied to unscaled recoverable fission power. The eigenmode at keff different from one diagnoses criticality, rather than an unmodified source-free physical steady operation. The full model is a common reference picture: the loop prescribes flow; the cavity solves flow and deposits all fission energy locally without separate DHP inventories.}
   \end{frame}
 
   \begin{frame}{Coupled physics of circulating fuel}
     \begin{center}
-      \couplingfigure{assets/cavity/coupling_hierarchy.pdf}
+      \couplingfigure{assets/external/thesis-coupled-physics.pdf}
     \end{center}
-    \openingcaption{$u,p$: salt velocity and pressure; $T$: temperature; $p_{\mathrm{fis}}$: fission power density.\\
-      $d$: transported decay-heat inventories in the 1D loop, outside this diagram.}
-    \openingmessage{Heat, flow and neutron balance remain coupled at steady state.}
-    \sourcecredit{Thesis: couplings in the stationary core model. Influence hierarchy is qualitative and specific to the cavity model.}
-    \note{Follow script.tex, Following the physical couplings. Use the thesis diagram directly: flux to fission heat; velocity to heat transport; temperature to buoyancy and nuclear coefficients; velocity to precursor redistribution and thus neutron sources. Explain u,p as the fluid unknowns and T from the energy balance. The dependence of A on velocity enters through precursor transport, not neutron advection. These exchanges persist with time-independent fields. The diagram represents the cavity model, with local heat deposition and no separate decay-heat inventory. Briefly introduce transported decay-heat inventories d for the loop, without adding them to this diagram. Line styles indicate the qualitative hierarchy used for cavity initialisation, not universal coupling strengths. The loop prescribes circulation; the cavity solves the momentum balance. Source: thesis figure Couplings in the stationary core model.}
+    \sourcecredit{Thesis, Fig.~2.9, reflowed for the slide. Line styles show qualitative relative influence.}
+    \note{Use the complete thesis background diagram, not the reduced cavity diagram. Trace prompt heat and temperature feedback, then velocity transporting DNPs and heat with buoyancy acting back on the flow. Finally trace DHP production, transport and heat release. The relative hierarchy is qualitative and depends on configuration and operating point. The two applications use subsets of this common picture: prescribed flow in the 1D loop; solved flow and local heat deposition in the cavity.}
   \end{frame}
 \end{openingstyle}
 

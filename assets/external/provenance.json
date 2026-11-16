@@ -24,6 +24,17 @@
       "image_xref": 1553,
       "extraction": "Native embedded image bytes; no resampling or redrawing.",
       "sha256": "7b98b9ac9978858cefb2733145b36bae50c3928e508d14a7ecc1e1db353b197f"
+    },
+    {
+      "asset": "assets/external/thesis-coupled-physics.pdf",
+      "credit": "Ruggero Rosselli",
+      "source_title": "PhD thesis, Figure 2.9: Neutronic - thermal hydraulic couplings",
+      "source_path": "../adjoint-msr-thesis/figures/background/coupled_physics.tex",
+      "source_sha256": "5d89e7c01f646fc0d836ff304038e0b17a8f38741db5a6abbc49e97eedea6e77",
+      "figure": "2.9",
+      "adaptation": "Original TikZ: yscale=0.48; compact block padding and line spacing; legend lowered. Labels and coupling paths unchanged.",
+      "build_command": "python tools/import_thesis_couplings.py",
+      "sha256": "186a86fec2db31c3c48f58b18cd81d6f51272fdcfa160abe2a40d098971d5303"
     }
   ]
 }
