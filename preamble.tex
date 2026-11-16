@@ -16,6 +16,10 @@
 \usepackage{hyperref}
 \usepackage{csquotes}
 
+% Optional presenter PDF: uncomment the option for slide left / notes right.
+\usepackage{pgfpages}
+% \setbeameroption{show notes on second screen=right}
+
 % Bibliography
 \usepackage[
   backend=biber,
@@ -75,15 +79,15 @@
 % Automatic height-adjusted paired delimiters creator
 \newcommand{\DeclareAutoPairedDelimiter}[3]%
 {
-    \expandafter\DeclarePairedDelimiter\csname Auto\string#1\endcsname{#2}{#3}%
-    \begingroup\edef\x%
+  \expandafter\DeclarePairedDelimiter\csname Auto\string#1\endcsname{#2}{#3}%
+  \begingroup\edef\x%
+  {
+    \endgroup\noexpand\DeclareRobustCommand{\noexpand#1}%
     {
-        \endgroup\noexpand\DeclareRobustCommand{\noexpand#1}%
-        {
-            \expandafter\noexpand\csname Auto\string#1\endcsname*
-        }
+      \expandafter\noexpand\csname Auto\string#1\endcsname*
     }
-    \x
+  }
+  \x
 }
 
 % Delimiters
@@ -97,11 +101,11 @@
 
 % Extended vector notation
 \newcommand{\longvec}[3][\relax]{%
-    \ifx#1\relax
-        \p{{#2}_1, \dots, {#2}_{#3}}%
-    \else
-        \p{{#2}_1\p{#1}, \dots, {#2}_{#3}\p{#1}}%
-    \fi
+  \ifx#1\relax
+    \p{{#2}_1, \dots, {#2}_{#3}}%
+  \else
+    \p{{#2}_1\p{#1}, \dots, {#2}_{#3}\p{#1}}%
+  \fi
 }
 
 % Variables
