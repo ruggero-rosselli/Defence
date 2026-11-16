@@ -12,14 +12,17 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets' / 'authored' / 'opening'
-NAMES = ('fission.pdf', 'heat-use.pdf', 'fuel-circuit.pdf', 'fuel-arrangements.pdf',
-         'fuel-arrangements-solid.pdf', 'fuel-arrangements-liquid.pdf')
+NAMES = ('fission.pdf', 'heat-use.pdf', 'fuel-circuit.pdf', 'solid-fuel.pdf',
+         'solid-fuel-muted.pdf', 'liquid-fuel.pdf', 'liquid-fuel-muted.pdf')
 RED, BLUE, INK = '#e3001a', '#3d4a82', '#262626'
+PALETTE = {'fuel_tint': '#fff1f3', 'fuel_fragments': '#f9cdd2', 'cool_tint': '#f3f4f9', 'outline': '#777777', 'coolant': '#edf5fb', 'cladding': '#bfc5cc', 'pellet': '#676b73', 'pellet_outline': '#41464e'}
 
 
 def source_hash():
-    return hashlib.sha256(Path(__file__).read_bytes()
-                          + (ROOT / 'requirements-figures.txt').read_bytes()).hexdigest()
+    # Canonical newlines keep the committed figure cache portable across checkouts.
+    inputs = [Path(__file__), ROOT / 'requirements-figures.txt']
+    content = ''.join(p.read_text(encoding='utf-8') for p in inputs)
+    return hashlib.sha256(content.encode('utf-8')).hexdigest()
 
 
 def ensure_figures(force=False):
@@ -76,14 +79,14 @@ def generate():
 
     # A single fission, followed by the possibility of further fissions.
     fig, ax = canvas(7.2, 3.9)
-    ax.add_patch(Circle((1.9, 2.05), .68, edgecolor=RED, facecolor='#fff1f3', lw=1.2))
+    ax.add_patch(Circle((1.9, 2.05), .68, edgecolor=RED, facecolor=PALETTE['fuel_tint'], lw=1.2))
     text(ax, 1.9, 2.05, 'Uranium\n235')
     ax.add_patch(Circle((.35, 2.05), .055, color=BLUE))
     arrow(ax, (.43, 2.05), (1.19, 2.05))
     text(ax, .65, 1.57, 'Neutron')
     arrow(ax, (2.64, 2.05), (3.12, 2.05), colour=INK)
     for x, y, radius in [(3.58, 2.38, .30), (3.72, 1.58, .24)]:
-        ax.add_patch(Circle((x, y), radius, edgecolor=RED, facecolor='#f9cdd2', lw=1))
+        ax.add_patch(Circle((x, y), radius, edgecolor=RED, facecolor=PALETTE['fuel_fragments'], lw=1))
     text(ax, 3.58, 3.16, 'Smaller\nnuclei')
     for start, end in [((3.95, 2.46), (4.95, 2.75)),
                        ((4.00, 2.03), (5.25, 2.05)),
@@ -118,11 +121,11 @@ def generate():
           (2.25, .65), (2, .65), (2, .9), (2, 2)],
          [M, L, Q, Q, L, Q, Q, L], BLUE)
     for x, width, title, label, colour in [
-        (2, 3.20, 'Core', 'Fission heats the salt', '#fff1f3'),
-        (7.7, 3.30, 'Heat exchanger', 'Heat leaves the fuel', '#f3f4f9')
+        (2, 3.20, 'Core', 'Fission heats the salt', PALETTE['fuel_tint']),
+        (7.7, 3.30, 'Heat exchanger', 'Heat leaves the fuel', PALETTE['cool_tint'])
     ]:
         ax.add_patch(Rectangle((x - width/2, 1.48), width, 1.04,
-                               edgecolor='#777777', facecolor=colour, lw=.8))
+                               edgecolor=PALETTE['outline'], facecolor=colour, lw=.8))
         text(ax, x, 2.19, r'\textbf{' + title + '}', fontsize=10)
         text(ax, x, 1.78, label, fontsize=9)
     arrow(ax, (4.5, 3.35), (5.1, 3.35), RED, 1.3)
@@ -140,47 +143,48 @@ def generate():
     # This is an illustrative fuel arrangement, not a dimensioned reactor design.
     fig, ax = canvas(14.2, 4.3)
     ax.add_patch(Rectangle((.55, .65), 5.65, 2.90,
-                           facecolor='#edf5fb', edgecolor='none'))
+                           facecolor=PALETTE['coolant'], edgecolor='none'))
     # The metal sleeve surrounds a stack of separate ceramic pellets.
     ax.add_patch(Rectangle((2.50, .65), 1.10, 2.90,
-                           facecolor='#bfc5cc', edgecolor='#777777', lw=.8))
+                           facecolor=PALETTE['cladding'], edgecolor=PALETTE['outline'], lw=.8))
     ax.add_patch(Rectangle((2.64, .65), .82, 2.90,
                            facecolor='white', edgecolor='none'))
     for y in [.70, 1.40, 2.10, 2.80]:
         ax.add_patch(FancyBboxPatch((2.68, y), .74, .62,
                                    boxstyle='round,pad=0,rounding_size=0.06',
-                                   facecolor='#676b73', edgecolor='#41464e', lw=.7))
+                                   facecolor=PALETTE['pellet'], edgecolor=PALETTE['pellet_outline'], lw=.7))
     for x in [1.25, 5.50]:
         arrow(ax, (x, 1.0), (x, 3.12), BLUE, 1.6)
     # Heat passes from the solid fuel through the cladding to the coolant.
     arrow(ax, (2.84, 1.75), (1.87, 1.75), RED, 1.2)
     arrow(ax, (3.27, 1.75), (4.27, 1.75), RED, 1.2)
-    text(ax, 1.30, 3.96, 'Coolant flow', color=BLUE, fontsize=10)
-    text(ax, 4.65, 3.96, 'Cladding', fontsize=10)
+    text(ax, 1.30, 3.96, 'Coolant flow', color=BLUE, fontsize=11)
+    text(ax, 4.65, 3.96, 'Cladding', fontsize=11)
     ax.plot([4.13, 3.56, 3.56], [3.80, 3.80, 3.25], color=INK, lw=.7)
-    text(ax, 3.05, .20, 'Solid fuel pellets', fontsize=10)
+    text(ax, 3.05, .20, 'Solid fuel pellets', fontsize=11)
 
     # Fuel is distributed throughout the flowing liquid rather than in pellets.
     ax.add_patch(Rectangle((8.15, .65), 5.30, 2.90,
-                           facecolor='#fff1f3', edgecolor='none'))
+                           facecolor=PALETTE['fuel_tint'], edgecolor='none'))
     for x in [8.15, 13.45]:
-        ax.plot([x, x], [.65, 3.55], color='#777777', lw=1.0)
+        ax.plot([x, x], [.65, 3.55], color=PALETTE['outline'], lw=1.0)
     for x, y in [(8.70, 1.05), (9.40, 1.55), (8.90, 2.45),
                  (9.60, 3.10), (11.65, 1.05), (12.50, 1.75),
                  (11.75, 2.55), (12.85, 3.15), (9.85, 2.15), (12.95, 1.05)]:
         ax.add_patch(Circle((x, y), .045, facecolor=RED, edgecolor='none'))
     arrow(ax, (10.80, 1.0), (10.80, 3.12), RED, 1.6)
-    text(ax, 10.80, 3.96, 'Fuel salt flow', color=RED, fontsize=10)
-    text(ax, 10.80, .20, 'Fuel dissolved in the salt', fontsize=10)
-    save(fig, 'fuel-arrangements.pdf', close=False)
-    # A vector white veil dims the side not currently being discussed.
-    veil = ax.add_patch(Rectangle((7.1, 0), 7.1, 4.3, facecolor='white',
-                                  edgecolor='none', alpha=.82, zorder=100))
-    save(fig, 'fuel-arrangements-solid.pdf', close=False)
-    veil.remove()
-    ax.add_patch(Rectangle((0, 0), 7.1, 4.3, facecolor='white',
-                           edgecolor='none', alpha=.82, zorder=100))
-    save(fig, 'fuel-arrangements-liquid.pdf')
+    text(ax, 10.80, 3.96, 'Fuel salt flow', color=RED, fontsize=11)
+    text(ax, 10.80, .20, 'Fuel dissolved in the salt', fontsize=11)
+    # Separate panels keep each caption aligned with its own diagram in Beamer.
+    fig.set_size_inches(7.1 / 2.54, 4.3 / 2.54)
+    for name, left in [('solid-fuel', 0), ('liquid-fuel', 7.1)]:
+        ax.set_xlim(left, left + 7.1)
+        save(fig, name + '.pdf', close=False)
+        veil = ax.add_patch(Rectangle((left, 0), 7.1, 4.3, facecolor='white',
+                                      edgecolor='none', alpha=.82, zorder=100))
+        save(fig, name + '-muted.pdf', close=False)
+        veil.remove()
+    plt.close(fig)
 
     record = {'source_sha256': source_hash(), 'matplotlib': mpl.__version__,
               'tex_engine': 'pdflatex', 'font': 'Helvetica via LaTeX helvet',

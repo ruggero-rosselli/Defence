@@ -1,14 +1,15 @@
 {
-  "source_sha256": "e9c4b8ddf465159111befdcd63f1d59ba2a217bdc67fcf0a62c4846c1e39a7e4",
+  "source_sha256": "783276716a4c20953330453f56741dda3101c0a955ce5ff9adbe59e3bbca849f",
   "matplotlib": "3.11.2",
   "tex_engine": "pdflatex",
   "font": "Helvetica via LaTeX helvet",
   "outputs": {
-    "fission.pdf": "bea0dd32efc7f2c3cd04028d6e64e7f7841a15320ed7774b6ffbf2ec7be779c8",
-    "heat-use.pdf": "d78727a8c62370dd10c97d35222bef05c2445654326b6e5ae95e2d39467a1d41",
-    "fuel-circuit.pdf": "ff397f1f434a5203d954adfaa2fb622d72ea90d36724b592bcc150972c19852e",
-    "fuel-arrangements.pdf": "1878ebaf0ccf8c42a2686f2006538809b15f583f40775a3163c769211903a882",
-    "fuel-arrangements-solid.pdf": "69fcf53f6a1d8d979e959fc4143e7cb7f18553812e7ce838933fb66f1bfa2aa2",
-    "fuel-arrangements-liquid.pdf": "0c12e3a4e695f5edf96b6e4dd72c246b90ecfafe687f10d9d43b78e46ed0e367"
+    "fission.pdf": "70b17ccaacc3d7ffae3d6b712281b32054bc0cd5bf962b47a2e505dfbb6dc4db",
+    "heat-use.pdf": "65820b61d4b967b99aa183dc472b8451e7f085daaa5553487706835e1e34df89",
+    "fuel-circuit.pdf": "291ceca199b51804fc54efbad5bf9deced24a54314ae8ca81794eea1cbec8abd",
+    "solid-fuel.pdf": "3c2996cd3c7fc06c578f9797a86094728baec9e5883591e3880d804e7adebdb5",
+    "solid-fuel-muted.pdf": "daedd9904ac5d8caa54dc2945fe05a8c2eb733b90fc6f5f0108a1dba312244e0",
+    "liquid-fuel.pdf": "fdd04f340dc2d322d9b7ca9f40e19cad91baed638124419a22eb0cd97e51cac4",
+    "liquid-fuel-muted.pdf": "f72d72653a2ddbea2fb6411d2c68623b68eefab62f8f85d23b144e962c357e18"
   }
 }

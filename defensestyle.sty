@@ -1,0 +1,48 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{defensestyle}[2026/11/16 Defence presentation refinements]
+
+% Shared palette and typography. Keep changes local to the opening for now.
+\colorlet{defenseInactive}{black!18}
+\colorlet{defenseMuted}{black!65}
+\newenvironment{openingstyle}{%
+  \begingroup
+  \setbeamercolor{block title}{fg=CEAgrey,bg=CEAgrey!5}
+  \setbeamercolor{block body}{fg=black,bg=white}
+  \setbeamercolor{block title example}{fg=CEAblue,bg=CEAblue!8}
+  \setbeamercolor{block body example}{fg=black,bg=white}
+  \setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+}{\endgroup}
+
+\newcommand{\mutedblock}{%
+  \setbeamercolor{block title}{fg=defenseInactive,bg=black!2}
+  \setbeamercolor{block body}{fg=defenseInactive,bg=white}}
+\newenvironment<>{focusblock}[1]{%
+    \begingroup
+    \alt#2{}{\mutedblock}
+    \begin{block}{#1}
+  }{\end{block}\endgroup}
+
+\newcommand{\openingfigure}[1]{%
+  \includegraphics[width=\linewidth,height=3.9cm,keepaspectratio]{#1}}
+\newcommand{\fuelgraphic}[1]{%
+  \par\centering
+  \includegraphics[width=\linewidth,height=3.45cm,keepaspectratio]{assets/authored/opening/#1.pdf}\par}
+\newcommand<>{\focusfigure}[1]{%
+    \alt#2{\fuelgraphic{#1}}{\fuelgraphic{#1-muted}}}
+\newcommand<>{\conceptlist}[1]{%
+    \par\begingroup\centering\small
+    \alt#2{\color{defenseMuted}}{\color{defenseInactive}}%
+    #1\par\endgroup}
+\newcommand<>{\focusmessage}[1]{%
+    \par\begingroup\centering
+    \alt#2{\color{CEAred}}{\color{defenseInactive}}%
+    #1\par\endgroup}
+
+\newcommand{\openingheading}[1]{%
+  \par{\large\bfseries\color{CEAred}#1}\par\smallskip}
+\newcommand{\sourcecredit}[1]{%
+  \par\smallskip{\scriptsize\color{defenseMuted}#1\par}}
+\newcommand{\historyphoto}[1]{%
+  \includegraphics[width=\linewidth,height=3.45cm,keepaspectratio]{#1}}
+\newcommand{\conceptimage}[1]{%
+  \par\centering\includegraphics[width=\linewidth,height=3.35cm,keepaspectratio]{#1}\par}

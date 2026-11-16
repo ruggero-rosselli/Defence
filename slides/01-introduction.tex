@@ -1,76 +1,53 @@
 \section{Introduction}
 \subsection{Molten salt reactors and renewed interest}
 
-\begingroup
-% Lighter native CEA blocks, scoped to these two opening frames.
-\setbeamercolor{block title}{fg=CEAgrey,bg=CEAgrey!5}
-\setbeamercolor{block body}{fg=black,bg=white}
-\setbeamercolor{block title example}{fg=CEAblue,bg=CEAblue!8}
-\setbeamercolor{block body example}{fg=black,bg=white}
-\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
-\begin{frame}{What a nuclear reactor does}
-  \framesubtitle{A controlled chain reaction produces heat.}
+\begin{openingstyle}
+  \begin{frame}{What is a nuclear reactor?}
+    % \framesubtitle{A controlled chain reaction produces heat.}
 
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.53\textwidth}
-      \begin{block}{1. Sustain the nuclear reaction}
-        \begin{center}
-          \includegraphics[width=\linewidth,height=3.9cm,keepaspectratio]{assets/authored/opening/fission.pdf}
-        \end{center}
-        \centering The reactor is \alert{critical} when each fission\newline leads to one more, on average.
-      \end{block}
-    \end{column}
-    \begin{column}{0.42\textwidth}
-      \begin{block}{2. Remove and use the heat}
-        \begin{center}
-          \includegraphics[width=\linewidth,height=3.9cm,keepaspectratio]{assets/authored/opening/heat-use.pdf}
-        \end{center}
-      \end{block}
-    \end{column}
-  \end{columns}
-  \note{Opening, about one minute. Follow script.tex, subsection What a nuclear reactor does. Start with fission, follow the neutrons that sustain further fissions, then turn to heat removal and its uses. The drawing is schematic, not an isotope-specific reaction or a neutron balance. Leave coolant and fuel arrangements for the next part.}
-\end{frame}
+    \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.53\textwidth}
+        \begin{block}{1. Sustain the nuclear reaction}
+          \begin{center}
+            \openingfigure{assets/authored/opening/fission.pdf}
+          \end{center}
+          \centering The reactor is \alert{critical} when each fission\newline leads to one more, on average.
+        \end{block}
+      \end{column}
+      \begin{column}{0.42\textwidth}
+        \begin{block}{2. Remove and use the heat}
+          \begin{center}
+            \openingfigure{assets/authored/opening/heat-use.pdf}
+          \end{center}
+        \end{block}
+      \end{column}
+    \end{columns}
+    \note{Opening, about one minute. Follow script.tex, subsection What a nuclear reactor does. Start with fission, follow the neutrons that sustain further fissions, then turn to heat removal and its uses. The drawing is schematic, not an isotope-specific reaction or a neutron balance. Leave coolant and fuel arrangements for the next part.}
+  \end{frame}
 
-\begin{frame}{What changes in a molten salt reactor}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.48\textwidth}
-      \begingroup
-      \only<2>{%
-          \setbeamercolor{block title}{fg=black!18,bg=black!2}%
-          \setbeamercolor{block body}{fg=black!18,bg=white}}
-      \begin{block}{Example: clad solid fuel}
-        Solid fuel, cooled by a separate fluid.
-      \end{block}
-      \endgroup
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \begingroup
-      \only<1>{%
-          \setbeamercolor{block title example}{fg=CEAblue!18,bg=CEAblue!2}%
-          \setbeamercolor{block body example}{fg=black!18,bg=white}}
-      \begin{exampleblock}{Liquid-fuel MSRs considered here}
-        The fuel is dissolved in the liquid salt.
-      \end{exampleblock}
-      \endgroup
-    \end{column}
-  \end{columns}
-  \vspace{3pt}
-  \begin{overprint}[\textwidth]
-    \onslide<1>
-    \centering
-    \includegraphics[width=\textwidth,height=4.15cm,keepaspectratio]{assets/authored/opening/fuel-arrangements-solid.pdf}
-    \onslide<2>
-    \centering
-    \includegraphics[width=\textwidth,height=4.15cm,keepaspectratio]{assets/authored/opening/fuel-arrangements-liquid.pdf}
-  \end{overprint}
-  \vspace{3pt}
-  \centering \uncover<2>{\alert{The fuel itself moves} and carries away its heat.}
-  \note{Follow script.tex, subsection What changes in a molten salt reactor. Overlay 1 emphasises solid fuel, with the liquid-fuel example dimmed. Explain separate pellets inside cladding and coolant outside. This is a generic clad-rod example relevant to water-cooled reactors and some sodium- or lead-cooled fuel designs; materials and geometry vary. HTR coated-particle fuel requires a different drawing. Overlay 2 reverses the emphasis: the fuel is dissolved throughout the moving salt. The dots indicate dissolved fuel, not solid particles. Some MSRs cool solid fuel, but this thesis concerns circulating liquid fuel. The fuel-loop drawing is retained as a Python asset for later use, outside this frame. See docs/evidence.md for the scope and sources of the fuel comparison.}
-\end{frame}
+  \begin{frame}{What about the fuel?}
+    \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.48\textwidth}
+        \begin{focusblock}<1>{Solid fuel}
+          Solid fuel, cooled by a separate fluid.
+        \end{focusblock}
+        \focusfigure<1>{solid-fuel}
+        \conceptlist<1>{PWRs/BWRs; selected SFR and LFR designs}
+      \end{column}
+      \begin{column}{0.48\textwidth}
+        \begin{focusblock}<2>{Liquid-fuel MSRs considered here}
+          The fuel is dissolved in the liquid salt.
+        \end{focusblock}
+        \focusfigure<2>{liquid-fuel}
+        \focusmessage<2>{The fuel itself moves\\and carries away its heat.}
+      \end{column}
+    \end{columns}
+    \note{Follow script.tex, subsection What changes in a molten salt reactor. Overlay 1 emphasises solid fuel, with the liquid-fuel example dimmed. Explain separate pellets inside cladding and coolant outside. This is a generic clad-rod example relevant to water-cooled reactors and some sodium- or lead-cooled fuel designs; materials and geometry vary. HTR coated-particle fuel requires a different drawing. Overlay 2 reverses the emphasis: the fuel is dissolved throughout the moving salt. The dots indicate dissolved fuel, not solid particles. Some MSRs cool solid fuel, but this thesis concerns circulating liquid fuel. The fuel-loop drawing is retained as a Python asset for later use, outside this frame. See docs/evidence.md for the scope and sources of the fuel comparison.}
+  \end{frame}
 
-\endgroup
+\end{openingstyle}
 
-\begin{frame}{Renewed interest in molten salt reactors}
+\begin{frame}{\makebox[6.8cm][l]{MSRs: an old concept\ldots}\ldots with renewed interest}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.43\textwidth}
       \includegraphics[width=\linewidth,height=4.05cm,keepaspectratio]{assets/background/msre_primary_rosenthal.jpg}
@@ -80,7 +57,7 @@
         Experience with circulating radioactive fuel.}
     \end{column}
     \begin{column}{0.52\textwidth}
-      {\large\color{CEAred}\textbf{A new research effort in the 2000s}}\par
+      {\small\textbf{Research revived in the 2000s}}\par
       \vspace{7pt}
       Generation IV includes molten salt reactors among the systems for future development.
       \vspace{13pt}

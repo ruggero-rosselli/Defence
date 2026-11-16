@@ -9,6 +9,8 @@ SOURCES = ROOT.parent
 files = [ROOT/'defense.tex', *sorted((ROOT/'slides').glob('*.tex'))]
 tex = '\n'.join(p.read_text(encoding='utf-8') for p in files)
 used = set(re.findall(r'\{(assets/[^{}]+)\}', tex))
+for name in re.findall(r'\\focusfigure(?:<[^>]*>)?\{([^{}]+)\}', tex):
+    used.update(f'assets/authored/opening/{name}{suffix}.pdf' for suffix in ('', '-muted'))
 mapping = {'loop':'msr1D', 'cavity':'benchmark', 'adjoint':'adjoint_freefem'}
 records = []
 authored = 0

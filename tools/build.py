@@ -33,7 +33,7 @@ sources = [ROOT/f'{name}.tex', ROOT/'latexmkrc', ROOT/'tools/build.py',
            ROOT/'AGENTS.md', ROOT/'.vscode/settings.json']
 if name == 'defense':
     sources += [ROOT/'preamble.tex', ROOT/'references.bib',
-                ROOT/'beamerthemeCEA23.sty', ROOT/'tools/opening_figures.py',
+                ROOT/'beamerthemeCEA23.sty', ROOT/'defensestyle.sty', ROOT/'tools/opening_figures.py',
                 ROOT/'requirements-figures.txt',
                 *sorted((ROOT/'assets/authored/opening').glob('*')),
                 *sorted((ROOT/'slides').glob('*.tex'))]
