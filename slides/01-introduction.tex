@@ -34,28 +34,38 @@
 \begin{frame}{What changes in a molten salt reactor}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.48\textwidth}
-      \begin{block}{Water-cooled solid fuel}
+      \begingroup
+      \only<2>{%
+          \setbeamercolor{block title}{fg=black!18,bg=black!2}%
+          \setbeamercolor{block body}{fg=black!18,bg=white}}
+      \begin{block}{Example: clad solid fuel}
         Solid fuel, cooled by a separate fluid.
       \end{block}
+      \endgroup
     \end{column}
     \begin{column}{0.48\textwidth}
+      \begingroup
+      \only<1>{%
+          \setbeamercolor{block title example}{fg=CEAblue!18,bg=CEAblue!2}%
+          \setbeamercolor{block body example}{fg=black!18,bg=white}}
       \begin{exampleblock}{Liquid-fuel MSRs considered here}
         The fuel is dissolved in the liquid salt.
       \end{exampleblock}
+      \endgroup
     \end{column}
   \end{columns}
   \vspace{3pt}
   \begin{overprint}[\textwidth]
     \onslide<1>
     \centering
-    \includegraphics[width=\textwidth,height=4.15cm,keepaspectratio]{assets/authored/opening/fuel-arrangements.pdf}
+    \includegraphics[width=\textwidth,height=4.15cm,keepaspectratio]{assets/authored/opening/fuel-arrangements-solid.pdf}
     \onslide<2>
     \centering
-    \includegraphics[width=0.84\textwidth,height=4.15cm,keepaspectratio]{assets/authored/opening/fuel-circuit.pdf}
+    \includegraphics[width=\textwidth,height=4.15cm,keepaspectratio]{assets/authored/opening/fuel-arrangements-liquid.pdf}
   \end{overprint}
   \vspace{3pt}
-  \centering \alert{The fuel itself moves} and carries away its heat.
-  \note{Follow script.tex, subsection What changes in a molten salt reactor. Molten means liquid at operating temperature. On the first reveal, explain the illustrative water-cooled rod: separate solid pellets inside metal cladding, with water flowing outside and receiving their heat. Compare with fuel dissolved throughout flowing salt. The dots schematically indicate dissolved fuel, not solid particles. Some MSRs use salt to cool solid fuel, but this work concerns fuel dissolved in the salt. On the second reveal, follow the circuit: heat is generated in the core, hot fuel flows to the exchanger, heat passes to a separate fluid without mixing, and cooled fuel returns. The pump drives circulation. These are functional schematics, not a particular reactor geometry. Finish with the message that the fuel itself moves. Source: thesis introduction and background fuel-circuit schematic.}
+  \centering \uncover<2>{\alert{The fuel itself moves} and carries away its heat.}
+  \note{Follow script.tex, subsection What changes in a molten salt reactor. Overlay 1 emphasises solid fuel, with the liquid-fuel example dimmed. Explain separate pellets inside cladding and coolant outside. This is a generic clad-rod example relevant to water-cooled reactors and some sodium- or lead-cooled fuel designs; materials and geometry vary. HTR coated-particle fuel requires a different drawing. Overlay 2 reverses the emphasis: the fuel is dissolved throughout the moving salt. The dots indicate dissolved fuel, not solid particles. Some MSRs cool solid fuel, but this thesis concerns circulating liquid fuel. The fuel-loop drawing is retained as a Python asset for later use, outside this frame. See docs/evidence.md for the scope and sources of the fuel comparison.}
 \end{frame}
 
 \endgroup

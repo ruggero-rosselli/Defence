@@ -12,7 +12,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets' / 'authored' / 'opening'
-NAMES = ('fission.pdf', 'heat-use.pdf', 'fuel-circuit.pdf', 'fuel-arrangements.pdf')
+NAMES = ('fission.pdf', 'heat-use.pdf', 'fuel-circuit.pdf', 'fuel-arrangements.pdf',
+         'fuel-arrangements-solid.pdf', 'fuel-arrangements-liquid.pdf')
 RED, BLUE, INK = '#e3001a', '#3d4a82', '#262626'
 
 
@@ -68,9 +69,10 @@ def generate():
                                     mutation_scale=9, linewidth=width,
                                     color=colour, shrinkA=0, shrinkB=0))
 
-    def save(fig, name):
+    def save(fig, name, close=True):
         fig.savefig(OUT / name, backend='pgf')
-        plt.close(fig)
+        if close:
+            plt.close(fig)
 
     # A single fission, followed by the possibility of further fissions.
     fig, ax = canvas(7.2, 3.9)
@@ -134,7 +136,7 @@ def generate():
     text(ax, 10.9, 2, 'Heat to a\nseparate\ncircuit', fontsize=9.5)
     save(fig, 'fuel-circuit.pdf')
 
-    # Longitudinal cutaway of a water-cooled fuel rod beside flowing fuel salt.
+    # Longitudinal cutaway of a clad fuel rod beside flowing fuel salt.
     # This is an illustrative fuel arrangement, not a dimensioned reactor design.
     fig, ax = canvas(14.2, 4.3)
     ax.add_patch(Rectangle((.55, .65), 5.65, 2.90,
@@ -150,10 +152,10 @@ def generate():
                                    facecolor='#676b73', edgecolor='#41464e', lw=.7))
     for x in [1.25, 5.50]:
         arrow(ax, (x, 1.0), (x, 3.12), BLUE, 1.6)
-    # Heat passes from the solid fuel through the cladding to the water.
+    # Heat passes from the solid fuel through the cladding to the coolant.
     arrow(ax, (2.84, 1.75), (1.87, 1.75), RED, 1.2)
     arrow(ax, (3.27, 1.75), (4.27, 1.75), RED, 1.2)
-    text(ax, 1.30, 3.96, 'Water flow', color=BLUE, fontsize=10)
+    text(ax, 1.30, 3.96, 'Coolant flow', color=BLUE, fontsize=10)
     text(ax, 4.65, 3.96, 'Cladding', fontsize=10)
     ax.plot([4.13, 3.56, 3.56], [3.80, 3.80, 3.25], color=INK, lw=.7)
     text(ax, 3.05, .20, 'Solid fuel pellets', fontsize=10)
@@ -170,7 +172,15 @@ def generate():
     arrow(ax, (10.80, 1.0), (10.80, 3.12), RED, 1.6)
     text(ax, 10.80, 3.96, 'Fuel salt flow', color=RED, fontsize=10)
     text(ax, 10.80, .20, 'Fuel dissolved in the salt', fontsize=10)
-    save(fig, 'fuel-arrangements.pdf')
+    save(fig, 'fuel-arrangements.pdf', close=False)
+    # A vector white veil dims the side not currently being discussed.
+    veil = ax.add_patch(Rectangle((7.1, 0), 7.1, 4.3, facecolor='white',
+                                  edgecolor='none', alpha=.82, zorder=100))
+    save(fig, 'fuel-arrangements-solid.pdf', close=False)
+    veil.remove()
+    ax.add_patch(Rectangle((0, 0), 7.1, 4.3, facecolor='white',
+                           edgecolor='none', alpha=.82, zorder=100))
+    save(fig, 'fuel-arrangements-liquid.pdf')
 
     record = {'source_sha256': source_hash(), 'matplotlib': mpl.__version__,
               'tex_engine': 'pdflatex', 'font': 'Helvetica via LaTeX helvet',

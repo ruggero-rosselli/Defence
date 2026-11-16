@@ -61,3 +61,14 @@ No new simulations, slide compilation or figure reproduction was needed for this
 - Earlier project-status and internship wording is replaced by the stationary thesis scope. The former CEA email address is omitted.
 
 Main inherited field and benchmark plots preserve the GT exports and their original axes and units. The ten nuclear-data backup plots use the corresponding updated thesis figures within the inherited slide layouts, avoiding obscured legends in the earlier exports. Numerical summary claims and explicitly updated tables are also taken from the active thesis. The source of every reused figure is recorded in `assets/provenance.json`.
+
+## Scope of the solid-fuel comparison
+
+The opening cutaway is a generic clad fuel rod with a separate coolant. It does not specify coolant properties, dimensions, bundle geometry or boiling. It can illustrate the common separation of fuel and coolant in PWR/BWR fuel and selected oxide- or nitride-fuel fast-reactor designs. It is not a universal fuel drawing. SFR fuel can also be metallic. HTR/VHTR coated-particle fuel in graphite requires its own schematic and is not represented by the pellet-and-metal-cladding cutaway. Keep the public opening focused on solid versus dissolved, circulating fuel rather than cycling through reactor families.
+
+Primary references checked on 16 November 2026:
+
+- [JAEA fuel safety overview](https://www.jaea.go.jp/04/anzen/en/group/fsrg/index_e.html): pellets and metallic cladding in light-water reactors.
+- [GIF sodium fast reactors](https://www.gen-4.org/generation-iv-criteria-and-technologies/sodium-fast-reactor-sfr): sodium coolant; mixed-oxide or metallic fuel.
+- [GIF lead fast reactors](https://www.gen-4.org/generation-iv-criteria-and-technologies/lead-fast-reactors-lfr): lead/lead-bismuth coolant; MOX or nitride fuel; fuel pins and cladding.
+- [GIF very high temperature reactors](https://www.gen-4.org/generation-iv-criteria-and-technologies/very-high-temperature-reactor-vhtr): TRISO fuel with helium cooling.
