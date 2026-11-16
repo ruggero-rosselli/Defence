@@ -32,7 +32,7 @@
             \node[align=center,text=CEAblue] at (5.1,2.45) {Neutrons};
           \end{tikzpicture}
         \end{center}
-        \centering \alert{At steady power}, the reaction sustains itself\newline at a controlled rate.
+        \centering The reactor is \alert{critical} when each fission\newline leads to one more, on average.
       \end{block}
     \end{column}
     \begin{column}{0.42\textwidth}
@@ -54,6 +54,26 @@
     \end{column}
   \end{columns}
   \note{Opening, about one minute. Follow script.tex, subsection What a nuclear reactor does. Start with fission, follow the neutrons that sustain further fissions, then turn to heat removal and its uses. The drawing is schematic, not an isotope-specific reaction or a neutron balance. Leave coolant and fuel arrangements for the next part.}
+\end{frame}
+
+\begin{frame}{What changes in a molten salt reactor}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Many familiar reactors}
+        Solid fuel, cooled by a separate fluid.
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Liquid-fuel MSRs considered here}
+        The fuel is dissolved in the liquid salt.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \begin{center}
+    \resizebox{0.80\textwidth}{!}{\introfuelcircuit{0}}
+  \end{center}
+  \centering \alert{The fuel itself moves} and carries away its heat.
+  \note{Follow script.tex, subsection What changes in a molten salt reactor. Molten means liquid at operating temperature. Some MSRs use salt to cool solid fuel, but this work concerns fuel dissolved in the salt. Contrast the two arrangements, then follow the circuit: heat is generated in the core, hot fuel flows to the exchanger, heat passes to a separate fluid without mixing, and cooled fuel returns. The pump drives circulation. This is a functional schematic, not a particular reactor geometry. Finish with the message that the fuel itself moves. Source: thesis introduction and background fuel-circuit schematic.}
 \end{frame}
 
 \begin{frame}{Renewed interest in molten salt reactors}
@@ -83,17 +103,6 @@
   \vfill
   {\scriptsize\color{CEAlightgrey}Sources: IAEA, TRS~489 (2023), and Rosenthal, ORNL/TM-2009/181 (2010). Photo: Rosenthal, Fig.~25.}
   \note{75 seconds. Nuclear fission supplies heat, which can produce electricity or serve industrial processes. Introduce molten salt reactors as a family of reactor concepts rather than a single design. Explain that molten means liquid at operating temperature. The Oak Ridge experiment shows that circulating fuel has an experimental history. Research returned in the 2000s through Generation IV, with interest in high-temperature heat, low pressure and fuel use. Actinides are heavy elements such as uranium and plutonium. These are motivations, not demonstrated benefits of every design. Sources: thesis background, context/architectures.tex and context/fast\_spectrum.tex, citing Rosenthal (2010), IAEA (2023) and Tiberga (2020).}
-\end{frame}
-
-\begin{frame}{Circulating liquid fuel}
-  \textbf{The nuclear fuel is dissolved in a salt that is liquid during operation.}
-  \vspace{10pt}
-  \begin{center}
-    \introfuelcircuit{0}
-  \end{center}
-  \vspace{2pt}
-  \centering The same liquid generates heat in the core and carries it to the heat exchanger.
-  \note{90 seconds. Define fission as splitting a heavy nucleus, releasing heat and neutrons that can sustain further fissions. In the liquid-fuel designs considered here the fissile material is dissolved in the salt. Follow the circuit slowly: fission heats the liquid in the core, the moving salt carries the heat to an exchanger, heat crosses to a separate circuit, and the cooled fuel returns. The pump sets circulation. The heat can ultimately supply electricity or industrial processes. Fuel salt and secondary fluid remain separate. This is a functional schematic, not the geometry of a particular reactor. Salt-cooled solid-fuel concepts also exist but are outside the thesis scope. Source: thesis introduction and background, fuel\_circuit.tex.}
 \end{frame}
 
 \begin{frame}{The Molten Salt Fast Reactor}
