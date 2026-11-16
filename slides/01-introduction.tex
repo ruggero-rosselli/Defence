@@ -1,6 +1,13 @@
 \section{Introduction}
 \subsection{Molten salt reactors and renewed interest}
 
+\begingroup
+% Lighter native CEA blocks, scoped to these two opening frames.
+\setbeamercolor{block title}{fg=CEAgrey,bg=CEAgrey!5}
+\setbeamercolor{block body}{fg=black,bg=white}
+\setbeamercolor{block title example}{fg=CEAblue,bg=CEAblue!8}
+\setbeamercolor{block body example}{fg=black,bg=white}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
 \begin{frame}{What a nuclear reactor does}
   \framesubtitle{A controlled chain reaction produces heat.}
 
@@ -8,29 +15,7 @@
     \begin{column}{0.53\textwidth}
       \begin{block}{1. Sustain the nuclear reaction}
         \begin{center}
-          \begin{tikzpicture}[x=1cm,y=1cm,font=\small,
-              neutron/.style={circle,fill=CEAblue,inner sep=0pt,minimum size=5pt},
-              path/.style={-{Stealth[length=2mm]},thick,CEAblue}]
-            \path[use as bounding box] (-0.6,-1.2) rectangle (6.0,2.7);
-            \node[neutron] (incoming) at (0,1.3) {};
-            \node[below=5pt,align=center] at (incoming) {Neutron};
-            \node[circle,draw=CEAred,fill=CEAred!10,thick,
-              minimum size=15mm,align=center] (fuel) at (1.8,1.3) {Uranium\\235};
-            \draw[path] (incoming) -- (fuel);
-            \draw[-{Stealth[length=2mm]},thick,CEAgrey] (fuel.east) -- (3.0,1.3);
-            \node[circle,fill=CEAred!25,draw=CEAred,minimum size=8mm] at (3.45,1.65) {};
-            \node[circle,fill=CEAred!25,draw=CEAred,minimum size=6mm] at (3.6,0.9) {};
-            \node[align=center] at (3.45,2.45) {Smaller\\nuclei};
-            \node[neutron] (n1) at (4.5,1.7) {};
-            \node[neutron] (n2) at (4.8,1.1) {};
-            \node[neutron] (n3) at (4.3,0.5) {};
-            \draw[path] (3.8,1.5) -- (n1);
-            \draw[path] (3.95,1.15) -- (n2);
-            \draw[path] (3.85,0.85) -- (n3);
-            \draw[path] (n3) -- (4.3,-0.15);
-            \node[align=center] at (4.3,-0.55) {Can cause\\further fissions};
-            \node[align=center,text=CEAblue] at (5.1,2.45) {Neutrons};
-          \end{tikzpicture}
+          \includegraphics[width=\linewidth,height=3.9cm,keepaspectratio]{assets/authored/opening/fission.pdf}
         \end{center}
         \centering The reactor is \alert{critical} when each fission\newline leads to one more, on average.
       \end{block}
@@ -38,18 +23,8 @@
     \begin{column}{0.42\textwidth}
       \begin{block}{2. Remove and use the heat}
         \begin{center}
-          \begin{tikzpicture}[x=1cm,y=1cm,font=\normalsize,
-              stage/.style={
-                  minimum width=4.3cm,minimum height=0.85cm,align=center},
-              energy/.style={-{Stealth[length=3mm]},line width=2pt,CEAred}]
-            \node[stage] (fission) at (0,1.6) {Energy released by fission};
-            \node[stage] (heat) at (0,-0.1) {Heat carried out of the core};
-            \node[stage,text=CEAblue] (use) at (0,-1.8) {Electricity\\or industrial heat};
-            \draw[energy] (fission) -- (heat);
-            \draw[energy] (heat) -- (use);
-          \end{tikzpicture}
+          \includegraphics[width=\linewidth,height=3.9cm,keepaspectratio]{assets/authored/opening/heat-use.pdf}
         \end{center}
-        \vspace{0.45cm}
       \end{block}
     \end{column}
   \end{columns}
@@ -70,11 +45,13 @@
     \end{column}
   \end{columns}
   \begin{center}
-    \resizebox{0.80\textwidth}{!}{\introfuelcircuit{0}}
+    \includegraphics[width=0.84\textwidth]{assets/authored/opening/fuel-circuit.pdf}
   \end{center}
   \centering \alert{The fuel itself moves} and carries away its heat.
   \note{Follow script.tex, subsection What changes in a molten salt reactor. Molten means liquid at operating temperature. Some MSRs use salt to cool solid fuel, but this work concerns fuel dissolved in the salt. Contrast the two arrangements, then follow the circuit: heat is generated in the core, hot fuel flows to the exchanger, heat passes to a separate fluid without mixing, and cooled fuel returns. The pump drives circulation. This is a functional schematic, not a particular reactor geometry. Finish with the message that the fuel itself moves. Source: thesis introduction and background fuel-circuit schematic.}
 \end{frame}
+
+\endgroup
 
 \begin{frame}{Renewed interest in molten salt reactors}
   \begin{columns}[T,onlytextwidth]

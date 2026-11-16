@@ -5,6 +5,7 @@ import json
 import subprocess
 import sys
 from format_tex import format_sources
+from opening_figures import ensure_figures
 
 ROOT = Path(__file__).resolve().parents[1]
 name = Path(sys.argv[1]).stem if len(sys.argv) == 2 else 'defense'
@@ -14,6 +15,8 @@ BUILD = ROOT / 'build' / 'latex'
 OUT = ROOT / 'output' / 'pdf'
 BUILD.mkdir(parents=True, exist_ok=True)
 OUT.mkdir(parents=True, exist_ok=True)
+if name == 'defense':
+    ensure_figures()
 format_sources()
 command = ['latexmk', '-norc', '-r', 'latexmkrc', f'{name}.tex']
 result = subprocess.run(command, cwd=ROOT)
@@ -30,7 +33,10 @@ sources = [ROOT/f'{name}.tex', ROOT/'latexmkrc', ROOT/'tools/build.py',
            ROOT/'AGENTS.md', ROOT/'.vscode/settings.json']
 if name == 'defense':
     sources += [ROOT/'preamble.tex', ROOT/'references.bib',
-                ROOT/'beamerthemeCEA23.sty', *sorted((ROOT/'slides').glob('*.tex'))]
+                ROOT/'beamerthemeCEA23.sty', ROOT/'tools/opening_figures.py',
+                ROOT/'requirements-figures.txt',
+                *sorted((ROOT/'assets/authored/opening').glob('*')),
+                *sorted((ROOT/'slides').glob('*.tex'))]
 metadata = {
     'engine': subprocess.check_output(['pdflatex', '--version'], text=True).splitlines()[0],
     'language': 'British English',

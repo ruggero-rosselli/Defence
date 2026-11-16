@@ -1,0 +1,11 @@
+{
+  "source_sha256": "7baf6c277425c517aca3a6906b192cacea6697524c0fb96aad93de4275cff372",
+  "matplotlib": "3.11.2",
+  "tex_engine": "pdflatex",
+  "font": "Helvetica via LaTeX helvet",
+  "outputs": {
+    "fission.pdf": "2e8676e8c1e11ed91b31b3081571215b533a90eb7b52949660091100d069b8ad",
+    "heat-use.pdf": "81209421f279362c26132bb91950355e983896d80573aabcc78283bac458cfe7",
+    "fuel-circuit.pdf": "c1fe1ca8445d7a463f725ad3e591e8e4eb72433e2ecf6cd798a3c58cd6169703"
+  }
+}
