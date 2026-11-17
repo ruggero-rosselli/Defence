@@ -263,6 +263,50 @@
 
 \subsection{Sensitivity analysis and thesis objectives}
 
+\begin{openingstyle}
+  \begin{frame}{Use sensitivities to improve a design}
+    \begin{columns}[T,onlytextwidth]
+      \begin{column}{.62\linewidth}
+        \begin{block}{Move material interfaces}
+          \shapeexamplefigure
+          \examplecredit{Schmitt et al. (2014), DOI: \href{https://doi.org/10.1051/snamc/201402206}{10.1051/snamc/201402206}. Figure reused from the thesis.}
+        \end{block}
+      \end{column}
+      \begin{column}{.34\linewidth}
+        \begin{exampleblock}{Sodium-cooled fast reactor}
+          Reduce the reactivity increase caused by a \alert{1\% decrease in sodium density}.
+        \end{exampleblock}
+        \medskip
+        Respect constraints on:
+        \begin{itemize}
+          \item fuel volume,
+          \item nominal criticality,
+          \item power distribution.
+        \end{itemize}
+      \end{column}
+    \end{columns}
+    \medskip
+    \begin{alertblock}{Which interface displacement improves the response?}
+      Sensitivities guide successive geometry updates.
+    \end{alertblock}
+    \note{Begin with the design question. Identify fissile and fertile regions, plenum and reflector. The figure shows one optimisation step, not a final design. Explain that moving an interface changes neutron production, absorption and leakage. The study also adjusts the plutonium distribution. Distinguish the sodium-density perturbation defining the response from the interface displacements used to optimise it.}
+  \end{frame}
+
+  \begin{frame}{Use sensitivities to propagate uncertainty}
+    \begin{exampleblock}{How uncertain is the predicted salt temperature?}
+      A well-mixed salt volume transfers fixed power to a reservoir:
+      \quad $P=G(T-T_{\mathrm{HX}})$
+    \end{exampleblock}
+    $P=1$ GW\hfill $G_0=10$ MW/K\hfill $T_{\mathrm{HX}}=800$ K\hfill $T_0=900$ K
+    \par\medskip
+    \alt<1>{\uncertaintyfigure{uncertainty-input}}{\uncertaintyfigure{uncertainty-propagation}}
+    \exampleresult<2->{\sigma_T\simeq |s|\sigma_G=5\ \mathrm{K}
+        \qquad s=(\mathrm{d}T/\mathrm{d}G)_{G_0}}
+    \examplecredit{Illustrative heat balance; Gaussian input and first-order output approximation. Fixed power and reservoir temperature.}
+    \note{First explain effective conductance G, in MW/K, and its five-percent standard uncertainty. Follow the input distribution to the exact temperature curve. Weaker heat removal requires a higher temperature at the same power. The dashed tangent is the local sensitivity. Reveal the linearised output distribution and five-kelvin standard deviation. These are illustrative values, not MSFR predictions or thesis results. Larger ranges require checking nonlinear propagation; multiple inputs also require their covariance information.}
+  \end{frame}
+\end{openingstyle}
+
 % Adapted directly from GT_SELTICS_26, frame index 1.
 \begin{frame}{Sensitivity Analysis}
 

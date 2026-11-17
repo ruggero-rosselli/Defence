@@ -43,6 +43,14 @@
   \includegraphics[width=\linewidth,height=4.3cm,keepaspectratio]{#1}}
 \newcommand{\couplingfigure}[1]{%
   \includegraphics[width=\linewidth,height=5.6cm,keepaspectratio]{#1}}
+\newcommand{\shapeexamplefigure}{%
+  \includegraphics[width=\linewidth,height=3.6cm,keepaspectratio]{assets/optimisation/sodium_opti.png}}
+\newcommand{\uncertaintyfigure}[1]{%
+  \includegraphics[width=\linewidth]{assets/authored/sensitivity/#1.pdf}}
+\newcommand{\examplecredit}[1]{%
+  \par\smallskip{\scriptsize\color{defenseMuted}#1\par}}
+\newcommand<>{\exampleresult}[1]{%
+    \par\smallskip\noindent\makebox[\linewidth][c]{\uncover#2{$\displaystyle #1$}}\par}
 \newcommand<>{\modelstep}[3]{%
     \begingroup
     \alt#4{\setbeamercolor{model step}{fg=black,bg=#3}\bfseries}%

@@ -300,6 +300,13 @@
       "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
       "source_path": "figures/msr1D/msr1d_coupled_power_temperature.pdf",
       "sha256": "481d871714682b06b0ff33564b996296ef31f5240b5e6f88a03f09724ba30278"
+    },
+    {
+      "asset": "assets/optimisation/sodium_opti.png",
+      "repository": "ruggero-rosselli/adjoint-msr-thesis",
+      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
+      "source_path": "figures/optimisation/sodium_opti.png",
+      "sha256": "4b704a928bc6f5dcbbfeee846b788f8d68499112fc0fff8819084b4fda9e5155"
     }
   ]
 }

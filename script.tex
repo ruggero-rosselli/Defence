@@ -24,7 +24,7 @@
 \setlist{nosep,leftmargin=*}
 \begin{document}
 {\LARGE\bfseries Defence talk script}\par
-{\color{accent}Working draft / 15 November 2026}\par
+{\color{accent}Working draft / 17 November 2026}\par
 \smallskip
 The spoken argument determines the presentation. This is an authored rehearsal
 script, developed before its accompanying slides. Only the opening is drafted.
@@ -122,8 +122,45 @@ Finally, the eigenvector has an arbitrary amplitude at fixed temperature and vel
 
 The diagram brings these exchanges together. Neutronics supplies prompt heat and produces decay-heat inventories. Velocity transports heat and both inventories. Temperature acts back through buoyancy and the nuclear coefficients. The delayed heat is therefore deposited according to both production and fuel motion. The loop and cavity applications retain different parts of this common physical picture; I will specify those choices when introducing each model.
 
+\clearpage
 \subsection{Sensitivity analysis and thesis objectives}
-\textit{Script to be drafted.}
+\textit{Target: about four to five minutes, to be checked aloud.}
+
+\subsubsection*{Change a design: shape optimisation}
+
+We now have a model that predicts a reactor state. How can we use that model to improve a design, or to understand how reliable a prediction is? Let me start with two examples.
+
+The first comes from Schmitt and colleagues, who considered a sodium-cooled fast reactor. In this kind of reactor, a decrease in sodium density can increase reactivity. Their objective was to reduce the reactivity increase caused by a one-percent decrease in sodium density.
+
+The figure shows a step in the optimisation: material interfaces move, changing the arrangement of fissile material, fertile material, sodium plenum and reflector. Each small displacement changes neutron production, absorption and leakage, and therefore changes the response. Sensitivities tell the algorithm which interface displacements reduce that response. Successive steps seek an improved geometry while respecting constraints on fuel volume, nominal criticality and power distribution. The study also adjusts the plutonium distribution.
+
+The point here is the information needed to choose the next step. When an interface has many movable points, there are many possible design changes, and we need a derivative for each direction. The figure illustrates an optimisation step, rather than a finished engineering design.
+
+\subsubsection*{Propagate uncertain inputs: heat removal}
+
+The second example keeps the design fixed and asks how uncertain inputs affect a prediction. Consider a deliberately simple, well-mixed salt volume at steady power. It transfers heat to a reservoir at a fixed temperature. If the effective heat-exchanger conductance is $G$, the heat balance is
+\[
+  P=G(T-T_{\mathrm{HX}}),\qquad T=T_{\mathrm{HX}}+\frac{P}{G}.
+\]
+For an illustrative power of one gigawatt, a conductance of ten megawatts per kelvin and a reservoir at 800 kelvin, the predicted salt temperature is 900 kelvin.
+
+But suppose the conductance has a five-percent standard uncertainty. How uncertain is the temperature? The curve shows that weaker heat removal requires a higher salt temperature to remove the same power. Near the reference point, its slope is the sensitivity $\mathrm{d}T/\mathrm{d}G=-P/G^2$. Multiplying the magnitude of this slope by the conductance standard deviation gives a temperature standard deviation of approximately five kelvin.
+
+The input distribution therefore produces a spread of predicted temperatures. The bell curves illustrate a Gaussian input and its linearised output. This approximation uses the slope near the reference point. If the uncertain range is large enough for the curvature to matter, we need to check the propagation beyond that approximation.
+
+With several uncertain inputs, their uncertainties and correlations also matter. A large sensitivity alone does not establish the largest contribution to prediction uncertainty.
+
+\subsubsection*{The common sensitivity question}
+
+Both examples ask how a response changes when an input changes. The inputs $\alpha_k$ may be material properties, nuclear data, geometry or operating conditions. Solving the governing equations gives the state, and a response $J_i$ extracts the quantity we need. A local sensitivity $\mathrm{d}J_i/\mathrm{d}\alpha_k$ includes the changes in the state induced by the input perturbation.
+
+In a circulating-fuel reactor, those induced changes pass through the physical couplings we have just seen. Changing heat removal, for example, changes temperature, nuclear coefficients and reactivity. The operating constraints define the derivative: in this thesis, total fission power remains prescribed while the coupled stationary state and multiplication factor change.
+
+\subsubsection*{From the need for derivatives to the thesis objective}
+
+One way to obtain a derivative is to perturb an input and solve the reactor model again. Repeating that calculation for many inputs can become expensive. Direct sensitivity equations also require a solve for each input direction. An adjoint calculation instead provides derivatives with respect to many inputs for a chosen scalar response, through one adjoint solution followed by parameter-specific evaluations.
+
+My objective is to derive and calculate these coupled sensitivities through a Lagrangian framework, including the prescribed-power constraint. I first develop and check the formulation on a one-dimensional circulating-fuel model. I then build the two-dimensional cavity model and apply the coupled adjoint, including the response of the flow. Reactivity is the response used to demonstrate and verify the method. Optimisation and uncertainty propagation motivate these derivatives and remain applications for future work.
 
 \clearpage
 \section*{Preparation notes}
@@ -181,16 +218,18 @@ Explain these choices when introducing each model, so the common introduction
 does not imply identical model contents. Both applications concern stationary
 states. Leave the sensitivity question for the following subsection.
 
+\subsection*{Sensitivity examples: sources and limits}
+Schmitt, Allaire, Pantz and Pozin, ``Shape optimization of a sodium cooled fast reactor'', SNA + MC 2013 proceedings (2014), DOI: \href{https://doi.org/10.1051/snamc/201402206}{10.1051/snamc/201402206}. Reuse the figure already in thesis Chapter 3, Fig.~3.1, from \texttt{figures/optimisation/sodium\_opti.png}. The background chapter's sensitivity introduction describes the one-percent sodium-density perturbation, interface movements, plutonium adjustment and constraints. Distinguish the optimisation response (a reactivity change under a sodium-density perturbation) from its derivatives with respect to the design.
+
+The uncertainty example is an authored illustration, not an MSFR prediction or a thesis result. It assumes a uniform salt temperature, fixed power, a fixed reservoir temperature and a positive effective conductance. $G$ has units of power per temperature, unlike the volumetric exchange coefficient $\gamma$ used earlier. For uniform temperature over an exchanger volume, $G=\gamma V_{\mathrm{HX}}$. Take $P=1000$ MW, $G_0=10$ MW/K, $T_{\mathrm{HX}}=800$ K and $\sigma_G=0.5$ MW/K. Then $T_0=900$ K, $s=-10$ K/(MW/K), and $\sigma_T\simeq |s|\sigma_G=5$ K. Plot Gaussian densities only over a positive, local conductance range and explicitly label the output as linearised. The nonlinear curve and tangent are analytic, not sampled reactor calculations.
+
+The first-order extension is $\operatorname{Var}(J)\simeq s^{\mathsf T}C_\alpha s$, as in Chapter 2, ``Responses, Parameters and Local or Global Sensitivities''. Covariance information is an additional input. Keep this matrix formula for questions unless it helps the spoken explanation. The thesis computes local derivatives, not an optimisation or a full uncertainty study. The methods and overview slides support the final transition; detailed Lagrangian derivation belongs with the applications.
+
 \clearpage
 \subsection*{Remaining argument: provisional outline}
-The sensitivity-analysis introduction will be discussed next. The remaining
-script is still to be written. The present deck provides material, not a fixed
+The introduction is drafted. The remaining application script is still to be written. The present deck provides material, not a fixed
 speaking sequence.
 \begin{enumerate}
-  \item \textbf{Introduction / Sensitivity analysis and thesis objectives.}
-        Introduce inputs, a coupled stationary state and responses. Explain the
-        sensitivity question and why many inputs motivate an adjoint method.
-        Prescribed total fission power defines the family of states being differentiated.
   \item \textbf{1D circulating-fuel model.} Follow the model and physical balances,
         coupled adjoint formulation, then results and sensitivity checks.
         Use the periodic loop with prescribed circulation, temperature feedback

@@ -1,0 +1,17 @@
+{
+  "source_sha256": "f1c3515e83954cc698a9481dad3cb98276bf1aec3c7301fc2ac39086180b388d",
+  "matplotlib": "3.11.2",
+  "tex_engine": "pdflatex",
+  "assumptions": {
+    "power_MW": 1000.0,
+    "reservoir_K": 800.0,
+    "conductance_MW_per_K": 10.0,
+    "conductance_sigma_MW_per_K": 0.5,
+    "temperature_K": 900.0,
+    "linearised_temperature_sigma_K": 5.0
+  },
+  "outputs": {
+    "uncertainty-input.pdf": "7a829427cc37b93284e64913e01e6bef396882e997bd34e62219578aed8c78cf",
+    "uncertainty-propagation.pdf": "eafd3f768126673bfc0fc97746546ccefed43bc4ba56aeda21b5c5aae4192f8b"
+  }
+}

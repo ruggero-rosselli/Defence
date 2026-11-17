@@ -11,7 +11,11 @@ tex = '\n'.join(p.read_text(encoding='utf-8') for p in files)
 used = set(re.findall(r'\{(assets/[^{}]+)\}', tex))
 for name in re.findall(r'\\focusfigure(?:<[^>]*>)?\{([^{}]+)\}', tex):
     used.update(f'assets/authored/opening/{name}{suffix}.pdf' for suffix in ('', '-muted'))
-mapping = {'loop':'msr1D', 'cavity':'benchmark', 'adjoint':'adjoint_freefem'}
+if r'\shapeexamplefigure' in tex:
+    used.add('assets/optimisation/sodium_opti.png')
+for name in re.findall(r'\\uncertaintyfigure\{([^{}]+)\}', tex):
+    used.add(f'assets/authored/sensitivity/{name}.pdf')
+mapping = {'loop':'msr1D', 'cavity':'benchmark', 'adjoint':'adjoint_freefem', 'optimisation':'optimisation'}
 records = []
 authored = 0
 external = 0
