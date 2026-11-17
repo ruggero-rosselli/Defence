@@ -103,10 +103,10 @@ def generate():
     # Qualitative data and output shapes: no isotope, energy scale, cross-section
     # magnitude, covariance evaluation or numerical reactor result is implied.
     for step, name in enumerate(NUCLEAR_NAMES):
-        fig = plt.figure(figsize=(14.3/2.54, 3.6/2.54))
-        fig.text(.14,.94,'Many uncertain inputs',ha='center',fontsize=10)
-        fig.text(.51,.94,'Coupled reactor',ha='center',fontsize=10)
-        fig.text(.86,.94,'One response',ha='center',fontsize=10)
+        fig = plt.figure(figsize=(14.3/2.54, 4.6/2.54))
+        fig.text(.14,.97,'Many uncertain inputs',ha='center',va='top',fontsize=10)
+        fig.text(.51,.97,'Coupled reactor',ha='center',va='top',fontsize=10)
+        fig.text(.86,.97,'One response',ha='center',va='top',fontsize=10)
         data = fig.add_axes([.015,.12,.27,.73])
         data.set(xlim=(0,8),ylim=(0,10)); data.axis('off')
         # One marginal-distribution glyph per effective coefficient. Shapes and
@@ -130,12 +130,12 @@ def generate():
                 marginal(2.25+source*.73,.6+target*.67,.64,.53)
         fig.text(.15,.055,r'$G=6$ energy groups',ha='center',fontsize=8)
         mid=fig.add_axes([.365,.13,.29,.69]); mid.set(xlim=(0,1),ylim=(0,1)); mid.axis('off')
-        mid.text(.5,.80,'Neutronics',ha='center',va='center',fontsize=10,
+        mid.text(.5,.87,'Neutronics',ha='center',va='center',fontsize=10,
                  bbox=dict(boxstyle='round,pad=.4',fc=PALETTE['cool_tint'],ec=BLUE,lw=.8))
-        mid.text(.5,.47,'Temperature and flow',ha='center',va='center',fontsize=10,
+        mid.text(.5,.34,'Temperature and flow',ha='center',va='center',fontsize=10,
                  bbox=dict(boxstyle='round,pad=.4',fc=PALETTE['fuel_tint'],ec=RED,lw=.8))
-        mid.annotate('',xy=(.43,.58),xytext=(.43,.69),arrowprops=dict(arrowstyle='->',color=INK))
-        mid.annotate('',xy=(.57,.69),xytext=(.57,.58),arrowprops=dict(arrowstyle='->',color=INK))
+        mid.annotate('',xy=(.43,.47),xytext=(.43,.74),arrowprops=dict(arrowstyle='->',color=INK))
+        mid.annotate('',xy=(.57,.74),xytext=(.57,.47),arrowprops=dict(arrowstyle='->',color=INK))
         mid.text(.5,.08,'Prescribed fission power',ha='center',fontsize=8)
         right=fig.add_axes([.76,.28,.21,.49])
         right.set(xlim=(-3.2,3.2),ylim=(0,.44),xticks=[0],xticklabels=[r'$\varrho_0$'],yticks=[])
@@ -145,8 +145,10 @@ def generate():
             x=np.linspace(-3.2,3.2,301); density=gaussian(x,0,1)
             right.plot(x,density,color=RED,lw=1.2)
             right.fill_between(x,density,where=abs(x)<=1,color=RED,alpha=.18)
-            right.annotate('',xy=(0,.12),xytext=(1,.12),arrowprops=dict(arrowstyle='<->',color=INK,lw=.8))
-            right.text(.5,.16,r'$\sigma_\varrho$',ha='center',fontsize=9)
+            right.plot([0,1],[.10,.10],color=INK,lw=.8)
+            for end in (0,1):
+                right.plot([end,end],[.085,.115],color=INK,lw=.8)
+            right.text(.5,.15,r'$\sigma_\varrho$',ha='center',fontsize=9)
         else:
             right.text(.5,.48,'How uncertain\nis reactivity?',ha='center',va='center',transform=right.transAxes,fontsize=10)
         for start,end in [(.285,.35),(.67,.735)]:
