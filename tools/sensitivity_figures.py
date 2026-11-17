@@ -107,18 +107,28 @@ def generate():
         fig.text(.14,.94,'Many uncertain inputs',ha='center',fontsize=10)
         fig.text(.51,.94,'Coupled reactor',ha='center',fontsize=10)
         fig.text(.86,.94,'One response',ha='center',fontsize=10)
-        e = np.linspace(0, 1, 25)
-        for row, label in enumerate([r'$\sigma_a^{(n)}$', r'$\sigma_f^{(n)}$', r'$\nu\sigma_f^{(n)}$']):
-            ax = fig.add_axes([.065,.64-row*.215,.20,.155])
-            y = .6 + .16*np.sin(6*e+row) + .13*e
-            band = .07+.025*np.cos(5*e+row)**2
-            ax.fill_between(e,y-band,y+band,step='mid',color=BLUE,alpha=.18)
-            ax.step(e,y,where='mid',color=BLUE,lw=1)
-            ax.set(xlim=(0,1),ylim=(.2,1),xticks=[],yticks=[])
-            ax.text(-.05,.5,label,ha='right',va='center',transform=ax.transAxes,fontsize=9)
-            if row==2:
-                ax.set_xlabel('Neutron energy groups',fontsize=8,labelpad=3)
-        fig.text(.155,.055,'Nuclides $\\times$ reactions $\\times$ groups',ha='center',fontsize=8)
+        data = fig.add_axes([.015,.12,.27,.73])
+        data.set(xlim=(0,8),ylim=(0,10)); data.axis('off')
+        # One marginal-distribution glyph per effective coefficient. Shapes and
+        # widths are schematic; covariance (including correlations) is separate.
+        def marginal(x, y, width, height):
+            z = np.linspace(-3,3,41)
+            xx = x + width*(z+3)/6
+            yy = y + height*np.exp(-.5*z*z)
+            data.fill_between(xx,y,yy,color=BLUE,alpha=.14,linewidth=0)
+            data.plot(xx,yy,color=BLUE,lw=.55)
+            data.plot([x,x+width],[y,y],color=BLUE,lw=.3)
+
+        for row,label in enumerate([r'$D^g$',r'$\Sigma_t^g$',r'$\Sigma_f^g$']):
+            y=9-row*1.7
+            data.text(1.15,y+.35,label,ha='right',va='center',fontsize=9)
+            for group in range(6):
+                marginal(1.65+group*.95,y,.76,.7)
+        data.text(1.6,2.55,r'$\Sigma_{s,0}^{g\prime\to g}$',ha='right',va='center',fontsize=9)
+        for source in range(6):
+            for target in range(6):
+                marginal(2.25+source*.73,.6+target*.67,.64,.53)
+        fig.text(.15,.055,r'$G=6$ energy groups',ha='center',fontsize=8)
         mid=fig.add_axes([.365,.13,.29,.69]); mid.set(xlim=(0,1),ylim=(0,1)); mid.axis('off')
         mid.text(.5,.80,'Neutronics',ha='center',va='center',fontsize=10,
                  bbox=dict(boxstyle='round,pad=.4',fc=PALETTE['cool_tint'],ec=BLUE,lw=.8))
@@ -145,7 +155,7 @@ def generate():
         fig.savefig(OUT/name,backend='pgf'); plt.close(fig)
     (OUT/'build.json').write_text(json.dumps({
         'source_sha256':source_hash(), 'matplotlib':mpl.__version__, 'tex_engine':'pdflatex',
-        'nuclear_data_illustration':'Qualitative curves and bands; conceptual output density; no numerical UQ result',
+        'nuclear_data_illustration':'Six-group coefficient vectors and scattering matrix; schematic marginal distributions and output density; no numerical UQ result',
         'assumptions':{'power_MW':POWER,'reservoir_K':RESERVOIR,'conductance_MW_per_K':G0,
                        'conductance_sigma_MW_per_K':SIGMA_G,'temperature_K':T0,
                        'linearised_temperature_sigma_K':SIGMA_T},

@@ -1,8 +1,8 @@
 {
-  "source_sha256": "9283e6e37595b9833a9bd6338e31eec5f7de1a0498e35ac15e06764347ae3b84",
+  "source_sha256": "f7e1620530da18c0ffeed5a5f3373879cbfb1f39c77f71a9543d9d69d8aa38d6",
   "matplotlib": "3.11.2",
   "tex_engine": "pdflatex",
-  "nuclear_data_illustration": "Qualitative curves and bands; conceptual output density; no numerical UQ result",
+  "nuclear_data_illustration": "Six-group coefficient vectors and scattering matrix; schematic marginal distributions and output density; no numerical UQ result",
   "assumptions": {
     "power_MW": 1000.0,
     "reservoir_K": 800.0,
@@ -12,9 +12,9 @@
     "linearised_temperature_sigma_K": 5.0
   },
   "outputs": {
-    "uncertainty-input.pdf": "c380912cbd3c7c96452047d50c5e8d96873ff2294239dcfebf9ef8963625f3bc",
-    "uncertainty-propagation.pdf": "8696c5e9c56e031a30f3dedf8d38c5c4000ebe95bd247e6bad127b229f3143ac",
-    "nuclear-data-input.pdf": "e463a859898d693d4121030cf6fe30e83f4e71205c42c8a6f96a8355afdfd621",
-    "nuclear-data-propagation.pdf": "7ca1080bc1ba5e16a72d973312d7634349462370227e0fe8a443c9ba72418e12"
+    "uncertainty-input.pdf": "6170ce11cec6834aff090c67dfc6788df4fa851017c5a3af70759e2f890f45b0",
+    "uncertainty-propagation.pdf": "f7c58266b28a9896a3f9a3489ded530c81b06e8f92e02cf6cce9edb98085f269",
+    "nuclear-data-input.pdf": "e485b6e4234aa6841a6bb7cacbd50ddeff31052a3facaad76977e6c729d301fc",
+    "nuclear-data-propagation.pdf": "e87c2d149dfc6e057b85f649fb7ac422c115393f2c9835efcb276517fc8007d9"
   }
 }
