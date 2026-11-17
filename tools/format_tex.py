@@ -5,7 +5,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORED = [ROOT / 'defense.tex', ROOT / 'script.tex', ROOT / 'preamble.tex',
-            ROOT / 'defensestyle.sty',
+            ROOT / 'defensestyle.sty', ROOT / 'defensefonts.sty',
             *sorted((ROOT / 'slides').glob('*.tex'))]
 
 

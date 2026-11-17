@@ -15,9 +15,11 @@ BUILD = ROOT / 'build' / 'latex'
 OUT = ROOT / 'output' / 'pdf'
 BUILD.mkdir(parents=True, exist_ok=True)
 OUT.mkdir(parents=True, exist_ok=True)
-if name == 'defense':
-    ensure_figures()
 format_sources()
+if name == 'defense':
+    subprocess.run([sys.executable, str(ROOT/'tools/import_thesis_couplings.py'),
+                    '--if-stale'], cwd=ROOT, check=True)
+    ensure_figures()
 command = ['latexmk', '-norc', '-r', 'latexmkrc', f'{name}.tex']
 result = subprocess.run(command, cwd=ROOT)
 if result.returncode:
@@ -33,7 +35,8 @@ sources = [ROOT/f'{name}.tex', ROOT/'latexmkrc', ROOT/'tools/build.py',
            ROOT/'AGENTS.md', ROOT/'.vscode/settings.json']
 if name == 'defense':
     sources += [ROOT/'preamble.tex', ROOT/'references.bib',
-                ROOT/'beamerthemeCEA23.sty', ROOT/'defensestyle.sty', ROOT/'tools/opening_figures.py',
+                ROOT/'beamerthemeCEA23.sty', ROOT/'defensestyle.sty', ROOT/'defensefonts.sty', ROOT/'tools/opening_figures.py',
+                ROOT/'tools/import_thesis_couplings.py',
                 ROOT/'requirements-figures.txt',
                 *sorted((ROOT/'assets/authored/opening').glob('*')),
                 *sorted((ROOT/'assets/external').glob('*')),

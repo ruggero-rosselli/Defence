@@ -34,7 +34,9 @@
       "figure": "2.9",
       "adaptation": "Original TikZ: yscale=0.48; compact block padding and line spacing; legend lowered; lower DHP-transport edge given clearance and 3pt bends. Labels and coupling directions unchanged.",
       "build_command": "python tools/import_thesis_couplings.py",
-      "sha256": "7f47d6ac01821713020dec3fc777f93143d23680facebcd7c6fe320f56d7ec40"
+      "font_policy": "defensefonts.sty",
+      "font_policy_sha256": "55c6778b3d95bf510b6aba9c1af390f9c7f6f95f69563c4c0c8f66858591f810",
+      "sha256": "e61430fdebbe212b646966f615ab7368c8b89ec1656e7448118a9f475ad76ab3"
     }
   ]
 }

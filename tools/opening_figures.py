@@ -7,6 +7,7 @@ figures. Unchanged, committed PDFs can be used without installing Matplotlib.
 from pathlib import Path
 import hashlib
 import json
+import os
 import subprocess
 import sys
 
@@ -20,7 +21,7 @@ PALETTE = {'fuel_tint': '#fff1f3', 'fuel_fragments': '#f9cdd2', 'cool_tint': '#f
 
 def source_hash():
     # Canonical newlines keep the committed figure cache portable across checkouts.
-    inputs = [Path(__file__), ROOT / 'requirements-figures.txt']
+    inputs = [Path(__file__), ROOT / 'requirements-figures.txt', ROOT / 'defensefonts.sty']
     content = ''.join(p.read_text(encoding='utf-8') for p in inputs)
     return hashlib.sha256(content.encode('utf-8')).hexdigest()
 
@@ -41,6 +42,8 @@ def ensure_figures(force=False):
 
 
 def generate():
+    # Matplotlib runs LaTeX in a temporary directory; expose the shared font policy.
+    os.environ['TEXINPUTS'] = ROOT.as_posix() + os.pathsep + os.environ.get('TEXINPUTS', '')
     import matplotlib as mpl
     mpl.use('pgf')
     import matplotlib.pyplot as plt
@@ -49,7 +52,7 @@ def generate():
 
     mpl.rcParams.update({
         'pgf.texsystem': 'pdflatex', 'pgf.rcfonts': False,
-        'pgf.preamble': r'\usepackage[T1]{fontenc}\usepackage{lmodern}',
+        'pgf.preamble': r'\usepackage[T1]{fontenc}\usepackage{defensefonts}',
         'font.family': 'serif', 'font.serif': ['Latin Modern Roman'],
         'font.size': 9, 'text.color': INK, 'text.usetex': True,
         'savefig.transparent': True,
@@ -231,7 +234,7 @@ def generate():
     plt.close(fig)
 
     record = {'source_sha256': source_hash(), 'matplotlib': mpl.__version__,
-              'tex_engine': 'pdflatex', 'font': 'Latin Modern Roman via LaTeX lmodern',
+              'tex_engine': 'pdflatex', 'font': 'Latin Modern Roman; 10 pt text design below 11 pt',
               'outputs': {name: hashlib.sha256((OUT / name).read_bytes()).hexdigest()
                           for name in NAMES}}
     (OUT / 'build.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
