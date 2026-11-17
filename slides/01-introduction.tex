@@ -114,121 +114,109 @@
 \begin{openingstyle}
   \begin{frame}{Building the coupled model}
     \modelprogress
-    \begin{overlayarea}{\textwidth}{5.3cm}
-      \only<1>{
-          \modelheading{Start with neutron diffusion: all fission neutrons are prompt}
-          \[
-            \begin{aligned}
-              \underbrace{\frac{1}{v^g}\frac{\partial\phi_g}{\partial t}}_{\text{time variation}}
+    \begin{modelequations}
+      \begin{overlayarea}{\textwidth}{5.35cm}
+        \only<1-2>{
+            \modelheading{Neutron balance}{Fluxes $\phi_g(x,t)$}
+            \modeloneline{
+              \underbrace{\frac{1}{v^g}\frac{\partial\phi_g}{\partial t}}_{\text{storage}}
               \underbrace{-\nabla\!\cdot(D^g\nabla\phi_g)}_{\text{leakage}}
-              +\underbrace{\Sigma_t^g\phi_g}_{\text{interactions}}
-               & =\underbrace{\sum_{g'}\Sigma_{s,0}^{g'\to g}\phi_{g'}}_{\text{scattering}}                   \\[8pt]
-               & \quad+\underbrace{\chi_p^g\sum_{g'}(\nu\Sigma_f)^{g'}\phi_{g'}}_{\text{fission production}}.
-            \end{aligned}
-          \]
-          \modelcue{The fluxes $\phi_g(x,t)$ determine reaction rates in each energy group.}
-        }
-      \only<2>{
-          \modelheading{Separate prompt and delayed neutron production}
-          \[
-            \begin{aligned}
-              \frac{1}{v^g}\frac{\partial\phi_g}{\partial t}
-              -\nabla\!\cdot(D^g\nabla\phi_g)+\Sigma_t^g\phi_g
-               & =\sum_{g'}\Sigma_{s,0}^{g'\to g}\phi_{g'}                                                                 \\[8pt]
-               & \quad+\underbrace{\alert{(1-\beta)}\chi_p^g\sum_{g'}(\nu\Sigma_f)^{g'}\phi_{g'}}_{\text{prompt neutrons}}
-              +\underbrace{\alert{\chi_d^g\sum_i\lambda_i c_i}}_{\text{delayed neutrons}}.
-            \end{aligned}
-          \]
-          \modelcue{$\beta=\sum_i\beta_i$; precursors $c_i$ emit delayed neutrons when they decay.}
-        }
-      \only<3>{
-          \modelheading{Track delayed-neutron precursors in the moving fuel}
-          \[
-            \underbrace{\frac{\partial c_i}{\partial t}}_{\text{storage}}
-            +\underbrace{\alert{u\!\cdot\nabla c_i}}_{\text{advection}}\quad
-            \underbrace{-\nabla\!\cdot(D\nabla c_i)}_{\text{mixing}}
-            +\underbrace{\lambda_i c_i}_{\text{decay}}
-            =\underbrace{\beta_i\sum_g(\nu\Sigma_f)^g\phi_g}_{\text{production}}.
-          \]
-          \bigskip
-          \[
-            \text{Fission}\ \longrightarrow\ c_i\ \xrightarrow{\ \lambda_i\ }\ \text{delayed neutrons}
-          \]
-          \modelcue{The salt can carry precursors away before their neutrons are emitted.}
-        }
-      \only<4>{
-          \modelheading{Determine the fuel velocity $u$ and pressure $p$}
-          \[
-            \rho\left(\frac{\partial u}{\partial t}+(u\!\cdot\nabla)u\right)
-            \underbrace{-\mu\Delta u}_{\text{viscosity}}
-            +\underbrace{\nabla p}_{\text{pressure}}=\alert{f(T)},
-            \qquad \nabla\!\cdot u=0.
-          \]
-          \[
-            f(T)=\rho g-\underbrace{\alert{\rho\alpha_V(T-T_{\mathrm{ref}})g}}_{\text{temperature-dependent buoyancy}}.
-          \]
-          \modelcue{Temperature changes density; density differences can drive the flow.}
-        }
-      \only<5>{
-          \modelheading{Transport heat and calculate the salt temperature $T$}
-          \[
-            \rho c_p\left(\underbrace{\frac{\partial T}{\partial t}}_{\text{storage}}
-            +\underbrace{u\!\cdot\nabla T}_{\text{advection}}\right)
-            \underbrace{-\nabla\!\cdot(k\nabla T)}_{\text{conduction}}
-            =\underbrace{q_{\mathrm{heat}}}_{\text{heating}}
-            -\underbrace{\gamma(T-T_{\mathrm{HX}})}_{\text{cooling}}.
-          \]
-          \[
-            p_{\mathrm{fis}}=\sum_g(\kappa\Sigma_f)^g\phi_g.
-          \]
-          \modelcue{First take $q_{\mathrm{heat}}=p_{\mathrm{fis}}$: all heat deposited at the fission site.}
-        }
-      \only<6>{
-          \modelheading{Let radioactive products carry energy before releasing it}
-          \[
-            \frac{\partial d_i}{\partial t}
-            +u\!\cdot\nabla d_i-\nabla\!\cdot(D\nabla d_i)
-            +\lambda_i^h d_i=\underbrace{\beta_i^h p_{\mathrm{fis}}}_{\text{stored decay energy}}.
-          \]
-          \[
-            q_{\mathrm{heat}}=
-            \underbrace{\left(1-\sum_i\beta_i^h\right)p_{\mathrm{fis}}}_{\text{prompt heat}}
-            +\underbrace{\alert{\sum_i\lambda_i^h d_i}}_{\text{transported decay heat}}.
-          \]
-          \modelcue{The DHP variables $d_i$ are energy inventories per unit volume.}
-        }
-      \only<7>{
-          \modelheading{Group the same processes into operators}
-          \[
-            \begin{aligned}
-              V^{-1}\partial_t\phi+(L-H)\phi                             & =F_p\phi+S_dc,                             \\
-              \partial_t c+B(u)c                                         & =F_d\phi,                                  \\
-              \partial_t d+B_h(u)d                                       & =F_h\phi,                                  \\
-              \rho c_p\partial_tT+\Theta(u)T                             & =q_{\mathrm{heat}}+\gamma T_{\mathrm{HX}}, \\
-              \rho\partial_tu+\rho(u\!\cdot\nabla)u-\mu\Delta u+\nabla p & =f(T),
-              \quad\nabla\!\cdot u=0.
-            \end{aligned}
-          \]
-          \modelcue{$B,B_h$: transport and decay; $\Theta$: heat transport and cooling.}
-        }
-      \only<8>{
-          \modelheading{Stationary fields: set all time derivatives to zero}
-          \[
-            \varphi=\begin{pmatrix}\phi\\c\end{pmatrix},\qquad
-            A=\begin{pmatrix}L-H&-S_d\\0&B\end{pmatrix},\qquad
-            F=\begin{pmatrix}F_p&0\\F_d&0\end{pmatrix}.
-          \]
-          \[
-            \boxed{A(T,u)\varphi=\frac{1}{\keff}F(T)\varphi}
-            \qquad \keff=1:\ \text{critical}.
-          \]
-          \[
-            \underbrace{\int_\Omega p_{\mathrm{fis}}(\phi)\,\mathrm{d}x=P_{\mathrm{fis}}}_{\text{prescribed power fixes the amplitude}}.
-          \]
-          \modelcue{Solve with the stationary flow, heat and DHP balances; $\keff$ remains an output.}
-        }
-    \end{overlayarea}
-    \note{Follow the eight stages of script.tex. Begin with multigroup diffusion and all fission neutrons prompt, then split the neutron source, introduce DNP transport, flow, temperature, and DHP energy inventories. Equations assume no imposed external neutron source, incompressible Newtonian flow, constant fluid coefficients and a common precursor diffusivity. Nuclear coefficients depend on temperature. D is a species diffusivity, distinct from neutron diffusion coefficients Dg. The constant-viscosity momentum equation uses Boussinesq buoyancy. Gamma is the thesis background volumetric cooling coefficient. V inverse is the diagonal inverse neutron-speed matrix. Theta groups advection, conduction and gamma T; the 1D chapter writes the cooling coefficient as H. In the physical time-dependent balances production is unscaled. Only at the eigenproblem stage divide prompt-neutron and DNP production by keff. DHP production remains tied to unscaled recoverable fission power. The eigenmode at keff different from one diagnoses criticality, rather than an unmodified source-free physical steady operation. The full model is a common reference picture: the loop prescribes flow; the cavity solves flow and deposits all fission energy locally without separate DHP inventories.}
+              +\underbrace{\Sigma_t^g\phi_g}_{\text{collisions}}
+              =\underbrace{\sum_{g'}\Sigma_{s,0}^{g'\to g}\phi_{g'}}_{\text{scattering}}
+              +\underbrace{\only<2>{\alert{(1-\beta)}}\chi_p^g
+                \sum_{g'}(\nu\Sigma_f)^{g'}\phi_{g'}}_{\alt<1>{\text{fission}}{\text{prompt neutrons}}}
+              \uncover<2>{+\underbrace{\alert{\chi_d^g\sum_i\lambda_i c_i}}_{\text{delayed neutrons}}}
+            }
+          }
+        \only<3>{
+            \modelheading{Delayed-neutron precursor balance}{Concentrations $c_i(x,t)$}
+            \[
+              \underbrace{\frac{\partial c_i}{\partial t}}_{\text{storage}}
+              +\underbrace{\alert{u\!\cdot\nabla c_i}}_{\text{advection}}\quad
+              \underbrace{-\nabla\!\cdot(D\nabla c_i)}_{\text{mixing}}
+              +\underbrace{\lambda_i c_i}_{\text{decay}}
+              =\underbrace{\beta_i\sum_g(\nu\Sigma_f)^g\phi_g}_{\text{production}}.
+            \]
+            \bigskip
+            \[
+              \text{Fission}\ \longrightarrow\ c_i\ \xrightarrow{\ \lambda_i\ }\ \text{delayed neutrons}
+            \]
+
+          }
+        \only<4>{
+            \modelheading{Mass and momentum conservation}{Velocity $u(x,t)$; pressure $p(x,t)$}
+            \[
+              \rho\left(\frac{\partial u}{\partial t}+(u\!\cdot\nabla)u\right)
+              \underbrace{-\mu\Delta u}_{\text{viscosity}}
+              +\underbrace{\nabla p}_{\text{pressure}}=\alert{f(T)},
+              \qquad \nabla\!\cdot u=0.
+            \]
+            \[
+              f(T)=\rho g-\underbrace{\alert{\rho\alpha_V(T-T_{\mathrm{ref}})g}}_{\text{temperature-dependent buoyancy}}.
+            \]
+
+          }
+        \only<5>{
+            \modelheading{Energy balance}{Temperature $T(x,t)$}
+            \[
+              \rho c_p\left(\underbrace{\frac{\partial T}{\partial t}}_{\text{storage}}
+              +\underbrace{u\!\cdot\nabla T}_{\text{advection}}\right)
+              \underbrace{-\nabla\!\cdot(k\nabla T)}_{\text{conduction}}
+              =\underbrace{q_{\mathrm{heat}}}_{\text{heating}}
+              -\underbrace{\gamma(T-T_{\mathrm{HX}})}_{\text{cooling}}.
+            \]
+            \[
+              p_{\mathrm{fis}}=\sum_g(\kappa\Sigma_f)^g\phi_g.
+            \]
+
+          }
+        \only<6>{
+            \modelheading{Decay-heat transport and release}{Energy inventories $d_i(x,t)$}
+            \[
+              \frac{\partial d_i}{\partial t}
+              +u\!\cdot\nabla d_i-\nabla\!\cdot(D\nabla d_i)
+              +\lambda_i^h d_i=\underbrace{\beta_i^h p_{\mathrm{fis}}}_{\text{stored decay energy}}.
+            \]
+            \[
+              q_{\mathrm{heat}}=
+              \underbrace{\left(1-\sum_i\beta_i^h\right)p_{\mathrm{fis}}}_{\text{prompt heat}}
+              +\underbrace{\alert{\sum_i\lambda_i^h d_i}}_{\text{transported decay heat}}.
+            \]
+
+          }
+        \only<7>{
+            \modelheading{Operator form}{Time-dependent balances}
+            \[
+              \begin{aligned}
+                V^{-1}\partial_t\phi+(L-H)\phi                             & =F_p\phi+S_dc,                             \\
+                \partial_t c+B(u)c                                         & =F_d\phi,                                  \\
+                \partial_t d+B_h(u)d                                       & =F_h\phi,                                  \\
+                \rho c_p\partial_tT+\Theta(u)T                             & =q_{\mathrm{heat}}+\gamma T_{\mathrm{HX}}, \\
+                \rho\partial_tu+\rho(u\!\cdot\nabla)u-\mu\Delta u+\nabla p & =f(T),
+                \quad\nabla\!\cdot u=0.
+              \end{aligned}
+            \]
+
+          }
+        \only<8>{
+            \modelheading{Stationary eigenproblem at prescribed power}{$\partial_t=0$}
+            \[
+              \varphi=\begin{pmatrix}\phi\\c\end{pmatrix},\qquad
+              A=\begin{pmatrix}L-H&-S_d\\0&B\end{pmatrix},\qquad
+              F=\begin{pmatrix}F_p&0\\F_d&0\end{pmatrix}.
+            \]
+            \[
+              \boxed{A(T,u)\varphi=\frac{1}{\keff}F(T)\varphi}
+              \qquad \keff=1:\ \text{critical}.
+            \]
+            \[
+              \underbrace{\int_\Omega p_{\mathrm{fis}}(\phi)\,\mathrm{d}x=P_{\mathrm{fis}}}_{\text{prescribed power fixes the amplitude}}.
+            \]
+
+          }
+      \end{overlayarea}
+    \end{modelequations}
+    \note{Follow the seven stages (eight reveals) of script.tex. Begin with multigroup diffusion and all fission neutrons prompt, then split the neutron source, introduce DNP transport, flow, temperature, and DHP energy inventories. Equations assume no imposed external neutron source, incompressible Newtonian flow, constant fluid coefficients and a common precursor diffusivity. Nuclear coefficients depend on temperature. D is a species diffusivity, distinct from neutron diffusion coefficients Dg. The constant-viscosity momentum equation uses Boussinesq buoyancy. Gamma is the thesis background volumetric cooling coefficient. V inverse is the diagonal inverse neutron-speed matrix. Theta groups advection, conduction and gamma T; the 1D chapter writes the cooling coefficient as H. In the physical time-dependent balances production is unscaled. Only at the eigenproblem stage divide prompt-neutron and DNP production by keff. DHP production remains tied to unscaled recoverable fission power. The eigenmode at keff different from one diagnoses criticality, rather than an unmodified source-free physical steady operation. The full model is a common reference picture: the loop prescribes flow; the cavity solves flow and deposits all fission energy locally without separate DHP inventories.}
   \end{frame}
 
   \begin{frame}{Coupled physics of circulating fuel}
@@ -246,6 +234,7 @@
 \begin{frame}{Sensitivity Analysis}
 
   \begin{tikzpicture}[
+      sensitivityflow,
       >=Latex,
       data/.style={
           draw,very thick,rectangle,rounded corners=0pt,
@@ -289,7 +278,7 @@
 
     \only<-2>{
         \node[typelabel,below=2pt of alpha,align=left] {e.g. nuclear data,\\material properties,\\geometry, \dots};
-        \node[typelabel,below=2pt of solver, align=left] {e.g. neutron transport,\\fluid mechanics,\\heat transfer, \dots};
+        \node[typelabel,below=2pt of solver, align=left] {e.g. neutron\\transport, fluid\\mechanics, heat\\transfer, \dots};
         \node[typelabel,below=2pt of u, align=left] {e.g. neutron flux,\\velocity field,\\temperature field, \dots};
         \node[typelabel,below=2pt of resp, align=left] {e.g. $\int_\Omega j\p{u}\dd{x}$};
         \node[typelabel,below=2pt of J, align=left] {e.g. reactivity, PPF,\\control rod worth, \dots};
@@ -383,7 +372,7 @@
     \begin{column}{0.4\linewidth}
       \begin{figure}
         \centering
-        \begin{tikzpicture}[font=\sffamily,<->|,>=stealth',thick,black,inner sep=5pt,scale=0.4]
+        \begin{tikzpicture}[<->|,>=stealth',thick,black,inner sep=5pt,scale=0.4]
           \newdimen\XCoord
           \newdimen\YCoord
 

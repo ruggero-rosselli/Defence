@@ -1,4 +1,4 @@
-"""Editable opening schematics, exported as vector PDFs with LaTeX/Helvetica text.
+"""Editable opening schematics, exported as vector PDFs with Latin Modern text.
 
 Coordinates and canvas dimensions are in centimetres. Change labels and positions
 here, then run `python tools/opening_figures.py`. The deck build also checks these
@@ -49,9 +49,8 @@ def generate():
 
     mpl.rcParams.update({
         'pgf.texsystem': 'pdflatex', 'pgf.rcfonts': False,
-        'pgf.preamble': r'\usepackage[T1]{fontenc}\usepackage{helvet}'
-                        r'\renewcommand{\familydefault}{\sfdefault}',
-        'font.family': 'sans-serif', 'font.sans-serif': ['Helvetica'],
+        'pgf.preamble': r'\usepackage[T1]{fontenc}\usepackage{lmodern}',
+        'font.family': 'serif', 'font.serif': ['Latin Modern Roman'],
         'font.size': 9, 'text.color': INK, 'text.usetex': True,
         'savefig.transparent': True,
     })
@@ -232,7 +231,7 @@ def generate():
     plt.close(fig)
 
     record = {'source_sha256': source_hash(), 'matplotlib': mpl.__version__,
-              'tex_engine': 'pdflatex', 'font': 'Helvetica via LaTeX helvet',
+              'tex_engine': 'pdflatex', 'font': 'Latin Modern Roman via LaTeX lmodern',
               'outputs': {name: hashlib.sha256((OUT / name).read_bytes()).hexdigest()
                           for name in NAMES}}
     (OUT / 'build.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')

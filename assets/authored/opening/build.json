@@ -1,15 +1,15 @@
 {
-  "source_sha256": "526ffd6fa78dbb07a5aa66f63a63f696d7f998643363456eaa14ca39dc0660d8",
+  "source_sha256": "0f1113961a4f70752bdfc2c5aa118f5592bc911de33b84a7cd00878d7ef7130b",
   "matplotlib": "3.11.2",
   "tex_engine": "pdflatex",
-  "font": "Helvetica via LaTeX helvet",
+  "font": "Latin Modern Roman via LaTeX lmodern",
   "outputs": {
-    "fission.pdf": "7f82f9f90f89bdeff7037f9276ea80e98beea2790a4e8e7eb2ff44008f7b4a40",
-    "npp-schematic.pdf": "6ae5c3f7e426e27d6522b577018afba05c163bd6a17f6e8902892981439366f1",
-    "fuel-circuit.pdf": "05cc0082941fb6bc83863e4a15ddc96ff07e35bdf384835b16d8933f5e1fe07d",
-    "solid-fuel.pdf": "a8da546c226a70a1d48884bb6c545005981f1127394cc025043ecbea8c0278fe",
-    "solid-fuel-muted.pdf": "7da79b5a9fdc18cd4198e025e8d0dfd44025641d46c0d4d4feb2ec283017c936",
-    "liquid-fuel.pdf": "3a1f9e2a79e6c6803db8bad77ab4cf6820a06bb743b09e84ea7332e50fe09b4d",
-    "liquid-fuel-muted.pdf": "18e67f9d46e8484b8ea29e9cf069ee28e94665205834be46a163aec1b1524b10"
+    "fission.pdf": "97bc48e3ca9dd4e172af4c74536cf893c01e2251ae7ed19d86eabb3e59049072",
+    "npp-schematic.pdf": "8beb2dbdf357bb8ed8957759a6c268b069e5dc49fbe94f9560cc2422a4eef8e0",
+    "fuel-circuit.pdf": "8e213a3e8f68c2fc336a1f0ede08258630cce38740cced53a042a367b9aaf8b8",
+    "solid-fuel.pdf": "994c88fd29b588b73c21c762e01cd885a9efba98acd342c5354523f67eb51a82",
+    "solid-fuel-muted.pdf": "e343e5fc336ee69d3ed8c042a79758460f750a993b5d04968c4e22b4c122ef8c",
+    "liquid-fuel.pdf": "89f2c4b28d78e33e056ee83271dc5af5ba5b81e70e4ade426cd586be529e38c3",
+    "liquid-fuel-muted.pdf": "65819a884370769c3a947a07d07a3636ca581aa15c9bb479373da232f040799f"
   }
 }

@@ -72,37 +72,37 @@ To model these reactors, we need to understand how the nuclear reaction interact
 
 \clearpage
 \subsection{Coupled behaviour of circulating fuel}
-\textit{Target: about four to five minutes, to be checked aloud. The eight numbered steps follow the overlays of the model slide.}
+\textit{Target: about four to five minutes, to be checked aloud. The seven stages follow the model slide; stage 1 has two source reveals.}
 
-\subsubsection*{1. Start with neutron diffusion}
+\subsubsection*{1a. Neutronics: prompt source}
 
 Let us build the model one physical process at a time. The neutron flux $\phi_g(x,t)$ determines reaction rates for neutrons in energy group $g$. For now, assume that all fission neutrons appear immediately. Read the balance from left to right: time variation, leakage by diffusion and interactions with matter are balanced by scattering into the group and production by fission. The cross-sections $\Sigma$ describe the interaction rates, while $\nu$ gives the neutron yield per fission.
 
-\subsubsection*{2. Separate prompt and delayed neutrons}
+\subsubsection*{1b. Neutronics: prompt and delayed sources}
 
 Most fission neutrons are prompt, but a fraction $\beta$ appears after radioactive products decay. We therefore multiply the prompt source by $1-\beta$ and add the delayed source. The concentrations $c_i$ count these delayed-neutron precursors, and $\lambda_i c_i$ gives their decay rate. The factors $\chi_p^g$ and $\chi_d^g$ distribute the emitted neutrons among energy groups.
 
-\subsubsection*{3. Transport the delayed-neutron precursors}
+\subsubsection*{2. Transport the delayed-neutron precursors}
 
 The precursor equation balances production by fission against decay, while accounting for storage, transport by the salt velocity $u$ and diffusive mixing. A precursor can therefore emit its neutron somewhere other than its production site, including outside the core. This couples the neutron source to fuel motion. The species diffusivity $D$ is distinct from the neutron diffusion coefficients $D^g$.
 
-\subsubsection*{4. Calculate the flow}
+\subsubsection*{3. Calculate the flow}
 
 The mass and momentum balances determine velocity $u$ and pressure $p$. They account for acceleration, viscosity, pressure forces and buoyancy. Hotter salt is less dense, so temperature differences can drive the flow. We represent this effect through the temperature-dependent body force $f(T)$.
 
-\subsubsection*{5. Calculate the temperature}
+\subsubsection*{4. Calculate the temperature}
 
 The energy balance gives the salt temperature $T$. Heat is stored, carried by the flow and redistributed by conduction. Fission supplies energy, while cooling removes it. The fission power density $p_{\mathrm{fis}}$ follows from the flux and the recoverable energy per fission. Initially, we deposit all that energy where fission occurs.
 
-\subsubsection*{6. Transport delayed heat}
+\subsubsection*{5. Transport delayed heat}
 
 Some energy is released later by radioactive decay. We introduce the decay-heat inventories $d_i$: energy stored per unit volume in products that move with the salt. Their equation has the same transport-and-decay structure as the neutron-precursor equation. The heat source now combines prompt heating with $\sum_i\lambda_i^h d_i$, released where these inventories decay.
 
-\subsubsection*{7. Collect the operators}
+\subsubsection*{6. Collect the operators}
 
 We can now group the processes into operators. $L-H$ collects neutron leakage and interactions, $F_p$ and $F_d$ describe prompt-neutron and precursor production, and $S_d$ supplies delayed neutrons. $B$ and $B_h$ collect transport and decay of the two inventories. $F_h$ produces decay-energy inventories, while $\Theta$ groups heat transport and cooling. These are compact versions of the same balances.
 
-\subsubsection*{8. Seek a stationary state and prescribe its power}
+\subsubsection*{7. Seek a stationary state and prescribe its power}
 
 My calculations seek fields that do not change with time, so all time derivatives vanish. Advection remains: fuel still moves through these stationary fields. Collecting $\phi$ and $c$ in $\varphi$, the neutron and precursor operators become the blocks $A$ and $F$.
 
@@ -146,10 +146,9 @@ and why fuel motion matters before proceeding.
 
 \subsection*{Coupled physics: scope and emphasis}
 The equations follow Chapter 2's neutron balance, DNP transport, fluid conservation,
-heat balance and stationary-criticality descriptions. Follow the eight overlay
-stages, explaining each new source or transported quantity before introducing
-operator notation. The first stage deliberately takes $\beta=0$; the second
-restores delayed production. Use incompressible advection and the constant-property,
+heat balance and stationary-criticality descriptions. Follow the seven stages and eight reveals, explaining each new source or transported quantity before introducing
+operator notation. The first neutronics reveal deliberately takes $\beta=0$; the next restores
+delayed production. Use incompressible advection and the constant-property,
 Boussinesq assumptions of the thesis. Boundary and initial conditions are required
 for a complete calculation but need not be catalogued in this introduction.
 
