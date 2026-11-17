@@ -293,17 +293,16 @@
   \end{frame}
 
   \begin{frame}{Use sensitivities to propagate uncertainty}
-    \begin{exampleblock}{How uncertain is the predicted salt temperature?}
-      A well-mixed salt volume transfers fixed power to a reservoir:
-      \quad $P=G(T-T_{\mathrm{HX}})$
+    \begin{exampleblock}{Many uncertain nuclear data, one response: reactivity}
+      Nuclides, reactions and neutron energy groups give many input directions.
     \end{exampleblock}
-    $P=1$ GW\hfill $G_0=10$ MW/K\hfill $T_{\mathrm{HX}}=800$ K\hfill $T_0=900$ K
+    \alt<1>{\uncertaintyfigure{nuclear-data-input}}{\uncertaintyfigure{nuclear-data-propagation}}
+    \exampleresult<2->{s_k=\frac{\mathrm{d}\varrho}{\mathrm{d}\alpha_k}
+        \qquad \operatorname{Var}(\varrho)\simeq s^{\mathsf T}C_\alpha s}
     \par\medskip
-    \alt<1>{\uncertaintyfigure{uncertainty-input}}{\uncertaintyfigure{uncertainty-propagation}}
-    \exampleresult<2->{\sigma_T\simeq |s|\sigma_G=5\ \mathrm{K}
-        \qquad s=(\mathrm{d}T/\mathrm{d}G)_{G_0}}
-    \examplecredit{Illustrative heat balance; Gaussian input and first-order output approximation. Fixed power and reservoir temperature.}
-    \note{First explain effective conductance G, in MW/K, and its five-percent standard uncertainty. Follow the input distribution to the exact temperature curve. Weaker heat removal requires a higher temperature at the same power. The dashed tangent is the local sensitivity. Reveal the linearised output distribution and five-kelvin standard deviation. These are illustrative values, not MSFR predictions or thesis results. Larger ranges require checking nonlinear propagation; multiple inputs also require their covariance information.}
+    \alert{One reactivity adjoint gives sensitivities to all selected nuclear data.}
+    \examplecredit{Conceptual illustration; curves, bands and output density are schematic. First-order uncertainty propagation.}
+    \note{One response, many possible input perturbations. Nuclear data depend on nuclide, reaction and energy. The input bands represent uncertainties schematically. Their correlations are supplied through the covariance matrix, not by the adjoint. Hold total fission power fixed while the full coupled state changes. Reveal the response spread and variance formula. One reactivity adjoint supplies the information needed for all selected derivatives, with parameter-specific evaluations. The drawn bell curve is conceptual: the variance formula does not require Gaussian inputs or establish the full distribution. The thesis demonstrates grouped-coefficient derivatives, not a complete nuclide-resolved uncertainty study.}
   \end{frame}
 \end{openingstyle}
 

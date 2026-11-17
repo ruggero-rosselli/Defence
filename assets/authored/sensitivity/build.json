@@ -1,7 +1,8 @@
 {
-  "source_sha256": "f1c3515e83954cc698a9481dad3cb98276bf1aec3c7301fc2ac39086180b388d",
+  "source_sha256": "9283e6e37595b9833a9bd6338e31eec5f7de1a0498e35ac15e06764347ae3b84",
   "matplotlib": "3.11.2",
   "tex_engine": "pdflatex",
+  "nuclear_data_illustration": "Qualitative curves and bands; conceptual output density; no numerical UQ result",
   "assumptions": {
     "power_MW": 1000.0,
     "reservoir_K": 800.0,
@@ -11,7 +12,9 @@
     "linearised_temperature_sigma_K": 5.0
   },
   "outputs": {
-    "uncertainty-input.pdf": "7a829427cc37b93284e64913e01e6bef396882e997bd34e62219578aed8c78cf",
-    "uncertainty-propagation.pdf": "eafd3f768126673bfc0fc97746546ccefed43bc4ba56aeda21b5c5aae4192f8b"
+    "uncertainty-input.pdf": "c380912cbd3c7c96452047d50c5e8d96873ff2294239dcfebf9ef8963625f3bc",
+    "uncertainty-propagation.pdf": "8696c5e9c56e031a30f3dedf8d38c5c4000ebe95bd247e6bad127b229f3143ac",
+    "nuclear-data-input.pdf": "e463a859898d693d4121030cf6fe30e83f4e71205c42c8a6f96a8355afdfd621",
+    "nuclear-data-propagation.pdf": "7ca1080bc1ba5e16a72d973312d7634349462370227e0fe8a443c9ba72418e12"
   }
 }

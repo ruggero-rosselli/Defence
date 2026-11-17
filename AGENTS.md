@@ -1,5 +1,7 @@
 # Defense project conventions
 
+- Match the thesis notation: use `\varrho` for reactivity and `\rho` for mass density throughout authored slides, figures and speaking notes.
+
 - Use British English throughout the presentation and speaking notes: modelling, behaviour, analyse, normalise, stabilise, and dates such as 7 December 2026. Preserve official names and exact publication titles.
 - Use the shared latexindent configuration in `.latexindent.yaml`. `python tools/build.py` formats changed authored TeX files before compiling. VS Code also formats LaTeX on save.
 - Keep slide sources lean: put reusable colours, typography, figure sizing and overlay styling in `defensestyle.sty` or the preamble, rather than repeating settings inline. Keep Python figure colours in the generator's shared palette.

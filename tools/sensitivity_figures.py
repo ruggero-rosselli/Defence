@@ -1,4 +1,4 @@
-"""Illustrative first-order uncertainty propagation; no reactor simulation data.
+"""Conceptual many-input nuclear-data UQ and an analytic heat-removal backup.
 
 Fixed P=1000 MW and reservoir T=800 K; G0=10 MW/K, sigma_G=0.5 MW/K.
 The output density is explicitly the linearised Gaussian, not the exact pushforward.
@@ -14,7 +14,9 @@ from opening_figures import RED, BLUE, INK, PALETTE
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets/authored/sensitivity'
-NAMES = ('uncertainty-input.pdf', 'uncertainty-propagation.pdf')
+HEAT_NAMES = ('uncertainty-input.pdf', 'uncertainty-propagation.pdf')
+NUCLEAR_NAMES = ('nuclear-data-input.pdf', 'nuclear-data-propagation.pdf')
+NAMES = HEAT_NAMES + NUCLEAR_NAMES
 POWER, RESERVOIR, G0, SIGMA_G = 1000., 800., 10., .5
 T0 = RESERVOIR + POWER / G0
 SLOPE = -POWER / G0**2
@@ -62,7 +64,7 @@ def generate():
     t = np.linspace(883, 917, 501)
     gaussian = lambda x, mean, sigma: np.exp(-.5*((x-mean)/sigma)**2)/(sigma*np.sqrt(2*np.pi))
     assert T0 == 900 and SLOPE == -10 and SIGMA_T == 5
-    for step, name in enumerate(NAMES):
+    for step, name in enumerate(HEAT_NAMES):
         fig = plt.figure(figsize=(14.3/2.54, 3.4/2.54))
         axes = [fig.add_axes(bounds) for bounds in
                 [(0.035,.26,.225,.51), (.39,.26,.225,.51), (.74,.26,.225,.51)]]
@@ -98,13 +100,57 @@ def generate():
                            arrowstyle='-|>',mutation_scale=10,lw=1,color=INK))
         fig.savefig(OUT/name,backend='pgf')
         plt.close(fig)
+    # Qualitative data and output shapes: no isotope, energy scale, cross-section
+    # magnitude, covariance evaluation or numerical reactor result is implied.
+    for step, name in enumerate(NUCLEAR_NAMES):
+        fig = plt.figure(figsize=(14.3/2.54, 3.6/2.54))
+        fig.text(.14,.94,'Many uncertain inputs',ha='center',fontsize=10)
+        fig.text(.51,.94,'Coupled reactor',ha='center',fontsize=10)
+        fig.text(.86,.94,'One response',ha='center',fontsize=10)
+        e = np.linspace(0, 1, 25)
+        for row, label in enumerate([r'$\sigma_a^{(n)}$', r'$\sigma_f^{(n)}$', r'$\nu\sigma_f^{(n)}$']):
+            ax = fig.add_axes([.065,.64-row*.215,.20,.155])
+            y = .6 + .16*np.sin(6*e+row) + .13*e
+            band = .07+.025*np.cos(5*e+row)**2
+            ax.fill_between(e,y-band,y+band,step='mid',color=BLUE,alpha=.18)
+            ax.step(e,y,where='mid',color=BLUE,lw=1)
+            ax.set(xlim=(0,1),ylim=(.2,1),xticks=[],yticks=[])
+            ax.text(-.05,.5,label,ha='right',va='center',transform=ax.transAxes,fontsize=9)
+            if row==2:
+                ax.set_xlabel('Neutron energy groups',fontsize=8,labelpad=3)
+        fig.text(.155,.055,'Nuclides $\\times$ reactions $\\times$ groups',ha='center',fontsize=8)
+        mid=fig.add_axes([.365,.13,.29,.69]); mid.set(xlim=(0,1),ylim=(0,1)); mid.axis('off')
+        mid.text(.5,.80,'Neutronics',ha='center',va='center',fontsize=10,
+                 bbox=dict(boxstyle='round,pad=.4',fc=PALETTE['cool_tint'],ec=BLUE,lw=.8))
+        mid.text(.5,.47,'Temperature and flow',ha='center',va='center',fontsize=10,
+                 bbox=dict(boxstyle='round,pad=.4',fc=PALETTE['fuel_tint'],ec=RED,lw=.8))
+        mid.annotate('',xy=(.43,.58),xytext=(.43,.69),arrowprops=dict(arrowstyle='->',color=INK))
+        mid.annotate('',xy=(.57,.69),xytext=(.57,.58),arrowprops=dict(arrowstyle='->',color=INK))
+        mid.text(.5,.08,'Prescribed fission power',ha='center',fontsize=8)
+        right=fig.add_axes([.76,.28,.21,.49])
+        right.set(xlim=(-3.2,3.2),ylim=(0,.44),xticks=[0],xticklabels=[r'$\varrho_0$'],yticks=[])
+        right.tick_params(length=2,pad=2,labelsize=8)
+        right.set_xlabel(r'Reactivity $\varrho$',fontsize=9,labelpad=2)
+        if step:
+            x=np.linspace(-3.2,3.2,301); density=gaussian(x,0,1)
+            right.plot(x,density,color=RED,lw=1.2)
+            right.fill_between(x,density,where=abs(x)<=1,color=RED,alpha=.18)
+            right.annotate('',xy=(0,.12),xytext=(1,.12),arrowprops=dict(arrowstyle='<->',color=INK,lw=.8))
+            right.text(.5,.16,r'$\sigma_\varrho$',ha='center',fontsize=9)
+        else:
+            right.text(.5,.48,'How uncertain\nis reactivity?',ha='center',va='center',transform=right.transAxes,fontsize=10)
+        for start,end in [(.285,.35),(.67,.735)]:
+            fig.add_artist(FancyArrowPatch((start,.52),(end,.52),transform=fig.transFigure,
+                           arrowstyle='-|>',mutation_scale=10,lw=1,color=INK))
+        fig.savefig(OUT/name,backend='pgf'); plt.close(fig)
     (OUT/'build.json').write_text(json.dumps({
         'source_sha256':source_hash(), 'matplotlib':mpl.__version__, 'tex_engine':'pdflatex',
+        'nuclear_data_illustration':'Qualitative curves and bands; conceptual output density; no numerical UQ result',
         'assumptions':{'power_MW':POWER,'reservoir_K':RESERVOIR,'conductance_MW_per_K':G0,
                        'conductance_sigma_MW_per_K':SIGMA_G,'temperature_K':T0,
                        'linearised_temperature_sigma_K':SIGMA_T},
         'outputs':{n:hashlib.sha256((OUT/n).read_bytes()).hexdigest() for n in NAMES}},indent=2)+'\n')
-    print('Sensitivity figures: generated two vector PDFs',flush=True)
+    print('Sensitivity figures: generated four vector PDFs',flush=True)
 
 
 if __name__ == '__main__':
