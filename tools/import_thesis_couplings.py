@@ -20,6 +20,12 @@ diagram = original.replace('x=\\linewidth,', 'x=\\linewidth, yscale=0.48,')
 diagram = diagram.replace('minimum height=1.35cm', 'minimum height=0.8cm')
 diagram = diagram.replace('inner sep=6pt', 'inner sep=3pt').replace('[3pt]', '[1pt]')
 diagram = diagram.replace('-10.25', '-11.2')
+# Keep the lower transport edge clear of both boxes. The original corner radius
+# is too large for the short vertical legs after compressing the diagram.
+diagram = diagram.replace(
+    r'\draw[coupling,strong] (flow.south)',
+    r'\draw[coupling,strong,rounded corners=3pt] (flow.south)')
+diagram = diagram.replace('-9.1', '-9.4')
 diagram = diagram.replace(r'\acs*{DNP}', 'DNP').replace(r'\acs*{DHP}', 'DHP')
 driver = (r'\documentclass[10pt,border=3pt]{standalone}' '\n'
           r'\usepackage[T1]{fontenc}\usepackage{lmodern,physics,tikz}' '\n'
@@ -42,7 +48,7 @@ record['figures'].append({
     'source_path': '../adjoint-msr-thesis/figures/background/coupled_physics.tex',
     'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
     'figure': '2.9',
-    'adaptation': 'Original TikZ: yscale=0.48; compact block padding and line spacing; legend lowered. Labels and coupling paths unchanged.',
+    'adaptation': 'Original TikZ: yscale=0.48; compact block padding and line spacing; legend lowered; lower DHP-transport edge given clearance and 3pt bends. Labels and coupling directions unchanged.',
     'build_command': 'python tools/import_thesis_couplings.py',
     'sha256': hashlib.sha256(asset.read_bytes()).hexdigest(),
 })

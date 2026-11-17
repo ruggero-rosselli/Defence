@@ -32,9 +32,9 @@
       "source_path": "../adjoint-msr-thesis/figures/background/coupled_physics.tex",
       "source_sha256": "5d89e7c01f646fc0d836ff304038e0b17a8f38741db5a6abbc49e97eedea6e77",
       "figure": "2.9",
-      "adaptation": "Original TikZ: yscale=0.48; compact block padding and line spacing; legend lowered. Labels and coupling paths unchanged.",
+      "adaptation": "Original TikZ: yscale=0.48; compact block padding and line spacing; legend lowered; lower DHP-transport edge given clearance and 3pt bends. Labels and coupling directions unchanged.",
       "build_command": "python tools/import_thesis_couplings.py",
-      "sha256": "186a86fec2db31c3c48f58b18cd81d6f51272fdcfa160abe2a40d098971d5303"
+      "sha256": "7f47d6ac01821713020dec3fc777f93143d23680facebcd7c6fe320f56d7ec40"
     }
   ]
 }
