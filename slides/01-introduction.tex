@@ -301,123 +301,19 @@
   \end{frame}
 \end{openingstyle}
 
-% Adapted directly from GT_SELTICS_26, frame index 1.
-\begin{frame}{Sensitivity Analysis}
-
-  \begin{tikzpicture}[
-      sensitivityflow,
-      >=Latex,
-      data/.style={
-          draw,very thick,rectangle,rounded corners=0pt,
-          align=center,inner sep=4pt
-        },
-      process/.style={
-          draw,very thick,rectangle,rounded corners=2mm,
-          align=center,inner sep=4pt
-        },
-      arrow/.style={->,very thick},
-      typelabel/.style={font=\scriptsize,inner sep=0.5pt}
-    ]
-
-    \node[data] (alpha) {
-      \textbf{Inputs}\\
-      $\displaystyle\boxed{\p{\alpha_k}_{k=1,\dots,m}}$\\
-      Properties of\\the system
-    };
-    \node[process,right=of alpha] (solver) {
-      \underline{Physics}
-      \\Governing\\equations
-      \\+ B.C.
-    };
-    \node[data,right=of solver] (u) {
-      \textbf{State}\\
-      $\displaystyle\boxed{u}$\\
-      Problem\\solution
-    };
-    \node[process,right=of u] (resp) {\underline{Condense}};
-    \node[data,right=of resp] (J) {
-      \textbf{Responses}\\
-      $\displaystyle\boxed{\p{J_i}_{i=1,\dots,n}}$\\
-      Quantities\\
-      of interest
-    };
-
-    \draw[arrow] (alpha) -- (solver);
-    \draw[arrow] (solver) -- (u);
-    \draw[arrow] (u) -- (resp);
-    \draw[arrow] (resp) -- (J);
-
-    \only<-2>{
-        \node[typelabel,below=2pt of alpha,align=left] {e.g. nuclear data,\\material properties,\\geometry, \dots};
-        \node[typelabel,below=2pt of solver, align=left] {e.g. neutron\\transport, fluid\\mechanics, heat\\transfer, \dots};
-        \node[typelabel,below=2pt of u, align=left] {e.g. neutron flux,\\velocity field,\\temperature field, \dots};
-        \node[typelabel,below=2pt of resp, align=left] {e.g. $\int_\Omega j\p{u}\dd{x}$};
-        \node[typelabel,below=2pt of J, align=left] {e.g. reactivity, PPF,\\control rod worth, \dots};
-      }
-
-  \end{tikzpicture}
-  \only<2->{
-      \begin{center}
-        {\setlength{\fboxrule}{1.2pt}%
-          \fcolorbox{CEAred}{white}{\begin{minipage}{0.75\linewidth}\centering
-              \textbf{Goal:} Compute the sensitivities $\displaystyle\dv{J_i}{\alpha_k}$.
-            \end{minipage}}}
-      \end{center}
-    }
-\end{frame}
-
-% The original GT method comparison, separated for legibility.
-\begin{frame}{Sensitivity analysis methods}
-  \begin{block}{\centering Methods}
-
-    \begin{columns}[T]
-      \begin{column}{0.36\linewidth}
-        \begin{center}
-          \textbf{Finite differences}
-
-          \begin{equation*}
-            \dv{J_i}{\alpha_k} \approx \frac{J\p{\alpha_k + \delta\alpha_k} - J\p{\alpha_k}}{\delta\alpha_k}
-          \end{equation*}
-
-          \begin{itemize}
-            \item Non-intrusive
-            \item Accuracy depends on $\norm{\delta\alpha_k}$
-            \item Cost $\propto\mathcal{O}\p{m}$ (\# parameters)
-          \end{itemize}
-        \end{center}
-      \end{column}
-      \begin{column}{0.26\linewidth}
-        \begin{center}
-          \textbf{Direct methods}
-
-          \begin{equation*}
-            \dv{J_i}{\alpha_k} = \pdv{J_i}{\alpha_k}+\pdv{J_i}{u} \dv{u}{\alpha_k}
-          \end{equation*}
-
-          \begin{itemize}
-            \item Intrusive
-            \item Linearised state
-            \item Cost $\propto\mathcal{O}\p{m}$
-          \end{itemize}
-        \end{center}
-      \end{column}
-      \begin{column}{0.38\linewidth}
-        \begin{center}
-          \textbf{Adjoint methods}
-
-          \begin{equation*}
-            \dv{J_i}{\alpha_k} = \pdv{\Lagr_i}{\alpha_k}
-          \end{equation*}
-
-          \begin{itemize}
-            \item ``Intrusive''
-            \item Avoid $\dv{u}{\alpha_k}$ calculation
-            \item Cost $\propto\mathcal{O}\p{n}$ (\# responses)
-          \end{itemize}
-        \end{center}
-      \end{column}
-    \end{columns}
-  \end{block}
+% Reuses the GT input--state--response argument; methods share its visual chain.
+\begin{frame}{Sensitivity analysis}
+  \only<1>{\analysisheading{1. Predict the response}{$m$ inputs, $n$ responses}}
+  \only<2>{\analysisheading{2. Ask the sensitivity question}{Include the state change}}
+  \only<3>{\analysisheading{3. Finite differences}{Perturb and solve again}}
+  \only<4>{\analysisheading{4. Direct sensitivities}{Differentiate the state equations}}
+  \only<5>{\analysisheading{5. Adjoint sensitivities}{Start from one response}}
+  \only<1>{\analysisfigure{assets/authored/methods/method-1.pdf}}
+  \only<2>{\analysisfigure{assets/authored/methods/method-2.pdf}}
+  \only<3>{\analysisfigure{assets/authored/methods/method-3.pdf}}
+  \only<4>{\analysisfigure{assets/authored/methods/method-4.pdf}}
+  \only<5>{\analysisfigure{assets/authored/methods/method-5.pdf}}
+  \note{Follow the five reveals in the script. The same forward model stays at the top. Finite differences repeat the model with one perturbed input. Direct sensitivities follow a linearised state change forwards. The adjoint carries information from one chosen response back through the model to all selected inputs. One solve per input direction for the direct method, one adjoint per scalar response plus parameter-specific evaluations. All derivatives follow the prescribed operating constraints. The pairing of lambda with the residual covers the continuous or discrete model. Adjoint stationarity cancels the induced state-variation term. The displayed Lagrangian derivative is evaluated at the direct and adjoint solutions; its derivation comes with the applications.}
 \end{frame}
 
 % Adapted directly from GT_SELTICS_26, frame index 3.

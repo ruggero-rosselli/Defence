@@ -161,7 +161,13 @@ In a circulating-fuel reactor, those induced changes pass through the physical c
 
 \subsubsection*{From the need for derivatives to the thesis objective}
 
-One way to obtain a derivative is to perturb an input and solve the reactor model again. Repeating that calculation for many inputs can become expensive. Direct sensitivity equations also require a solve for each input direction. An adjoint calculation instead provides derivatives with respect to many inputs for a chosen scalar response, through one adjoint solution followed by parameter-specific evaluations.
+Write the coupled equations and operating constraints as $R(\alpha,y)=0$, with state $y$ and response $J_i(\alpha,y)$. The desired derivative includes the induced state change.
+
+First, finite differences: perturb one input, solve the model again, and compare the responses. Many inputs therefore require many perturbed direct calculations. The perturbation size controls the balance between approximation and numerical errors.
+
+Next, direct sensitivities: differentiate the governing equations. A linearised coupled solve gives the state change per unit input change. Combining it with the response derivatives gives the sensitivity. This follows the forward direction, with one linearised solve per input direction.
+
+Finally, choose one scalar response and work back through the chain. An adjoint solve gives $\lambda_i$, which transfers that response information through the coupled model. We can then evaluate derivatives with respect to all selected inputs without separately calculating each induced state variation. This requires one adjoint solve per scalar response, followed by parameter-specific evaluations. The Lagrangian framework gives a systematic way to derive these adjoint equations and sensitivity expressions; I will develop it with the applications.
 
 My objective is to derive and calculate these coupled sensitivities through a Lagrangian framework, including the prescribed-power constraint. I first develop and check the formulation on a one-dimensional circulating-fuel model. I then build the two-dimensional cavity model and apply the coupled adjoint, including the response of the flow. Reactivity is the response used to demonstrate and verify the method. Optimisation and uncertainty propagation motivate these derivatives and remain applications for future work.
 

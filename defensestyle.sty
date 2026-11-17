@@ -11,7 +11,12 @@
 \definecolor{defenseFlow}{RGB}{231,240,233}
 \definecolor{defenseEnergy}{RGB}{246,233,231}
 \definecolor{defenseDecayHeat}{RGB}{244,235,218}
-\tikzset{sensitivityflow/.style={node distance=.98cm}}
+\newcommand{\analysisheading}[2]{%
+  \begingroup\setbeamercolor{analysis heading}{fg=CEAblue,bg=defenseNeutronics}%
+  \begin{beamercolorbox}[wd=\linewidth,sep=4pt]{analysis heading}%
+    #1\hfill #2
+  \end{beamercolorbox}\endgroup\medskip}
+\newcommand{\analysisfigure}[1]{\noindent\includegraphics[width=\linewidth]{#1}}
 \usetikzlibrary{matrix}
 \tikzset{
   modelbalances/.style={matrix of math nodes,ampersand replacement=\&,
