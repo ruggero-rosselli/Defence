@@ -12,6 +12,13 @@
 \definecolor{defenseEnergy}{RGB}{246,233,231}
 \definecolor{defenseDecayHeat}{RGB}{244,235,218}
 \tikzset{sensitivityflow/.style={node distance=.98cm}}
+\usetikzlibrary{matrix}
+\tikzset{
+  modelbalances/.style={matrix of math nodes,ampersand replacement=\&,
+      nodes={inner sep=0pt},column sep=2pt,row sep=6pt,
+      column 1/.style={nodes={anchor=base east}},
+      column 2/.style={nodes={anchor=base west}}},
+  modeloutline/.style={draw=CEAblue,rounded corners=2pt,inner sep=5pt,line width=.7pt}}
 \newenvironment{openingstyle}{%
   \begingroup
   \setbeamercolor{block title}{fg=CEAgrey,bg=CEAgrey!5}
@@ -51,7 +58,7 @@
     \modelstep<5>{4}{Temperature}{defenseEnergy}\hfill
     \modelstep<6>{5}{DHP}{defenseDecayHeat}\hfill
     \modelstep<7>{6}{Operators}{black!15}\hfill
-    \modelstep<8>{7}{Stationary}{black!15}}\par\smallskip}
+    \modelstep<8->{7}{Stationary}{black!15}}\par\smallskip}
 \newenvironment{modelequations}{%
   \begingroup\fontsize{10}{12}\selectfont
 }{\endgroup}
@@ -62,11 +69,24 @@
   \only<4>{\setbeamercolor{model heading}{bg=defenseFlow}}%
   \only<5>{\setbeamercolor{model heading}{bg=defenseEnergy}}%
   \only<6>{\setbeamercolor{model heading}{bg=defenseDecayHeat}}%
+  \only<9->{\setbeamercolor{model heading}{bg=defenseNeutronics}}%
   \begin{beamercolorbox}[wd=\linewidth,sep=4pt]{model heading}%
     #1\hfill #2
   \end{beamercolorbox}\endgroup\medskip}
 \newcommand{\modeloneline}[1]{%
   \[\makebox[\linewidth][l]{$\displaystyle #1$}\]}
+\newcommand{\modeltime}[2]{%
+  \alt<7>{#1#2+}{\alt<8>{#1\cancel{#2}+}{\phantom{#1#2+}}}}
+\newcommand{\modelother}[1]{\alt<9>{{\color{defenseInactive}#1}}{#1}}
+\newcommand{\modelphysicsbox}[1]{%
+  \begingroup\setlength{\fboxsep}{4pt}\setlength{\fboxrule}{.7pt}%
+  \fcolorbox{CEAblue}{defenseNeutronics}{$\displaystyle #1$}\endgroup}
+\tikzset{modelwalk/.style={x=1cm,y=1cm,nodes={anchor=north,inner sep=0pt}}}
+\newcommand{\modelwalkpositions}{%
+  \coordinate (modeltop) at (0,0);
+  \coordinate (modelarrow) at (0,-1.55);
+  \coordinate (modelresult) at (0,-1.9);
+  \coordinate (modelconstraint) at (0,-3.12);}
 \newcommand{\fuelgraphic}[1]{%
   \par\centering
   \includegraphics[width=\linewidth,height=3.45cm,keepaspectratio]{assets/authored/opening/#1.pdf}\par}

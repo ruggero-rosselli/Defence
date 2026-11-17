@@ -72,7 +72,7 @@ To model these reactors, we need to understand how the nuclear reaction interact
 
 \clearpage
 \subsection{Coupled behaviour of circulating fuel}
-\textit{Target: about four to five minutes, to be checked aloud. The seven stages follow the model slide; stage 1 has two source reveals.}
+\textit{Target: about five minutes, to be checked aloud. The seven stages follow the model slide; stage 1 has two source reveals and stage 7 has six transition reveals.}
 
 \subsubsection*{1a. Neutronics: prompt source}
 
@@ -104,13 +104,19 @@ We can now group the processes into operators. $L-H$ collects neutron leakage an
 
 \subsubsection*{7. Seek a stationary state and prescribe its power}
 
-My calculations seek fields that do not change with time, so all time derivatives vanish. Advection remains: fuel still moves through these stationary fields. Collecting $\phi$ and $c$ in $\varphi$, the neutron and precursor operators become the blocks $A$ and $F$.
+My calculations seek fields that do not change with time. We can therefore cross out each time derivative. Advection remains: fuel still moves through these stationary fields.
 
-For a given configuration, unmodified fission production need not balance neutron losses. We divide prompt-neutron and precursor production by the unknown multiplication factor $k_{\mathrm{eff}}$:
+Now focus on the neutron flux and delayed-neutron precursor equations, keeping temperature and velocity fixed for the moment. The remaining balances still determine the rest of the coupled state. Moving the delayed-neutron source to the left lets us collect the two neutron--precursor equations into one block equation.
+
+The vector $\varphi=(\phi,c)$ contains both fields. The block $A$ collects neutron leakage and interactions, precursor transport and decay, and the delayed-neutron source coupling. The block $F$ contains prompt-neutron and precursor production. The physical stationary balance is therefore $A\varphi=F\varphi$. Without an external source, a nonzero neutron population can satisfy this balance only at criticality.
+
+A given configuration need not be critical. We introduce the unknown multiplication factor $k_{\mathrm{eff}}$ and divide both prompt-neutron and precursor production by it. This gives the eigenvalue problem
 \[
   A(T,u)\varphi=\frac{1}{k_{\mathrm{eff}}}F(T)\varphi.
 \]
-This eigenproblem gives a stationary distribution and measures departure from criticality. At $k_{\mathrm{eff}}=1$, no rescaling is needed. We fix the amplitude by prescribing total fission power, $P_{\mathrm{fis}}$. The multiplication factor remains an output, and the stationary flow, heat and decay-heat balances complete the coupled problem.
+The delayed-neutron decay source is already included through the precursor concentrations; it is not divided by the multiplication factor again. At $k_{\mathrm{eff}}=1$, no production rescaling is needed and the configuration is critical.
+
+Finally, the eigenvector has an arbitrary amplitude at fixed temperature and velocity. We fix it by prescribing total fission power, $P_{\mathrm{fis}}$. The multiplication factor remains an output. The stationary flow, temperature and decay-heat balances complete the coupled calculation, so the power level also determines the feedback on the neutron problem.
 
 \subsubsection*{Follow the complete coupling diagram}
 
@@ -146,7 +152,7 @@ and why fuel motion matters before proceeding.
 
 \subsection*{Coupled physics: scope and emphasis}
 The equations follow Chapter 2's neutron balance, DNP transport, fluid conservation,
-heat balance and stationary-criticality descriptions. Follow the seven stages and eight reveals, explaining each new source or transported quantity before introducing
+heat balance and stationary-criticality descriptions. Follow the seven stages and thirteen reveals, explaining each new source or transported quantity before introducing
 operator notation. The first neutronics reveal deliberately takes $\beta=0$; the next restores
 delayed production. Use incompressible advection and the constant-property,
 Boussinesq assumptions of the thesis. Boundary and initial conditions are required
