@@ -135,7 +135,7 @@
               +\underbrace{\alert{u\!\cdot\nabla c_i}}_{\text{advection}}\quad
               \underbrace{-\nabla\!\cdot(D\nabla c_i)}_{\text{mixing}}
               +\underbrace{\lambda_i c_i}_{\text{decay}}
-              =\underbrace{\beta_i\sum_g(\nu\Sigma_f)^g\phi_g}_{\text{production}}.
+              =\underbrace{\beta_i\sum_g(\nu\Sigma_f)^g\phi_g}_{\text{production}}
             \]
             \bigskip
             \[
@@ -149,10 +149,10 @@
               \rho\left(\frac{\partial u}{\partial t}+(u\!\cdot\nabla)u\right)
               \underbrace{-\mu\Delta u}_{\text{viscosity}}
               +\underbrace{\nabla p}_{\text{pressure}}=\alert{f(T)},
-              \qquad \nabla\!\cdot u=0.
+              \qquad \nabla\!\cdot u=0
             \]
             \[
-              f(T)=\rho g-\underbrace{\alert{\rho\alpha_V(T-T_{\mathrm{ref}})g}}_{\text{temperature-dependent buoyancy}}.
+              f(T)=\rho g-\underbrace{\alert{\rho\alpha_V(T-T_{\mathrm{ref}})g}}_{\text{temperature-dependent buoyancy}}
             \]
 
           }
@@ -163,10 +163,10 @@
               +\underbrace{u\!\cdot\nabla T}_{\text{advection}}\right)
               \underbrace{-\nabla\!\cdot(k\nabla T)}_{\text{conduction}}
               =\underbrace{q_{\mathrm{heat}}}_{\text{heating}}
-              -\underbrace{\gamma(T-T_{\mathrm{HX}})}_{\text{cooling}}.
+              -\underbrace{\gamma(T-T_{\mathrm{HX}})}_{\text{cooling}}
             \]
             \[
-              p_{\mathrm{fis}}=\sum_g(\kappa\Sigma_f)^g\phi_g.
+              p_{\mathrm{fis}}=\sum_g(\kappa\Sigma_f)^g\phi_g
             \]
 
           }
@@ -175,12 +175,12 @@
             \[
               \frac{\partial d_i}{\partial t}
               +u\!\cdot\nabla d_i-\nabla\!\cdot(D\nabla d_i)
-              +\lambda_i^h d_i=\underbrace{\beta_i^h p_{\mathrm{fis}}}_{\text{stored decay energy}}.
+              +\lambda_i^h d_i=\underbrace{\beta_i^h p_{\mathrm{fis}}}_{\text{stored decay energy}}
             \]
             \[
               q_{\mathrm{heat}}=
               \underbrace{\left(1-\sum_i\beta_i^h\right)p_{\mathrm{fis}}}_{\text{prompt heat}}
-              +\underbrace{\alert{\sum_i\lambda_i^h d_i}}_{\text{transported decay heat}}.
+              +\underbrace{\alert{\sum_i\lambda_i^h d_i}}_{\text{transported decay heat}}
             \]
 
           }
@@ -193,7 +193,7 @@
                 \partial_t d+B_h(u)d                                       & =F_h\phi,                                  \\
                 \rho c_p\partial_tT+\Theta(u)T                             & =q_{\mathrm{heat}}+\gamma T_{\mathrm{HX}}, \\
                 \rho\partial_tu+\rho(u\!\cdot\nabla)u-\mu\Delta u+\nabla p & =f(T),
-                \quad\nabla\!\cdot u=0.
+                \quad\nabla\!\cdot u=0
               \end{aligned}
             \]
 
@@ -203,14 +203,14 @@
             \[
               \varphi=\begin{pmatrix}\phi\\c\end{pmatrix},\qquad
               A=\begin{pmatrix}L-H&-S_d\\0&B\end{pmatrix},\qquad
-              F=\begin{pmatrix}F_p&0\\F_d&0\end{pmatrix}.
+              F=\begin{pmatrix}F_p&0\\F_d&0\end{pmatrix}
             \]
             \[
               \boxed{A(T,u)\varphi=\frac{1}{\keff}F(T)\varphi}
-              \qquad \keff=1:\ \text{critical}.
+              \qquad \keff=1:\ \text{critical}
             \]
             \[
-              \underbrace{\int_\Omega p_{\mathrm{fis}}(\phi)\,\mathrm{d}x=P_{\mathrm{fis}}}_{\text{prescribed power fixes the amplitude}}.
+              \underbrace{\int_\Omega p_{\mathrm{fis}}(\phi)\,\mathrm{d}x=P_{\mathrm{fis}}}_{\text{prescribed power fixes the amplitude}}
             \]
 
           }
