@@ -175,11 +175,45 @@ Once we have $v_i$, only $b_k$ changes across inputs. We trade a linearised solv
 \subsubsection*{Objective and overview}
 \textit{Target: about one minute.}
 
-My goal in this PhD was to develop and verify an adjoint method for stationary circulating-fuel reactors that accounts for how the physical fields respond together. I use reactivity to demonstrate the method. In both applications, I look at how reactivity changes as I vary the inputs while keeping total fission power fixed.
+My goal in this PhD was to develop and verify an adjoint method for circulating-fuel reactors that accounts for how the physical fields respond together.
 
 I'll start with a one-dimensional fuel loop. I prescribe the circulation so I can focus on how neutronics, precursor transport and temperature feedback enter the adjoint. I'll show how I derived it and checked the resulting sensitivities against finite differences.
 
 Then I'll move to a two-dimensional cavity, where the flow is part of the solution. I'll first show how I checked the FreeFEM model against independent calculations for the CNRS benchmark. I'll then include the flow equations in the adjoint, so the sensitivities also account for changes in how the fuel carries heat and precursors. I'll show how well these sensitivities agree with finite differences.
+
+
+\clearpage
+\section{1D circulating-fuel model}
+\subsection{Model and physical balances}
+
+I start with a closed loop. Fuel passes through the core, carries heat to the exchanger, and comes back through the cold leg. We follow the salt along a single coordinate and prescribe a uniform circulation velocity. That isolates the effect of the other couplings before we let the flow respond in two dimensions.
+
+The diagram shows the three blocks I actually solve. Neutronics includes the delayed-neutron precursors. Fission also produces decay-heat precursors and supplies heat immediately. The salt carries the decay-heat precursors downstream, so they supply heat even outside the core. The energy balance gives the temperature, which updates the nuclear coefficients. That closes the feedback loop.
+
+I implemented the balances in Python on a periodic, cell-centred finite-volume mesh. I iterate between the three blocks and normalise the neutron solution to the prescribed fission power. The one direct result worth keeping in mind is that heat deposition continues after the salt leaves the core. The exchanger cools the salt before it returns, and the resulting temperature profile is the reference for the sensitivity calculation.
+
+\subsection{Coupled adjoint formulation}
+
+For this test I ask how reactivity changes around that operating point. The inputs can include material properties, operating conditions or geometry. The question is how the coupled state and multiplication factor adjust to a small input change.
+
+Earlier we moved the linearised operator across a scalar product. Here I obtain the same cancellation by collecting the constraints in a Lagrangian. I add the three weak residuals, each paired with its own adjoint field, to the reactivity. I also add the fission-power residual with a scalar multiplier. The residuals vanish at the converged direct state, so the Lagrangian equals the reactivity there. The power term matters because the neutron eigenproblem alone leaves the flux amplitude free.
+
+I choose the multipliers to make the Lagrangian stationary with respect to the direct fields and the multiplication factor. Differentiating with respect to the fields gives the coupled adjoint equations, and differentiating with respect to the multiplication factor gives the adjoint normalisation. The state-variation terms then vanish from the sensitivity. I can differentiate the explicit input dependence with the solved direct and adjoint fields held fixed.
+
+I solve the adjoint by splitting it into the same three physics blocks. The adjoint couplings transmit information in the reverse direction. In the implementation shown here, I update the thermal and decay-heat adjoints, use the compatibility condition to determine the power multiplier, then update neutronics. I rescale the fields and multiplier together to satisfy the adjoint normalisation. At the direct eigenvalue the neutronics operator is singular, so I shift it for the linear solve and put the compensating term on the right. The shift cancels at convergence. For the reference calculation I used $\varepsilon=10^{-2}$. The relative field updates fell below $10^{-10}$ after eight sweeps.
+
+\clearpage
+To check the trade-off, I reran the adjoint on the saved 1200-cell state with one neutronics update per sweep. With the same $10^{-13}$ stopping tolerance, reducing the shift from $0.1$ to $0.01$ and then $0.001$ cut the count from 30 to 11 to 7 sweeps. The residual for $0.1$ was smaller by a factor of about three. At $10^{-6}$ the updates stalled above tolerance. This is a trade-off between iteration speed and algebraic convergence on the same mesh.
+
+\subsection{Results and sensitivity checks}
+
+The most interesting input here is the core length. I move the outlet and keep the inlet, exchanger, total loop length and prescribed fission power fixed. A small piece of the loop changes from non-fissile to fissile. The nuclear coefficients jump at that interface, so differentiating the Lagrangian produces terms evaluated at the moving boundary. For diffusion I use the continuous normal currents and the jump in inverse diffusion coefficient, since the gradients on the two sides can differ. This gives a first example of the kind of derivative we would need to move a boundary in shape optimisation.
+
+The core length has the largest scaled sensitivity in this test. The exchanger temperature is another useful check: warming the salt entering the core decreases reactivity through temperature feedback. Across all sixteen inputs, the discrepancies with centred finite differences were below $0.01\%$ on the chosen mesh. The practical result is that one adjoint solve supplied all sixteen derivatives. Checking them by centred differences required thirty-two perturbed direct calculations.
+
+That agreement took work. One subtle term comes from differentiating the neutron diffusion coefficient with respect to temperature. In the weak form this term contains a product of direct and adjoint flux gradients, and it contributes to the thermal adjoint source. My finite-volume unknowns live at cell centres, so evaluating that product requires a consistent gradient reconstruction and integration. An earlier treatment gave a wrong adjoint and slightly different sensitivities. The lesson is to check how each differentiated weak term is represented on the mesh, especially when the direct and adjoint quantities naturally live at different locations.
+
+The loop gives me a verified starting point. In the cavity I can ask what happens when the flow itself also responds to a perturbation.
 
 \clearpage
 \section*{Preparation notes}
@@ -261,17 +295,8 @@ Alternatively, linearise that processing map: $C_\alpha\simeq M C_p M^{\mathsf T
 
 \clearpage
 \subsection*{Remaining argument: provisional outline}
-The introduction is drafted. The remaining application script is still to be written. The present deck provides material, not a fixed
-speaking sequence.
+The introduction and the loop application are drafted. The remaining application script follows this sequence.
 \begin{enumerate}
-  \item \textbf{1D circulating-fuel model.} Follow the model and physical balances,
-        coupled adjoint formulation, then results and sensitivity checks.
-        Use the periodic loop with prescribed circulation, temperature feedback
-        and transported inventories. Explain the Lagrangian construction: cancel
-        the induced state variation, retain the explicit parameter derivative,
-        and include the power constraint. Connect the multiplier's sign convention
-        to the adjoint derivation in the introduction. Select physical examples
-        and explain the finite-difference verification.
   \item \textbf{CNRS benchmark in FreeFEM.} Follow the benchmark and physical models,
         finite element implementation, then direct results and code comparisons.
         Introduce the CNRS cavity and establish the direct model through benchmark

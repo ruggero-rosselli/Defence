@@ -1,147 +1,109 @@
-\section{1D circulating-fuel model}
+﻿\section{1D circulating-fuel model}
 \subsection{Model and physical balances}
-\begin{frame}{1D circulating-fuel model}
-  \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
-      \includegraphics[width=\linewidth]{assets/loop/loop.pdf}
-    \end{column}
-    \begin{column}{0.49\textwidth}
-      \begin{block}{Coupled stationary balances}
-        \begin{itemize}
-          \item Six-group neutron diffusion.
-          \item Six delayed-neutron precursor groups.
-          \item Three decay-heat precursor groups.
-          \item Heat transport and temperature feedback.
-        \end{itemize}
-      \end{block}
-      \begin{alertblock}{Prescribed circulation}
-        Uniform velocity $u$ and periodic boundary conditions. No momentum equation is solved.
-      \end{alertblock}
-    \end{column}
-  \end{columns}
-  \note{The loop is the first implementation of the coupled constrained sensitivity problem. The MSFR-based data define a simplified model rather than a resolved reactor. Source: thesis, 1D model.}
-\end{frame}
 
-\begin{frame}{1D model: neutronics and precursors}
-  \begin{block}{Neutron diffusion and precursor transport}
-    \begin{align*}
-      A(T,u)\varphi&=\frac{1}{\keff}F(T)\varphi, &\varphi&=(\phi,c),\\
-      -\div(D\grad c_i)+u\grad c_i+\lambda_i c_i
-      &=\frac{\beta_i}{\keff}\sum_g(\nu\Sigma_f)^g\phi_g.
-    \end{align*}
-  \end{block}\pause
-  \begin{block}{Prescribed fission power}
-    \[\int_\Omega p_{\mathrm{fis}}\dd x=P_{\mathrm{fis}},\qquad
-      p_{\mathrm{fis}}=\sum_g(\kappa\Sigma_f)^g\phi_g.\]
-    Power fixes the amplitude, while $\keff$ is solved with the fields.
-  \end{block}
-\end{frame}
+\begin{openingstyle}
+  \begin{frame}{A periodic fuel loop}
+    \begin{columns}[c,onlytextwidth]
+      \begin{column}{.55\linewidth}
+        \includegraphics[width=\linewidth]{assets/loop/loop.pdf}
+      \end{column}
+      \begin{column}{.40\linewidth}
+        \begin{block}{Prescribed circulation}
+          One coordinate along the loop. Uniform fuel velocity.
+        \end{block}
+        \begin{exampleblock}{Python implementation}
+          Cell-centred finite volumes. Iterate the coupled balances at prescribed fission power.
+        \end{exampleblock}
+      \end{column}
+    \end{columns}
+  \end{frame}
 
-\begin{frame}{1D model: decay heat and temperature}
-  \begingroup
-  \setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
-  \begin{block}{Transported decay heat}
-    \begin{align*}
-      -\div(D\grad d_i)+u\grad d_i+\lambda_i^h d_i&=\beta_i^h p_{\mathrm{fis}},\\
-      p_{\mathrm{heat}}&=\left(1-\sum_i\beta_i^h\right)p_{\mathrm{fis}}+\sum_i\lambda_i^h d_i.
-    \end{align*}
-  \end{block}\pause
-  \begin{block}{Temperature and feedback}
-    \begin{align*}
-      -\div(k\grad T)+\rho c_pu\grad T&=p_{\mathrm{heat}}-H(T-T_{\mathrm{HX}}),\\
-      \Sigma_r^g(T)&=\Sigma_r^g(T_{\mathrm{ref}})[1-\alpha_V(T-T_{\mathrm{ref}})].
-    \end{align*}
-  \end{block}
-  \endgroup
-  \note{The loop includes transported decay heat. H is active in the exchanger, fission in the core. The simple temperature law is the one used in this numerical application. Source: thesis msr1D model and numerical application.}
-\end{frame}
+  \begin{frame}{Three coupled balances}
+    \loopfigure{coupling}
+  \end{frame}
+
+  \begin{frame}{The reference temperature along the loop}
+    \loopfigure{temperature}
+    \begin{exampleblock}{Temperature feedback}
+      The salt heats up in the core and cools in the exchanger. This field sets the reference nuclear coefficients.
+    \end{exampleblock}
+  \end{frame}
+\end{openingstyle}
 
 \subsection{Coupled adjoint formulation}
-\begin{frame}{Lagrangian formulation of the loop adjoint}
-  \begingroup\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
-  For $y=(\keff,\varphi,d,T)$, collect the equations and power constraint in $R$:
-  \begin{equation*}
-    \Lagr(\alpha;y,y^*)=j(\keff)+\langle R(\alpha;y),y^*\rangle.
-  \end{equation*}
-  \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
-      \begin{block}{Direct problem}
-        \[D_{y^*}\Lagr=0.\]
-        Recover the direct problem.
-      \end{block}
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \begin{block}{Adjoint problem}
-        \[D_y\Lagr=0.\]
-        Adjoint equations and scalar conditions.
-      \end{block}
-    \end{column}
-  \end{columns}\pause
-  \begin{exampleblock}{Sensitivity after the direct and adjoint solves}
-    \[\frac{\mathrm d\mathcal J}{\mathrm d\alpha}=\frac{\partial\Lagr}{\partial\alpha},
-    \qquad \mathcal J(\alpha)=1-\frac{1}{\keff(\alpha)}.\]
-  \end{exampleblock}
-  \endgroup
-  \note{Explain the cancellation of the induced state variation, with the explicit parameter derivative evaluated at fixed direct and adjoint solutions. The power multiplier enforces compatibility of the singular neutronics source problem. The spatial application later expands the same construction using the original GT slides.}
-\end{frame}
+
+\begin{openingstyle}
+  \begin{frame}{The Lagrangian for the loop}
+    \[
+      \Lagr
+      = \underbrace{j\p{\keff}}_{\text{reactivity}}
+      + \underbrace{\sprod{R_{\mathrm n}}{\varphi^*}
+        + \sprod{R_{\mathrm d}}{d^*}
+        + \sprod{R_T}{T^*}}_{\text{three weak balances}}
+      + \underbrace{P^*\p{\int_\Omega p_{\mathrm{fis}}\,\mathrm dx-P_{\mathrm{fis}}}}_{\text{prescribed power}}
+    \]
+    \begin{block}{Choose the multipliers to cancel the state variation}
+      Differentiate with respect to \(\varphi,d,T\) for the coupled adjoint equations and with respect to \(\keff\) for the adjoint normalisation.
+    \end{block}
+    \begin{exampleblock}{Evaluate each sensitivity at the solved direct and adjoint states}
+      \[
+        \frac{\mathrm d\mathcal J}{\mathrm d\alpha}
+        =\frac{\partial\Lagr}{\partial\alpha},
+        \qquad \mathcal J(\alpha)=1-\frac{1}{\keff(\alpha)}
+      \]
+    \end{exampleblock}
+  \end{frame}
+
+  \begin{frame}{One sweep of the split adjoint}
+    \loopfigure{adjoint-sweep}
+    \begin{block}{Why shift the neutronics solve?}
+      At the direct eigenvalue the operator is singular. Shift the operator and add the compensating source from the previous iterate.
+    \end{block}
+    \begin{exampleblock}{Reference calculation}
+      At \(\varepsilon=10^{-2}\), relative field updates fall below \(10^{-10}\) in eight sweeps.
+    \end{exampleblock}
+  \end{frame}
+
+  \begin{frame}{The shift changes convergence}
+    \loopfigure{shift-study}
+    \begin{exampleblock}{Fixed reference state and stopping tolerance}
+      At \(10^{-13}\), shifts \(0.1,\ 0.01,\ 0.001\) took 30, 11 and 7 sweeps. With \(10^{-6}\), the update stalled above tolerance.
+    \end{exampleblock}
+  \end{frame}
+\end{openingstyle}
 
 \subsection{Results and sensitivity checks}
-\begin{frame}{1D results: heat and precursor transport}
-  \begin{columns}[T]
-    \begin{column}{0.54\textwidth}
-      \includegraphics[width=\linewidth,height=0.65\textheight,keepaspectratio]{assets/loop/msr1d_coupled_power_temperature.pdf}
-    \end{column}
-    \begin{column}{0.44\textwidth}
-      \includegraphics[width=\linewidth,height=0.65\textheight,keepaspectratio]{assets/loop/msr1d_all_dnp_groups.pdf}
-    \end{column}
-  \end{columns}
-  \begin{center}
-    Temperature rises in the core and hot leg, then falls in the exchanger.\\
-    Longer-lived precursors travel farther before decaying.
-  \end{center}
-  \note{Use the original large paired-plot layout. Point out delayed heating outside the core and the short-lived versus long-lived precursor profiles. Figures are reused from the active thesis reference calculation.}
-\end{frame}
 
-\begin{frame}{1D results: coupled adjoint solution}
-  \begin{columns}[T]
-    \begin{column}{0.49\textwidth}
-      \includegraphics[width=\linewidth,height=0.64\textheight,keepaspectratio]{assets/loop/msr1d_all_adjoint_flux_groups.pdf}
-    \end{column}
-    \begin{column}{0.49\textwidth}
-      \includegraphics[width=\linewidth,height=0.64\textheight,keepaspectratio]{assets/loop/msr1d_adjoint_results.pdf}
-    \end{column}
-  \end{columns}
-  \begin{center}
-    Shifted neutronics source solve, coupled to thermal and decay-heat adjoints.\\
-    One coupled solution serves every input sensitivity at this reference state.
-  \end{center}
-  \note{The 1D source iteration uses an eigenvalue shift. Distinguish this from the flux-precursor splitting in the later FreeFEM application. A homogeneous adjoint eigenmode initialises the iteration. Source: thesis numerical application.}
-\end{frame}
+\begin{openingstyle}
+  \begin{frame}{A geometric sensitivity: move the core outlet}
+    \loopfigure{outlet}
+    \begin{block}{Differentiate at the moving interface}
+      The change replaces a slice of the loop with fissile core. Reaction terms use one-sided traces. The diffusion term uses continuous currents and a jump in inverse diffusivity.
+    \end{block}
+    \begin{exampleblock}{Fixed during the perturbation}
+      Core inlet, exchanger, total loop length and fission power.
+    \end{exampleblock}
+  \end{frame}
 
-\begin{frame}{1D results: reactivity sensitivities}
-  \begin{center}
-    Scaled sensitivity $S_\alpha=\alpha\,\mathrm d\varrho/\mathrm d\alpha$, in pcm.
-  \end{center}
-  \begin{table}
-    \centering
-    \setlength{\tabcolsep}{10pt}
-    \begin{tabular}{lrrr}
-      \toprule
-      Input & Adjoint & Centred FD & Rel. diff. (\%)\\
-      \midrule
-      Core length $\ell_{\mathrm{core}}$ & $6738.9161$ & $6738.9157$ & $5.10\times10^{-6}$\\
-      Expansion coefficient $\alpha_V$ & $-11.266842$ & $-11.266861$ & $1.69\times10^{-4}$\\
-      Fission power $P_{\mathrm{fis}}$ & $-143.66127$ & $-143.66141$ & $9.65\times10^{-5}$\\
-      Exchanger temperature $T_{\mathrm{HX}}$ & $-1156.0020$ & $-1156.0025$ & $4.65\times10^{-5}$\\
-      Heat transfer $H$ & $121.76971$ & $121.76988$ & $1.39\times10^{-4}$\\
-      Circulation velocity $u$ & $9.47784$ & $9.47760$ & $0.00255$\\
-      Precursor diffusivity $D$ & $0.0104836$ & $0.0104845$ & $0.00908$\\
-      \bottomrule
-    \end{tabular}
-  \end{table}
-  \begin{exampleblock}{Verification}
-    All sixteen sensitivities, including precursor fractions, agree within $0.01\%$.\\
-    One adjoint solution versus 32 perturbed direct calculations.
-  \end{exampleblock}
-  \note{Core length means moving only the outlet while inlet, total loop length, exchanger and power are held fixed. The comparison verifies sensitivities at the chosen mesh, not spatial convergence. Negative power and exchanger-temperature sensitivities reflect negative temperature feedback. Source: active thesis tables. Transition to a model that solves the velocity response.}
-\end{frame}
+  \begin{frame}{Sixteen reactivity sensitivities from one adjoint}
+    \loopfigure{verification}
+    \begin{exampleblock}{Comparison with centred finite differences}
+      All discrepancies below \(0.01\%\) on the reference mesh. Centred differences required 32 perturbed direct solves for the same 16 inputs.
+    \end{exampleblock}
+  \end{frame}
+
+  \begin{frame}{A diffusion term that matters in the adjoint}
+    \begin{block}{Temperature feedback in neutron diffusion}
+      Differentiating the weak form gives a contribution proportional to
+      \[
+        \sum_g
+        \frac{\partial D^g}{\partial T}\,
+        (\partial_x\phi_g)\,(\partial_x\phi_g^*)
+      \]
+    \end{block}
+    \begin{exampleblock}{From the weak term to the finite-volume mesh}
+      Reconstruct both gradients from face currents before integrating their product in the thermal adjoint source.
+    \end{exampleblock}
+    \note{The earlier implementation applied a diffusion operator assembled with the temperature derivative of the diffusion coefficient to the direct flux, then weighted the result locally by the adjoint flux. A spatially varying temperature perturbation requires the weak gradient product. This is separate from the moving-outlet diffusion term.}
+  \end{frame}
+\end{openingstyle}

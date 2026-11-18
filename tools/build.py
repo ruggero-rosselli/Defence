@@ -45,6 +45,8 @@ if name == 'defense':
                 *sorted((ROOT/'assets/authored/opening').glob('*')),
                 *sorted((ROOT/'assets/authored/sensitivity').glob('*')),
                 *sorted((ROOT/'assets/authored/methods').glob('*')),
+                ROOT/'tools/loop_figures.py',
+                *sorted((ROOT/'assets/authored/loop').glob('*')),
                 *sorted((ROOT/'assets/optimisation').glob('*')),
                 *sorted((ROOT/'assets/external').glob('*')),
                 *sorted((ROOT/'slides').glob('*.tex'))]
