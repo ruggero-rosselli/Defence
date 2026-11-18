@@ -308,12 +308,15 @@
     \only<1>{\analysisfigure{assets/authored/methods/method-1.pdf}}
     \only<2>{\analysisfigure{assets/authored/methods/method-2.pdf}}
     \only<3>{\analysisfigure{assets/authored/methods/method-3.pdf}}
-    \only<4>{\analysisfigure{assets/authored/methods/method-4.pdf}}
-    \only<5>{\analysisfigure{assets/authored/methods/method-5.pdf}}
-    \only<3>{\analysisremarks{Non-intrusive: existing solver.\\All responses from each state.}{Accuracy depends on $\delta\alpha$.\\$m$ perturbed solves: $\mathcal{O}(m)$.}}
-    \only<4>{\analysisremarks{Full state derivatives.\\Reusable for many responses.}{Intrusive: differentiated model.\\$m$ linearised solves: $\mathcal{O}(m)$.}}
-    \only<5>{\analysisremarks{All selected input sensitivities.\\Avoids explicit state-variation solves.}{Intrusive: adjoint implementation.\\$n$ adjoint solves: $\mathcal{O}(n)$, plus evaluations.}}
-    \note{Use the thesis methodology notation: F(alpha,u-alpha)=0 and adjoint v. The generic state u-alpha collects all physical fields. In finite differences, delta-alpha perturbs only component k; u-delta abbreviates the state at alpha+delta-alpha, and the reduced response is evaluated at that solved state. Follow the connected arrows through the five reveals. The direct delta-u is the first-order state variation u-alpha-prime(delta-alpha). The adjoint equation is F-u-adjoint v-i=-J-i-u; its response-weighted expression avoids the explicit state variation. Compare the stated advantages, limitations and additional solve counts after the reference solution; they are not wall-clock speedup factors. Defer the Lagrangian and its derivation to the next slide, which remains to be developed.}
+    \only<4>{\analysisfigure{assets/authored/methods/method-3-backward.pdf}}
+    \only<5>{\analysisfigure{assets/authored/methods/method-3-centred.pdf}}
+    \only<6>{\analysisfigure{assets/authored/methods/method-4.pdf}}
+    \only<7>{\analysisfigure{assets/authored/methods/method-5.pdf}}
+    \only<3-4>{\analysisremarks{Non-intrusive: existing solver.\\All responses from each state.}{First order; step size affects accuracy.\\$m$ perturbed solves: $\mathcal{O}(m)$.}}
+    \only<5>{\analysisremarks{Non-intrusive: existing solver.\\Second order for a smooth response.}{Both perturbations must be admissible.\\$2m$ perturbed solves: $\mathcal{O}(m)$.}}
+    \only<6>{\analysisremarks{Full state derivatives.\\Reusable for many responses.}{Intrusive: differentiated model.\\$m$ linearised solves: $\mathcal{O}(m)$.}}
+    \only<7>{\analysisremarks{All selected input sensitivities.\\Avoids explicit state-variation solves.}{Intrusive: adjoint implementation.\\$n$ adjoint solves: $\mathcal{O}(n)$, plus evaluations.}}
+    \note{The perturbation vector \(\delta\alpha\) has only component \(k\) nonzero, of size \(\delta\alpha_k>0\). Each response uses the state solved at its own inputs. The forward and backward differences each compare with the reference, and the centred formula compares both perturbed responses directly. All three use the existing solver and are sensitive to the step size. Compare additional solves after the reference solution. The direct variation is \(u_\alpha^{\prime}\p{\delta\alpha}\). The adjoint equation is \(F_u^*v_i=-J_{i,u}\); its response-weighted expression avoids explicitly solving for the state variation.}
   \end{frame}
 \end{openingstyle}
 

@@ -9,7 +9,16 @@ from opening_figures import RED, BLUE, INK, PALETTE
 METHOD_PALETTE = {**PALETTE, 'muted':'#999999', 'inactive_fill':'#fafafa', 'inactive_arrow':'#aaaaaa'}
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets/authored/methods'
-NAMES = tuple(f'method-{i}.pdf' for i in range(1,6))
+STAGES = {
+    'method-1.pdf': 'model',
+    'method-2.pdf': 'sensitivity',
+    'method-3.pdf': 'forward',
+    'method-3-backward.pdf': 'backward',
+    'method-3-centred.pdf': 'centred',
+    'method-4.pdf': 'direct',
+    'method-5.pdf': 'adjoint',
+}
+NAMES = tuple(STAGES)
 
 def source_hash():
     inputs = [Path(__file__), ROOT/'tools/opening_figures.py',
@@ -40,20 +49,21 @@ def generate():
     from matplotlib.path import Path as PlotPath
     mpl.rcParams.update({
         'pgf.texsystem':'pdflatex', 'pgf.rcfonts':False,
-        'pgf.preamble':r'\usepackage[T1]{fontenc}\usepackage{defensefonts}\usepackage{amsmath,amssymb}',
+        'pgf.preamble':r'\usepackage[T1]{fontenc}\usepackage{defensefonts}\usepackage{amsmath,amssymb,physics}',
         'font.family':'serif','font.serif':['Latin Modern Roman'],
         'font.size':10,'text.color':INK,'text.usetex':True,
         'savefig.transparent':True,
     })
     OUT.mkdir(parents=True,exist_ok=True)
-    positions=[1.6,5.4,9.,12.7]
-    widths=[2.6,3.2,2.2,2.6]
-    for step,name in enumerate(NAMES,1):
+    positions = [1.48, 5.13, 8.91, 12.48]
+    widths = [2.58, 3.7, 2.3, 3.22]
+    upper_y, lower_y = 4.12, 2.49
+    for name, stage in STAGES.items():
         fig=plt.figure(figsize=(14.3/2.54,4.05/2.54))
         ax=fig.add_axes([0,0,1,1],xlim=(0,14.3),ylim=(.75,4.8)); ax.axis('off')
         def label(x,y,s,**kwargs):
             ax.text(x,y,s,ha='center',va='center',**kwargs)
-        def box(i,y,title,formula,active=True):
+        def box(i,y,title,formula,active=True,math_size=10):
             x,w=positions[i],widths[i]
             colour=BLUE if active else METHOD_PALETTE['muted']
             ax.add_patch(FancyBboxPatch((x-w/2,y-.53),w,1.06,
@@ -61,50 +71,87 @@ def generate():
                 facecolor=PALETTE['cool_tint'] if active else METHOD_PALETTE['inactive_fill'],
                 edgecolor=colour,lw=.8))
             label(x,y+.23,title,color=colour,fontsize=9)
-            label(x,y-.22,formula,color=colour,fontsize=10)
+            label(x,y-.22,formula,color=colour,fontsize=math_size)
         def arrow(i,j,y,colour=BLUE):
             sign=1 if j>i else -1
-            start=(positions[i]+sign*(widths[i]/2+.10),y)
-            end=(positions[j]-sign*(widths[j]/2+.10),y)
+            start=(positions[i]+sign*(widths[i]/2+.12),y)
+            end=(positions[j]-sign*(widths[j]/2+.12),y)
             ax.add_patch(FancyArrowPatch(start,end,arrowstyle='-|>',
-                mutation_scale=9,color=colour,lw=1))
-        titles=[r'Inputs ($m$)','Coupled model','State',r'Responses ($n$)']
-        forms=[r'$\alpha\in\mathbb{R}^m$',r'$F(\alpha,u_\alpha)=0$',r'$u_\alpha$',r'$J_i(\alpha,u_\alpha)$']
-        for i in range(4): box(i,4.12,titles[i],forms[i],step<3 or (step==5 and i==3))
-        for i in range(3): arrow(i,i+1,4.12,BLUE if step<3 else METHOD_PALETTE['inactive_arrow'])
-        if step==1:
+                mutation_scale=8,color=colour,lw=1,shrinkA=0,shrinkB=0))
+        def perturbed_row(y, sign):
+            inputs = rf'\alpha{sign}\delta\alpha'
+            state = rf'u_{{{inputs}}}'
+            forms = [
+                f'${inputs}$', rf'$F\pqty{{{inputs},{state}}}=0$',
+                f'${state}$', rf'$J_i\pqty{{{inputs},{state}}}$',
+            ]
+            titles = ['Perturbed inputs', 'Solve at perturbed inputs', 'Perturbed state', 'Perturbed response']
+            for i, (title, formula) in enumerate(zip(titles, forms)):
+                box(i, y, title, formula, math_size=9)
+            for i in range(3):
+                arrow(i, i+1, y)
+
+        def vertical_arrow(i, style, symbol=None):
+            x = positions[i]
+            ax.add_patch(FancyArrowPatch((x,upper_y-.62),(x,lower_y+.62),
+                arrowstyle=style,mutation_scale=6,color=RED,lw=.95,shrinkA=0,shrinkB=0))
+            if symbol:
+                ax.text(x+.27,(upper_y+lower_y)/2,symbol,ha='left',va='center',
+                        fontsize=9,color=RED)
+
+        if stage == 'centred':
+            perturbed_row(upper_y, '-')
+        else:
+            titles = [r'Inputs ($m$)', 'Coupled model', 'State', r'Responses ($n$)']
+            forms = [r'$\alpha\in\mathbb{R}^m$', r'$F\pqty{\alpha,u_\alpha}=0$',
+                     r'$u_\alpha$', r'$J_i\pqty{\alpha,u_\alpha}$']
+            is_forward = stage in ('model', 'sensitivity')
+            for i in range(4):
+                box(i, upper_y, titles[i], forms[i],
+                    is_forward or stage == 'adjoint' and i == 3)
+            for i in range(3):
+                arrow(i, i+1, upper_y, BLUE if is_forward else METHOD_PALETTE['inactive_arrow'])
+
+        if stage == 'model':
             for x,s in zip(positions,['Nuclear data,\nproperties, geometry,\noperating conditions',
                 'Governing equations\nand operating constraints',
                 'Flux, temperature,\nvelocity, precursors,\n'+r'$k_{\mathrm{eff}}$',
                 'Reactivity,\ntemperatures,\npower peaking']):
                 label(x,2.8,s,fontsize=9)
-        elif step==2:
-            path=PlotPath([(1.6,3.55),(1.6,2.6),(12.7,2.6),(12.7,3.55)],
+        elif stage == 'sensitivity':
+            left, right = positions[0], positions[-1]
+            path=PlotPath([(left,3.55),(left,2.6),(right,2.6),(right,3.55)],
                           [PlotPath.MOVETO,PlotPath.LINETO,PlotPath.LINETO,PlotPath.LINETO])
             ax.add_patch(FancyArrowPatch(path=path,arrowstyle='-|>',
                 mutation_scale=10,color=RED,lw=1.2,joinstyle='round'))
             label(7.15,3.02,'Change an input: how does the response change?',fontsize=10,color=RED)
             label(7.15,1.8,r'$\displaystyle\frac{\mathrm{d}J_i}{\mathrm{d}\alpha_k}$',fontsize=10)
-        elif step==3:
-            lower=[r'$\alpha+\delta\alpha$',r'$F(\alpha+\delta\alpha,u_\delta)=0$',r'$u_\delta$',r'$J_{i,\delta}$']
-            for i in range(4): box(i,2.32,['Perturb one input','Solve again','New state','New response'][i],lower[i])
-            for i in range(3): arrow(i,i+1,2.32)
-            ax.add_patch(FancyArrowPatch((12.7,3.53),(12.7,2.91),arrowstyle='<->',mutation_scale=7,color=RED,lw=.9))
-            label(13.45,3.21,r'$\Delta J_i$',fontsize=9,color=RED)
-            label(7.15,1.25,r'$\displaystyle\frac{\mathrm{d}J_i}{\mathrm{d}\alpha_k}'
-                r'\simeq\frac{\mathcal{J}_i(\alpha+\delta\alpha)-\mathcal{J}_i(\alpha)}{\delta\alpha_k}$',fontsize=10)
-        elif step==4:
-            lower=[r'$\delta\alpha$',r'$F_u\,\delta u=-F_\alpha\,\delta\alpha$',r'$u_\alpha^{\prime}(\delta\alpha)$',r'$\delta J_i$']
+        elif stage in ('forward', 'backward', 'centred'):
+            perturbed_row(lower_y, '-' if stage == 'backward' else '+')
+            if stage == 'forward':
+                vertical_arrow(0, '-|>', r'$+\delta\alpha_k$')
+            elif stage == 'backward':
+                vertical_arrow(0, '-|>', r'$-\delta\alpha_k$')
+            else:
+                vertical_arrow(0, '<->', r'$2\,\delta\alpha_k$')
+            vertical_arrow(3, '<->', r'$\Delta J_i$')
+            high = r'\mathcal{J}_i\pqty{\alpha}' if stage == 'backward' else r'\mathcal{J}_i\pqty{\alpha+\delta\alpha}'
+            low = r'\mathcal{J}_i\pqty{\alpha}' if stage == 'forward' else r'\mathcal{J}_i\pqty{\alpha-\delta\alpha}'
+            denominator = r'2\,\delta\alpha_k' if stage == 'centred' else r'\delta\alpha_k'
+            label(7.15,1.27,r'$\displaystyle\frac{\mathrm{d}J_i}{\mathrm{d}\alpha_k}'
+                rf'\simeq\frac{{{high}-{low}}}{{{denominator}}}$',fontsize=10)
+        elif stage == 'direct':
+            lower=[r'$\delta\alpha$',r'$F_u\,\delta u=-F_\alpha\,\delta\alpha$',r'$u_\alpha^{\prime}\pqty{\delta\alpha}$',r'$\delta J_i$']
             for i in range(4): box(i,2.32,['Input direction','Linearised model','State change','Variation'][i],lower[i])
             for i in range(3): arrow(i,i+1,2.32)
-            label(7.15,1.25,r'$\delta J_i=\langle J_{i,\alpha},\delta\alpha\rangle'
-                  r'+\langle J_{i,u},u_\alpha^{\prime}(\delta\alpha)\rangle$',fontsize=10)
+            label(7.15,1.25,r'$\delta J_i=\left\langle J_{i,\alpha},\delta\alpha\right\rangle'
+                  r'+\left\langle J_{i,u},u_\alpha^{\prime}\pqty{\delta\alpha}\right\rangle$',fontsize=10)
         else:
             lower=[r'$\mathrm{d}J_i/\mathrm{d}\alpha_k$',r'$v_i$',r'$J_{i,u}$',r'$J_i$']
             for i in range(4): box(i,2.32,['All inputs','Adjoint solve','Response data','One response'][i],lower[i])
             for i in (3,2,1): arrow(i,i-1,2.32,RED)
             label(7.15,1.25,r'$\displaystyle\frac{\mathrm{d}J_i}{\mathrm{d}\alpha_k}'
-                r'=J_{i,\alpha_k}+\langle F_{\alpha_k},v_i\rangle$',fontsize=10)
+                r'=J_{i,\alpha_k}+\left\langle F_{\alpha_k},v_i\right\rangle$',fontsize=10)
         fig.savefig(OUT/name,backend='pgf'); plt.close(fig)
     (OUT/'build.json').write_text(json.dumps({
         'source_sha256':source_hash(),'matplotlib':mpl.__version__,'tex_engine':'pdflatex',
