@@ -36,11 +36,13 @@
     \end{column}
   \end{columns}}
 \newcommand{\analysisfigure}[1]{\noindent\includegraphics[width=\linewidth]{#1}}
-\newcommand{\analysisderivation}[2]{%
+\newcommand{\analysisderivation}[1]{%
   \par\vspace{-8pt}%
-  \begin{exampleblock}{#1}
-    \centering\(\displaystyle #2\)\par
-  \end{exampleblock}}
+  \begingroup
+  \setbeamercolor{analysis equation}{fg=black,bg=defenseNeutronics}%
+  \begin{beamercolorbox}[wd=\linewidth,sep=6pt,center]{analysis equation}
+    \(\displaystyle #1\)
+  \end{beamercolorbox}\endgroup}
 \usetikzlibrary{matrix}
 \tikzset{
   modelbalances/.style={matrix of math nodes,ampersand replacement=\&,

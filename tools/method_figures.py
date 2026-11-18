@@ -83,7 +83,7 @@ def generate():
             ax.add_patch(FancyArrowPatch(start,end,arrowstyle='-|>',
                 mutation_scale=8,color=colour,lw=1,shrinkA=0,shrinkB=0))
         def perturbed_row(y, sign):
-            inputs = rf'\alpha{sign}\delta\alpha'
+            inputs = rf'\alpha{sign}\delta\boldsymbol{{\alpha}}_k'
             state = rf'u_{{{inputs}}}'
             forms = [
                 f'${inputs}$', rf'$F\pqty{{{inputs},{state}}}=0$',
@@ -143,8 +143,8 @@ def generate():
             else:
                 vertical_arrow(0, '<->', r'$2\,\delta\alpha_k$')
             vertical_arrow(3, '<->', r'$\Delta J_i$')
-            high = r'\mathcal{J}_i\pqty{\alpha}' if stage == 'backward' else r'\mathcal{J}_i\pqty{\alpha+\delta\alpha}'
-            low = r'\mathcal{J}_i\pqty{\alpha}' if stage == 'forward' else r'\mathcal{J}_i\pqty{\alpha-\delta\alpha}'
+            high = r'\mathcal{J}_i\pqty{\alpha}' if stage == 'backward' else r'\mathcal{J}_i\pqty{\alpha+\delta\boldsymbol{\alpha}_k}'
+            low = r'\mathcal{J}_i\pqty{\alpha}' if stage == 'forward' else r'\mathcal{J}_i\pqty{\alpha-\delta\boldsymbol{\alpha}_k}'
             denominator = r'2\,\delta\alpha_k' if stage == 'centred' else r'\delta\alpha_k'
             label(7.15,1.27,r'$\displaystyle\frac{\mathrm{d}J_i}{\mathrm{d}\alpha_k}'
                 rf'\simeq\frac{{{high}-{low}}}{{{denominator}}}$',fontsize=10)
@@ -152,11 +152,12 @@ def generate():
             vertical_arrow(1, '-|>', r'Differentiate with respect to $\alpha_k$', left_label=True)
             for i in (2, 3):
                 vertical_arrow(i, '-|>')
+            state_derivative = r'u^{\prime}_k' if stage == 'direct_operators' else r'u^{\prime}_{\alpha_k}'
             lower = [
-                ('Linearised model', r'$L\,u^{\prime}_{\alpha_k}=-b_k$'
+                ('Linearised model', r'$L\,u^{\prime}_k=-b_k$'
                  if stage == 'direct_operators'
                  else r'$F^{\prime}_u\,u^{\prime}_{\alpha_k}=-F^{\prime}_{\alpha_k}$'),
-                ('State derivative', r'$u^{\prime}_{\alpha_k}$'),
+                ('State derivative', f'${state_derivative}$'),
                 ('Response sensitivity', r'$\mathrm{d}J_i/\mathrm{d}\alpha_k$'),
             ]
             for i, (title, formula) in enumerate(lower, 1):
@@ -164,14 +165,14 @@ def generate():
             for i in (1, 2):
                 arrow(i, i+1, lower_y)
             label(7.15, 1.27, r'$\displaystyle\frac{\mathrm{d}J_i}{\mathrm{d}\alpha_k}'
-                  r'=\left\langle J_i^{\prime},u^{\prime}_{\alpha_k}\right\rangle$', fontsize=10)
+                  rf'=\left\langle {state_derivative},J_i^{{\prime}}\right\rangle$', fontsize=10)
         else:
-            lower=[r'$\mathrm{d}J_i/\mathrm{d}\alpha_k$',r'$L^*v_i=-J_i^{\prime}$',r'$J_i^{\prime}$',r'$J_i$']
+            lower=[r'$\mathrm{d}J_i/\mathrm{d}\alpha_k$',r'$L^*v_i=J_i^{\prime}$',r'$J_i^{\prime}$',r'$J_i$']
             for i in range(4): box(i,2.32,['All inputs','Adjoint solve','Response data','One response'][i],lower[i])
             for i in (3,2,1): arrow(i,i-1,2.32,RED)
             label(7.15,1.25,r'$\displaystyle\frac{\mathrm{d}J_i}{\mathrm{d}\alpha_k}'
-                r'=-\left\langle v_i,Lu^{\prime}_{\alpha_k}\right\rangle'
-                r'=\left\langle v_i,b_k\right\rangle$',fontsize=10)
+                r'=\left\langle u^{\prime}_k,J_i^{\prime}\right\rangle'
+                r'=-\left\langle b_k,v_i\right\rangle$',fontsize=10)
         fig.savefig(OUT/name,backend='pgf'); plt.close(fig)
     (OUT/'build.json').write_text(json.dumps({
         'source_sha256':source_hash(),'matplotlib':mpl.__version__,'tex_engine':'pdflatex',
