@@ -25,32 +25,37 @@
   \end{frame}
 
   \begin{frame}[c]{The direct solution in the fuel loop}
-    \loopfigure[5.85cm]{temperature}
+    \loopfigure[6.55cm]{temperature}
   \end{frame}
 \end{openingstyle}
 
 \subsection{Coupled adjoint formulation}
 
 \begin{openingstyle}
-  \begin{frame}{The Lagrangian for the loop}
+  \begin{frame}[c]{The Lagrangian for the loop}
+    Start with the response and add each constraint residual weighted by a multiplier.
     \[
-      \Lagr
+      \Lagr\p{\alpha;y,y^*}
       = \underbrace{j\p{\keff}}_{\text{reactivity}}
       + \underbrace{\sprod{R_{\mathrm n}}{\varphi^*}
         + \sprod{R_{\mathrm d}}{d^*}
         + \sprod{R_T}{T^*}}_{\text{three weak balances}}
       + \underbrace{P^*\p{\int_\Omega p_{\mathrm{fis}}\,\mathrm dx-P_{\mathrm{fis}}}}_{\text{prescribed power}}
     \]
-    \begin{block}{Choose the multipliers to cancel the state variation}
-      Differentiate with respect to \(\varphi,d,T\) for the coupled adjoint equations and with respect to \(\keff\) for the adjoint normalisation.
-    \end{block}
-    \begin{exampleblock}{Evaluate each sensitivity at the solved direct and adjoint states}
-      \[
-        \frac{\mathrm d\mathcal J}{\mathrm d\alpha}
-        =\frac{\partial\Lagr}{\partial\alpha},
-        \qquad \mathcal J(\alpha)=1-\frac{1}{\keff(\alpha)}
-      \]
-    \end{exampleblock}
+    \(y=(\keff,\varphi,d,T)\) is the state and \(y^*=(\varphi^*,d^*,T^*,P^*)\) collects the multipliers.
+    \uncover<2->{%
+        \begin{block}{Vary the multipliers \(y^*\) to recover the direct problem}
+          \(\partial_{y^*}\Lagr=0\) enforces the three balances and the prescribed power.
+        \end{block}}
+    \uncover<3->{%
+        \begin{block}{Vary the state \(y\) to obtain the adjoint problem}
+          \(\partial_y\Lagr=0\) gives the adjoint equations and the normalisation from \(\keff\).
+        \end{block}}
+    \uncover<4->{%
+        \begin{exampleblock}{Vary the input \(\alpha\) to evaluate the sensitivity}
+          \(\displaystyle\frac{\mathrm d\mathcal J}{\mathrm d\alpha}
+          =\frac{\partial\Lagr}{\partial\alpha}\) at the solved state and multipliers.
+        \end{exampleblock}}
   \end{frame}
 
   \begin{frame}{One sweep of the split adjoint}

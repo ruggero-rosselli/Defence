@@ -1,5 +1,6 @@
 ﻿"""Build the loop schematics and verification plot with the defence fonts."""
 import json
+from math import log10
 import os
 from pathlib import Path
 
@@ -15,6 +16,7 @@ def generate():
     mpl.use('pgf')
     import matplotlib.pyplot as plt
     from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
+    from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter
 
     mpl.rcParams.update({
         'pgf.texsystem': 'pdflatex', 'pgf.rcfonts': False, 'text.usetex': True,
@@ -60,7 +62,7 @@ def generate():
     arrow(axis, (12.85, 1.31), (7.89, 4.65), connection='arc3,rad=.25')
     label(axis, 2.25, 3.35, 'Precursor production\n' r'$\beta_i^h p_{\mathrm{fis}}$')
     label(axis, 6.95, 2.9, 'Prompt heat\n' r'$\bigl(1-\sum\nolimits_i\beta_i^h\bigr)p_{\mathrm{fis}}$')
-    label(axis, 7, 1.48, 'Delayed heating\n' r'$\sum\nolimits_i\lambda_i^h d_i$')
+    label(axis, 7, .41, r'Delayed heating \quad $\sum\nolimits_i\lambda_i^h d_i$')
     label(axis, 10.97, 4.97, 'Temperature feedback\n'
           r'$\Sigma^g_r(T)=\Sigma^g_r(T_{\mathrm{ref}})\bigl[1-\alpha_V(T-T_{\mathrm{ref}})\bigr]$')
     save(figure, 'coupling')
@@ -79,9 +81,10 @@ def generate():
     study = [json.loads(line) for line in (OUT/'reference-probe.jsonl').read_text(encoding='utf-8-sig').splitlines()]
     profiles = study[-1]['direct_profiles']
     data_dir = ROOT.parent/'adjoint-msr-thesis/figures/msr1D/data'
+    parameters = json.loads((data_dir/'direct_updates_20261005.json').read_text(encoding='utf-8'))['parameters']
     direct = json.loads((OUT/'direct-convergence.json').read_text(encoding='utf-8-sig'))
     assert direct['direct_id'] == study[0]['direct_id']
-    figure = plt.figure(figsize=(14/2.54, 5.65/2.54), layout='constrained')
+    figure = plt.figure(figsize=(14/2.54, 6.55/2.54), layout='constrained')
     layout = figure.add_gridspec(2, 2, width_ratios=(1.23, 1))
     temperature = figure.add_subplot(layout[0, 0])
     precursors = figure.add_subplot(layout[1, 0], sharex=temperature)
@@ -98,17 +101,17 @@ def generate():
     temperature.set_title('Fuel temperature (K)', loc='left', fontsize=10)
     temperature.tick_params(labelbottom=False, bottom=False)
     for group, colour, style, name, label_height in [
-        (1, BLUE, '-', 'Group 1: long-lived', .81),
-        (6, INK, '--', 'Group 6: short-lived', .54),
+        (1, BLUE, '-', 'Group 1: long-lived', 2.58),
+        (6, INK, '--', 'Group 6: short-lived', 1.85),
     ]:
-        values = profiles[f'precursor_{group}_cm3']
-        peak = max(values)
-        precursors.plot(profiles['x_cm'], [value/peak for value in values], color=colour,
+        decay_rate = parameters['lambda_d'][group-1]
+        activity = [decay_rate*value/1e9 for value in profiles[f'precursor_{group}_cm3']]
+        precursors.plot(profiles['x_cm'], activity, color=colour,
                         ls=style, lw=1.2)
         precursors.text(589, label_height, name, ha='right', fontsize=7.5, color=colour)
-    precursors.set_title('Delayed-neutron precursors', loc='left', fontsize=10)
-    precursors.set(xlabel='Distance along the loop (cm)', ylabel=r'$c_i/\max c_i$',
-                   ylim=(0, 1.10), yticks=[0, .5, 1], xticks=range(0, 601, 100))
+    precursors.set_title(r'Delayed-neutron emission $\lambda_i c_i$', loc='left', fontsize=10)
+    precursors.set(xlabel='Distance along the loop (cm)', ylabel=r'$10^9\,\mathrm{cm}^{-3}\,\mathrm{s}^{-1}$',
+                   ylim=(0, 4.85), yticks=[0, 2, 4], xticks=range(0, 601, 100))
     iterations = direct['iteration']
     convergence.semilogy(iterations, direct['relative_change'], color=BLUE, lw=1.3, marker='o', ms=3)
     convergence.axhline(direct['tolerance'], color=INK, ls=':', lw=.8)
@@ -116,7 +119,18 @@ def generate():
     convergence.set_title('Direct convergence', loc='left', fontsize=10)
     convergence.set(xlabel='Coupled sweep', ylabel='Relative field update',
                     xticks=iterations)
-    convergence.grid(axis='y', alpha=.18)
+    def label_alternate_decades(value, _):
+        exponent = round(log10(value))
+        return rf'$10^{{{exponent}}}$' if exponent % 2 == 0 else ''
+
+    convergence.yaxis.set_major_locator(LogLocator(base=10, numticks=100))
+    convergence.yaxis.set_major_formatter(FuncFormatter(label_alternate_decades))
+    convergence.yaxis.set_minor_locator(LogLocator(base=10, subs=range(2, 10), numticks=100))
+    convergence.yaxis.set_minor_formatter(NullFormatter())
+    convergence.tick_params(axis='y', which='major', length=4)
+    convergence.tick_params(axis='y', which='minor', length=2, width=.45)
+    convergence.grid(axis='y', which='major', linewidth=.65, alpha=.28)
+    convergence.grid(axis='y', which='minor', linewidth=.30, alpha=.14)
     for axis in (temperature, precursors, convergence):
         axis.spines[['top', 'right']].set_visible(False)
     save(figure, 'temperature')
