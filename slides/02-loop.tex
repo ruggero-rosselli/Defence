@@ -89,9 +89,8 @@
     \loopfigure{adjoint-sweep}
     \begin{block}{A shifted solve at each neutronics update}
       \[
-        \p{M^*+\alert{\varepsilon Q}}\varphi^*_{n+1}
-        =s_n^*+\alert{\varepsilon Q}\varphi^*_n,
-        \qquad Q=\frac{F^*}{\keff}
+        \p{M^*+\alert{\varepsilon\frac{F^*}{\keff}}}\varphi^*_{n+1}
+        =s_n^*+\alert{\varepsilon\frac{F^*}{\keff}}\varphi^*_n
       \]
       The shift makes the solve invertible. The two shift terms cancel at convergence.
     \end{block}
