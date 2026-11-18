@@ -99,10 +99,17 @@
     \end{exampleblock}
   \end{frame}
 
-  \begin{frame}{The shift changes convergence}
-    \loopfigure{shift-study}
+  \begin{frame}[c]{The shift changes convergence}
+    \loopfigure[5cm]{shift-study}
     \begin{exampleblock}{Fixed reference state and stopping tolerance}
-      At \(10^{-13}\), shifts \(0.1,\ 0.01,\ 0.001\) took 30, 11 and 7 sweeps. With \(10^{-6}\), the update stalled above tolerance.
+      Shifts \(0.1,\ 0.01,\ 0.001\) took 30, 11 and 7 sweeps at tolerance \(10^{-13}\).
+    \end{exampleblock}
+  \end{frame}
+
+  \begin{frame}[c]{Sweep count and residual floor versus shift}
+    \loopfigure[5cm]{shift-floor}
+    \begin{exampleblock}{Same state, 300 sweeps per run}
+      Three repeats per shift. Residual markers show the median and bars show the interquartile range over the last 50 sweeps of each repeat.
     \end{exampleblock}
   \end{frame}
 \end{openingstyle}

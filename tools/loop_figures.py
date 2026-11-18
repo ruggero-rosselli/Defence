@@ -16,7 +16,7 @@ def generate():
     mpl.use('pgf')
     import matplotlib.pyplot as plt
     from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
-    from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter
+    from matplotlib.ticker import FuncFormatter, LogFormatterMathtext, LogLocator, NullFormatter
 
     mpl.rcParams.update({
         'pgf.texsystem': 'pdflatex', 'pgf.rcfonts': False, 'text.usetex': True,
@@ -49,6 +49,20 @@ def generate():
     def save(figure, name):
         figure.savefig(OUT / f'{name}.pdf')
         plt.close(figure)
+
+    def log_grid(axis):
+        def label_alternate_decades(value, _):
+            exponent = round(log10(value))
+            return rf'$10^{{{exponent}}}$' if exponent % 2 == 0 else ''
+
+        axis.yaxis.set_major_locator(LogLocator(base=10, numticks=100))
+        axis.yaxis.set_major_formatter(FuncFormatter(label_alternate_decades))
+        axis.yaxis.set_minor_locator(LogLocator(base=10, subs=range(2, 10), numticks=100))
+        axis.yaxis.set_minor_formatter(NullFormatter())
+        axis.tick_params(axis='y', which='major', length=4)
+        axis.tick_params(axis='y', which='minor', length=2, width=.45)
+        axis.grid(axis='y', which='major', linewidth=.65, alpha=.28)
+        axis.grid(axis='y', which='minor', linewidth=.30, alpha=.14)
 
     figure, axis = canvas(5.65)
     heat = '#f4ebda'
@@ -88,7 +102,8 @@ def generate():
     layout = figure.add_gridspec(2, 2, width_ratios=(1.23, 1))
     temperature = figure.add_subplot(layout[0, 0])
     precursors = figure.add_subplot(layout[1, 0], sharex=temperature)
-    convergence = figure.add_subplot(layout[:, 1])
+    convergence = figure.add_subplot(layout[0, 1])
+    residual = figure.add_subplot(layout[1, 1], sharex=convergence)
     for axis in (temperature, precursors):
         axis.axvspan(*profiles['core_cm'], color=PALETTE['cool_tint'])
         axis.axvspan(*profiles['exchanger_cm'], color=heat)
@@ -113,39 +128,65 @@ def generate():
     precursors.set(xlabel='Distance along the loop (cm)', ylabel=r'$10^9\,\mathrm{cm}^{-3}\,\mathrm{s}^{-1}$',
                    ylim=(0, 4.85), yticks=[0, 2, 4], xticks=range(0, 601, 100))
     iterations = direct['iteration']
-    convergence.semilogy(iterations, direct['relative_change'], color=BLUE, lw=1.3, marker='o', ms=3)
+    convergence.semilogy(iterations[1:], direct['relative_change'][1:], color=BLUE, lw=1.3, marker='o', ms=3)
     convergence.axhline(direct['tolerance'], color=INK, ls=':', lw=.8)
     convergence.text(1.1, 1.8*direct['tolerance'], 'Stopping tolerance', fontsize=8)
-    convergence.set_title('Direct convergence', loc='left', fontsize=10)
-    convergence.set(xlabel='Coupled sweep', ylabel='Relative field update',
-                    xticks=iterations)
-    def label_alternate_decades(value, _):
-        exponent = round(log10(value))
-        return rf'$10^{{{exponent}}}$' if exponent % 2 == 0 else ''
-
-    convergence.yaxis.set_major_locator(LogLocator(base=10, numticks=100))
-    convergence.yaxis.set_major_formatter(FuncFormatter(label_alternate_decades))
-    convergence.yaxis.set_minor_locator(LogLocator(base=10, subs=range(2, 10), numticks=100))
-    convergence.yaxis.set_minor_formatter(NullFormatter())
-    convergence.tick_params(axis='y', which='major', length=4)
-    convergence.tick_params(axis='y', which='minor', length=2, width=.45)
-    convergence.grid(axis='y', which='major', linewidth=.65, alpha=.28)
-    convergence.grid(axis='y', which='minor', linewidth=.30, alpha=.14)
-    for axis in (temperature, precursors, convergence):
+    convergence.set_title('Relative field update', loc='left', fontsize=10)
+    convergence.tick_params(labelbottom=False, bottom=False)
+    residual.semilogy(iterations, direct['residual_norm'], color=RED, lw=1.3, marker='o', ms=3)
+    residual.set_title('Scaled coupled residual', loc='left', fontsize=10)
+    residual.set(xlabel='Coupled sweep', xticks=iterations)
+    for axis in (convergence, residual):
+        log_grid(axis)
+    for axis in (temperature, precursors, convergence, residual):
         axis.spines[['top', 'right']].set_visible(False)
     save(figure, 'temperature')
 
-    figure, axis = plt.subplots(figsize=(14/2.54, 4.0/2.54), layout='constrained')
-    for row, colour, style in zip(study[2:5], (INK, BLUE, RED), ('--', '-', '-.')):
+    figure, (updates_axis, residual_axis) = plt.subplots(1, 2, figsize=(14/2.54, 5.65/2.54),
+                                                        layout='constrained')
+    for row, colour, style, marker in zip(study[2:5], (INK, BLUE, RED), ('--', '-', '-.'), ('s', 'o', '^')):
         updates = row['max_relative_updates']
-        axis.semilogy(range(1, len(updates)+1), updates, ls=style, color=colour,
-                      label=rf"$\varepsilon={row['shift']:g}$")
-    axis.axhline(1e-13, ls=':', color=INK, lw=.7)
-    axis.set(xlabel='Coupled sweep', ylabel='Max. rel. field update')
-    axis.legend(frameon=False, fontsize=8)
-    axis.grid(alpha=.18)
-    axis.spines[['top', 'right']].set_visible(False)
+        sweeps = range(1, len(updates)+1)
+        updates_axis.semilogy(sweeps, updates, ls=style, color=colour, marker=marker, ms=2.9,
+                             label=rf"$\varepsilon={row['shift']:g}$")
+        residual_axis.semilogy(sweeps, row['residual_history'], ls=style, color=colour, marker=marker, ms=2.9)
+    updates_axis.axhline(1e-13, ls=':', color=INK, lw=.7)
+    updates_axis.set_title('Maximum relative field update', loc='left', fontsize=10)
+    residual_axis.set_title('Scaled coupled residual', loc='left', fontsize=10)
+    updates_axis.legend(frameon=False, fontsize=8)
+    for axis in (updates_axis, residual_axis):
+        axis.set(xlabel='Coupled sweep', xlim=(.5, 31))
+        log_grid(axis)
+        axis.spines[['top', 'right']].set_visible(False)
     save(figure, 'shift-study')
+
+    fixed = json.loads((OUT/'fixed-budget-adjoint-summary.json').read_text(encoding='utf-8-sig'))
+    assert fixed['settings']['direct_id'] == direct['direct_id']
+    shifts = [row['shift'] for row in fixed['summary']]
+    crossing = [row['target_crossings']['1e-12']['sustained'][0] for row in fixed['summary']]
+    tails = [row['tail_residual_pooled'] for row in fixed['summary']]
+    median = [tail['median'] for tail in tails]
+    spread = [[mid-tail['q1'] for mid, tail in zip(median, tails)],
+              [tail['q3']-mid for mid, tail in zip(median, tails)]]
+    figure, (speed, floor) = plt.subplots(1, 2, figsize=(14/2.54, 5.60/2.54), layout='constrained')
+    speed.plot(shifts, crossing, color=BLUE, marker='o', ms=4, lw=1.2)
+    speed.set_title(r'Sweeps to stay below $10^{-12}$', loc='left', fontsize=10)
+    floor.errorbar(shifts, median, yerr=spread, color=RED, marker='o', ms=4,
+                   lw=1.2, capsize=2.5)
+    floor.set_title('Scaled residual floor', loc='left', fontsize=10)
+    for axis in (speed, floor):
+        axis.set(xscale='log', yscale='log', xlabel=r'Eigenvalue shift $\varepsilon$',
+                 xticks=[1e-6, 1e-4, 1e-2, 1])
+        axis.xaxis.set_minor_locator(LogLocator(base=10, subs=range(2, 10), numticks=100))
+        axis.xaxis.set_minor_formatter(NullFormatter())
+        axis.grid(axis='y', which='major', alpha=.20)
+        axis.spines[['top', 'right']].set_visible(False)
+    speed.set(ylim=(3, 145), yticks=[4, 10, 30, 100], yticklabels=['4', '10', '30', '100'])
+    speed.yaxis.set_minor_formatter(NullFormatter())
+    floor.set_ylim(1e-14, 1.1e-12)
+    log_grid(floor)
+    floor.yaxis.set_major_formatter(LogFormatterMathtext())
+    save(figure, 'shift-floor')
 
     figure, axis = canvas(2.8)
     for y, end, name in [(2.0, 6.1, 'Reference'), (.75, 7.55, 'Perturbed')]:
