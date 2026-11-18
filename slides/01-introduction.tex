@@ -329,6 +329,43 @@
   \end{frame}
 \end{openingstyle}
 
+% Thesis Chapter 3, with the power residual from the loop formulation.
+\begin{openingstyle}
+  \begin{frame}{The Lagrangian framework}
+    \lagrangianprogress
+    \lagrangianband{\Lagr_i\p{\alpha,\hat u,\hat v}=
+      J_i\p{\hat u}+\alert<1>{\sprod{F\p{\alpha,\hat u}}{\hat v}}}
+    \smallskip
+    \lagrangianequation{F\p{\alpha,u_\alpha}=0\quad\Longrightarrow\quad
+      \Lagr_i\p{\alpha,u_\alpha,\hat v}=\mathcal J_i\p{\alpha}}
+    \medskip
+    \uncover<2->{%
+        \lagrangianequation{\frac{\mathrm d\mathcal J_i}{\mathrm d\alpha_k}=
+          \underbrace{\alert<4>{\frac{\partial\Lagr_i}{\partial\alpha_k}}}_{\text{explicit input dependence}}
+          +\underbrace{\alt<3->{\cancel{\sprod{\frac{\partial\Lagr_i}{\partial\hat u}}{u'_k}}}
+              {\sprod{\frac{\partial\Lagr_i}{\partial\hat u}}{u'_k}}}_{\text{induced state change}}
+          \qquad \p{\hat v\ \text{fixed}}}}
+    \smallskip
+    \uncover<3->{\lagrangianequation{\frac{\partial\Lagr_i}{\partial\hat u}=0
+          \quad\Longleftrightarrow\quad \alert<3>{L^*w_i=-J'_i}
+          \qquad \p{w_i=-v_i}}}
+    \begin{columns}[T,onlytextwidth]
+      \begin{column}{.48\linewidth}
+        \uncover<4->{\begin{exampleblock}{After the direct and adjoint solves}
+              \lagrangianequation{\frac{\mathrm d\mathcal J_i}{\mathrm d\alpha_k}
+                =\left.\frac{\partial\Lagr_i}{\partial\alpha_k}\right|_{(\alpha,u_\alpha,w_i)}}
+            \end{exampleblock}}
+      \end{column}
+      \begin{column}{.49\linewidth}
+        \uncover<5->{\begin{exampleblock}{Power residual inside \(F\)}
+              \lagrangianequation{\alert<5>{P^*}\p{\int_\Omega p_{\mathrm{fis}}\p{\phi}\,\mathrm dx-P_{\mathrm{fis}}}}
+            \end{exampleblock}}
+      \end{column}
+    \end{columns}
+    \note{Follow Chapter 3. The state and multiplier are independent arguments in the functional. With the multiplier fixed and the direct state solved, differentiate the equality with the reduced response. The chain rule is evaluated at the reference state. The chosen multiplier \(w_i=-v_i\) follows from the plus sign in the pairing, so the resulting sensitivity agrees with the preceding slide. In both reactor applications, one component of the residual enforces prescribed total fission power. The scalar \(P^*\) is its multiplier. The full coupled residual already includes this term.}
+  \end{frame}
+\end{openingstyle}
+
 % Adapted directly from GT_SELTICS_26, frame index 3.
 \begin{frame}{Overview of the PhD Work}
   \textbf{Objective:} Reactivity sensitivities with physical couplings and the power constraint.

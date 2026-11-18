@@ -26,6 +26,21 @@
     \analysisstep<6-7>{4}{Direct}\hfill
     \analysisstep<8-12>{5}{Direct \(\to\) Adjoint}\hfill
     \analysisstep<13>{6}{Adjoint}}\par\smallskip}
+\newcommand{\lagrangianprogress}{%
+  \noindent\hbox to\linewidth{%
+    \analysisstep<1>{1}{Form}\hfill
+    \analysisstep<2>{2}{Differentiate}\hfill
+    \analysisstep<3>{3}{Choose multiplier}\hfill
+    \analysisstep<4>{4}{Read sensitivity}\hfill
+    \analysisstep<5>{5}{Prescribed power}}\par\smallskip}
+\newcommand{\lagrangianequation}[1]{%
+  \par\noindent\makebox[\linewidth][c]{\(\displaystyle #1\)}\par}
+\newcommand{\lagrangianband}[1]{%
+  \begingroup
+  \setbeamercolor{lagrangian band}{fg=black,bg=defenseNeutronics}%
+  \begin{beamercolorbox}[wd=\linewidth,sep=4pt,center]{lagrangian band}
+    \(\displaystyle #1\)
+  \end{beamercolorbox}\endgroup}
 \newcommand{\analysisremarks}[2]{%
   \par\vspace{-8pt}%
   \begin{columns}[T,onlytextwidth]

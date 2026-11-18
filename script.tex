@@ -171,7 +171,18 @@ Write the linearised equation as $Lu'_k=-b_k$, with $L=F'_u$, $b_k=F'_{\alpha_k}
 
 Once we have $v_i$, only $b_k$ changes across inputs. We trade a linearised solve per input for one adjoint solve per response, followed by pairings.
 
-My objective is to derive and calculate these coupled sensitivities through a Lagrangian framework, including the prescribed-power constraint. I first develop and check the formulation on a one-dimensional circulating-fuel model. I then build the two-dimensional cavity model and apply the coupled adjoint, including the response of the flow. Reactivity is the response used to demonstrate and verify the method. Optimisation and uncertainty propagation motivate these derivatives and remain applications for future work.
+\clearpage
+\subsubsection*{The Lagrangian framework}
+
+Our models have coupled physical balances and a prescribed-power constraint. The Lagrangian collects them in one expression. Start from the response $J_i$ and add the model residual paired with a multiplier $\hat v$. At the solved state $u_\alpha$, the residual vanishes, so the Lagrangian reproduces the response for any multiplier.
+
+Differentiate that identity with respect to $\alpha_k$, holding the multiplier fixed. The first term is the explicit derivative of the Lagrangian with respect to the input. The second comes from the induced state derivative $u'_k$. We choose the multiplier $w_i$ so that the derivative with respect to the state vanishes. This gives $L^*w_i=-J'_i$. With the plus sign in the thesis's Lagrangian, this multiplier is the negative of the $v_i$ on the preceding slide.
+
+Once the direct and adjoint problems have been solved, only the explicit input derivative remains. In the reactor models, the residual also includes the prescribed fission power. Its scalar multiplier $P^*$ enters the Lagrangian alongside the multipliers for the physical balances. This brings the power normalisation into the same differentiation as the coupled equations.
+
+\subsubsection*{Overview of the PhD work}
+
+I first develop and check the formulation on a one-dimensional circulating-fuel model. I then build the two-dimensional cavity model and apply the coupled adjoint with the flow solved as part of the state. I use reactivity to demonstrate and verify the method in both models.
 
 \clearpage
 \section*{Preparation notes}
@@ -238,7 +249,7 @@ The inputs are group-wise effective diffusion coefficients and macroscopic total
 
 The earlier one-conductance illustration and its two vector PDFs remain available through the figure generator, \path{tools/sensitivity_figures.py}. It assumes $P=1000$ MW, $G_0=10$ MW/K, $T_{\mathrm{HX}}=800$ K and $\sigma_G=0.5$ MW/K, giving $T_0=900$ K and a first-order standard uncertainty of 5 K. It is available for a simple explanation, outside the main speaking sequence.
 
-The first-order propagation formula is $\operatorname{Var}(J)\simeq s^{\mathsf T}C_\alpha s$, as in Chapter 2, ``Responses, Parameters and Local or Global Sensitivities''. Covariance information is an additional input. Introduce the covariance matrix as the information about input uncertainties and correlations; keep its detailed entries for questions. The thesis computes local derivatives, not an optimisation or a full uncertainty study. The methods and overview slides support the final transition; the Lagrangian introduction is reserved for the next slide and remains to be developed.
+The first-order propagation formula is $\operatorname{Var}(J)\simeq s^{\mathsf T}C_\alpha s$, as in Chapter 2, ``Responses, Parameters and Local or Global Sensitivities''. Covariance information is an additional input. Introduce the covariance matrix as the information about input uncertainties and correlations; keep its detailed entries for questions. The thesis computes local derivatives, not an optimisation or a full uncertainty study. The Lagrangian slide follows Chapter 3's sensitivity formulation and uses the power residual from the loop chapter. Evaluate the chain rule at the solved state with the multiplier held fixed. The plus sign gives a multiplier opposite to the adjoint variable on the preceding slide.
 
 \clearpage
 \subsection*{Practical covariance construction}

@@ -9,7 +9,7 @@
     "defense.tex"
   ],
   "latexmk": "Initial Win CP for (console input, console output, system): (CP850, CP65001, CP1252)\nI changed them all to CP1252\nLatexmk, John Collins, 9 March 2026. Version 4.88",
-  "sha256": "309a82d2ba8e26d39a2d4079466ef8804afb326c8151d228f859de61b1884c58",
+  "sha256": "0ecabc5ca3d5ce8a09af5541d4d4a103cd63f2d2a0a4cd89c15b0bd692d4531f",
   "source_files": {
     "defense.tex": "f369eb28958e54174486d8189299c3ffe2120ca48241ba1b78c5d8b28749566d",
     "latexmkrc": "d2f7da33fbad67ff399b40977981a7a8b58c8a158f5645e2ec251acacff5f371",
@@ -21,7 +21,7 @@
     "preamble.tex": "37897412bea257281dbbac4fdea70204e49e03bdd0cfa69f3fa021953b85320f",
     "references.bib": "60002557f5f117f74f344592db7b3b0314ab34b122ffd96d8654a473bca4e6f8",
     "beamerthemeCEA23.sty": "83984eed3a6e4236363c153ea7bb1df5459cc54dba52c90c821dc71e11d16e0a",
-    "defensestyle.sty": "a053275a0bd00a39750e60bfffe4699d693616442e9a2662295dfc07fff8f61d",
+    "defensestyle.sty": "259b291333a106b159876b3f5a49f33adecf573d117ef0658ce5f5225a3c3ef4",
     "defensefonts.sty": "55c6778b3d95bf510b6aba9c1af390f9c7f6f95f69563c4c0c8f66858591f810",
     "tools/opening_figures.py": "fa840e1540a879ff4f50b81e7b250e7368753d4d1947f1f9c3c66e1570b223d1",
     "tools/import_thesis_couplings.py": "8fca77f27003d644bc03fa12853ca7256884f9409e92ba77156db745f12faf6f",
@@ -56,7 +56,7 @@
     "assets/external/provenance.json": "271cf5fd06c705f19b8c78893ea8ee19a2db9da8c1faf926d348e17314d6f9de",
     "assets/external/stellarium.jpeg": "7b98b9ac9978858cefb2733145b36bae50c3928e508d14a7ecc1e1db353b197f",
     "assets/external/thesis-coupled-physics.pdf": "e61430fdebbe212b646966f615ab7368c8b89ec1656e7448118a9f475ad76ab3",
-    "slides/01-introduction.tex": "a33ce974790f09051532deb0064bd4311944014d631baec96d7978ca71c59b00",
+    "slides/01-introduction.tex": "737aeda27a2669c565c91f7a32c6cb7e1d6ef2e2218484c7c8b7738081cad121",
     "slides/02-loop.tex": "3ee3219733a78fbf52ba8dc67c47bd6e714dc677c67fd852b8f65a2943bbf689",
     "slides/03-cavity.tex": "d546b8bc815365329a8f8ef178a6be58445b7441bec30a87ec1e85470f28f8cf",
     "slides/04-adjoint.tex": "ba7b32084b0e97133f954be9daece739ef4ceb32ebfcb595e2dbecb97f0c4aaa",
