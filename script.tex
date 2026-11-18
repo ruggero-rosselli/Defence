@@ -24,7 +24,7 @@
 \setlist{nosep,leftmargin=*}
 \begin{document}
 {\LARGE\bfseries Defence talk script}\par
-{\color{accent}Working draft / 17 November 2026}\par
+{\color{accent}Working draft / 18 November 2026}\par
 \smallskip
 The spoken argument determines the presentation. This is an authored rehearsal
 script, developed before its accompanying slides. Only the opening is drafted.
@@ -161,13 +161,13 @@ In a circulating-fuel reactor, those induced changes pass through the physical c
 
 \subsubsection*{From the need for derivatives to the thesis objective}
 
-Write the coupled equations and operating constraints as $R(\alpha,y)=0$, with state $y$ and response $J_i(\alpha,y)$. The desired derivative includes the induced state change.
+Write the coupled equations and operating constraints as $F(\alpha,u_\alpha)=0$. The state $u_\alpha$ collects the physical fields. The solved response is $\mathcal{J}_i(\alpha)=J_i(\alpha,u_\alpha)$. The desired derivative includes the induced state change.
 
-First, finite differences: perturb one input, solve the model again, and compare the responses. Many inputs therefore require many perturbed direct calculations. The perturbation size controls the balance between approximation and numerical errors.
+First, finite differences: perturb only input $\alpha_k$ by $\delta\alpha_k$, solve the model at $\alpha+\delta\alpha$ again, and compare the responses. Divide their difference by $\delta\alpha_k$ to estimate the derivative. Many inputs therefore require many perturbed direct calculations. The method uses the existing solver unchanged, but its accuracy depends on the perturbation size.
 
-Next, direct sensitivities: differentiate the governing equations. A linearised coupled solve gives the state change per unit input change. Combining it with the response derivatives gives the sensitivity. This follows the forward direction, with one linearised solve per input direction.
+Next, direct sensitivities: differentiate the governing equations. A linearised coupled solve gives the state change per unit input change. Combining it with the response derivatives gives the sensitivity. This follows the forward direction, with one linearised solve per input direction. The state variation is $u_\alpha^{\prime}(\delta\alpha)$. It can be reused for several responses, but the method requires derivatives of the model equations.
 
-Finally, choose one scalar response and work back through the chain. An adjoint solve gives $\lambda_i$, which transfers that response information through the coupled model. We can then evaluate derivatives with respect to all selected inputs without separately calculating each induced state variation. This requires one adjoint solve per scalar response, followed by parameter-specific evaluations. The Lagrangian framework gives a systematic way to derive these adjoint equations and sensitivity expressions; I will develop it with the applications.
+Finally, choose one scalar response and work back through the chain. An adjoint solve gives $v_i$, which transfers that response information through the coupled model. We can then evaluate derivatives with respect to all selected inputs without separately calculating each induced state variation. This requires one adjoint solve per scalar response, followed by parameter-specific evaluations. The adjoint also requires model derivatives and a dedicated implementation. Its advantage is avoiding a separate state-variation solve for every input.
 
 My objective is to derive and calculate these coupled sensitivities through a Lagrangian framework, including the prescribed-power constraint. I first develop and check the formulation on a one-dimensional circulating-fuel model. I then build the two-dimensional cavity model and apply the coupled adjoint, including the response of the flow. Reactivity is the response used to demonstrate and verify the method. Optimisation and uncertainty propagation motivate these derivatives and remain applications for future work.
 
@@ -236,7 +236,7 @@ The inputs are group-wise effective diffusion coefficients and macroscopic total
 
 The earlier one-conductance illustration and its two vector PDFs remain available through the figure generator, \path{tools/sensitivity_figures.py}. It assumes $P=1000$ MW, $G_0=10$ MW/K, $T_{\mathrm{HX}}=800$ K and $\sigma_G=0.5$ MW/K, giving $T_0=900$ K and a first-order standard uncertainty of 5 K. It is available for a simple explanation, outside the main speaking sequence.
 
-The first-order propagation formula is $\operatorname{Var}(J)\simeq s^{\mathsf T}C_\alpha s$, as in Chapter 2, ``Responses, Parameters and Local or Global Sensitivities''. Covariance information is an additional input. Introduce the covariance matrix as the information about input uncertainties and correlations; keep its detailed entries for questions. The thesis computes local derivatives, not an optimisation or a full uncertainty study. The methods and overview slides support the final transition; detailed Lagrangian derivation belongs with the applications.
+The first-order propagation formula is $\operatorname{Var}(J)\simeq s^{\mathsf T}C_\alpha s$, as in Chapter 2, ``Responses, Parameters and Local or Global Sensitivities''. Covariance information is an additional input. Introduce the covariance matrix as the information about input uncertainties and correlations; keep its detailed entries for questions. The thesis computes local derivatives, not an optimisation or a full uncertainty study. The methods and overview slides support the final transition; the Lagrangian introduction is reserved for the next slide and remains to be developed.
 
 \clearpage
 \subsection*{Practical covariance construction}

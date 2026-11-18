@@ -11,11 +11,30 @@
 \definecolor{defenseFlow}{RGB}{231,240,233}
 \definecolor{defenseEnergy}{RGB}{246,233,231}
 \definecolor{defenseDecayHeat}{RGB}{244,235,218}
-\newcommand{\analysisheading}[2]{%
-  \begingroup\setbeamercolor{analysis heading}{fg=CEAblue,bg=defenseNeutronics}%
-  \begin{beamercolorbox}[wd=\linewidth,sep=4pt]{analysis heading}%
-    #1\hfill #2
-  \end{beamercolorbox}\endgroup\medskip}
+\newcommand<>{\analysisstep}[2]{%
+    \begingroup
+    \alt#3{\setbeamercolor{analysis step}{fg=black,bg=defenseNeutronics}\bfseries}%
+    {\setbeamercolor{analysis step}{fg=defenseMuted,bg=black!5}}%
+    \begin{beamercolorbox}[wd=.19\linewidth,ht=.65cm,dp=.12cm,center]{analysis step}%
+      \scriptsize\strut #1\\#2
+    \end{beamercolorbox}\endgroup}
+\newcommand{\analysisprogress}{%
+  \noindent\hbox to\linewidth{%
+    \analysisstep<1>{1}{Model}\hfill
+    \analysisstep<2>{2}{Sensitivity}\hfill
+    \analysisstep<3>{3}{Finite differences}\hfill
+    \analysisstep<4>{4}{Direct}\hfill
+    \analysisstep<5>{5}{Adjoint}}\par\smallskip}
+\newcommand{\analysisremarks}[2]{%
+  \par\vspace{-8pt}%
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.46\linewidth}
+      \begin{exampleblock}{Advantages}\small #1\end{exampleblock}
+    \end{column}
+    \begin{column}{.50\linewidth}
+      \begin{block}{Limitations and additional solves}\small #2\end{block}
+    \end{column}
+  \end{columns}}
 \newcommand{\analysisfigure}[1]{\noindent\includegraphics[width=\linewidth]{#1}}
 \usetikzlibrary{matrix}
 \tikzset{

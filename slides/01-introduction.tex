@@ -302,19 +302,20 @@
 \end{openingstyle}
 
 % Reuses the GT input--state--response argument; methods share its visual chain.
-\begin{frame}{Sensitivity analysis}
-  \only<1>{\analysisheading{1. Predict the response}{$m$ inputs, $n$ responses}}
-  \only<2>{\analysisheading{2. Ask the sensitivity question}{Include the state change}}
-  \only<3>{\analysisheading{3. Finite differences}{Perturb and solve again}}
-  \only<4>{\analysisheading{4. Direct sensitivities}{Differentiate the state equations}}
-  \only<5>{\analysisheading{5. Adjoint sensitivities}{Start from one response}}
-  \only<1>{\analysisfigure{assets/authored/methods/method-1.pdf}}
-  \only<2>{\analysisfigure{assets/authored/methods/method-2.pdf}}
-  \only<3>{\analysisfigure{assets/authored/methods/method-3.pdf}}
-  \only<4>{\analysisfigure{assets/authored/methods/method-4.pdf}}
-  \only<5>{\analysisfigure{assets/authored/methods/method-5.pdf}}
-  \note{Follow the five reveals in the script. The same forward model stays at the top. Finite differences repeat the model with one perturbed input. Direct sensitivities follow a linearised state change forwards. The adjoint carries information from one chosen response back through the model to all selected inputs. One solve per input direction for the direct method, one adjoint per scalar response plus parameter-specific evaluations. All derivatives follow the prescribed operating constraints. The pairing of lambda with the residual covers the continuous or discrete model. Adjoint stationarity cancels the induced state-variation term. The displayed Lagrangian derivative is evaluated at the direct and adjoint solutions; its derivation comes with the applications.}
-\end{frame}
+\begin{openingstyle}
+  \begin{frame}{Sensitivity analysis}
+    \analysisprogress
+    \only<1>{\analysisfigure{assets/authored/methods/method-1.pdf}}
+    \only<2>{\analysisfigure{assets/authored/methods/method-2.pdf}}
+    \only<3>{\analysisfigure{assets/authored/methods/method-3.pdf}}
+    \only<4>{\analysisfigure{assets/authored/methods/method-4.pdf}}
+    \only<5>{\analysisfigure{assets/authored/methods/method-5.pdf}}
+    \only<3>{\analysisremarks{Non-intrusive: existing solver.\\All responses from each state.}{Accuracy depends on $\delta\alpha$.\\$m$ perturbed solves: $\mathcal{O}(m)$.}}
+    \only<4>{\analysisremarks{Full state derivatives.\\Reusable for many responses.}{Intrusive: differentiated model.\\$m$ linearised solves: $\mathcal{O}(m)$.}}
+    \only<5>{\analysisremarks{All selected input sensitivities.\\Avoids explicit state-variation solves.}{Intrusive: adjoint implementation.\\$n$ adjoint solves: $\mathcal{O}(n)$, plus evaluations.}}
+    \note{Use the thesis methodology notation: F(alpha,u-alpha)=0 and adjoint v. The generic state u-alpha collects all physical fields. In finite differences, delta-alpha perturbs only component k; u-delta abbreviates the state at alpha+delta-alpha, and the reduced response is evaluated at that solved state. Follow the connected arrows through the five reveals. The direct delta-u is the first-order state variation u-alpha-prime(delta-alpha). The adjoint equation is F-u-adjoint v-i=-J-i-u; its response-weighted expression avoids the explicit state variation. Compare the stated advantages, limitations and additional solve counts after the reference solution; they are not wall-clock speedup factors. Defer the Lagrangian and its derivation to the next slide, which remains to be developed.}
+  \end{frame}
+\end{openingstyle}
 
 % Adapted directly from GT_SELTICS_26, frame index 3.
 \begin{frame}{Overview of the PhD Work}

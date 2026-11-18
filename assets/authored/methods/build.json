@@ -1,12 +1,12 @@
 {
-  "source_sha256": "7bddca6b7d91fce512a8f214bc92618d78e23dd7ce242d6b9828d0c8bf5e04e2",
+  "source_sha256": "4e9b733a857ebfd607b044bcc6f01c65a4f525500d18812caca5eec3dd719b1b",
   "matplotlib": "3.11.2",
   "tex_engine": "pdflatex",
   "outputs": {
-    "method-1.pdf": "3d12713b32995560beda908c9d68a0aa4c2e0fde00ac4effa2280b8255c0ef78",
-    "method-2.pdf": "35298ee4e6a74e6781e3bc0a28cd0186cc6e3d47d62c532ab24f429172446bc4",
-    "method-3.pdf": "675c4c9a08ef95c9995b3c11ebce224fe15d79cefba71ea3a4481bd3dd5732b9",
-    "method-4.pdf": "be05f091e6bd374da36ed043d14cce670dc4acf96e27ee9ea59164c9ca119d75",
-    "method-5.pdf": "e0967e30025a2900f5607c018ea7b4fc22938c72231e3d98e635705234977f9a"
+    "method-1.pdf": "3402102c10f5aa65d58d16260b7e9193af12eaa034a76437c48ddd4da08a33d0",
+    "method-2.pdf": "1d096a4536ec82074817dd49760d81aa9e06621e39a0180fddd7f4ad0d7b9d4e",
+    "method-3.pdf": "91684e1cc34943cbd3f8161cc46ae605f3782d37128079106ea6ec72d0944af8",
+    "method-4.pdf": "1c01290907d8b2f3986a99594e910a10028abef3997117eebc8a9710895ab82e",
+    "method-5.pdf": "3e016b436bd1c36216fd2c52e0cb886c519504cca4548d4afc5fd507c26ac11a"
   }
 }
