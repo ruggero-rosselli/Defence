@@ -17,6 +17,7 @@ STAGES = {
     'method-3-centred.pdf': 'centred',
     'method-4.pdf': 'direct',
     'method-4-operators.pdf': 'direct_operators',
+    'method-4-cost.pdf': 'direct_cost',
     'method-5.pdf': 'adjoint',
 }
 NAMES = tuple(STAGES)
@@ -50,7 +51,7 @@ def generate():
     from matplotlib.path import Path as PlotPath
     mpl.rcParams.update({
         'pgf.texsystem':'pdflatex', 'pgf.rcfonts':False,
-        'pgf.preamble':r'\usepackage[T1]{fontenc}\usepackage{defensefonts}\usepackage{amsmath,amssymb,physics}',
+        'pgf.preamble':r'\usepackage[T1]{fontenc}\usepackage{defensefonts}\usepackage{amsmath,amssymb,physics,xcolor}',
         'font.family':'serif','font.serif':['Latin Modern Roman'],
         'font.size':10,'text.color':INK,'text.usetex':True,
         'savefig.transparent':True,
@@ -62,7 +63,7 @@ def generate():
     for name, stage in STAGES.items():
         fig=plt.figure(figsize=(14.3/2.54,4.05/2.54))
         finite_difference = stage in ('forward', 'backward', 'centred')
-        direct = stage in ('direct', 'direct_operators')
+        direct = stage in ('direct', 'direct_operators', 'direct_cost')
         top = 5.25 if finite_difference else 4.8
         ax=fig.add_axes([0,0,1,1],xlim=(0,14.3),ylim=(.75,top)); ax.axis('off')
         def label(x,y,s,**kwargs):
@@ -152,10 +153,12 @@ def generate():
             vertical_arrow(1, '-|>', r'Differentiate with respect to $\alpha_k$', left_label=True)
             for i in (2, 3):
                 vertical_arrow(i, '-|>')
-            state_derivative = r'u^{\prime}_k' if stage == 'direct_operators' else r'u^{\prime}_{\alpha_k}'
+            state_derivative = r'u^{\prime}_{\alpha_k}' if stage == 'direct' else r'u^{\prime}_k'
+            if stage == 'direct_cost':
+                state_derivative = rf'\textcolor[HTML]{{{RED[1:]}}}{{{state_derivative}}}'
             lower = [
                 ('Linearised model', r'$L\,u^{\prime}_k=-b_k$'
-                 if stage == 'direct_operators'
+                 if stage != 'direct'
                  else r'$F^{\prime}_u\,u^{\prime}_{\alpha_k}=-F^{\prime}_{\alpha_k}$'),
                 ('State derivative', f'${state_derivative}$'),
                 ('Response sensitivity', r'$\mathrm{d}J_i/\mathrm{d}\alpha_k$'),

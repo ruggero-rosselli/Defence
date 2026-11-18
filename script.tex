@@ -167,7 +167,7 @@ The vector $\delta\boldsymbol{\alpha}_k$ changes only input $k$, by $\delta\alph
 
 Next, differentiate the model, state and response with respect to $\alpha_k$. The linearised equations give $u'_{\alpha_k}=\partial u_\alpha/\partial\alpha_k$. Pair this state derivative with $J'_i$ to obtain the response sensitivity. The same state derivative serves several responses.
 
-Solving for a new state derivative for each input is costly. Can we get the same scalar product more cheaply? Write the linearised equation as $Lu'_k=-b_k$, with $L=F'_u$, $b_k=F'_{\alpha_k}$ and $u'_k=u'_{\alpha_k}$. Pair it with any $v$. Moving $L$ onto $v$ gives $\langle u'_k,L^*v\rangle=-\langle b_k,v\rangle$. The left side has the form we need if we choose $L^*v=J'_i$. This choice depends on response $i$, so call the solution $v_i$. The sensitivity is then $-\langle b_k,v_i\rangle$.
+Write the linearised equation as $Lu'_k=-b_k$, with $L=F'_u$, $b_k=F'_{\alpha_k}$ and $u'_k=u'_{\alpha_k}$. Solving for $u'_k$ for every input is costly. Can we get the same scalar product more cheaply? Pair the linearised equation with any $v$. Moving $L$ onto $v$ gives $\langle u'_k,L^*v\rangle=-\langle b_k,v\rangle$. To recover the left side we need, choose $L^*v=J'_i$. This choice depends on response $i$, so call the solution $v_i$. The sensitivity is then $-\langle b_k,v_i\rangle$.
 
 Once we have $v_i$, only $b_k$ changes across inputs. We trade a linearised solve per input for one adjoint solve per response, followed by pairings.
 

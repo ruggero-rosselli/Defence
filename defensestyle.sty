@@ -15,7 +15,7 @@
     \begingroup
     \alt#3{\setbeamercolor{analysis step}{fg=black,bg=defenseNeutronics}\bfseries}%
     {\setbeamercolor{analysis step}{fg=defenseMuted,bg=black!5}}%
-    \begin{beamercolorbox}[wd=.19\linewidth,ht=.65cm,dp=.12cm,center]{analysis step}%
+    \begin{beamercolorbox}[wd=.158\linewidth,ht=.65cm,dp=.12cm,center]{analysis step}%
       \scriptsize\strut #1\\#2
     \end{beamercolorbox}\endgroup}
 \newcommand{\analysisprogress}{%
@@ -23,8 +23,9 @@
     \analysisstep<1>{1}{Model}\hfill
     \analysisstep<2>{2}{Sensitivity}\hfill
     \analysisstep<3-5>{3}{Finite differences}\hfill
-    \analysisstep<6-9>{4}{Direct}\hfill
-    \analysisstep<10>{5}{Adjoint}}\par\smallskip}
+    \analysisstep<6-7>{4}{Direct}\hfill
+    \analysisstep<8-12>{5}{Direct \(\to\) Adjoint}\hfill
+    \analysisstep<13>{6}{Adjoint}}\par\smallskip}
 \newcommand{\analysisremarks}[2]{%
   \par\vspace{-8pt}%
   \begin{columns}[T,onlytextwidth]
@@ -36,6 +37,7 @@
     \end{column}
   \end{columns}}
 \newcommand{\analysisfigure}[1]{\noindent\includegraphics[width=\linewidth]{#1}}
+\newcommand{\analysisv}{v_{\alt<11->{\alert<11>{i}}{\phantom{i}}}}
 \newcommand{\analysisderivation}[1]{%
   \par\vspace{-8pt}%
   \begingroup
