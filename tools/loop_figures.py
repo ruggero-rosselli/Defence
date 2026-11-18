@@ -16,7 +16,7 @@ def generate():
     mpl.use('pgf')
     import matplotlib.pyplot as plt
     from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
-    from matplotlib.ticker import FuncFormatter, LogFormatterMathtext, LogLocator, NullFormatter
+    from matplotlib.ticker import FuncFormatter, LogFormatterMathtext, LogLocator, MultipleLocator, NullFormatter
 
     mpl.rcParams.update({
         'pgf.texsystem': 'pdflatex', 'pgf.rcfonts': False, 'text.usetex': True,
@@ -135,27 +135,31 @@ def generate():
     convergence.tick_params(labelbottom=False, bottom=False)
     residual.semilogy(iterations, direct['residual_norm'], color=RED, lw=1.3, marker='o', ms=3)
     residual.set_title('Scaled coupled residual', loc='left', fontsize=10)
-    residual.set(xlabel='Coupled sweep', xticks=iterations)
+    residual.set(xlabel='Coupled iteration', xticks=iterations)
     for axis in (convergence, residual):
         log_grid(axis)
     for axis in (temperature, precursors, convergence, residual):
         axis.spines[['top', 'right']].set_visible(False)
     save(figure, 'temperature')
 
-    figure, (updates_axis, residual_axis) = plt.subplots(1, 2, figsize=(14/2.54, 5.65/2.54),
+    figure, (updates_axis, residual_axis) = plt.subplots(1, 2, figsize=(14/2.54, 6.4/2.54),
                                                         layout='constrained')
     for row, colour, style, marker in zip(study[2:5], (INK, BLUE, RED), ('--', '-', '-.'), ('s', 'o', '^')):
         updates = row['max_relative_updates']
-        sweeps = range(1, len(updates)+1)
-        updates_axis.semilogy(sweeps, updates, ls=style, color=colour, marker=marker, ms=2.9,
+        iterations = range(1, len(updates)+1)
+        updates_axis.semilogy(iterations, updates, ls=style, color=colour, marker=marker, ms=2.9,
                              label=rf"$\varepsilon={row['shift']:g}$")
-        residual_axis.semilogy(sweeps, row['residual_history'], ls=style, color=colour, marker=marker, ms=2.9)
+        residual_axis.semilogy(iterations, row['residual_history'], ls=style, color=colour, marker=marker, ms=2.9)
     updates_axis.axhline(1e-13, ls=':', color=INK, lw=.7)
+    updates_axis.text(12, 1.8e-13, r'Tolerance $10^{-13}$', fontsize=8)
     updates_axis.set_title('Maximum relative field update', loc='left', fontsize=10)
     residual_axis.set_title('Scaled coupled residual', loc='left', fontsize=10)
     updates_axis.legend(frameon=False, fontsize=8)
     for axis in (updates_axis, residual_axis):
-        axis.set(xlabel='Coupled sweep', xlim=(.5, 31))
+        axis.set(xlabel='Coupled iteration', xlim=(.5, 31), xticks=range(5, 31, 5))
+        axis.xaxis.set_minor_locator(MultipleLocator(1))
+        axis.tick_params(axis='x', which='minor', length=2)
+        axis.grid(axis='x', which='minor', linewidth=.30, alpha=.14)
         log_grid(axis)
         axis.spines[['top', 'right']].set_visible(False)
     save(figure, 'shift-study')
@@ -170,7 +174,7 @@ def generate():
               [tail['q3']-mid for mid, tail in zip(median, tails)]]
     figure, (speed, floor) = plt.subplots(1, 2, figsize=(14/2.54, 5.60/2.54), layout='constrained')
     speed.plot(shifts, crossing, color=BLUE, marker='o', ms=4, lw=1.2)
-    speed.set_title(r'Sweeps to stay below $10^{-12}$', loc='left', fontsize=10)
+    speed.set_title(r'Iterations to stay below $10^{-12}$', loc='left', fontsize=10)
     floor.errorbar(shifts, median, yerr=spread, color=RED, marker='o', ms=4,
                    lw=1.2, capsize=2.5)
     floor.set_title('Scaled residual floor', loc='left', fontsize=10)
