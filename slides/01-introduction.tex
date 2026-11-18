@@ -311,124 +311,53 @@
     \only<4>{\analysisfigure{assets/authored/methods/method-3-backward.pdf}}
     \only<5>{\analysisfigure{assets/authored/methods/method-3-centred.pdf}}
     \only<6>{\analysisfigure{assets/authored/methods/method-4.pdf}}
-    \only<7,9-12>{\analysisfigure{assets/authored/methods/method-4-operators.pdf}}
-    \only<8>{\analysisfigure{assets/authored/methods/method-4-cost.pdf}}
-    \only<13>{\analysisfigure{assets/authored/methods/method-5.pdf}}
+    \only<7>{\analysisfigure{assets/authored/methods/method-4-operators.pdf}}
+    \only<8>{\analysisbridgefigure{assets/authored/methods/method-4-cost.pdf}}
+    \only<9-13>{\analysisbridgefigure{assets/authored/methods/method-4-operators.pdf}}
+    \only<14>{\analysisfigure{assets/authored/methods/method-5.pdf}}
     \only<3-4>{\analysisremarks{Non-intrusive: existing solver.\\All responses from each state.}{First order; step size affects accuracy.\\$m$ perturbed solves: $\mathcal{O}(m)$.}}
     \only<5>{\analysisremarks{Non-intrusive: existing solver.\\Second order for a smooth response.}{Both perturbations must be admissible.\\$2m$ perturbed solves: $\mathcal{O}(m)$.}}
     \only<6-7>{\analysisremarks{Full state derivatives.\\Reusable for many responses.}{Intrusive: differentiated model.\\$m$ linearised solves: $\mathcal{O}(m)$.}}
-    \only<9-12>{\analysisderivation{
+    \only<8-13>{\analysisderivation{
           \begin{aligned}
-            \sprod{Lu'_k}{\alert<9>{\analysisv}}                   & =-\sprod{b_k}{\alert<9>{\analysisv}}                                          \\
-            \uncover<10->{\sprod{u'_k}{\alert<10>{L^*\analysisv}}} & \uncover<10->{=-\sprod{b_k}{\analysisv}}                                      \\
-            \uncover<11->{\alert<11>{L^*v_i=J'_i}}                 & \uncover<12->{\quad\Longrightarrow\quad
-                                                                                     \sprod{u'_k}{\alert<12>{J'_i}}=-\sprod{b_k}{\alert<12>{v_i}}}
+            \frac{\mathrm{d}J_i}{\mathrm{d}\alpha_k} & = \sprod{\alert<8>{u'_k}}{\alert<11>{J'_i}}                                   \\[3pt]
+                                                     & =\alt<13>{\alert{-\sprod{b_k}{v_i}}}{\mathrlap{?}\phantom{-\sprod{b_k}{v_i}}}
+          \end{aligned}}{
+          \begin{aligned}
+            \sprod{Lu'_k}{\alert<9>{\analysisv}} & =-\sprod{b_k}{\alert<9>{\analysisv}}                 \\[3pt]
+            \uncover<10->{\sprod{u'_k}{\alert<10-11>{L^*\analysisv}}}
+                                                 & \uncover<10->{=\alert<13>{-\sprod{b_k}{\analysisv}}} \\[3pt]
+            \uncover<12->{\alert<12>{L^*v_i}}    & \uncover<12->{=\alert<12>{J'_i}}
           \end{aligned}}}
-    \only<13>{\analysisremarks{All selected input sensitivities.\\Avoids explicit state-variation solves.}{Intrusive: adjoint implementation.\\$n$ adjoint solves: $\mathcal{O}(n)$, plus evaluations.}}
+    \only<14>{\analysisremarks{All selected input sensitivities.\\Avoids explicit state-variation solves.}{Intrusive: adjoint implementation.\\$n$ adjoint solves: $\mathcal{O}(n)$, plus evaluations.}}
     \note{The perturbation vector \(\delta\boldsymbol{\alpha}_k\) has only component \(k\) nonzero, of size \(\delta\alpha_k>0\). Each response uses the state solved at its own inputs. The forward and backward differences each compare with the reference, and the centred formula compares both perturbed responses directly. All three use the existing solver and are sensitive to the step size. Compare additional solves after the reference solution. The direct state derivative is \(u'_{\alpha_k}=\partial u_\alpha/\partial\alpha_k\), which the thesis also writes as \(u_\alpha^{\prime}\p{e_k}\). The response is \(J_i\p{u_\alpha}\), and \(J'_i\) is its derivative with respect to the state. Abbreviate the state derivative as \(u'_k\) and write \(Lu'_k=-b_k\). Pair with an arbitrary \(v\), move \(L\) across the pairing, then solve \(L^*v_i=J'_i\). The sensitivity is \(-\sprod{b_k}{v_i}\).}
   \end{frame}
 \end{openingstyle}
 
-% Thesis Chapter 3, with the power residual from the loop formulation.
+% Thesis Chapter 1, research objective and scope, and the two application chapters.
 \begin{openingstyle}
-  \begin{frame}{The Lagrangian framework}
-    \lagrangianprogress
-    \lagrangianband{\Lagr_i\p{\alpha,\hat u,\hat v}=
-      J_i\p{\hat u}+\alert<1>{\sprod{F\p{\alpha,\hat u}}{\hat v}}}
-    \smallskip
-    \lagrangianequation{F\p{\alpha,u_\alpha}=0\quad\Longrightarrow\quad
-      \Lagr_i\p{\alpha,u_\alpha,\hat v}=\mathcal J_i\p{\alpha}}
+  \begin{frame}{PhD objective and overview}
+    \textbf{Develop and verify a coupled adjoint for stationary circulating-fuel reactors.}\par
+    Reactivity sensitivities at prescribed total fission power.
     \medskip
-    \uncover<2->{%
-        \lagrangianequation{\frac{\mathrm d\mathcal J_i}{\mathrm d\alpha_k}=
-          \underbrace{\alert<4>{\frac{\partial\Lagr_i}{\partial\alpha_k}}}_{\text{explicit input dependence}}
-          +\underbrace{\alt<3->{\cancel{\sprod{\frac{\partial\Lagr_i}{\partial\hat u}}{u'_k}}}
-              {\sprod{\frac{\partial\Lagr_i}{\partial\hat u}}{u'_k}}}_{\text{induced state change}}
-          \qquad \p{\hat v\ \text{fixed}}}}
-    \smallskip
-    \uncover<3->{\lagrangianequation{\frac{\partial\Lagr_i}{\partial\hat u}=0
-          \quad\Longleftrightarrow\quad \alert<3>{L^*w_i=-J'_i}
-          \qquad \p{w_i=-v_i}}}
     \begin{columns}[T,onlytextwidth]
       \begin{column}{.48\linewidth}
-        \uncover<4->{\begin{exampleblock}{After the direct and adjoint solves}
-              \lagrangianequation{\frac{\mathrm d\mathcal J_i}{\mathrm d\alpha_k}
-                =\left.\frac{\partial\Lagr_i}{\partial\alpha_k}\right|_{(\alpha,u_\alpha,w_i)}}
-            \end{exampleblock}}
+        \begin{block}{1D periodic fuel loop}
+          \overviewfigure{assets/loop/loop.pdf}
+          \textbf{Prescribed circulation}\par
+          Derive the coupled adjoint.\par
+          Verify against finite differences.
+        \end{block}
       \end{column}
-      \begin{column}{.49\linewidth}
-        \uncover<5->{\begin{exampleblock}{Power residual inside \(F\)}
-              \lagrangianequation{\alert<5>{P^*}\p{\int_\Omega p_{\mathrm{fis}}\p{\phi}\,\mathrm dx-P_{\mathrm{fis}}}}
-            \end{exampleblock}}
+      \begin{column}{.48\linewidth}
+        \begin{block}{2D CNRS cavity}
+          \overviewfigure{assets/gt/Cavity/benchmark_cavity_big.pdf}
+          \textbf{Flow solved as part of the state}\par
+          Benchmark the direct model.\par
+          Verify the flow-coupled adjoint.
+        \end{block}
       \end{column}
     \end{columns}
-    \note{Follow Chapter 3. The state and multiplier are independent arguments in the functional. With the multiplier fixed and the direct state solved, differentiate the equality with the reduced response. The chain rule is evaluated at the reference state. The chosen multiplier \(w_i=-v_i\) follows from the plus sign in the pairing, so the resulting sensitivity agrees with the preceding slide. In both reactor applications, one component of the residual enforces prescribed total fission power. The scalar \(P^*\) is its multiplier. The full coupled residual already includes this term.}
+    \note{State the objective and the two shared choices: reactivity as the demonstration response and fixed total fission power. Start with the loop, which prescribes circulation and lets us develop the adjoint for neutronics, precursor transport and thermal feedback. Explain how the cavity adds solved flow. Separate the comparison of direct fields with independent benchmark calculations from verification of the adjoint sensitivities against finite differences.}
   \end{frame}
 \end{openingstyle}
-
-% Adapted directly from GT_SELTICS_26, frame index 3.
-\begin{frame}{Overview of the PhD Work}
-  \textbf{Objective:} Reactivity sensitivities with physical couplings and the power constraint.
-  \vspace{5pt}
-  \begin{columns}[T]
-    \begin{column}{0.6\linewidth}
-      \begin{block}{1D circulating-fuel model}
-        \begin{itemize}
-          \item Adjoint of simplified stationary 1D MSR~\cite{rosselli2026nse}.
-          \item Prescribed flow, precursor transport and thermal feedback.
-        \end{itemize}
-      \end{block}\vspace{5pt}
-      \begin{block}{2D spatial model}
-        \begin{itemize}
-          \item CNRS benchmark in FreeFEM,
-          \item Coupled adjoint including velocity and pressure.
-        \end{itemize}
-      \end{block}
-    \end{column}
-    \begin{column}{0.4\linewidth}
-      \begin{figure}
-        \centering
-        \begin{tikzpicture}[<->|,>=stealth',thick,black,inner sep=5pt,scale=0.4]
-          \newdimen\XCoord
-          \newdimen\YCoord
-
-          \pgfmathsetmacro{\radiusi}{2.25}
-          \pgfmathsetmacro{\radiusj}{1.2*\radiusi}
-          \pgfmathsetmacro{\radiusk}{1.1*\radiusj}
-          \pgfmathsetmacro{\ang}{20}
-
-          \coordinate (O) at (0,0);
-          \pgfgetlastxy{\XCoord}{\YCoord}
-          \coordinate (P) at ({\radiusj*cos(90-\ang)}, {\radiusj*sin(90-\ang)});
-          \coordinate (Q) at (-{\radiusj*cos(\ang)}, {-\radiusj*sin(\ang)});
-          \coordinate (R) at ({-\radiusk}, 0);
-
-          \draw[line width=3pt] (O) circle[radius=\radiusi];
-          \node[anchor=south west] at (P) {};
-          \node[anchor=north east, text width=30pt, align=right] at (Q) {$x=0$};
-
-          \draw[thin,-latex] (R) arc[radius=\radiusk,
-              start angle={180},
-              end angle={180-\ang}]
-            node[midway, left=-1pt] {$x$};
-
-          \draw (P) arc[radius=\radiusj,
-              start angle={90-\ang},
-              end angle={180+\ang}]
-            node[midway, above left=0pt]
-            {Core};
-
-          \draw[dash dot] (Q) arc[radius=\radiusj,
-              start angle={180+\ang},
-              end angle={450-\ang}]
-            node[midway, right=-5pt, text width=50pt, align=center]
-            {HX};
-        \end{tikzpicture}
-      \end{figure}
-      \begin{figure}
-        \centering
-        \includegraphics[width=0.43\linewidth]{assets/gt/Cavity/benchmark_cavity_small}
-      \end{figure}
-    \end{column}
-  \end{columns}
-\end{frame}

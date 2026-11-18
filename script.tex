@@ -157,9 +157,9 @@ The first-order approximation must be checked if the response is nonlinear over 
 
 Both examples concern one response and many possible input perturbations. In optimisation, we choose perturbations to improve the design. In uncertainty propagation, we estimate their combined effect on the prediction. The inputs $\alpha_k$ may be material properties, nuclear data, geometry or operating conditions. Solving the governing equations gives the state, and a response $J_i$ extracts the quantity we need. A local sensitivity $\mathrm{d}J_i/\mathrm{d}\alpha_k$ includes the changes in the state induced by the input perturbation.
 
-In a circulating-fuel reactor, those induced changes pass through the physical couplings we have just seen. Changing heat removal, for example, changes temperature, nuclear coefficients and reactivity. The operating constraints define the derivative: in this thesis, total fission power remains prescribed while the coupled stationary state and multiplication factor change.
+In a circulating-fuel reactor, those induced changes pass through the physical couplings we have just seen. Changing heat removal, for example, changes temperature, nuclear coefficients and reactivity.
 
-\subsubsection*{From the need for derivatives to the thesis objective}
+\subsubsection*{From inputs to sensitivities}
 
 Write the coupled equations and operating constraints as $F(\alpha,u_\alpha)=0$. The state $u_\alpha$ collects the physical fields. The response $J_i$ is a function of the state, so $\mathcal{J}_i(\alpha)=J_i(u_\alpha)$.
 
@@ -167,22 +167,19 @@ The vector $\delta\boldsymbol{\alpha}_k$ changes only input $k$, by $\delta\alph
 
 Next, differentiate the model, state and response with respect to $\alpha_k$. The linearised equations give $u'_{\alpha_k}=\partial u_\alpha/\partial\alpha_k$. Pair this state derivative with $J'_i$ to obtain the response sensitivity. The same state derivative serves several responses.
 
-Write the linearised equation as $Lu'_k=-b_k$, with $L=F'_u$, $b_k=F'_{\alpha_k}$ and $u'_k=u'_{\alpha_k}$. Solving for $u'_k$ for every input is costly. Can we get the same scalar product more cheaply? Pair the linearised equation with any $v$. Moving $L$ onto $v$ gives $\langle u'_k,L^*v\rangle=-\langle b_k,v\rangle$. To recover the left side we need, choose $L^*v=J'_i$. This choice depends on response $i$, so call the solution $v_i$. The sensitivity is then $-\langle b_k,v_i\rangle$.
+Write the linearised equation as $Lu'_k=-b_k$, with $L=F'_u$, $b_k=F'_{\alpha_k}$ and $u'_k=u'_{\alpha_k}$. Can we evaluate the sensitivity without solving for $u'_k$ for every input? In the working on the right, pair the linearised equation with any $v$ and move $L$ onto $v$. This gives $\langle u'_k,L^*v\rangle=-\langle b_k,v\rangle$. Compare $L^*v$ with $J'_i$ in the sensitivity formula. Choose them to be equal and call the solution $v_i$, since it depends on response $i$. We can now fill in the sensitivity as $-\langle b_k,v_i\rangle$.
 
 Once we have $v_i$, only $b_k$ changes across inputs. We trade a linearised solve per input for one adjoint solve per response, followed by pairings.
 
 \clearpage
-\subsubsection*{The Lagrangian framework}
+\subsubsection*{Objective and overview}
+\textit{Target: about one minute.}
 
-Our models have coupled physical balances and a prescribed-power constraint. The Lagrangian collects them in one expression. Start from the response $J_i$ and add the model residual paired with a multiplier $\hat v$. At the solved state $u_\alpha$, the residual vanishes, so the Lagrangian reproduces the response for any multiplier.
+My goal in this PhD was to develop and verify an adjoint method for stationary circulating-fuel reactors that accounts for how the physical fields respond together. I use reactivity to demonstrate the method. In both applications, I look at how reactivity changes as I vary the inputs while keeping total fission power fixed.
 
-Differentiate that identity with respect to $\alpha_k$, holding the multiplier fixed. The first term is the explicit derivative of the Lagrangian with respect to the input. The second comes from the induced state derivative $u'_k$. We choose the multiplier $w_i$ so that the derivative with respect to the state vanishes. This gives $L^*w_i=-J'_i$. With the plus sign in the thesis's Lagrangian, this multiplier is the negative of the $v_i$ on the preceding slide.
+I'll start with a one-dimensional fuel loop. I prescribe the circulation so I can focus on how neutronics, precursor transport and temperature feedback enter the adjoint. I'll show how I derived it and checked the resulting sensitivities against finite differences.
 
-Once the direct and adjoint problems have been solved, only the explicit input derivative remains. In the reactor models, the residual also includes the prescribed fission power. Its scalar multiplier $P^*$ enters the Lagrangian alongside the multipliers for the physical balances. This brings the power normalisation into the same differentiation as the coupled equations.
-
-\subsubsection*{Overview of the PhD work}
-
-I first develop and check the formulation on a one-dimensional circulating-fuel model. I then build the two-dimensional cavity model and apply the coupled adjoint with the flow solved as part of the state. I use reactivity to demonstrate and verify the method in both models.
+Then I'll move to a two-dimensional cavity, where the flow is part of the solution. I'll first show how I checked the FreeFEM model against independent calculations for the CNRS benchmark. I'll then include the flow equations in the adjoint, so the sensitivities also account for changes in how the fuel carries heat and precursors. I'll show how well these sensitivities agree with finite differences.
 
 \clearpage
 \section*{Preparation notes}
@@ -249,7 +246,7 @@ The inputs are group-wise effective diffusion coefficients and macroscopic total
 
 The earlier one-conductance illustration and its two vector PDFs remain available through the figure generator, \path{tools/sensitivity_figures.py}. It assumes $P=1000$ MW, $G_0=10$ MW/K, $T_{\mathrm{HX}}=800$ K and $\sigma_G=0.5$ MW/K, giving $T_0=900$ K and a first-order standard uncertainty of 5 K. It is available for a simple explanation, outside the main speaking sequence.
 
-The first-order propagation formula is $\operatorname{Var}(J)\simeq s^{\mathsf T}C_\alpha s$, as in Chapter 2, ``Responses, Parameters and Local or Global Sensitivities''. Covariance information is an additional input. Introduce the covariance matrix as the information about input uncertainties and correlations; keep its detailed entries for questions. The thesis computes local derivatives, not an optimisation or a full uncertainty study. The Lagrangian slide follows Chapter 3's sensitivity formulation and uses the power residual from the loop chapter. Evaluate the chain rule at the solved state with the multiplier held fixed. The plus sign gives a multiplier opposite to the adjoint variable on the preceding slide.
+The first-order propagation formula is $\operatorname{Var}(J)\simeq s^{\mathsf T}C_\alpha s$, as in Chapter 2, ``Responses, Parameters and Local or Global Sensitivities''. Covariance information is an additional input. Introduce the covariance matrix as the information about input uncertainties and correlations; keep its detailed entries for questions. The thesis computes local derivatives, not an optimisation or a full uncertainty study.
 
 \clearpage
 \subsection*{Practical covariance construction}
@@ -272,8 +269,9 @@ speaking sequence.
         Use the periodic loop with prescribed circulation, temperature feedback
         and transported inventories. Explain the Lagrangian construction: cancel
         the induced state variation, retain the explicit parameter derivative,
-        and include the power constraint. Select physical examples and explain
-        the finite-difference verification.
+        and include the power constraint. Connect the multiplier's sign convention
+        to the adjoint derivation in the introduction. Select physical examples
+        and explain the finite-difference verification.
   \item \textbf{CNRS benchmark in FreeFEM.} Follow the benchmark and physical models,
         finite element implementation, then direct results and code comparisons.
         Introduce the CNRS cavity and establish the direct model through benchmark

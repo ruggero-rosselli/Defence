@@ -24,23 +24,8 @@
     \analysisstep<2>{2}{Sensitivity}\hfill
     \analysisstep<3-5>{3}{Finite differences}\hfill
     \analysisstep<6-7>{4}{Direct}\hfill
-    \analysisstep<8-12>{5}{Direct \(\to\) Adjoint}\hfill
-    \analysisstep<13>{6}{Adjoint}}\par\smallskip}
-\newcommand{\lagrangianprogress}{%
-  \noindent\hbox to\linewidth{%
-    \analysisstep<1>{1}{Form}\hfill
-    \analysisstep<2>{2}{Differentiate}\hfill
-    \analysisstep<3>{3}{Choose multiplier}\hfill
-    \analysisstep<4>{4}{Read sensitivity}\hfill
-    \analysisstep<5>{5}{Prescribed power}}\par\smallskip}
-\newcommand{\lagrangianequation}[1]{%
-  \par\noindent\makebox[\linewidth][c]{\(\displaystyle #1\)}\par}
-\newcommand{\lagrangianband}[1]{%
-  \begingroup
-  \setbeamercolor{lagrangian band}{fg=black,bg=defenseNeutronics}%
-  \begin{beamercolorbox}[wd=\linewidth,sep=4pt,center]{lagrangian band}
-    \(\displaystyle #1\)
-  \end{beamercolorbox}\endgroup}
+    \analysisstep<8-13>{5}{Direct \(\to\) Adjoint}\hfill
+    \analysisstep<14>{6}{Adjoint}}\par\smallskip}
 \newcommand{\analysisremarks}[2]{%
   \par\vspace{-8pt}%
   \begin{columns}[T,onlytextwidth]
@@ -52,14 +37,23 @@
     \end{column}
   \end{columns}}
 \newcommand{\analysisfigure}[1]{\noindent\includegraphics[width=\linewidth]{#1}}
-\newcommand{\analysisv}{v_{\alt<11->{\alert<11>{i}}{\phantom{i}}}}
-\newcommand{\analysisderivation}[1]{%
-  \par\vspace{-8pt}%
-  \begingroup
-  \setbeamercolor{analysis equation}{fg=black,bg=defenseNeutronics}%
-  \begin{beamercolorbox}[wd=\linewidth,sep=6pt,center]{analysis equation}
-    \(\displaystyle #1\)
-  \end{beamercolorbox}\endgroup}
+\newcommand{\analysisbridgefigure}[1]{%
+  \noindent\includegraphics[trim=0 1.02cm 0 0,clip,width=\linewidth]{#1}}
+\newcommand{\analysisv}{v_{\alt<12->{\alert<12>{i}}{\phantom{i}}}}
+\newcommand{\analysisderivation}[2]{%
+  \par\vspace{-7pt}%
+  \noindent\begin{tikzpicture}[x=\linewidth,y=1cm]
+    \path[use as bounding box] (0,0) rectangle (1,2.15);
+    \node[anchor=north west,inner sep=0pt] (sensitivity) at (.412,2.15)
+    {\(\displaystyle #1\)};
+    \only<9-13>{%
+        \node[anchor=east,fill=defenseNeutronics,text width=.33\linewidth,
+          minimum height=1.7cm,align=center,inner xsep=0pt] (derivation) at (.99,1.1)
+        {\small\(\displaystyle #2\)};}
+    \only<13>{%
+        \draw[-{Latex},CEAred,line width=.85pt,shorten >=2pt,shorten <=2pt]
+        (derivation.west |- 0,.89) -- (sensitivity.east |- 0,.89);}
+  \end{tikzpicture}\par}
 \usetikzlibrary{matrix}
 \tikzset{
   modelbalances/.style={matrix of math nodes,ampersand replacement=\&,
@@ -87,6 +81,8 @@
 
 \newcommand{\openingfigure}[1]{%
   \includegraphics[width=\linewidth,height=3.9cm,keepaspectratio]{#1}}
+\newcommand{\overviewfigure}[1]{%
+  {\centering\includegraphics[width=\linewidth,height=3.2cm,keepaspectratio]{#1}\par}\smallskip}
 \newcommand{\plantfigure}[1]{%
   \includegraphics[width=\linewidth,height=4.3cm,keepaspectratio]{#1}}
 \newcommand{\couplingfigure}[1]{%
