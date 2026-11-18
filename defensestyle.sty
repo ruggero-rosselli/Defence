@@ -83,8 +83,10 @@
   \includegraphics[width=\linewidth,height=3.9cm,keepaspectratio]{#1}}
 \newcommand{\overviewfigure}[1]{%
   {\centering\includegraphics[width=\linewidth,height=3.2cm,keepaspectratio]{#1}\par}\smallskip}
-\newcommand{\loopfigure}[1]{%
-  {\centering\includegraphics[width=\linewidth,height=3.85cm,keepaspectratio]{assets/authored/loop/#1.pdf}\par}\smallskip}
+\newcommand{\loopfigure}[2][3.85cm]{%
+  {\centering\includegraphics[width=\linewidth,height=#1,keepaspectratio]{assets/authored/loop/#2.pdf}\par}\smallskip}
+\newcommand{\loopopeningfigure}{%
+  {\centering\includegraphics[height=4.75cm,trim=12 10 12 10,clip]{assets/loop/loop.pdf}\par}\medskip}
 \newcommand{\plantfigure}[1]{%
   \includegraphics[width=\linewidth,height=4.3cm,keepaspectratio]{#1}}
 \newcommand{\couplingfigure}[1]{%

@@ -186,11 +186,11 @@ Then I'll move to a two-dimensional cavity, where the flow is part of the soluti
 \section{1D circulating-fuel model}
 \subsection{Model and physical balances}
 
-I start with a closed loop. Fuel passes through the core, carries heat to the exchanger, and comes back through the cold leg. We follow the salt along a single coordinate and prescribe a uniform circulation velocity. That isolates the effect of the other couplings before we let the flow respond in two dimensions.
+I start with a closed loop. Fuel passes through the core, carries heat to the exchanger, and comes back through the cold leg. We follow the salt along a single coordinate and prescribe a uniform circulation velocity. That isolates the effect of the other couplings before we let the flow respond in two dimensions. For the reference calculation I use data representative of the Molten Salt Fast Reactor.
 
 The diagram shows the three blocks I actually solve. Neutronics includes the delayed-neutron precursors. Fission also produces decay-heat precursors and supplies heat immediately. The salt carries the decay-heat precursors downstream, so they supply heat even outside the core. The energy balance gives the temperature, which updates the nuclear coefficients. That closes the feedback loop.
 
-I implemented the balances in Python on a periodic, cell-centred finite-volume mesh. I iterate between the three blocks and normalise the neutron solution to the prescribed fission power. The one direct result worth keeping in mind is that heat deposition continues after the salt leaves the core. The exchanger cools the salt before it returns, and the resulting temperature profile is the reference for the sensitivity calculation.
+I implemented the balances in Python with periodic, cell-centred finite volumes and prescribed fission power. The temperature sets the reference nuclear data. The precursor curves are scaled to their own peaks so you can see how much farther long-lived precursors travel. On the right, the relative field updates fall as I iterate the three coupled balances.
 
 \subsection{Coupled adjoint formulation}
 

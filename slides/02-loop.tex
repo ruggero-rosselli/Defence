@@ -2,31 +2,30 @@
 \subsection{Model and physical balances}
 
 \begin{openingstyle}
-  \begin{frame}{A periodic fuel loop}
-    \begin{columns}[c,onlytextwidth]
-      \begin{column}{.55\linewidth}
-        \includegraphics[width=\linewidth]{assets/loop/loop.pdf}
+  \begin{frame}[c]{A periodic fuel loop}
+    \loopopeningfigure
+    \begin{columns}[T,onlytextwidth]
+      \begin{column}{.30\linewidth}
+        \textbf{Prescribed circulation}\par
+        Uniform fuel velocity. Core heating and exchanger cooling.
       \end{column}
-      \begin{column}{.40\linewidth}
-        \begin{block}{Prescribed circulation}
-          One coordinate along the loop. Uniform fuel velocity.
-        \end{block}
-        \begin{exampleblock}{Python implementation}
-          Cell-centred finite volumes. Iterate the coupled balances at prescribed fission power.
-        \end{exampleblock}
+      \begin{column}{.34\linewidth}
+        \textbf{MSFR reference data}\par
+        Six neutron energy groups. Six delayed-neutron and three decay-heat precursor groups.
+      \end{column}
+      \begin{column}{.30\linewidth}
+        \textbf{Python implementation}\par
+        Cell-centred finite volumes. Upwind advection. Fixed fission power.
       \end{column}
     \end{columns}
   \end{frame}
 
-  \begin{frame}{Three coupled balances}
-    \loopfigure{coupling}
+  \begin{frame}[c]{Three coupled balances}
+    \loopfigure[5.85cm]{coupling}
   \end{frame}
 
-  \begin{frame}{The reference temperature along the loop}
-    \loopfigure{temperature}
-    \begin{exampleblock}{Temperature feedback}
-      The salt heats up in the core and cools in the exchanger. This field sets the reference nuclear coefficients.
-    \end{exampleblock}
+  \begin{frame}[c]{The direct solution in the fuel loop}
+    \loopfigure[5.85cm]{temperature}
   \end{frame}
 \end{openingstyle}
 
