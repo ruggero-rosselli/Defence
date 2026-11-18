@@ -58,10 +58,42 @@
         \end{exampleblock}}
   \end{frame}
 
-  \begin{frame}{One sweep of the split adjoint}
+  \begin{frame}[c]{Why the adjoint neutronics operator is singular}
+    \begin{block}{Evaluate both operators at the direct eigenvalue}
+      \[
+        M=A-\frac{F}{\keff},\qquad
+        \underbrace{M\varphi=0}_{\text{direct mode}},\qquad
+        \underbrace{M^*\varphi_0^*=0}_{\text{adjoint null mode}},\qquad
+        \underbrace{M^*\varphi^*=s^*}_{\text{adjoint with a source}}
+      \]
+      On the finite-volume mesh, \(M\) and \(M^*\) have the same rank.
+    \end{block}
+    \uncover<2->{%
+        \begin{block}{Existence requires a source orthogonal to the direct mode}
+          \[
+            \sprod{\varphi}{s^*}=\sprod{\varphi}{M^*\varphi^*}
+            =\sprod{M\varphi}{\varphi^*}=0,
+            \qquad s^*=s_{\mathrm{heat}}^*-P^*\frac{\partial p_{\mathrm{fis}}}{\partial\varphi}
+          \]
+          Choose \(P^*\) to enforce this condition.
+        \end{block}}
+    \uncover<3->{%
+        \begin{exampleblock}{Normalisation fixes the amplitude of the null mode}
+          If \(\varphi^*\) solves the source equation, so does \(\varphi^*+a\varphi_0^*\).
+          The adjoint normalisation fixes \(a\).
+        \end{exampleblock}}
+    \note{Here \(s_{\mathrm{heat}}^*\) collects the contributions from the thermal and decay-heat adjoints. Under the simple fundamental eigenpair assumption, the null space is one-dimensional and the adjoint normalisation fixes the remaining scalar freedom in the neutronics block.}
+  \end{frame}
+
+  \begin{frame}[c]{One sweep of the split adjoint}
     \loopfigure{adjoint-sweep}
-    \begin{block}{Why shift the neutronics solve?}
-      At the direct eigenvalue the operator is singular. Shift the operator and add the compensating source from the previous iterate.
+    \begin{block}{A shifted solve at each neutronics update}
+      \[
+        \p{M^*+\alert{\varepsilon Q}}\varphi^*_{n+1}
+        =s_n^*+\alert{\varepsilon Q}\varphi^*_n,
+        \qquad Q=\frac{F^*}{\keff}
+      \]
+      The shift makes the solve invertible. The two shift terms cancel at convergence.
     \end{block}
     \begin{exampleblock}{Reference calculation}
       At \(\varepsilon=10^{-2}\), relative field updates fall below \(10^{-10}\) in eight sweeps.

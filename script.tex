@@ -200,11 +200,18 @@ The Lagrangian is a scalar built from the response and the equations that constr
 
 First vary the multipliers. Setting these derivatives to zero makes the residuals vanish, so we recover the direct problem and the Lagrangian equals the response. Next vary the state. Setting these derivatives to zero gives the adjoint equations for the fields and the adjoint normalisation from the multiplication factor. That is the cancellation we saw earlier. The sensitivity is then the partial derivative with respect to the input, with the direct state and multipliers held at their solved values.
 
-I solve the adjoint by splitting it into the same three physics blocks. The adjoint couplings transmit information in the reverse direction. In the implementation shown here, I update the thermal and decay-heat adjoints, use the compatibility condition to determine the power multiplier, then update neutronics. I rescale the fields and multiplier together to satisfy the adjoint normalisation. At the direct eigenvalue the neutronics operator is singular, so I shift it for the linear solve and put the compensating term on the right. The shift cancels at convergence. For the reference calculation I used $\varepsilon=10^{-2}$. The relative field updates fell below $10^{-10}$ after eight sweeps.
-
 \clearpage
+\subsubsection*{Why the adjoint neutronics needs special treatment}
+
+In the direct problem we chose $k_{\mathrm{eff}}$ so that the neutron balance has a nonzero solution. Call that operator $M$. At this same eigenvalue, the adjoint operator $M^*$ also has a null mode, $\varphi_0^*$. Now the adjoint neutronics has a source from the other equations. Can we solve for the adjoint flux and precursors with that source?
+
+Pair both sides with the direct mode $\varphi$. On the left, moving $M^*$ across the product gives $M\varphi$, which is zero. The source must therefore have zero component along the direct mode. This is where the power multiplier $P^*$ comes in. I choose it to cancel that component. Even with a compatible source, I can add any multiple of the adjoint null mode. The adjoint normalisation from the multiplication-factor derivative fixes its amplitude.
+
+To compute the solution, I shift the operator for each neutronics update. I add the same shift term to the right, using the previous iterate. Once the iterates coincide, those terms cancel. In the split solve I update temperature, then decay heat and the power multiplier, then use the shifted neutronics solve. I rescale the fields and multiplier to enforce the normalisation before the next sweep. At the reference shift of $10^{-2}$, the relative field updates drop below $10^{-10}$ after eight sweeps.
+
 To check the trade-off, I reran the adjoint on the saved 1200-cell state with one neutronics update per sweep. With the same $10^{-13}$ stopping tolerance, reducing the shift from $0.1$ to $0.01$ and then $0.001$ cut the count from 30 to 11 to 7 sweeps. The residual for $0.1$ was smaller by a factor of about three. At $10^{-6}$ the updates stalled above tolerance. This is a trade-off between iteration speed and algebraic convergence on the same mesh.
 
+\clearpage
 \subsection{Results and sensitivity checks}
 
 The most interesting input here is the core length. I move the outlet and keep the inlet, exchanger, total loop length and prescribed fission power fixed. A small piece of the loop changes from non-fissile to fissile. The nuclear coefficients jump at that interface, so differentiating the Lagrangian produces terms evaluated at the moving boundary. For diffusion I use the continuous normal currents and the jump in inverse diffusion coefficient, since the gradients on the two sides can differ. This gives a first example of the kind of derivative we would need to move a boundary in shape optimisation.

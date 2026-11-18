@@ -9,7 +9,7 @@
     "defense.tex"
   ],
   "latexmk": "Initial Win CP for (console input, console output, system): (CP850, CP65001, CP1252)\nI changed them all to CP1252\nLatexmk, John Collins, 9 March 2026. Version 4.88",
-  "sha256": "55f9656dda1eead5992ab370b7f45e3b58c7ada197b22865efcae56b59b3880d",
+  "sha256": "d0c47d6686607a9365b3b4b477b44c2ff5d6e79db9ff2333e7d05b274765d2f7",
   "source_files": {
     "defense.tex": "f369eb28958e54174486d8189299c3ffe2120ca48241ba1b78c5d8b28749566d",
     "latexmkrc": "d2f7da33fbad67ff399b40977981a7a8b58c8a158f5645e2ec251acacff5f371",
@@ -66,7 +66,7 @@
     "assets/external/stellarium.jpeg": "7b98b9ac9978858cefb2733145b36bae50c3928e508d14a7ecc1e1db353b197f",
     "assets/external/thesis-coupled-physics.pdf": "e61430fdebbe212b646966f615ab7368c8b89ec1656e7448118a9f475ad76ab3",
     "slides/01-introduction.tex": "8ee35eed3811fe3ba5e0095d2c103b958c0598dd1455eda5efaea6e8b7902d6d",
-    "slides/02-loop.tex": "3f3a59e70ac9b2f6635bcf8563f70a34b6e2c87dcb7918ce9cf448730288874e",
+    "slides/02-loop.tex": "d1219a9fa1e440080eb7036f4e73dcfe333ce2a615f54627dda69dfbc7e872a7",
     "slides/03-cavity.tex": "d546b8bc815365329a8f8ef178a6be58445b7441bec30a87ec1e85470f28f8cf",
     "slides/04-adjoint.tex": "ba7b32084b0e97133f954be9daece739ef4ceb32ebfcb595e2dbecb97f0c4aaa",
     "slides/05-conclusions.tex": "0f0dc4d273d84daadfaca7ddc5c4aad1af29ad8050726541109393efd59bd79f",
