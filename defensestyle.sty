@@ -23,8 +23,8 @@
     \analysisstep<1>{1}{Model}\hfill
     \analysisstep<2>{2}{Sensitivity}\hfill
     \analysisstep<3-5>{3}{Finite differences}\hfill
-    \analysisstep<6>{4}{Direct}\hfill
-    \analysisstep<7>{5}{Adjoint}}\par\smallskip}
+    \analysisstep<6-9>{4}{Direct}\hfill
+    \analysisstep<10>{5}{Adjoint}}\par\smallskip}
 \newcommand{\analysisremarks}[2]{%
   \par\vspace{-8pt}%
   \begin{columns}[T,onlytextwidth]
@@ -36,6 +36,11 @@
     \end{column}
   \end{columns}}
 \newcommand{\analysisfigure}[1]{\noindent\includegraphics[width=\linewidth]{#1}}
+\newcommand{\analysisderivation}[2]{%
+  \par\vspace{-8pt}%
+  \begin{exampleblock}{#1}
+    \centering\(\displaystyle #2\)\par
+  \end{exampleblock}}
 \usetikzlibrary{matrix}
 \tikzset{
   modelbalances/.style={matrix of math nodes,ampersand replacement=\&,

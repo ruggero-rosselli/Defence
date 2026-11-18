@@ -167,7 +167,9 @@ First, finite differences. Perturb only input $k$, by a step of size $\delta\alp
 
 Next, differentiate the model, state and response with respect to $\alpha_k$. The linearised equations give $u'_{\alpha_k}=\partial u_\alpha/\partial\alpha_k$. Pair this state derivative with $J'_i$ to obtain the response sensitivity. The same state derivative serves several responses.
 
-Finally, choose one scalar response and work back through the chain. An adjoint solve gives $v_i$, which carries the response information through the coupled model. The method requires model derivatives and an adjoint implementation. For each scalar response, one adjoint solve followed by parameter-specific evaluations gives all selected derivatives without a state-variation solve for every input.
+Can we evaluate the same pairing without solving for every state derivative? Write the direct equation as $Lu'_{\alpha_k}=-b_k$, with $L=F'_u$ and $b_k=F'_{\alpha_k}$. Moving $L$ across a pairing replaces it by its adjoint $L^*$. Choose $v_i$ so that $L^*v_i=-J'_i$. The response sensitivity then becomes $-\langle v_i,Lu'_{\alpha_k}\rangle$. The direct equation turns this into $\langle v_i,b_k\rangle$.
+
+The adjoint equation depends on response $i$. Once we have solved it, only $b_k$ changes as we go through the inputs. We trade a linearised solve per input for an adjoint solve per response, followed by pairings.
 
 My objective is to derive and calculate these coupled sensitivities through a Lagrangian framework, including the prescribed-power constraint. I first develop and check the formulation on a one-dimensional circulating-fuel model. I then build the two-dimensional cavity model and apply the coupled adjoint, including the response of the flow. Reactivity is the response used to demonstrate and verify the method. Optimisation and uncertainty propagation motivate these derivatives and remain applications for future work.
 

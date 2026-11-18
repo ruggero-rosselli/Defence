@@ -311,11 +311,19 @@
     \only<4>{\analysisfigure{assets/authored/methods/method-3-backward.pdf}}
     \only<5>{\analysisfigure{assets/authored/methods/method-3-centred.pdf}}
     \only<6>{\analysisfigure{assets/authored/methods/method-4.pdf}}
-    \only<7>{\analysisfigure{assets/authored/methods/method-5.pdf}}
+    \only<7-9>{\analysisfigure{assets/authored/methods/method-4-operators.pdf}}
+    \only<10>{\analysisfigure{assets/authored/methods/method-5.pdf}}
     \only<3-4>{\analysisremarks{Non-intrusive: existing solver.\\All responses from each state.}{First order; step size affects accuracy.\\$m$ perturbed solves: $\mathcal{O}(m)$.}}
     \only<5>{\analysisremarks{Non-intrusive: existing solver.\\Second order for a smooth response.}{Both perturbations must be admissible.\\$2m$ perturbed solves: $\mathcal{O}(m)$.}}
     \only<6>{\analysisremarks{Full state derivatives.\\Reusable for many responses.}{Intrusive: differentiated model.\\$m$ linearised solves: $\mathcal{O}(m)$.}}
-    \only<7>{\analysisremarks{All selected input sensitivities.\\Avoids explicit state-variation solves.}{Intrusive: adjoint implementation.\\$n$ adjoint solves: $\mathcal{O}(n)$, plus evaluations.}}
+    \only<7>{\analysisderivation{Name the terms of the linearised equation}
+        {L=F'_u \qquad b_k=F'_{\alpha_k}}}
+    \only<8>{\analysisderivation{Move the linearised operator across the pairing}
+        {\sprod{L^*v_i}{u'_{\alpha_k}}=\sprod{v_i}{Lu'_{\alpha_k}}}}
+    \only<9>{\analysisderivation{Choose \(v_i\) so that \(L^*v_i=-J'_i\)}
+        {\frac{\mathrm{d}J_i}{\mathrm{d}\alpha_k}=
+          \sprod{J'_i}{u'_{\alpha_k}}=-\sprod{L^*v_i}{u'_{\alpha_k}}=-\sprod{v_i}{Lu'_{\alpha_k}}}}
+    \only<10>{\analysisremarks{All selected input sensitivities.\\Avoids explicit state-variation solves.}{Intrusive: adjoint implementation.\\$n$ adjoint solves: $\mathcal{O}(n)$, plus evaluations.}}
     \note{The perturbation vector \(\delta\alpha\) has only component \(k\) nonzero, of size \(\delta\alpha_k>0\). Each response uses the state solved at its own inputs. The forward and backward differences each compare with the reference, and the centred formula compares both perturbed responses directly. All three use the existing solver and are sensitive to the step size. Compare additional solves after the reference solution. The direct state derivative is \(u'_{\alpha_k}=\partial u_\alpha/\partial\alpha_k\), which the thesis also writes as \(u_\alpha^{\prime}\p{e_k}\). The response is \(J_i\p{u_\alpha}\), and \(J'_i\) is its derivative with respect to the state. The adjoint equation is \(\p{F'_u}^*v_i=-J'_i\); its response-weighted expression avoids explicitly solving for the state variation.}
   \end{frame}
 \end{openingstyle}

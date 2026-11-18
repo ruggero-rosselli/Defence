@@ -16,6 +16,7 @@ STAGES = {
     'method-3-backward.pdf': 'backward',
     'method-3-centred.pdf': 'centred',
     'method-4.pdf': 'direct',
+    'method-4-operators.pdf': 'direct_operators',
     'method-5.pdf': 'adjoint',
 }
 NAMES = tuple(STAGES)
@@ -61,6 +62,7 @@ def generate():
     for name, stage in STAGES.items():
         fig=plt.figure(figsize=(14.3/2.54,4.05/2.54))
         finite_difference = stage in ('forward', 'backward', 'centred')
+        direct = stage in ('direct', 'direct_operators')
         top = 5.25 if finite_difference else 4.8
         ax=fig.add_axes([0,0,1,1],xlim=(0,14.3),ylim=(.75,top)); ax.axis('off')
         def label(x,y,s,**kwargs):
@@ -111,7 +113,7 @@ def generate():
             is_forward = stage in ('model', 'sensitivity')
             for i in range(4):
                 box(i, upper_y, titles[i], forms[i],
-                    is_forward or (stage == 'direct' and i in (1, 2, 3))
+                    is_forward or (direct and i in (1, 2, 3))
                     or (stage == 'adjoint' and i == 3))
             for i in range(3):
                 arrow(i, i+1, upper_y, BLUE if is_forward else METHOD_PALETTE['inactive_arrow'])
@@ -146,12 +148,14 @@ def generate():
             denominator = r'2\,\delta\alpha_k' if stage == 'centred' else r'\delta\alpha_k'
             label(7.15,1.27,r'$\displaystyle\frac{\mathrm{d}J_i}{\mathrm{d}\alpha_k}'
                 rf'\simeq\frac{{{high}-{low}}}{{{denominator}}}$',fontsize=10)
-        elif stage == 'direct':
+        elif direct:
             vertical_arrow(1, '-|>', r'Differentiate with respect to $\alpha_k$', left_label=True)
             for i in (2, 3):
                 vertical_arrow(i, '-|>')
             lower = [
-                ('Linearised model', r'$F^{\prime}_u\,u^{\prime}_{\alpha_k}=-F^{\prime}_{\alpha_k}$'),
+                ('Linearised model', r'$L\,u^{\prime}_{\alpha_k}=-b_k$'
+                 if stage == 'direct_operators'
+                 else r'$F^{\prime}_u\,u^{\prime}_{\alpha_k}=-F^{\prime}_{\alpha_k}$'),
                 ('State derivative', r'$u^{\prime}_{\alpha_k}$'),
                 ('Response sensitivity', r'$\mathrm{d}J_i/\mathrm{d}\alpha_k$'),
             ]
@@ -162,11 +166,12 @@ def generate():
             label(7.15, 1.27, r'$\displaystyle\frac{\mathrm{d}J_i}{\mathrm{d}\alpha_k}'
                   r'=\left\langle J_i^{\prime},u^{\prime}_{\alpha_k}\right\rangle$', fontsize=10)
         else:
-            lower=[r'$\mathrm{d}J_i/\mathrm{d}\alpha_k$',r'$v_i$',r'$J_i^{\prime}$',r'$J_i$']
+            lower=[r'$\mathrm{d}J_i/\mathrm{d}\alpha_k$',r'$L^*v_i=-J_i^{\prime}$',r'$J_i^{\prime}$',r'$J_i$']
             for i in range(4): box(i,2.32,['All inputs','Adjoint solve','Response data','One response'][i],lower[i])
             for i in (3,2,1): arrow(i,i-1,2.32,RED)
             label(7.15,1.25,r'$\displaystyle\frac{\mathrm{d}J_i}{\mathrm{d}\alpha_k}'
-                r'=\left\langle F^{\prime}_{\alpha_k},v_i\right\rangle$',fontsize=10)
+                r'=-\left\langle v_i,Lu^{\prime}_{\alpha_k}\right\rangle'
+                r'=\left\langle v_i,b_k\right\rangle$',fontsize=10)
         fig.savefig(OUT/name,backend='pgf'); plt.close(fig)
     (OUT/'build.json').write_text(json.dumps({
         'source_sha256':source_hash(),'matplotlib':mpl.__version__,'tex_engine':'pdflatex',
