@@ -60,7 +60,9 @@ def generate():
     upper_y, lower_y = 4.12, 2.49
     for name, stage in STAGES.items():
         fig=plt.figure(figsize=(14.3/2.54,4.05/2.54))
-        ax=fig.add_axes([0,0,1,1],xlim=(0,14.3),ylim=(.75,4.8)); ax.axis('off')
+        finite_difference = stage in ('forward', 'backward', 'centred')
+        top = 5.25 if finite_difference else 4.8
+        ax=fig.add_axes([0,0,1,1],xlim=(0,14.3),ylim=(.75,top)); ax.axis('off')
         def label(x,y,s,**kwargs):
             ax.text(x,y,s,ha='center',va='center',**kwargs)
         def box(i,y,title,formula,active=True,math_size=10):
@@ -83,7 +85,7 @@ def generate():
             state = rf'u_{{{inputs}}}'
             forms = [
                 f'${inputs}$', rf'$F\pqty{{{inputs},{state}}}=0$',
-                f'${state}$', rf'$J_i\pqty{{{inputs},{state}}}$',
+                f'${state}$', rf'$J_i\pqty{{{state}}}$',
             ]
             titles = ['Perturbed inputs', 'Solve at perturbed inputs', 'Perturbed state', 'Perturbed response']
             for i, (title, formula) in enumerate(zip(titles, forms)):
@@ -91,24 +93,26 @@ def generate():
             for i in range(3):
                 arrow(i, i+1, y)
 
-        def vertical_arrow(i, style, symbol=None):
+        def vertical_arrow(i, style, symbol=None, *, left_label=False):
             x = positions[i]
             ax.add_patch(FancyArrowPatch((x,upper_y-.62),(x,lower_y+.62),
                 arrowstyle=style,mutation_scale=6,color=RED,lw=.95,shrinkA=0,shrinkB=0))
             if symbol:
-                ax.text(x+.27,(upper_y+lower_y)/2,symbol,ha='left',va='center',
-                        fontsize=9,color=RED)
+                ax.text(x+(-.22 if left_label else .27), (upper_y+lower_y)/2,
+                        symbol, ha='right' if left_label else 'left',
+                        va='center', fontsize=9, color=RED)
 
         if stage == 'centred':
             perturbed_row(upper_y, '-')
         else:
             titles = [r'Inputs ($m$)', 'Coupled model', 'State', r'Responses ($n$)']
             forms = [r'$\alpha\in\mathbb{R}^m$', r'$F\pqty{\alpha,u_\alpha}=0$',
-                     r'$u_\alpha$', r'$J_i\pqty{\alpha,u_\alpha}$']
+                     r'$u_\alpha$', r'$J_i\pqty{u_\alpha}$']
             is_forward = stage in ('model', 'sensitivity')
             for i in range(4):
                 box(i, upper_y, titles[i], forms[i],
-                    is_forward or stage == 'adjoint' and i == 3)
+                    is_forward or (stage == 'direct' and i in (1, 2, 3))
+                    or (stage == 'adjoint' and i == 3))
             for i in range(3):
                 arrow(i, i+1, upper_y, BLUE if is_forward else METHOD_PALETTE['inactive_arrow'])
 
@@ -126,7 +130,9 @@ def generate():
                 mutation_scale=10,color=RED,lw=1.2,joinstyle='round'))
             label(7.15,3.02,'Change an input: how does the response change?',fontsize=10,color=RED)
             label(7.15,1.8,r'$\displaystyle\frac{\mathrm{d}J_i}{\mathrm{d}\alpha_k}$',fontsize=10)
-        elif stage in ('forward', 'backward', 'centred'):
+        elif finite_difference:
+            label(7.15, 4.97, rf'\textbf{{{stage.capitalize()} difference}}',
+                  color=BLUE, fontsize=9)
             perturbed_row(lower_y, '-' if stage == 'backward' else '+')
             if stage == 'forward':
                 vertical_arrow(0, '-|>', r'$+\delta\alpha_k$')
@@ -141,17 +147,26 @@ def generate():
             label(7.15,1.27,r'$\displaystyle\frac{\mathrm{d}J_i}{\mathrm{d}\alpha_k}'
                 rf'\simeq\frac{{{high}-{low}}}{{{denominator}}}$',fontsize=10)
         elif stage == 'direct':
-            lower=[r'$\delta\alpha$',r'$F_u\,\delta u=-F_\alpha\,\delta\alpha$',r'$u_\alpha^{\prime}\pqty{\delta\alpha}$',r'$\delta J_i$']
-            for i in range(4): box(i,2.32,['Input direction','Linearised model','State change','Variation'][i],lower[i])
-            for i in range(3): arrow(i,i+1,2.32)
-            label(7.15,1.25,r'$\delta J_i=\left\langle J_{i,\alpha},\delta\alpha\right\rangle'
-                  r'+\left\langle J_{i,u},u_\alpha^{\prime}\pqty{\delta\alpha}\right\rangle$',fontsize=10)
+            vertical_arrow(1, '-|>', r'Differentiate with respect to $\alpha_k$', left_label=True)
+            for i in (2, 3):
+                vertical_arrow(i, '-|>')
+            lower = [
+                ('Linearised model', r'$F^{\prime}_u\,u^{\prime}_{\alpha_k}=-F^{\prime}_{\alpha_k}$'),
+                ('State derivative', r'$u^{\prime}_{\alpha_k}$'),
+                ('Response sensitivity', r'$\mathrm{d}J_i/\mathrm{d}\alpha_k$'),
+            ]
+            for i, (title, formula) in enumerate(lower, 1):
+                box(i, lower_y, title, formula)
+            for i in (1, 2):
+                arrow(i, i+1, lower_y)
+            label(7.15, 1.27, r'$\displaystyle\frac{\mathrm{d}J_i}{\mathrm{d}\alpha_k}'
+                  r'=\left\langle J_i^{\prime},u^{\prime}_{\alpha_k}\right\rangle$', fontsize=10)
         else:
-            lower=[r'$\mathrm{d}J_i/\mathrm{d}\alpha_k$',r'$v_i$',r'$J_{i,u}$',r'$J_i$']
+            lower=[r'$\mathrm{d}J_i/\mathrm{d}\alpha_k$',r'$v_i$',r'$J_i^{\prime}$',r'$J_i$']
             for i in range(4): box(i,2.32,['All inputs','Adjoint solve','Response data','One response'][i],lower[i])
             for i in (3,2,1): arrow(i,i-1,2.32,RED)
             label(7.15,1.25,r'$\displaystyle\frac{\mathrm{d}J_i}{\mathrm{d}\alpha_k}'
-                r'=J_{i,\alpha_k}+\left\langle F_{\alpha_k},v_i\right\rangle$',fontsize=10)
+                r'=\left\langle F^{\prime}_{\alpha_k},v_i\right\rangle$',fontsize=10)
         fig.savefig(OUT/name,backend='pgf'); plt.close(fig)
     (OUT/'build.json').write_text(json.dumps({
         'source_sha256':source_hash(),'matplotlib':mpl.__version__,'tex_engine':'pdflatex',

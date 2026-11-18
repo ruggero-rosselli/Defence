@@ -161,11 +161,11 @@ In a circulating-fuel reactor, those induced changes pass through the physical c
 
 \subsubsection*{From the need for derivatives to the thesis objective}
 
-Write the coupled equations and operating constraints as $F(\alpha,u_\alpha)=0$. The state $u_\alpha$ collects the physical fields. The solved response is $\mathcal{J}_i(\alpha)=J_i(\alpha,u_\alpha)$. The desired derivative includes the induced state change.
+Write the coupled equations and operating constraints as $F(\alpha,u_\alpha)=0$. The state $u_\alpha$ collects the physical fields. The response $J_i$ is a function of the state, so $\mathcal{J}_i(\alpha)=J_i(u_\alpha)$.
 
 First, finite differences. Perturb only input $k$, by a step of size $\delta\alpha_k$. Forward and backward differences each compare one perturbed response with the reference. The centred difference compares the responses at $\alpha+\delta\alpha$ and $\alpha-\delta\alpha$ over twice the step. For a smooth response, this improves the truncation error from first to second order and requires two perturbed solves per input. All three use the existing solver and depend on the step size.
 
-Next, direct sensitivities: differentiate the governing equations. A linearised coupled solve gives the state change per unit input change. Combining it with the response derivatives gives the sensitivity. This follows the forward direction, with one linearised solve per input direction. The state variation is $u_\alpha^{\prime}(\delta\alpha)$. It can be reused for several responses, but the method requires derivatives of the model equations.
+Next, differentiate the model, state and response with respect to $\alpha_k$. The linearised equations give $u'_{\alpha_k}=\partial u_\alpha/\partial\alpha_k$. Pair this state derivative with $J'_i$ to obtain the response sensitivity. The same state derivative serves several responses.
 
 Finally, choose one scalar response and work back through the chain. An adjoint solve gives $v_i$, which carries the response information through the coupled model. The method requires model derivatives and an adjoint implementation. For each scalar response, one adjoint solve followed by parameter-specific evaluations gives all selected derivatives without a state-variation solve for every input.
 
