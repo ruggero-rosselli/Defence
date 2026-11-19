@@ -142,11 +142,12 @@ def generate():
         axis.spines[['top', 'right']].set_visible(False)
     save(figure, 'temperature')
 
-    for key, title, output in (
-        ('max_relative_updates', 'Maximum relative field update', 'shift-updates'),
-        ('residual_history', 'Scaled coupled residual', 'shift-residuals'),
+    figure, ((updates, speed), (residual, floor)) = plt.subplots(
+        2, 2, figsize=(14/2.54, 6.05/2.54), layout='constrained', sharex='col')
+    for axis, key, title in (
+        (updates, 'max_relative_updates', 'Maximum relative field update'),
+        (residual, 'residual_history', 'Scaled coupled residual'),
     ):
-        figure, axis = plt.subplots(figsize=(10/2.54, 6.1/2.54), layout='constrained')
         for row, colour, style, marker in zip(study[2:5], (INK, BLUE, RED),
                                               ('--', '-', '-.'), ('s', 'o', '^')):
             history = row[key]
@@ -154,16 +155,16 @@ def generate():
                           marker=marker, ms=2.9, label=rf"$\varepsilon={row['shift']:g}$")
         if key == 'max_relative_updates':
             axis.axhline(1e-13, ls=':', color=INK, lw=.7)
-            axis.text(12, 1.8e-13, r'Tolerance $10^{-13}$', fontsize=8)
-        axis.set_title(title, loc='left', fontsize=10)
-        axis.legend(frameon=False, fontsize=8)
-        axis.set(xlabel='Coupled iteration', xlim=(.5, 31), xticks=range(5, 31, 5))
+            axis.text(10, 4e-13, r'Tolerance $10^{-13}$', fontsize=6.5)
+        axis.set_title(title, loc='left', fontsize=8.5)
+        axis.set(xlim=(.5, 31), xticks=range(5, 31, 5))
         axis.xaxis.set_minor_locator(MultipleLocator(1))
         axis.tick_params(axis='x', which='minor', length=2)
         axis.grid(axis='x', which='minor', linewidth=.30, alpha=.14)
         log_grid(axis)
         axis.spines[['top', 'right']].set_visible(False)
-        save(figure, output)
+    updates.legend(frameon=False, fontsize=6.5, loc='upper right')
+    residual.set_xlabel('Coupled iteration', fontsize=8)
 
     fixed = json.loads((OUT/'fixed-budget-adjoint-summary.json').read_text(encoding='utf-8-sig'))
     assert fixed['settings']['direct_id'] == direct['direct_id']
@@ -173,14 +174,13 @@ def generate():
     median = [tail['median'] for tail in tails]
     spread = [[mid-tail['q1'] for mid, tail in zip(median, tails)],
               [tail['q3']-mid for mid, tail in zip(median, tails)]]
-    figure, (speed, floor) = plt.subplots(1, 2, figsize=(14/2.54, 5.60/2.54), layout='constrained')
     speed.plot(shifts, crossing, color=BLUE, marker='o', ms=4, lw=1.2)
-    speed.set_title(r'Iterations to stay below $10^{-12}$', loc='left', fontsize=10)
+    speed.set_title(r'Iterations to stay below $10^{-12}$', loc='left', fontsize=8.5)
     floor.errorbar(shifts, median, yerr=spread, color=RED, marker='o', ms=4,
                    lw=1.2, capsize=2.5)
-    floor.set_title('Scaled residual floor', loc='left', fontsize=10)
+    floor.set_title('Scaled residual floor', loc='left', fontsize=8.5)
     for axis in (speed, floor):
-        axis.set(xscale='log', xlabel=r'Eigenvalue shift $\varepsilon$',
+        axis.set(xscale='log',
                  xticks=[1e-6, 1e-4, 1e-2, 1])
         axis.xaxis.set_minor_locator(LogLocator(base=10, subs=range(2, 10), numticks=100))
         axis.xaxis.set_minor_formatter(NullFormatter())
@@ -190,7 +190,10 @@ def generate():
     for axis in (speed, floor):
         log_grid(axis)
         axis.yaxis.set_major_formatter(LogFormatterMathtext())
-    save(figure, 'shift-floor')
+    floor.set_xlabel(r'Eigenvalue shift $\varepsilon$', fontsize=8)
+    for axis in (updates, residual, speed, floor):
+        axis.tick_params(labelsize=7.5)
+    save(figure, 'shift-convergence')
 
     figure, axis = canvas(2.8)
     for y, end, name in [(2.0, 6.1, 'Reference'), (.75, 7.55, 'Perturbed')]:
