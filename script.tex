@@ -216,7 +216,9 @@ Then I let each shift run for 300 iterations on the same 1200-cell state, regard
 \clearpage
 \subsection{Results and sensitivity checks}
 
-The most interesting input here is the core length. I move the outlet and keep the inlet, exchanger, total loop length and prescribed fission power fixed. A small piece of the loop changes from non-fissile to fissile. The nuclear coefficients jump at that interface, so differentiating the Lagrangian produces terms evaluated at the moving boundary. For diffusion I use the continuous normal currents and the jump in inverse diffusion coefficient, since the gradients on the two sides can differ. This gives a first example of the kind of derivative we would need to move a boundary in shape optimisation.
+The most interesting input here is the core length. I move the outlet and keep the inlet, exchanger, total loop length and prescribed fission power fixed. A small piece of the loop changes from non-fissile to fissile. Take the fission reaction integral as an example. Holding the direct and adjoint fields fixed, I differentiate the moving integration limit. The contribution is the core-side value of the integrand at the outlet, since the fission cross-section on the loop side is zero.
+
+The other terms in the Lagrangian give similar interface contributions. Diffusion uses both sides, so I use the continuous normal currents and the jump in inverse diffusivity. This is the kind of boundary derivative we would use in shape optimisation.
 
 The core length has the largest scaled sensitivity in this test. The exchanger temperature is another useful check: warming the salt entering the core decreases reactivity through temperature feedback. Across all sixteen inputs, the discrepancies with centred finite differences were below $0.01\%$ on the chosen mesh. The practical result is that one adjoint solve supplied all sixteen derivatives. Checking them by centred differences required thirty-two perturbed direct calculations.
 

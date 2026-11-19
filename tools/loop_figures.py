@@ -179,17 +179,16 @@ def generate():
                    lw=1.2, capsize=2.5)
     floor.set_title('Scaled residual floor', loc='left', fontsize=10)
     for axis in (speed, floor):
-        axis.set(xscale='log', yscale='log', xlabel=r'Eigenvalue shift $\varepsilon$',
+        axis.set(xscale='log', xlabel=r'Eigenvalue shift $\varepsilon$',
                  xticks=[1e-6, 1e-4, 1e-2, 1])
         axis.xaxis.set_minor_locator(LogLocator(base=10, subs=range(2, 10), numticks=100))
         axis.xaxis.set_minor_formatter(NullFormatter())
-        axis.grid(axis='y', which='major', alpha=.20)
         axis.spines[['top', 'right']].set_visible(False)
-    speed.set(ylim=(3, 145), yticks=[4, 10, 30, 100], yticklabels=['4', '10', '30', '100'])
-    speed.yaxis.set_minor_formatter(NullFormatter())
-    floor.set_ylim(1e-14, 1.1e-12)
-    log_grid(floor)
-    floor.yaxis.set_major_formatter(LogFormatterMathtext())
+    speed.set(yscale='log', ylim=(3, 145))
+    floor.set(yscale='log', ylim=(1e-14, 1.1e-12))
+    for axis in (speed, floor):
+        log_grid(axis)
+        axis.yaxis.set_major_formatter(LogFormatterMathtext())
     save(figure, 'shift-floor')
 
     figure, axis = canvas(2.8)

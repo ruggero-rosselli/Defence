@@ -114,14 +114,30 @@
 \subsection{Results and sensitivity checks}
 
 \begin{openingstyle}
-  \begin{frame}{A geometric sensitivity: move the core outlet}
+  \begin{frame}[c]{A geometric sensitivity: move the core outlet}
     \loopfigure{outlet}
-    \begin{block}{Differentiate at the moving interface}
-      The change replaces a slice of the loop with fissile core. Reaction terms use one-sided traces. The diffusion term uses continuous currents and a jump in inverse diffusivity.
-    \end{block}
-    \begin{exampleblock}{Fixed during the perturbation}
-      Core inlet, exchanger, total loop length and fission power.
-    \end{exampleblock}
+    \begin{overlayarea}{\linewidth}{3.35cm}
+      \only<1>{%
+          \begin{block}{Move the outlet at fixed inlet}
+            \[
+              x_{\mathrm{out}}=x_{\mathrm{in}}+\ell_{\mathrm{core}},
+              \qquad \delta x_{\mathrm{out}}=\delta\ell_{\mathrm{core}}
+            \]
+            The exchanger, total loop length and prescribed fission power stay fixed.
+          \end{block}}
+      \only<2>{%
+          \begin{block}{Example of a moving integration limit}
+            \[
+              m(\ell_{\mathrm{core}};\phi,\phi^*)
+              =\int_{x_{\mathrm{in}}}^{x_{\mathrm{out}}}
+              \phi^*\widehat{\Sigma}_f\phi\,\mathrm dx,
+              \qquad
+              \frac{\partial m}{\partial\ell_{\mathrm{core}}}
+              =\eval{\phi^*\widehat{\Sigma}_f\phi}_{x=x_{\mathrm{out}}^-}
+            \]
+            The fields are held fixed. The fission cross-section vanishes on the loop side.
+          \end{block}}
+    \end{overlayarea}
   \end{frame}
 
   \begin{frame}{Sixteen reactivity sensitivities from one adjoint}
