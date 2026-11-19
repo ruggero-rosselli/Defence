@@ -282,7 +282,7 @@ For delayed neutrons, I vary the precursor decay constants and the delayed-neutr
 
 I used one coupled adjoint solution for 103 derivatives. The comparison required 103 additional direct solves with forward finite differences. For neutron diffusion coefficients, total and fission cross-sections and scattering transfers, the largest relative discrepancy was $0.0582\%$. Gravity is a useful different test. It enters through momentum, so its $0.124\%$ discrepancy checks the response transmitted through the flow.
 
-Relative discrepancies can be large when the underlying sensitivity is very small. Some delayed-neutron derivatives also warrant further investigation. The adjoint is derived continuously and stabilised afterwards, and the post-processing omits explicit derivatives of the SUPG terms. The comparisons alone cannot quantify how much this contributes. The lid speed stands out because it has a sizeable sensitivity and a discrepancy of about five per cent.
+The largest differences for precursor decay constants and delayed-neutron fractions are $9.13\%$ and $2.16\%$, respectively. A large percentage can correspond to a small absolute difference, as for the Schmidt number. The adjoint is derived continuously and stabilised afterwards, and the post-processing omits explicit derivatives of the SUPG terms. The comparisons alone cannot quantify how much this contributes. The lid speed stands out because it has a sizeable sensitivity and a discrepancy of about five per cent.
 
 \subsubsection*{Why the lid speed is a boundary sensitivity}
 

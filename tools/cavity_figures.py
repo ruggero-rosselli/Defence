@@ -44,7 +44,7 @@ def generate():
     import matplotlib.pyplot as plt
     import numpy as np
     from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
-    from matplotlib.ticker import LogFormatterMathtext, LogLocator, NullFormatter
+    from matplotlib.ticker import FixedLocator, LogFormatterMathtext, LogLocator, NullFormatter
 
     mpl.rcParams.update({
         'pgf.texsystem': 'pdflatex', 'pgf.rcfonts': False,
@@ -140,35 +140,55 @@ def generate():
     ax.legend(loc='lower center', frameon=False, fontsize=8.5)
     save(fig, 'lid-profile')
 
-    # Chapter 5 maxima for operator data and individual scalar discrepancies.
-    rows = [
+    # Chapter 5 family maxima and individual discrepancies, in percent.
+    nuclear = [
         ('Neutron diffusion', 0.000775, BLUE),
         ('Total cross-sections', 0.0582, BLUE),
         ('Fission cross-sections', 0.00308, BLUE),
         ('Scattering transfers', 0.0508, BLUE),
-        ('Gravity', 0.1238756, INK),
-        ('Lid speed', 5.04504, RED),
+        (r'Precursor decay $\lambda_i$', 9.13, BLUE),
+        (r'Delayed fractions $\beta_i$', 2.16, BLUE),
+    ]
+    scalars = [
+        (r'Fission power $P_{\mathrm{fis}}$', 7.39578e-5, INK),
+        (r'Thermal expansion $\alpha_V$', 1.73166e-5, INK),
+        (r'Cooling $\gamma$', 0.0122029, INK),
+        (r'Heat capacity $\rho c_p$', 0.0331011, INK),
+        (r'Gravity $g$', 0.1238756, BLUE),
+        (r'Viscosity $\nu$', 0.262013, INK),
+        (r'Prandtl $\mathrm{Pr}$', 1.12913, INK),
+        (r'Schmidt $\mathrm{Sc}$', 5.27117, INK),
+        (r'Lid speed $u_{\mathrm{lid}}$', 5.04504, RED),
     ]
     fig = plt.figure(figsize=(14.5 / 2.54, 5.1 / 2.54))
-    ax = fig.add_axes([.30, .22, .62, .73])
-    ax.set_xscale('log')
-    ax.set_xlim(.0004, 20)
-    ax.set_ylim(len(rows) - .5, -.5)
-    ax.set_yticks(range(len(rows)), labels=[label for label, _, _ in rows])
-    ax.tick_params(axis='y', length=0, pad=7)
-    ax.xaxis.set_major_locator(LogLocator(base=10))
-    ax.xaxis.set_major_formatter(LogFormatterMathtext(base=10))
-    ax.xaxis.set_minor_locator(LogLocator(base=10, subs=range(2, 10)))
-    ax.xaxis.set_minor_formatter(NullFormatter())
-    ax.grid(axis='x', which='major', color='#d4d7df')
-    ax.set_axisbelow(True)
-    for spine in ('left', 'right', 'top'):
-        ax.spines[spine].set_visible(False)
-    ax.set_xlabel('Relative difference from finite differences (\\%)')
-    for row, (_, value, colour) in enumerate(rows):
-        ax.plot(value, row, 'o', ms=5.4, color=colour)
-        ax.annotate(f'{value:.3g}', (value, row), xytext=(6, 0),
-                    textcoords='offset points', va='center', color=colour, fontsize=9)
+    for left, title, rows in ((.22, 'Nuclear data', nuclear), (.70, 'Scalar inputs', scalars)):
+        ax = fig.add_axes([left, .20, .28, .69])
+        ax.set_title(title, fontsize=10.5, pad=6)
+        ax.set_xscale('log')
+        ax.set_xlim(1e-5, 50)
+        ax.set_ylim(len(rows) - .5, -.5)
+        ax.set_yticks(range(len(rows)), labels=[label for label, _, _ in rows])
+        ax.tick_params(axis='y', length=0, pad=5, labelsize=8.5)
+        ax.tick_params(axis='x', labelsize=8)
+        ax.xaxis.set_major_locator(FixedLocator([1e-5, 1e-3, 1e-1, 10]))
+        ax.xaxis.set_major_formatter(LogFormatterMathtext(base=10))
+        ax.xaxis.set_minor_locator(LogLocator(base=10, subs=(1,)))
+        ax.xaxis.set_minor_formatter(NullFormatter())
+        ax.grid(axis='x', which='major', color='#d4d7df')
+        ax.set_axisbelow(True)
+        for spine in ('left', 'right', 'top'):
+            ax.spines[spine].set_visible(False)
+        for row, (_, value, colour) in enumerate(rows):
+            ax.plot(value, row, 'o', ms=4.2, color=colour)
+            if value < 0.001:
+                mantissa, exponent = f'{value:.2e}'.split('e')
+                label = r'$%s\times10^{%d}$' % (mantissa, int(exponent))
+            else:
+                label = f'{value:.3g}'
+            ax.annotate(label, (value, row), xytext=(4, 0),
+                        textcoords='offset points', va='center', color=colour, fontsize=7.7)
+    fig.text(.60, .035, r'Relative difference from finite differences (\%)',
+             ha='center', fontsize=9)
     save(fig, 'discrepancies')
 
     (OUT / 'build.json').write_text(json.dumps({
