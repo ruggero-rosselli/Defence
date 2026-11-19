@@ -111,15 +111,19 @@
     \note{Point to the fission operator on the left at zero shift, then to its action on the previous iterate on the right at full shift. At convergence the two iterates coincide and the original equation is recovered.}
   \end{frame}
 
-  \begin{frame}[c]{The shift changes convergence}
-    \loopfigure[6.4cm]{shift-study}
+  \begin{frame}[c]{Field updates versus coupled iteration}
+    \loopfigure[6.1cm]{shift-updates}
   \end{frame}
 
-  \begin{frame}[c]{Iteration count and residual floor versus shift}
-    \loopfigure[5cm]{shift-floor}
-    \begin{exampleblock}{Same state, 300 iterations per run}
-      Three repeats per shift. Residual markers show the median and bars show the interquartile range over the last 50 iterations of each repeat.
-    \end{exampleblock}
+  \begin{frame}[c]
+    \frametitle{\alt<1>{Residual convergence versus coupled iteration}{Iteration count and residual floor versus shift}}
+    \only<1>{\loopfigure[6.1cm]{shift-residuals}}
+    \only<2>{%
+        \loopfigure[5cm]{shift-floor}
+        \begin{exampleblock}{Same state, 300 iterations per run}
+          Three repeats per shift. Residual markers show the median and bars show the interquartile range over the last 50 iterations of each repeat.
+        \end{exampleblock}
+      }
   \end{frame}
 \end{openingstyle}
 

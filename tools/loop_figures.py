@@ -142,27 +142,28 @@ def generate():
         axis.spines[['top', 'right']].set_visible(False)
     save(figure, 'temperature')
 
-    figure, (updates_axis, residual_axis) = plt.subplots(1, 2, figsize=(14/2.54, 6.4/2.54),
-                                                        layout='constrained')
-    for row, colour, style, marker in zip(study[2:5], (INK, BLUE, RED), ('--', '-', '-.'), ('s', 'o', '^')):
-        updates = row['max_relative_updates']
-        iterations = range(1, len(updates)+1)
-        updates_axis.semilogy(iterations, updates, ls=style, color=colour, marker=marker, ms=2.9,
-                             label=rf"$\varepsilon={row['shift']:g}$")
-        residual_axis.semilogy(iterations, row['residual_history'], ls=style, color=colour, marker=marker, ms=2.9)
-    updates_axis.axhline(1e-13, ls=':', color=INK, lw=.7)
-    updates_axis.text(12, 1.8e-13, r'Tolerance $10^{-13}$', fontsize=8)
-    updates_axis.set_title('Maximum relative field update', loc='left', fontsize=10)
-    residual_axis.set_title('Scaled coupled residual', loc='left', fontsize=10)
-    updates_axis.legend(frameon=False, fontsize=8)
-    for axis in (updates_axis, residual_axis):
+    for key, title, output in (
+        ('max_relative_updates', 'Maximum relative field update', 'shift-updates'),
+        ('residual_history', 'Scaled coupled residual', 'shift-residuals'),
+    ):
+        figure, axis = plt.subplots(figsize=(10/2.54, 6.1/2.54), layout='constrained')
+        for row, colour, style, marker in zip(study[2:5], (INK, BLUE, RED),
+                                              ('--', '-', '-.'), ('s', 'o', '^')):
+            history = row[key]
+            axis.semilogy(range(1, len(history)+1), history, ls=style, color=colour,
+                          marker=marker, ms=2.9, label=rf"$\varepsilon={row['shift']:g}$")
+        if key == 'max_relative_updates':
+            axis.axhline(1e-13, ls=':', color=INK, lw=.7)
+            axis.text(12, 1.8e-13, r'Tolerance $10^{-13}$', fontsize=8)
+        axis.set_title(title, loc='left', fontsize=10)
+        axis.legend(frameon=False, fontsize=8)
         axis.set(xlabel='Coupled iteration', xlim=(.5, 31), xticks=range(5, 31, 5))
         axis.xaxis.set_minor_locator(MultipleLocator(1))
         axis.tick_params(axis='x', which='minor', length=2)
         axis.grid(axis='x', which='minor', linewidth=.30, alpha=.14)
         log_grid(axis)
         axis.spines[['top', 'right']].set_visible(False)
-    save(figure, 'shift-study')
+        save(figure, output)
 
     fixed = json.loads((OUT/'fixed-budget-adjoint-summary.json').read_text(encoding='utf-8-sig'))
     assert fixed['settings']['direct_id'] == direct['direct_id']
