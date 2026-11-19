@@ -1,249 +1,61 @@
-\section{CNRS benchmark in FreeFEM}
-% Adapted directly from GT_SELTICS_26, frame index 4.
-\subsection{Benchmark and physical models}
-\begin{frame}{The FreeFEM Code}
-  \begin{columns}
-    \begin{column}{0.68\textwidth}
-      \begin{block}{What is FreeFEM?}
-        \begin{itemize}
-          \item High-level, general, open-source Finite Elements code.
-          \item Built-in Physics, mesh generation, linear algebra, visualisation capabilities.
-          \item Uses \textbf{weak formulations}.
-        \end{itemize}
-      \end{block}
-      \begin{block}{Why FreeFEM?}
-        \begin{itemize}
-          \item Flexible, easy to use.
-          \item Easy implementation of \textbf{adjoints}.
-        \end{itemize}
-      \end{block}
-    \end{column}
-    \begin{column}{0.32\textwidth}
-      \begin{figure}
-        \centering
-        \includegraphics[width=\linewidth]{assets/gt/image.png}
-        \caption{FreeFEM magnetostatic calculation.}
-      \end{figure}
-    \end{column}
-  \end{columns}
-\end{frame}
-% Adapted directly from GT_SELTICS_26, frame index 5.
-\begin{frame}{CNRS Benchmark Description}
+﻿\section{CNRS benchmark in FreeFEM}
 
-  \begin{minipage}{0.59\linewidth}
-    \begin{block}{Physics}
-      \begin{itemize}
-        \item $\SI{2}{\meter} \times \SI{2}{\meter}$ cavity, MSFR-like fuel salt
-        \item Lid-driven laminar flow ($\text{Re} = 40$) + nat. conv.
-        \item Transport of delayed neutron precursors (DNPs)
-        \item Thermal feedbacks
-      \end{itemize}
-    \end{block}
-    \begin{block}{\underline{Stationary} benchmark steps}
-      \begin{minipage}[t]{0.49\linewidth}
-        Isolated physics:
-        \begin{enumerate}
-          \item[0.1] Navier-Stokes
-          \item[0.2] Neutronics
-          \item[0.3] Heat transport
-        \end{enumerate}
-      \end{minipage}\hfill
-      \begin{minipage}[t]{0.49\linewidth}
-        Coupled physics:
-        \begin{enumerate}
-          \item[1.1] DNPs
-          \item[1.2] Feedbacks
-          \item[1.3] Buoyancy
-          \item[1.4] Full coupling
-        \end{enumerate}
-      \end{minipage}
-    \end{block}
-  \end{minipage}\hfill
-  \begin{minipage}{0.39\linewidth}
-    \begin{figure}[htb]
-      \centering
-      \includegraphics[width=\linewidth]{assets/gt/Cavity/benchmark_cavity_big.pdf}
-    \end{figure}
-  \end{minipage}
-\end{frame}
-% Adapted directly from GT_SELTICS_26, frame index 6.
-\begin{frame}{Neutronics Model Equations}
-  Multi-group diffusion:
-  \begin{equation}
-    -\div\p{D^g \grad \phi_g} + \Sigma_t^g \phi_g - \sum_{g'=1}^G \Sigma_s^{g' \to g}\,\phi_{g'}
-    = \frac{1-\sum_i\beta_i}{\keff}\,\chi_p^g \sum_{g'=1}^G \nu\Sigma_f^{g'}\,\phi_{g'}
-    + \chi_d^g \sum_{i=1}^I \lambda_i c_i
-    \text{ in } \Omega
-    \label{eq:n_direct_strong}
-  \end{equation}\pause
-  \begin{align}
-     & \text{Power constraint: }
-     & \int_\Omega \sum_{g=1}^{G} \p{\kappa\Sigma_f}^g\phi_g \dd{x}
-     & = P_\text{fis}
-     &
-    \label{eq:power_constraint}
-    \\
-     & \text{Void B.C.: }
-     & \phi_g + 2D^g\,\pdv{\phi_g}{n}
-     & = 0
-     & \text{on } \partial\Omega
-    \label{eq:n_direct_bc}
-  \end{align}\pause
-  \begin{align}
-     & \text{DNP balance: }
-     & -\div\p{D \grad c_i} + u \cdot \grad{c_i} + \lambda_i c_i
-     & = \frac{1}{\keff}\,\beta_i \sum_{g=1}^G \nu\Sigma_f^g\,\phi_g
-     & \text{in } \Omega
-    \label{eq:dnp_direct_strong}
-    \\
-     & \text{Impermeability B.C.: }
-     & -D\grad{c_i}\cdot n
-     & = 0
-     & \text{on } \partial\Omega
-    \label{eq:dnp_direct_bc}
-  \end{align}
-\end{frame}
-% Adapted directly from GT_SELTICS_26, frame index 7.
-\begin{frame}{Thermal Hydraulics Model Equations}
-  \begin{align}
-     & \text{Momentum conservation: } & -\mu\laplacian{u} + \rho\p{u \cdot \grad{u}} + \grad{p} & = - \rho \alpha_V\p{T - T_\text{ref}} g & \text{in } \Omega                               \label{eq:ns_direct_strong}            \\
-     & \text{Incompressibility: }     & \div{u}                                                 & = 0                                     & \text{in } \Omega                               \label{eq:ns_direct_incompressibility}
-  \end{align}\pause
-  \begin{align}
-     & \text{No-slip boundary condition: } & u & = u_\text{lid}e_1 & \text{on } \text{lid}                           \label{eq:ns_direct_bc_lid}   \\
-     &                                     &   & = 0               & \text{on } \partial\Omega \setminus \text{lid}  \label{eq:ns_direct_bc_walls}
-  \end{align}\pause
-  \begin{align}
-     & \text{Heat transport: }  & -\div\p{k \grad{T}} + \rho c_p u \cdot \grad{T} & = \sum_{g=1}^{G} \p{\kappa\Sigma_f}^g\phi_g - H\p{T - T_\text{ref}} & \text{in } \Omega                               \label{eq:th_direct_strong} \\
-     & \text{Adiabatic walls: } & -k \grad{T} \cdot n                             & = 0                                                                 & \text{on } \partial\Omega                       \label{eq:th_direct_bc}
-  \end{align}
-\end{frame}
-% Adapted directly from GT_SELTICS_26, frame index 8.
-\subsection{Finite element implementation}
-\begin{frame}{Variational Formulation of the Problem}
-  \vspace{0.5cm}
-  Testing against test functions $\p{\psi, \gamma, v, q, s, Q}$ and integrating by parts, we can write the \underline{weak form} of the problem as:
-  \begin{align}
-     & \text{Neutron diffusion + DNP transport:} & a\p{\p{\phi, c}, \p{\psi, \gamma}} & = \frac{1}{\keff} f\p{\p{\phi, c}, \p{\psi, \gamma}} \label{eq:n_direct}               \\
-     & \text{Navier-Stokes + Heat transport:}    & t\p{\p{u, p, T}, \p{v, q, s}}      & = \ell\p{v, q, s}                                                  \label{eq:t_direct} \\
-     & \text{Power constraint:}                  & \pi\p{\phi, Q}                     & = 0                                                  \label{eq:pi_constraint}
-  \end{align}
-  where we solve for the variables $\p{\keff, \phi, c, u, p, T}$.
-\end{frame}
-% Adapted directly from GT_SELTICS_26, frame index 9.
-\begin{frame}{FreeFEM implementation}
-  \begin{minipage}[t]{0.65\textwidth}
-    \begin{block}{Discretisation}
-      \begin{itemize}
-        \item Single $100 \times 100$ structured mesh for all the variables.
-        \item (P2, P1) elements for velocity and pressure.
-        \item P1 elements for neutron flux, temperature and DNPs; SUPG for transported scalars.
-      \end{itemize}
-    \end{block}
-    \begin{block}{Solution schemes}
-      \begin{itemize}
-        \item Newton method for non-linear problems (Navier-Stokes, NS + heat).
-        \item ARPACK for eigenvalue problems (neutronics, neutronics + DNPs).
-        \item Partitioned neutronics-thermal hydraulics coupling.
-      \end{itemize}
-    \end{block}
-  \end{minipage}\hfill
-  \begin{minipage}[t]{0.30\textwidth}
-    \begin{block}{Numerical scheme}
-      \begin{figure}\centering
-        \begin{tikzpicture}[node distance=3cm, auto]
-          \node[rectangle, draw=black, align=center] (neutronics) {$\textcolor{red}{\mathcal{N}}$};
-          \node[rectangle, draw=black, align=center, right of=neutronics] (thermal) {$\textcolor{red}{\mathcal{T}}$};
-          \draw[->, line width=1pt] (neutronics) to[bend left=45] node[midway, above] {power} (thermal);
-          \draw[->, line width=1pt] (thermal) to[bend left=45] node[midway, below] {$u, T$} (neutronics);
-        \end{tikzpicture}
-        \caption{Fixed point iterations.}
-      \end{figure}
-    \end{block}
-  \end{minipage}
-\end{frame}
-% Adapted directly from GT_SELTICS_26, frame index 10.
-\subsection{Direct results and code comparisons}
-\begin{frame}{Overview of the benchmark results}
+\subsection{Cavity and physical coupling}
 
-  \begin{figure}
-    \centering
-    \begin{minipage}[t]{0.6\linewidth}
-      \includegraphics[width=\linewidth,height=0.64\textheight,keepaspectratio]{assets/gt/Cavity/Step_0.3/T_BB_SUPG_comparison.pdf}
-      \caption{Step 0.3 temperature distribution along BB'.}
-    \end{minipage}\hfill
-    \begin{minipage}[t]{0.4\linewidth}
-      \includegraphics[width=\linewidth,height=0.64\textheight,keepaspectratio]{assets/gt/Cavity/Step_1.1/lambdaC_BB_SUPG_comparison.pdf}
-      \caption{Step 1.1 total DNP activity density along BB'.}
-    \end{minipage}
-  \end{figure}
-\end{frame}
-% Adapted directly from GT_SELTICS_26, frame index 11.
-\begin{frame}{Overview of the benchmark results}
+\begin{openingstyle}
+  \begin{frame}[c]{A cavity with solved flow}
+    \begin{columns}[c,onlytextwidth]
+      \begin{column}{0.52\textwidth}
+        \cavityfigure[5.65cm]{assets/external/thesis-cavity-geometry.pdf}
+      \end{column}
+      \begin{column}{0.43\textwidth}
+        \begin{block}{CNRS benchmark}
+          \begin{itemize}
+            \item Two-metre square cavity filled with fuel salt
+            \item Circulation driven by the lid and buoyancy
+            \item Independent calculations for each coupling step
+          \end{itemize}
+        \end{block}
+      \end{column}
+    \end{columns}
+    \note{The lid speed is prescribed. The interior velocity and pressure follow from the flow equations. The benchmark adds precursor circulation, temperature feedback and buoyancy in successive comparisons.}
+  \end{frame}
 
+  \begin{frame}[c]{The cavity closes the flow feedback loop}
+    \cavityfigure[5.1cm]{assets/external/thesis-cavity-coupling.pdf}
+    \openingmessage{Fission energy is deposited locally in the benchmark.}
+    \note{Use the coupling diagram from the benchmark chapter. Trace precursor transport, heat advection, buoyancy and the nuclear-data feedback. The line styles indicate relative influence for initialisation in this benchmark. Local deposition replaces explicit decay-heat transport.}
+  \end{frame}
+\end{openingstyle}
 
+\subsection{Direct comparison}
 
+\begin{openingstyle}
+  \begin{frame}[c]{Stabilising heat and precursor transport}
+    \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.57\textwidth}
+        \cavitypanel{Temperature along BB$'$}{assets/gt/Cavity/Step_0.3/T_BB_SUPG_comparison.pdf}
+      \end{column}
+      \begin{column}{0.42\textwidth}
+        \cavitypanel{DNP activity along BB$'$}{assets/gt/Cavity/Step_1.1/lambdaC_BB_SUPG_comparison.pdf}
+      \end{column}
+    \end{columns}
+    \openingcaption{FreeFEM finite elements on a $100\times100$ mesh. P1 with streamline-upwind/Petrov--Galerkin (SUPG) suppresses the oscillations seen with unstabilised P2.}
+    \note{Both panels share the left legend. These are separate benchmark steps. The comparison changes the scalar element order and adds SUPG, so it does not isolate their individual effects. Velocity and pressure use P2 and P1 respectively.}
+  \end{frame}
 
-
-
-
-  \begin{figure}
-    \centering
-    \begin{minipage}[b]{0.5\linewidth}
-      \only<1>{
-          \includegraphics[width=\linewidth]{assets/gt/Cavity/Step_1.4/power.pdf}
-          \caption{Power distribution.}
-        }
-      \only<2>{
-          \includegraphics[width=\linewidth]{assets/gt/Cavity/Step_1.4/lambdaC.pdf}
-          \caption{Total DNP activity density.}
-        }
-    \end{minipage}\hfill
-    \begin{minipage}[b]{0.5\linewidth}
-      \only<1>{
-          \includegraphics[width=\linewidth]{assets/gt/Cavity/Step_1.4/streamlines.pdf}
-          \caption{Velocity streamlines.}
-        }
-      \only<2>{
-          \includegraphics[width=\linewidth]{assets/gt/Cavity/Step_1.4/T.pdf}
-          \caption{Temperature distribution.}
-        }
-    \end{minipage}
-  \end{figure}
-\end{frame}
-% Adapted directly from GT_SELTICS_26, frame index 12.
-\begin{frame}{Overview of the benchmark results}
-  \begin{table}
-    \centering
-    \caption{Reactivity variation (final vs initial benchmark step).}
-    \label{tab:reactivity_wide}
-    \setlength{\tabcolsep}{6pt}
-    \begin{tabular}{
-        l
-        S[table-format=-4.1]
-        S[table-format=-4.1]
-        S[table-format=-4.1]
-        S[table-format=-4.1]
-      }
-      \toprule
-               & \multicolumn{4}{c}{\textbf{$\Delta\varrho$ (\si{\pcm})}}                              \\
-      \cmidrule(lr){2-5}
-      \textbf{Code}
-               & {$u=\SI{0.0}{\meter\per\second}$}
-               & {$u=\SI{0.0}{\meter\per\second}$}
-               & {$u=\SI{0.5}{\meter\per\second}$}
-               & {$u=\SI{0.5}{\meter\per\second}$}                                                     \\
-               & {$P=\SI{0.2}{\giga\watt}$}
-               & {$P=\SI{1.0}{\giga\watt}$}
-               & {$P=\SI{0.2}{\giga\watt}$}
-               & {$P=\SI{1.0}{\giga\watt}$}                                                            \\
-      \midrule
-      FreeFEM  & -262.2                                                   & -1205.3 & -271.0 & -1190.6 \\
-      CEA-diff & -263.4                                                   & -1206.2 & -273.7 & -1191.4 \\
-      PoliMi   & -266.0                                                   & -1227.0 & -284.0 & -1214.0 \\
-      PSI      & -268.0                                                   & -1215.1 & -278.1 & -1199.8 \\
-      \bottomrule
-    \end{tabular}
-  \end{table}
-
-\end{frame}
+  \begin{frame}[c]{The fully coupled reference state}
+    \framesubtitle{Lid speed $0.5\,\mathrm{m\,s^{-1}}$ and fission power $1\,\mathrm{GW}$}
+    \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.49\textwidth}
+        \cavitypanel[4.75cm]{Velocity}{assets/external/thesis-cavity-streamlines.pdf}
+      \end{column}
+      \begin{column}{0.49\textwidth}
+        \cavitypanel[4.75cm]{Temperature}{assets/external/thesis-cavity-temperature.pdf}
+      \end{column}
+    \end{columns}
+    \begin{exampleblock}{Reactivity across 30 benchmark points}
+      Reactivity changes agree with CEA's diffusion calculation to within $2.7\,\mathrm{pcm}$.
+    \end{exampleblock}
+  \end{frame}
+\end{openingstyle}

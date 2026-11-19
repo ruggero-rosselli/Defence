@@ -1,35 +1,26 @@
-\section{Conclusion}
-% Adapted directly from GT_SELTICS_26, frame index 21.
-\subsection{Conclusions and perspectives}
-\begin{frame}{Conclusion and perspectives}
-  
-  \begin{block}{Summary of the work done}
-    \begin{itemize}
-      \item Coupled Lagrangian formulation and verified 1D implementation.
-      \item Implementation of the CNRS benchmark in FreeFEM.
-      \item Spatial adjoint including flow, with 103 reactivity sensitivities.
-    \end{itemize}
-  \end{block}\vspace{-3pt}\pause
-  \begin{block}{Short term perspectives}
-    \begin{itemize}
-      \item Extend to power peaking and maximum-temperature responses,
-      \item Resolve remaining numerical sensitivity discrepancies.
-    \end{itemize}
-  \end{block}\vspace{-3pt}\pause
-  \begin{block}{Long term perspectives}
-    \begin{itemize}
-      \item Implementation of the method in CEA's codes (e.g. APOLLO3 -- TrioCFD),
-      \item Application to more complex problems (e.g. 3D).
-    \end{itemize}
-  \end{block}
-\end{frame}
-% Adapted directly from GT_SELTICS_26, frame index 22.
-\subsection{Publications}
-\begin{frame}{Relevant publications}
+﻿\section{Conclusions}
+
+\subsection{Contributions and next responses}
+
+\begin{openingstyle}
+  \begin{frame}[c]{Coupled derivatives for circulating-fuel models}
+    \begin{block}{1D loop}
+      Verified the Lagrangian formulation against centred differences, including a moving core boundary.
+    \end{block}
+    \begin{block}{2D cavity}
+      Differentiated the solved flow and obtained 103 reactivity sensitivities from one coupled adjoint.
+    \end{block}
+    \begin{exampleblock}{Next responses}
+      Power peaking and maximum fuel temperature, for design changes and uncertainty propagation.
+    \end{exampleblock}
+  \end{frame}
+\end{openingstyle}
+
+\begin{frame}[c]{Publications}
   \nocite{*}
   \printbibliography
 \end{frame}
-% Adapted directly from GT_SELTICS_26, frame index 23.
+
 \begin{frame}[plain]
   \usebeamertemplate*{last page}
 \end{frame}

@@ -179,3 +179,12 @@
 \newenvironment{openingitems}{%
   \begin{itemize}\setlength{\itemsep}{3pt}%
 }{\end{itemize}}
+
+\newcommand{\cavityfigure}[2][4.75cm]{%
+  \par\noindent\makebox[\linewidth][c]{%
+    \includegraphics[width=\linewidth,height=#1,keepaspectratio]{#2}}\par}
+\newcommand{\cavitypanel}[3][4.65cm]{%
+  \concepttitle{#2}{}%
+  \cavityfigure[#1]{#3}}
+\newcommand{\cavityequation}[1]{%
+  \par\smallskip\noindent\makebox[\linewidth][c]{$\displaystyle #1$}\par\smallskip}

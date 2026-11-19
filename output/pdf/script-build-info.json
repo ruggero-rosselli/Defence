@@ -9,13 +9,13 @@
     "script.tex"
   ],
   "latexmk": "Initial Win CP for (console input, console output, system): (CP850, CP65001, CP1252)\nI changed them all to CP1252\nLatexmk, John Collins, 9 March 2026. Version 4.88",
-  "sha256": "c701828ef2aaf9484466b42e726347a0daa3c7d92b7b951d40d908bca2c0c603",
+  "sha256": "85a1dd3089d6b28f243c0482b372ffac2369eb9416580832641cca3789c02a52",
   "source_files": {
-    "script.tex": "9f4624710429945c76eebb9d09d7edb4bb4099fa0f62cd21552432f12fd1af89",
-    "latexmkrc": "d2f7da33fbad67ff399b40977981a7a8b58c8a158f5645e2ec251acacff5f371",
-    "tools/build.py": "6d0f4e0f7f1169495f0eeac42b43954d8feaeeb850c3e20d7373e70ef606545f",
+    "script.tex": "c30b49b246d962d22e8361d3fd6a9fd1df6a9555cf16767d24ac8659d617f599",
+    "latexmkrc": "7ab0bdfb3bcd798e4c618162cd9b849dd50295c0d2eb00963e84e32de02f2e5f",
+    "tools/build.py": "ab9acf22085f8bba641859a9e6ee07f1174a008a8a18831429ba8dedf644e8a7",
     "tools/format_tex.py": "c9ab3636a7ef85dc090eaad0198bd5917cde5fbc2bb00c385cc27c375284c9ac",
-    ".latexindent.yaml": "00ac7be92523b8824570baa19721bc82ce3f217e0a34249f9c470a87bebcbf06",
+    ".latexindent.yaml": "11579ac66e20b037a0d0cc2028a89e90f3e3df8313085d246a47976168d5bd0a",
     "AGENTS.md": "b548f7a92e4baeb362aeb37da573f0e9ea407677ab1fbede4f713ecdd4cc2b93",
     ".vscode/settings.json": "d05929546e6f824cd224eff5ca4ee663460f175c46334195a5317476527cfb7c"
   }

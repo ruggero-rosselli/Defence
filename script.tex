@@ -226,6 +226,82 @@ That agreement took work. One subtle term comes from differentiating the neutron
 
 The loop gives me a verified starting point. In the cavity I can ask what happens when the flow itself also responds to a perturbation.
 
+\section{CNRS benchmark in FreeFEM}
+
+\subsection{Cavity and physical coupling}
+
+\subsubsection*{A benchmark in which the velocity is solved}
+
+The CNRS benchmark uses a two-metre square cavity filled with fuel salt. A moving lid drives circulation and the temperature field drives buoyancy. We impose the lid speed and solve for the velocity throughout the interior. The benchmark separates the individual physics first and then adds couplings. That gives me independent calculations to compare with before I differentiate the model.
+
+\subsubsection*{Follow the couplings}
+
+Here is the diagram for this particular model. The flow equation now closes the feedback loop. The velocity transports precursors, so it changes where delayed neutrons are emitted. It also carries heat, and the temperature in turn changes the flow through buoyancy. Temperature feeds back on the nuclear coefficients. In this benchmark the fission energy is deposited locally, so there is no separate decay-heat precursor equation.
+
+\subsection{Direct comparison}
+
+\subsubsection*{A short check of the transport discretisation}
+
+I implemented the weak forms in FreeFEM on one structured $100\times100$ mesh. I used quadratic velocity and linear pressure, and linear finite elements for fluxes, precursor concentrations and temperature. I added streamline-upwind/Petrov--Galerkin stabilisation, or SUPG, to the transported scalar equations.
+
+These are vertical cuts through the cavity. Look at the zooms on the temperature and precursor activity. The earlier unstabilised quadratic calculation shows small downstream oscillations. Those oscillations disappear with the stabilised linear calculation, and the resulting cuts agree more closely with the comparison codes along BB$'$. This comparison changes both the polynomial order and the stabilisation.
+
+\subsubsection*{The fully coupled reference state}
+
+At the reference point I impose a lid speed of $0.5\,\mathrm{m\,s^{-1}}$ and a fission power of $1\,\mathrm{GW}$. The two fields show circulation and the resulting temperature distribution. The temperature changes where and how strongly the neutrons interact, completing the feedback loop. Across the thirty benchmark points in power and lid speed, the change in reactivity agrees with CEA's diffusion calculation to within $2.7\,\mathrm{pcm}$. That is a code-to-code comparison. I now take this one reference state and check its derivatives independently.
+
+\section{Adjoint method application}
+
+\subsection{Sensitivity problem and split solve}
+
+\subsubsection*{Reuse the Lagrangian}
+
+I use the same Lagrangian construction as for the loop. The response in this test is reactivity. The constraints are neutronics with delayed precursors, momentum and incompressibility, the energy balance and prescribed power. I solve the adjoint at the reference state, then differentiate the explicit parameter dependence of the Lagrangian. The new part is that the momentum equation and its boundary data are now among the constraints. The derivative can therefore include the chain from a change in flow to a change in reactivity.
+
+\subsubsection*{Split the singular neutronics block}
+
+Recall the difficulty from the loop. At the direct multiplication factor, the combined flux and precursor adjoint operator has a null mode. In the loop I used a shift. Here I keep the two parts of the operator separate.
+
+Start with one iterate of the adjoint fields. Solve the thermal hydraulics adjoint and update the power multiplier. Now freeze the precursor adjoint at its current value. The flux equation then has an invertible prompt operator and the delayed coupling is a known right-hand-side term.
+
+Next, use the new flux adjoint as the source for the precursor adjoint solve. This updates the eight precursor groups. The two steps therefore exchange information through their sources. Finally rescale the flux and precursor adjoints together using the scalar normalisation condition and feed the updated fields into the next iteration.
+
+I can reuse the three block factorisations because the direct state is fixed. The combined relative update falls below $10^{-8}$ in about ten iterations at this reference point.
+
+\subsection{Results and the moving lid}
+
+\subsubsection*{The precursor adjoint reveals transport}
+
+Compare a long-lived group with a short-lived group. For the long-lived group the flow redistributes the importance of adding a precursor because it can travel before decaying. For the short-lived group the field is more concentrated towards the centre, where adding a neutron matters most. With my Lagrangian sign convention, the negative adjoint values here correspond to a positive reactivity response to local precursor addition.
+
+\subsubsection*{Compare derivatives with finite differences}
+
+Here are the sensitivities to the six neutron diffusion coefficients. Increasing a diffusion coefficient increases leakage and reduces reactivity in this case. The size of that effect depends on the energy group. The two methods give nearly identical bars.
+
+I used one coupled adjoint solution for 103 derivatives. The comparison required 103 additional direct solves with forward finite differences. For neutron diffusion coefficients, total and fission cross-sections and scattering transfers, the largest relative discrepancy was $0.0582\%$. Gravity is a useful different test. It enters through momentum, so its $0.124\%$ discrepancy checks the response transmitted through the flow.
+
+Relative discrepancies can be large when the underlying sensitivity is very small. Some delayed-neutron derivatives also warrant further investigation. The adjoint is derived continuously and stabilised afterwards, and the post-processing omits explicit derivatives of the SUPG terms. The comparisons alone cannot quantify how much this contributes. The lid speed stands out because it has a sizeable sensitivity and a discrepancy of about five per cent.
+
+\subsubsection*{Why the lid speed is a boundary sensitivity}
+
+If I change the lid speed, the prescribed velocity changes along the top wall. That changes the circulation and hence the transport of both heat and precursors. In the Lagrangian the control enters through the velocity trace. Differentiating that trace condition gives a boundary reaction. Since the change in velocity is tangential, its contraction with the reaction reduces to the viscosity times the integral of the normal gradient of the tangential adjoint velocity along the lid.
+
+The adjoint gives $28.44\,\mathrm{pcm}/(\mathrm{m\,s^{-1}})$ and the forward difference gives $27.08\,\mathrm{pcm}/(\mathrm{m\,s^{-1}})$. The agreement here is weaker than for gravity. At both top corners the prescribed tangential speed jumps from the lid value to zero on the sidewalls. The sensitivity samples velocity gradients close to those corners, where the boundary data reduce local numerical accuracy. A discrepancy persists in the separate uncoupled flow test on $100\times100$, $200\times200$ and $300\times300$ meshes. That supports investigating the corners, but does not measure how much they explain. A direct way to test their role is to taper the lid velocity smoothly to zero at the corners and compare the derivatives for that modified problem.
+
+\section{Conclusions}
+
+\subsection{Contributions and next responses}
+
+\subsubsection*{What the two applications establish}
+
+I derived a coupled continuous adjoint for circulating-fuel reactor models and implemented it in two settings. The loop verified the formulation, including a moving core boundary. The cavity adds the velocity response and shows how to split the critical neutronics adjoint into smaller solves. Together they show how one adjoint at a given reference state can be reused to evaluate many derivatives of the same response.
+
+\subsubsection*{Where to take the method next}
+
+I would first quantify the effect of the lid corners and of the stabilisation on the derivative comparisons. The next responses I want to calculate are power peaking and maximum fuel temperature. The response changes the adjoint source, so I can reuse the formulation and solution strategy. A spatial maximum may need a smooth approximation, whose effect on the resulting derivative has to be checked. Those responses connect back to the questions at the beginning: which design changes reduce peaks, and which uncertain data matter most for the predicted margins?
+
+Thank you.
+
 \clearpage
 \section*{Preparation notes}
 \small
@@ -304,27 +380,4 @@ Covariances originate in nuclear-data evaluation, combining experimental statist
 \]
 Alternatively, linearise that processing map: $C_\alpha\simeq M C_p M^{\mathsf T}$, where $M=\partial\alpha/\partial p$ maps evaluated nuclear-data perturbations to effective coefficients. The processing assumptions and reference state matter. The scattering, total and diffusion coefficients must be treated consistently, including their correlations. A covariance library for microscopic reaction data cannot be substituted directly for this effective-coefficient covariance.
 
-\clearpage
-\subsection*{Remaining argument: provisional outline}
-The introduction and the loop application are drafted. The remaining application script follows this sequence.
-\begin{enumerate}
-  \item \textbf{CNRS benchmark in FreeFEM.} Follow the benchmark and physical models,
-        finite element implementation, then direct results and code comparisons.
-        Introduce the CNRS cavity and establish the direct model through benchmark
-        comparisons. Explain the solved flow and the changed modelling assumptions.
-  \item \textbf{Adjoint method application.} Follow the coupled adjoint formulation,
-        adjoint fields, then sensitivity results and numerical assessment.
-        Develop the spatial coupled adjoint. Use gravity to illustrate the path
-        through momentum, then discuss the broader sensitivity comparisons and their limits.
-  \item \textbf{Conclusion.} Close with conclusions and perspectives, then publications.
-        Summarise the contribution, unresolved numerical discrepancies and
-        further responses or applications. New calculations can be added here when available.
-\end{enumerate}
-The full talk must fit 45--60 minutes. Rehearsal will determine the allocation
-beyond the approximately five-minute public opening. Retain the power constraint,
-the evidential role of the loop, the gravity example and the lid discrepancy.
-Reserve complete derivations, field galleries, benchmark tables and parameter
-catalogues for questions. Optimisation, uncertainty propagation and industrial
-integration remain future applications. Scientific checks are in
-\texttt{docs/evidence.md}.
 \end{document}

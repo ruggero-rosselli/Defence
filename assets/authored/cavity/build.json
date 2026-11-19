@@ -1,0 +1,11 @@
+{
+  "source_sha256": "aabb2f46287ebaa3b572c1f1ab47db23af2d06e8216ed894713c036c23d4e447",
+  "outputs": {
+    "discrepancies": "d0e589759a0c3194eef661f257a2463827efbdba63c879359d64630f19c32217",
+    "lid": "4ad2dfece7ae67f39158c074d2e7c8d05a079a75454a8a5e2c28665772ef66b4",
+    "split-thermal": "29e50df35074996b40450b5669372e59e07de4a678009ff287642313ea27a1c0",
+    "split-flux": "8c615880c6166ad1faf4938f87a99af106b5d0ebfd5a0fd266c691e8ab60a8f1",
+    "split-precursors": "d766545d9daa0d96f44bb48793f14a4b275ead1695e16bd2e1d8533f917eaceb",
+    "split-normalise": "7d23715f5bfd53ee64c36b9a159a4a0ac115190926861d50f0db0d7d1499bdb7"
+  }
+}

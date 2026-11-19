@@ -1,0 +1,160 @@
+"""Vector figures for the coupled cavity application."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+from opening_figures import BLUE, INK, RED, ROOT
+
+OUT = ROOT / 'assets/authored/cavity'
+STAGES = ('thermal', 'flux', 'precursors', 'normalise')
+NAMES = ('discrepancies', 'lid', *(f'split-{stage}' for stage in STAGES))
+
+
+def source_hash():
+    sources = (Path(__file__), ROOT / 'tools/opening_figures.py',
+               ROOT / 'defensefonts.sty', ROOT / 'requirements-figures.txt')
+    return hashlib.sha256(''.join(path.read_text(encoding='utf-8')
+                                  for path in sources).encode()).hexdigest()
+
+
+def ensure_figures():
+    manifest = OUT / 'build.json'
+    if manifest.exists():
+        record = json.loads(manifest.read_text(encoding='utf-8'))
+        if record['source_sha256'] == source_hash() and all(
+            (OUT / f'{name}.pdf').exists() and
+            hashlib.sha256((OUT / f'{name}.pdf').read_bytes()).hexdigest()
+            == record['outputs'].get(name) for name in NAMES
+        ):
+            print('Cavity figures: up to date', flush=True)
+            return
+    python = ROOT / '.venv' / ('Scripts/python.exe' if sys.platform == 'win32' else 'bin/python')
+    subprocess.run([str(python) if python.exists() else sys.executable,
+                    __file__], cwd=ROOT, check=True)
+
+
+def generate():
+    os.environ['TEXINPUTS'] = ROOT.as_posix() + os.pathsep + os.environ.get('TEXINPUTS', '')
+    import matplotlib as mpl
+    mpl.use('pgf')
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
+    from matplotlib.ticker import LogFormatterMathtext, LogLocator, NullFormatter
+
+    mpl.rcParams.update({
+        'pgf.texsystem': 'pdflatex', 'pgf.rcfonts': False,
+        'pgf.preamble': r'\usepackage[T1]{fontenc}\usepackage{defensefonts}',
+        'font.family': 'serif', 'font.serif': ['Latin Modern Roman'],
+        'font.size': 10, 'text.color': INK, 'text.usetex': True,
+        'savefig.transparent': True,
+    })
+    pale_blue, pale_green, pale_gold = '#e7eff5', '#e6efe8', '#f5eddd'
+    muted = '#7b7d86'
+    OUT.mkdir(parents=True, exist_ok=True)
+
+    def canvas(width, height):
+        fig = plt.figure(figsize=(width / 2.54, height / 2.54))
+        ax = fig.add_axes([0, 0, 1, 1], xlim=(0, width), ylim=(0, height))
+        ax.set_aspect('equal')
+        ax.axis('off')
+        return fig, ax
+
+    def arrow(ax, start, end, colour=BLUE):
+        ax.add_patch(FancyArrowPatch(start, end, arrowstyle='-|>',
+                                    mutation_scale=10, linewidth=1.3, color=colour,
+                                    shrinkA=0, shrinkB=0))
+
+    def save(fig, name):
+        fig.savefig(OUT / f'{name}.pdf')
+        plt.close(fig)
+
+    blocks = (
+        ('Flow and heat', r'$u^{*,n+1},\,p^{*,n+1},\,T^{*,n+1}$' + '\n' + r'update $P^*$', pale_green),
+        ('Neutron fluxes', r'$\phi^{*,n+1}$', pale_blue),
+        ('DNPs', r'$c^{*,n+1}$', pale_blue),
+        ('Normalise', r'$\phi^{*,n+1},\,c^{*,n+1}$', pale_gold),
+    )
+    for step, stage in enumerate(STAGES):
+        fig, ax = canvas(15, 4.15)
+        for index, (title, fields, tint) in enumerate(blocks):
+            x = .22 + index * 3.83
+            active = index == step
+            colour = BLUE if active else muted
+            ax.add_patch(FancyBboxPatch((x, 1.35), 3.04, 1.52,
+                                        boxstyle='round,pad=0.07,rounding_size=0.09',
+                                        edgecolor=colour, facecolor=tint if index <= step else '#fafafa',
+                                        linewidth=1.55 if active else .65))
+            ax.text(x + 1.52, 2.48, title, ha='center', va='center',
+                    fontweight='bold', color=INK if index <= step else muted)
+            ax.text(x + 1.52, 1.89, fields, ha='center', va='center',
+                    color=INK if index <= step else muted, fontsize=9)
+            if index < 3:
+                arrow(ax, (x + 3.16, 2.10), (x + 3.71, 2.10),
+                      BLUE if index < step else '#bbbbbf')
+        if step >= 1:
+            ax.text(5.57, 3.98, r'Current $c^{*,n}$', color=BLUE,
+                    ha='center', va='top')
+            arrow(ax, (5.57, 3.55), (5.57, 2.99))
+        if step == 3:
+            ax.plot([13.23, 13.23, 1.74], [1.2, .46, .46], color=BLUE, lw=1.1)
+            arrow(ax, (1.74, .46), (1.74, 1.2))
+            ax.text(7.49, .15, 'Next iteration', ha='center', va='center', color=BLUE)
+        save(fig, f'split-{stage}')
+
+    fig, ax = canvas(6.25, 5.75)
+    ax.add_patch(Rectangle((1.06, .64), 4.04, 4.04, fc=pale_blue, ec=INK, lw=1.15))
+    ax.plot([1.06, 5.10], [4.68, 4.68], color=RED, lw=2.15, solid_capstyle='butt')
+    arrow(ax, (1.39, 5.03), (4.78, 5.03), RED)
+    ax.text(3.08, 5.47, r'$u_{\mathrm{lid}}e_1$', ha='center', va='center', color=RED)
+    for x in (1.06, 5.10):
+        ax.plot(x, 4.68, 'o', ms=7, mfc='white', mec=RED, mew=1.4, zorder=5)
+    ax.text(.85, 2.65, r'$u=0$', ha='center', va='center', rotation=90)
+    ax.text(5.30, 2.65, r'$u=0$', ha='center', va='center', rotation=270)
+    ax.text(3.08, .25, r'$u=0$', ha='center', va='center')
+    arrow(ax, (3.08, 2.93), (3.08, 4.53))
+    ax.text(3.28, 3.41, r'$n$', color=BLUE, va='center')
+    save(fig, 'lid')
+
+    # Chapter 5 maxima for operator data and individual scalar discrepancies.
+    rows = [
+        ('Neutron diffusion', 0.000775, BLUE),
+        ('Total cross-sections', 0.0582, BLUE),
+        ('Fission cross-sections', 0.00308, BLUE),
+        ('Scattering transfers', 0.0508, BLUE),
+        ('Gravity', 0.1238756, INK),
+        ('Lid speed', 5.04504, RED),
+    ]
+    fig = plt.figure(figsize=(14.5 / 2.54, 5.1 / 2.54))
+    ax = fig.add_axes([.30, .22, .62, .73])
+    ax.set_xscale('log')
+    ax.set_xlim(.0004, 20)
+    ax.set_ylim(len(rows) - .5, -.5)
+    ax.set_yticks(range(len(rows)), labels=[label for label, _, _ in rows])
+    ax.tick_params(axis='y', length=0, pad=7)
+    ax.xaxis.set_major_locator(LogLocator(base=10))
+    ax.xaxis.set_major_formatter(LogFormatterMathtext(base=10))
+    ax.xaxis.set_minor_locator(LogLocator(base=10, subs=range(2, 10)))
+    ax.xaxis.set_minor_formatter(NullFormatter())
+    ax.grid(axis='x', which='major', color='#d4d7df')
+    ax.set_axisbelow(True)
+    for spine in ('left', 'right', 'top'):
+        ax.spines[spine].set_visible(False)
+    ax.set_xlabel('Relative difference from finite differences (\\%)')
+    for row, (_, value, colour) in enumerate(rows):
+        ax.plot(value, row, 'o', ms=5.4, color=colour)
+        ax.annotate(f'{value:.3g}', (value, row), xytext=(6, 0),
+                    textcoords='offset points', va='center', color=colour, fontsize=9)
+    save(fig, 'discrepancies')
+
+    (OUT / 'build.json').write_text(json.dumps({
+        'source_sha256': source_hash(),
+        'outputs': {name: hashlib.sha256((OUT / f'{name}.pdf').read_bytes()).hexdigest()
+                    for name in NAMES},
+    }, indent=2) + '\n', encoding='utf-8')
+
+
+if __name__ == '__main__':
+    generate()

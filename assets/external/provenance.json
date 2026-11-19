@@ -26,6 +26,38 @@
       "sha256": "7b98b9ac9978858cefb2733145b36bae50c3928e508d14a7ecc1e1db353b197f"
     },
     {
+      "asset": "assets/external/thesis-cavity-coupling.pdf",
+      "credit": "Ruggero Rosselli",
+      "source_title": "PhD thesis: Couplings in the stationary core model",
+      "source_path": "../adjoint-msr-thesis/figures/benchmark/coupling_hierarchy.pdf",
+      "source_sha256": "8e01e813944243a64c74fa13a243f5d5594d9b35bd23307bb8e0cebaabf38305",
+      "sha256": "8e01e813944243a64c74fa13a243f5d5594d9b35bd23307bb8e0cebaabf38305"
+    },
+    {
+      "asset": "assets/external/thesis-cavity-geometry.pdf",
+      "credit": "Ruggero Rosselli",
+      "source_title": "PhD thesis: Geometry and boundary conditions of the CNRS cavity",
+      "source_path": "../adjoint-msr-thesis/figures/benchmark/benchmark_cavity.pdf",
+      "source_sha256": "79ad63455d48e00e0ced37f77f05f17a168493605f5910afcd80e5cd5bf912d9",
+      "sha256": "79ad63455d48e00e0ced37f77f05f17a168493605f5910afcd80e5cd5bf912d9"
+    },
+    {
+      "asset": "assets/external/thesis-cavity-streamlines.pdf",
+      "credit": "Ruggero Rosselli",
+      "source_title": "PhD thesis: Step 1.4 reference velocity",
+      "source_path": "../adjoint-msr-thesis/figures/benchmark/14/direct/streamlines.pdf",
+      "source_sha256": "6585d1b8b271de8f7a7df03415a5d76a0b12bb2712503552929e91143550199b",
+      "sha256": "6585d1b8b271de8f7a7df03415a5d76a0b12bb2712503552929e91143550199b"
+    },
+    {
+      "asset": "assets/external/thesis-cavity-temperature.pdf",
+      "credit": "Ruggero Rosselli",
+      "source_title": "PhD thesis: Step 1.4 reference temperature",
+      "source_path": "../adjoint-msr-thesis/figures/benchmark/14/direct/T.pdf",
+      "source_sha256": "d6be0e348279752aa8f713818811d31f6a3f23c5d1b92f13f3f362c79b7af156",
+      "sha256": "d6be0e348279752aa8f713818811d31f6a3f23c5d1b92f13f3f362c79b7af156"
+    },
+    {
       "asset": "assets/external/thesis-coupled-physics.pdf",
       "credit": "Ruggero Rosselli",
       "source_title": "PhD thesis, Figure 2.9: Neutronic - thermal hydraulic couplings",
@@ -35,8 +67,8 @@
       "adaptation": "Original TikZ: yscale=0.48; compact block padding and line spacing; legend lowered; lower DHP-transport edge given clearance and 3pt bends. Labels and coupling directions unchanged.",
       "build_command": "python tools/import_thesis_couplings.py",
       "font_policy": "defensefonts.sty",
-      "font_policy_sha256": "55c6778b3d95bf510b6aba9c1af390f9c7f6f95f69563c4c0c8f66858591f810",
-      "sha256": "e61430fdebbe212b646966f615ab7368c8b89ec1656e7448118a9f475ad76ab3"
+      "font_policy_sha256": "56b08cb52535ed945022388d446cedde9fab48d99f0a7d0e81a7cdf960799fad",
+      "sha256": "dbb0cde7afb626963a1634e3143bfe9196079aff2216d8e0cc918bad49922904"
     }
   ]
 }

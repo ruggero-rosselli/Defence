@@ -1,224 +1,131 @@
-\section{Adjoint method application}
-% Adapted directly from GT_SELTICS_26, frame index 13.
-\subsection{Coupled adjoint formulation}
-\begin{frame}{The Lagrangian Functional}
-  
-  We build a Lagrangian functional $\Lagr$ containing a generic response function $J$ and the constraints given by the problem equations:
-  \begin{equation}
-    \begin{aligned}
-      \mathcal{L} & = \underbrace{J\p{\keff, \phi, c, u, T}}_{\text{response}} + \underbrace{a\p{\p{\phi, c}, \p{\phi^*, c^*}} - \frac{1}{\keff} f\p{\p{\phi, c}, \p{\phi^*, c^*}}}_{\text{neutronics}} \\
-                  & + \underbrace{t\p{\p{u, p, T}, \p{u^*, p^*, T^*}} - \ell\p{u^*, p^*, T^*}}_{\text{thermal hydraulics}} + \underbrace{\pi\p{\phi, P^*}}_{\text{power constraint}}
-    \end{aligned}
-  \end{equation}
-  where $\keff, \phi, c, u, p, T$ are the direct variables of the problem and $\phi^*, c^*, u^*, p^*, T^*, P^*$ are the adjoint variables.\\ \pause
-  Stationarity with respect to the adjoint variables recovers the direct problem:
-  \begin{equation}
-    \pdv{\Lagr}{\p{\phi^*, c^*}}\p{\psi, \gamma} = 0 \quad \Rightarrow \quad a\p{\p{\phi, c}, \p{\psi, \gamma}} = \frac{1}{\keff} f\p{\p{\phi, c}, \p{\psi, \gamma}} \quad \forall \p{\psi, \gamma}
-  \end{equation}
-\end{frame}
-% Adapted directly from GT_SELTICS_26, frame index 14.
-\begin{frame}{Adjoint Equations}
-  
-  Setting the variations of $\Lagr$ with respect to the direct variables to zero:
-  \begin{align}
-    \p{a^* - \frac{1}{\keff} f^*} \p{\p{\phi^*, c^*}, \p{\psi, \gamma}} & = - \underbrace{\pdv{J}{\p{\phi, c}}\p{\psi, \gamma}}_{\text{response}} + \underbrace{\pdv{\ell}{\phi}\p{\psi} - \pdv{\pi}{\phi}\p{\psi}}_{\text{coupling}} \label{eq:n_adjoint}                           \\
-    t^*\p{\p{u^*, p^*, T^*}, \p{v, q, s}}                               & = - \underbrace{\pdv{J}{\p{u, T}}\p{v, s}}_{\text{response}} - \underbrace{\pdv{a}{\p{u, T}}\p{v, s} - \frac{1}{\keff} \pdv{f}{T}\p{s} + \pdv{\pi}{T}\p{s}}_{\text{coupling}} \label{eq:ns_adjoint} \\
-    \frac{1}{\keff^2} f\p{\p{\phi, c}, \p{\phi^*, c^*}}                 & = - \underbrace{\pdv{J}{\keff}}_{\text{response}} \label{eq:power_constraint_adjoint}
-  \end{align}
-  Boundary conditions:
-  \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
-      \begin{itemize}
-        \item Vacuum condition for $\phi^*$.
-        \item Impermeability for $c^*$.
-      \end{itemize}
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \begin{itemize}
-        \item $u^*=0$, including on the lid.
-        \item Adiabatic walls for $T^*$.
-      \end{itemize}
-    \end{column}
-  \end{columns}
-\end{frame}
-% Adapted directly from GT_SELTICS_26, frame index 15.
-\begin{frame}{Sensitivity Calculation}
-  The sensitivity of the response $J$ with respect to a generic input parameter $\alpha$ is given by the total derivative of the Lagrangian:
-  \begin{equation}
-    \dv{J}{\alpha} = \underbrace{\pdv{\Lagr}{\alpha}}_{\text{direct}} +
-    \only<1>{\underbrace{\pdv{\Lagr}{\keff} \pdv{\keff}{\alpha} + \pdv{\Lagr}{\p{\phi, c}}\p{\pdv{\p{\phi, c}}{\alpha}} + \pdv{\Lagr}{\p{u, p, T}}\p{\pdv{\p{u, p, T}}{\alpha}}}_{\text{indirect}}}
-    \only<2->{\xcancel{\underbrace{\pdv{\Lagr}{\keff} \pdv{\keff}{\alpha} + \pdv{\Lagr}{\p{\phi, c}}\p{\pdv{\p{\phi, c}}{\alpha}} + \pdv{\Lagr}{\p{u, p, T}}\p{\pdv{\p{u, p, T}}{\alpha}}}_{\text{indirect}}}}
-  \end{equation}\pause
-  Thanks to the adjoint problem, the indirect terms vanish, and we are left with
-  \begin{equation}
-    \dv{J}{\alpha} = \eval{\pdv{\Lagr}{\alpha}}_{\substack{\p{\keff, \phi, c, u, p, T} \\ \p{\phi^*, c^*, u^*, p^*, T^*, P^*}}}
-  \end{equation}
-  which can be calculated directly from the definition of $\Lagr$.
-\end{frame}
-% Adapted directly from GT_SELTICS_26, frame index 16.
-\begin{frame}{Adjoint Solution Scheme}
-  \begin{minipage}{0.48\linewidth}
-    \begin{alertblock}{Warning}
-      The operator $\p{a^* - \frac{1}{\keff} f^*}$ is singular.
-    \end{alertblock}
-    But, only if we solve for $\phi^*$ and $c^*$ simultaneously!
-  \end{minipage}\hfill
-  \begin{minipage}{0.48\linewidth}
-    \begin{block}{Iterative scheme}
-      \begin{enumerate}
-        \item Solve for $\p{u^*, p^*, T^*}$ (and update $P^*$).
-        \item Solve for $\phi^*$ only.
-        \item Solve for $c^*$ only.
-        \item Normalise $\p{\phi^*, c^*}$.
-      \end{enumerate}
-    \end{block}
-  \end{minipage}\pause
-  \vspace{0.5cm}
-  \begin{exampleblock}{\centering Example of response function}
-    \centering Reactivity $J = 1 - \frac{1}{\keff}$.
-  \end{exampleblock}
-\end{frame}
-% Adapted directly from GT_SELTICS_26, frame index 17.
-\subsection{Adjoint fields}
-\begin{frame}{Results: Six-Groups Adjoint Fluxes}
-  
-  \begin{figure}
-    \begin{minipage}{0.31\linewidth}
-      \includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{assets/gt/Cavity/Adjoint/phistar_1.pdf}
-    \end{minipage}\hfill
-    \begin{minipage}{0.31\linewidth}
-      \includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{assets/gt/Cavity/Adjoint/phistar_2.pdf}
-    \end{minipage}\hfill
-    \begin{minipage}{0.31\linewidth}
-      \includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{assets/gt/Cavity/Adjoint/phistar_3.pdf}
-    \end{minipage}
-    \begin{minipage}{0.31\linewidth}
-      \includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{assets/gt/Cavity/Adjoint/phistar_4.pdf}
-    \end{minipage}\hfill
-    \begin{minipage}{0.31\linewidth}
-      \includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{assets/gt/Cavity/Adjoint/phistar_5.pdf}
-    \end{minipage}\hfill
-    \begin{minipage}{0.31\linewidth}
-      \includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{assets/gt/Cavity/Adjoint/phistar_6.pdf}
-    \end{minipage}
-  \end{figure}
-\end{frame}
-% Adapted directly from GT_SELTICS_26, frame index 18.
-\begin{frame}{Results: Eight-Groups Adjoint DNPs}
-  \begin{figure}
-    \begin{minipage}{0.25\linewidth}
-      \includegraphics[width=\linewidth]{assets/gt/Cavity/Adjoint/cstar_1.pdf}
-    \end{minipage}\hfill
-    \begin{minipage}{0.25\linewidth}
-      \includegraphics[width=\linewidth]{assets/gt/Cavity/Adjoint/cstar_2.pdf}
-    \end{minipage}\hfill
-    \begin{minipage}{0.25\linewidth}
-      \includegraphics[width=\linewidth]{assets/gt/Cavity/Adjoint/cstar_3.pdf}
-    \end{minipage}\hfill
-    \begin{minipage}{0.25\linewidth}
-      \includegraphics[width=\linewidth]{assets/gt/Cavity/Adjoint/cstar_4.pdf}
-    \end{minipage}
-    \begin{minipage}{0.25\linewidth}
-      \includegraphics[width=\linewidth]{assets/gt/Cavity/Adjoint/cstar_5.pdf}
-    \end{minipage}\hfill
-    \begin{minipage}{0.25\linewidth}
-      \includegraphics[width=\linewidth]{assets/gt/Cavity/Adjoint/cstar_6.pdf}
-    \end{minipage}\hfill
-    \begin{minipage}{0.25\linewidth}
-      \includegraphics[width=\linewidth]{assets/gt/Cavity/Adjoint/cstar_7.pdf}
-    \end{minipage}\hfill
-    \begin{minipage}{0.25\linewidth}
-      \includegraphics[width=\linewidth]{assets/gt/Cavity/Adjoint/cstar_8.pdf}
-    \end{minipage}
-  \end{figure}
-\end{frame}
-% Adapted directly from GT_SELTICS_26, frame index 19.
-\begin{frame}{Results: Adjoint Thermal Hydraulics}
-  \vspace{1cm}
-  \begin{minipage}{0.33\linewidth}
-    \includegraphics[width=\linewidth]{assets/gt/Cavity/Adjoint/streamlines.pdf}
-  \end{minipage}\hfill
-  \begin{minipage}{0.33\linewidth}
-    \includegraphics[width=\linewidth]{assets/gt/Cavity/Adjoint/pstar.pdf}
-  \end{minipage}\hfill
-  \begin{minipage}{0.33\linewidth}
-    \includegraphics[width=\linewidth]{assets/gt/Cavity/Adjoint/Tstar.pdf}
-  \end{minipage}
-\end{frame}
-% Adapted directly from GT_SELTICS_26, frame index 20.
-\subsection{Sensitivity results and numerical assessment}
-\begin{frame}{Results: Sensitivities to Scalar Parameters}
-  \begin{table}[htbp]
-    \centering
-    \caption{Comparison of adjoint vs finite-difference (FD) sensitivities of the reactivity.}
-    \label{tab:adjoint-fd-selected-scalar-comparison}
-    \setlength{\tabcolsep}{2pt}
-    \sisetup{
-      round-mode          = figures,
-      table-number-alignment = center,
-    }
-    \begin{tabular}{
-        l
-        l
-        S[table-format=-1.5e-2,round-precision=6,scientific-notation=true]
-        S[table-format=-1.5e-2,round-precision=6,scientific-notation=true]
-        S[table-format=-1.5e-2,round-precision=6,scientific-notation=true]
-        S[table-format=2.3,round-precision=2,scientific-notation=false,exponent-mode=fixed,]
-      }
-      \toprule
-      Par.               & Sens. unit                             & {Adjoint Sens.} & {FD Sens.}    & {Abs.\ diff.} & {Rel.\ diff.\ (\%)} \\
-      \midrule
-      $P_{\mathrm{fis}}$ & \si{\pcm\per\watt}                     & -1.198300e-06   & -1.198301e-06 & 8.860137e-13  & 7.393916e-05        \\
-      $\gamma$           & \si{\pcm\cubic\metre\kelvin\per\watt}  & 1.141236e-03    & 1.141097e-03  & 1.392469e-07  & 1.220289e-02        \\
-      $\mathrm{Pr}$      & \si{\pcm}                              & -9.024238e-09   & -9.127297e-09 & 1.030594e-10  & 1.129133e+00        \\
-      $\mathrm{Sc}$      & \si{\pcm}                              & 3.730385e-14    & 3.937961e-14  & 2.075765e-15  & 5.271168e+00        \\
-      $\alpha_V$           & \si{\pcm\kelvin}                       & -5.991505e+06   & -5.991506e+06 & 1.036404e+00  & 1.729788e-05        \\
-      $\rho c_p$              & \si{\pcm\cubic\metre\kelvin\per\joule} & 9.283370e-06    & 9.280298e-06  & 3.071883e-09  & 3.310113e-02        \\
-      $\nu$              & \si{\pcm\second\per\square\metre}      & -4.830610e+02   & -4.843300e+02 & 1.269018e+00  & 2.620152e-01        \\
-      \bottomrule
-    \end{tabular}
-  \end{table}
-\end{frame}
-\begin{frame}{Results: sensitivities through the flow}
-  \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
-      \begin{block}{Gravity}
-        Gravity enters the momentum equation. Its reactivity sensitivity tests the induced flow response.
-        \[g\frac{\mathrm d\varrho}{\mathrm dg}=\begin{cases}
-          12.5732\ \mathrm{pcm}&\text{Adjoint},\\
-          12.5888\ \mathrm{pcm}&\text{FD}.
-        \end{cases}\]
-        Relative difference: $0.124\%$.
-      \end{block}
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \begin{alertblock}{Lid velocity}
-        \[\frac{\mathrm d\varrho}{\mathrm du_{\mathrm{lid}}}
-        =\mu\int_{\Gamma_{\mathrm{lid}}}e_1\cdot\nabla u^*\cdot n\dd s.\]
-        Relative difference: approximately $5\%$.
-        \medskip
+﻿\section{Adjoint method application}
 
-        Discontinuous lid data produce corner singularities. Their contribution to the discrepancy has not been isolated.
-      \end{alertblock}
-    \end{column}
-  \end{columns}
-  \note{Gravity provides evidence for the differentiated flow path. No paired frozen-flow error measurement is claimed. Lid discrepancies also persist in refined uncoupled tests. Both results come from the thesis scalar table and results discussion.}
-\end{frame}
+\subsection{Sensitivity problem and split solve}
 
-\begin{frame}{Assessment of the coupled sensitivities}
-  \begin{block}{Numerical evidence at one reference state}
-    \begin{itemize}
-      \item 103 forward-FD comparisons from additional direct calculations.
-      \item One coupled adjoint followed by parameter-specific integrals.
-      \item Maximum relative difference for neutron diffusion, total and fission cross-sections, and scattering transfers: $0.0582\%$.
-    \end{itemize}
-  \end{block}\pause
-  \begin{alertblock}{Remaining numerical questions}
-    \begin{itemize}
-      \item Larger relative differences for some weak sensitivities and delayed fractions.
-      \item The continuous adjoint is stabilised after derivation.
-      \item Sensitivity integrals omit explicit derivatives of SUPG terms.
-    \end{itemize}
-  \end{alertblock}
-  \note{The 0.0582 percent bound applies only to the listed operator-data families. The continuous/discrete distinction does not by itself explain the remaining differences. There is no measured wall-clock speedup in the manuscript. Source: thesis adjoint results.}
-\end{frame}
+\begin{openingstyle}
+  \begin{frame}[c]{Same Lagrangian, with the flow as a constraint}
+    \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.32\textwidth}
+        \begin{block}{Response}
+          \[
+            J=\varrho=1-\frac{1}{\keff}
+          \]
+        \end{block}
+      \end{column}
+      \begin{column}{0.63\textwidth}
+        \begin{block}{Model constraints}
+          Neutronics and DNP transport, \alert{momentum and incompressibility}, energy balance and prescribed power.
+        \end{block}
+      \end{column}
+    \end{columns}
+    \begin{exampleblock}{One adjoint at the reference state}
+      \[
+        \frac{\mathrm d\varrho}{\mathrm d\alpha}
+        =\left.\frac{\partial\Lagr}{\partial\alpha}\right|_{\text{direct and adjoint solutions}}
+      \]
+    \end{exampleblock}
+  \end{frame}
+
+  \begin{frame}[c]{Split the adjoint neutronics solve}
+    \begin{overlayarea}{\linewidth}{5.95cm}
+      \only<1>{
+          \vspace*{1.45cm}
+          \begin{alertblock}{Flux and precursor adjoints together}
+            \[
+              \left(A^*-\frac{1}{\keff}F^*\right)
+              \begin{pmatrix}\phi^*\\c^*\end{pmatrix}
+              =s^*
+            \]
+            At the direct $\keff$, the compound operator is singular.
+          \end{alertblock}
+        }
+      \only<2>{\cavityfigure[4.1cm]{assets/authored/cavity/split-thermal.pdf}}
+      \only<3>{\cavityfigure[4.1cm]{assets/authored/cavity/split-flux.pdf}}
+      \only<4>{\cavityfigure[4.1cm]{assets/authored/cavity/split-precursors.pdf}}
+      \only<5>{\cavityfigure[4.1cm]{assets/authored/cavity/split-normalise.pdf}}
+      \only<2>{
+          \begin{block}{Update the thermal adjoint and power multiplier}
+            Solve the flow and temperature adjoints together, then update $P^*$ by compatibility.
+          \end{block}
+        }
+      \only<3>{
+          \begin{block}{Solve for neutron flux adjoints with the precursors fixed}
+            \cavityequation{
+              \left((L-H)^*-\frac{F_p^*}{\keff}\right)\phi^{*,n+1}
+              =s_\varphi+\frac{F_d^*}{\keff}\alert{c^{*,n}}
+            }
+          \end{block}
+        }
+      \only<4>{
+          \begin{block}{Use the new flux adjoint to update the DNPs}
+            \cavityequation{
+              B^*c^{*,n+1}=S_d^*\alert{\phi^{*,n+1}}
+            }
+          \end{block}
+        }
+      \only<5>{
+          \begin{block}{Rescale both fields together, then check convergence}
+            About ten coupled iterations at the reference state. The three block factorisations are reused.
+          \end{block}
+        }
+    \end{overlayarea}
+    \note{Start from the homogeneous flux--DNP adjoint mode. The prompt flux operator is invertible. The delayed part is a source evaluated with the previous iterate. The DNP solve then uses the new flux adjoint. The scalar normalisation is imposed on the pair before the next iteration. The combined relative update tolerance is $10^{-8}$.}
+  \end{frame}
+\end{openingstyle}
+
+\subsection{Results and the moving lid}
+
+\begin{openingstyle}
+  \begin{frame}[c]{Flow reshapes precursor importance}
+    \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.49\textwidth}
+        \cavitypanel[5.3cm]{Long-lived group $c_1^*$}{assets/gt/Cavity/Adjoint/cstar_1.pdf}
+      \end{column}
+      \begin{column}{0.49\textwidth}
+        \cavitypanel[5.3cm]{Short-lived group $c_8^*$}{assets/gt/Cavity/Adjoint/cstar_8.pdf}
+      \end{column}
+    \end{columns}
+    \note{These are signed precursor adjoints for the reactivity response. The sign follows the convention $\Lagr=J+\mathcal R$. Compare spatial patterns.}
+  \end{frame}
+
+  \begin{frame}[c]{Reactivity sensitivity to neutron diffusion}
+    \cavityfigure[5.6cm]{assets/adjoint/sensitivities/diffusion_coefficients.pdf}
+    \note{Increasing a diffusion coefficient increases leakage and reduces reactivity at this reference point. Compare across the six energy groups and point out that the adjoint and forward differences are visually superposed.}
+  \end{frame}
+
+  \begin{frame}[c]{103 sensitivities from one coupled adjoint}
+    \cavityfigure[5.0cm]{assets/authored/cavity/discrepancies.pdf}
+    \openingcaption{Selected comparisons at the reference state. Each nuclear-data point is the maximum over its family.}
+    \note{The reference was reused for 103 additional forward finite-difference solves. Gravity probes the path through momentum. Some weak sensitivities and delayed-neutron derivatives also have larger relative discrepancies. The continuous adjoint is stabilised after derivation and explicit SUPG derivatives are omitted in sensitivity post-processing.}
+  \end{frame}
+
+  \begin{frame}[c]{Lid speed enters through the boundary}
+    \begin{columns}[c,onlytextwidth]
+      \begin{column}{0.42\textwidth}
+        \cavityfigure[5.4cm]{assets/authored/cavity/lid.pdf}
+      \end{column}
+      \begin{column}{0.54\textwidth}
+        \begin{overlayarea}{\linewidth}{5.9cm}
+          \begin{block}{A tangential velocity perturbation}
+            \cavityequation{
+              \frac{\mathrm d\varrho}{\mathrm du_{\mathrm{lid}}}
+              =\mu\int_{\Gamma_{\mathrm{lid}}} e_1\cdot\nabla u^*\cdot n\,\mathrm ds
+            }
+          \end{block}
+          \uncover<2->{%
+              \begin{exampleblock}{Derivative in $\mathrm{pcm}/(\mathrm{m\,s^{-1}})$}
+                Adjoint $28.44$\qquad Forward difference $27.08$\\
+                Relative difference $5.05\%$
+              \end{exampleblock}
+            }
+          \uncover<3->{%
+              \begin{alertblock}{Velocity jumps at the upper corners}
+                The discrepancy persists on refined meshes in uncoupled flow. The corner contribution remains to be isolated.
+              \end{alertblock}
+            }
+        \end{overlayarea}
+      \end{column}
+    \end{columns}
+    \note{The reaction associated with the prescribed trace yields the boundary integral. The velocity gradient is normal to the lid, and the velocity component is tangential. The uncoupled tests used $100\times100$, $200\times200$ and $300\times300$ meshes. A tapered lid law would test the role of the corners on a modified problem.}
+  \end{frame}
+\end{openingstyle}
