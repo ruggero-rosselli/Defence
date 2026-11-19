@@ -78,25 +78,37 @@
           Choose \(P^*\) to enforce this condition.
         \end{block}}
     \uncover<3->{%
-        \begin{exampleblock}{Normalisation fixes the amplitude of the null mode}
-          If \(\varphi^*\) solves the source equation, so does \(\varphi^*+a\varphi_0^*\).
-          The adjoint normalisation fixes \(a\).
+        \begin{exampleblock}{Normalise the whole coupled adjoint}
+          For reactivity, the coupled adjoint balances are homogeneous. Rescale
+          \((\varphi^*,d^*,T^*,P^*)\) together so that \(\sprod{F\varphi}{\varphi^*}=-1\).
         \end{exampleblock}}
-    \note{Here \(s_{\mathrm{heat}}^*\) collects the contributions from the thermal and decay-heat adjoints. Under the simple fundamental eigenpair assumption, the null space is one-dimensional and the adjoint normalisation fixes the remaining scalar freedom in the neutronics block.}
+    \note{Here \(s_{\mathrm{heat}}^*\) collects the thermal and decay-heat contributions. Adding an isolated neutronics null mode generally changes the thermal adjoint equation. For the reactivity response, the homogeneous coupled subsystem is assumed to have a one-dimensional null space. Eigenvalue stationarity fixes the scale of the entire coupled adjoint.}
   \end{frame}
 
   \begin{frame}[c]{One iteration of the split adjoint}
-    \loopfigure{adjoint-sweep}
-    \begin{block}{A shifted solve at each neutronics update}
-      \[
-        \p{M^*+\alert{\varepsilon\frac{F^*}{\keff}}}\varphi^*_{n+1}
-        =s_n^*+\alert{\varepsilon\frac{F^*}{\keff}}\varphi^*_n
-      \]
-      The shift makes the solve invertible. The two shift terms cancel at convergence.
+    \loopfigure[3.35cm]{adjoint-sweep}
+    \begin{block}{Split fission production between the two iterates}
+      \centering
+      \(\displaystyle
+      \p{A^*-\alert{(1-\varepsilon)\frac{F^*}{\keff}}}\varphi^*_{n+1}
+      =s_n^*+\alert{\varepsilon\frac{F^*}{\keff}}\varphi^*_n
+      \)
     \end{block}
-    \begin{exampleblock}{Reference calculation}
-      At \(\varepsilon=10^{-2}\), relative field updates fall below \(10^{-10}\) in eight iterations.
-    \end{exampleblock}
+    \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.48\textwidth}
+        \begin{alertblock}{\(\varepsilon=0\)\quad Singular operator}
+          \centering
+          \(\displaystyle\p{A^*-\frac{F^*}{\keff}}\varphi^*_{n+1}=s_n^*\)
+        \end{alertblock}
+      \end{column}
+      \begin{column}{0.48\textwidth}
+        \begin{exampleblock}{\(\varepsilon=1\)\quad Full split}
+          \centering
+          \(\displaystyle A^*\varphi^*_{n+1}=s_n^*+\frac{F^*}{\keff}\varphi^*_n\)
+        \end{exampleblock}
+      \end{column}
+    \end{columns}
+    \note{Point to the fission operator on the left at zero shift, then to its action on the previous iterate on the right at full shift. At convergence the two iterates coincide and the original equation is recovered.}
   \end{frame}
 
   \begin{frame}[c]{The shift changes convergence}
@@ -147,18 +159,30 @@
     \end{exampleblock}
   \end{frame}
 
-  \begin{frame}{A diffusion term that matters in the adjoint}
-    \begin{block}{Temperature feedback in neutron diffusion}
-      Differentiating the weak form gives a contribution proportional to
+  \begin{frame}[c]{A diffusion term that matters in the adjoint}
+    For one neutron group, perturb the temperature by \(T'(x)\) and write \(D_T^g=\partial D^g/\partial T\).
+    \begin{block}{Weak variation paired with the adjoint flux}
       \[
-        \sum_g
-        \frac{\partial D^g}{\partial T}\,
-        (\partial_x\phi_g)\,(\partial_x\phi_g^*)
+        \int_\Omega D_T^g\,\alert{T'}\,(\partial_x\phi_g)\,(\partial_x\phi_g^*)\,\mathrm dx
       \]
     \end{block}
-    \begin{exampleblock}{From the weak term to the finite-volume mesh}
-      Reconstruct both gradients from face currents before integrating their product in the thermal adjoint source.
-    \end{exampleblock}
-    \note{The earlier implementation applied a diffusion operator assembled with the temperature derivative of the diffusion coefficient to the direct flux, then weighted the result locally by the adjoint flux. A spatially varying temperature perturbation requires the weak gradient product. This is separate from the moving-outlet diffusion term.}
+    \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.48\textwidth}
+        \uncover<2->{%
+            \begin{exampleblock}{Correct strong variation}
+              \centering
+              \(\displaystyle -\partial_x\p{D_T^g\,\alert{T'}\,\partial_x\phi_g}\)
+            \end{exampleblock}}
+      \end{column}
+      \begin{column}{0.48\textwidth}
+        \uncover<3->{%
+            \begin{block}{\alert{Earlier implementation}}
+              \centering
+              \(\displaystyle -\alert{T'}\,\partial_x\p{D_T^g\,\partial_x\phi_g}\)
+            \end{block}}
+      \end{column}
+    \end{columns}
+    \uncover<3->{\medskip The old code drops the term involving \(\partial_x T'\) before pairing with \(\phi_g^*\).}
+    \note{Pair each strong variation with \(\phi_g^*\). Periodic integration by parts, with diffusion understood weakly across material interfaces, gives the displayed weak form from the first variation. Its local density per unit \(T'\) is \(D_T^g(\partial_x\phi_g)(\partial_x\phi_g^*)\); the thermal adjoint right-hand side takes its negative. The earlier thermal source used the pointwise product of the adjoint flux with the diffusion operator built from \(D_T^g\) applied to the direct flux, with the corresponding overall source sign.}
   \end{frame}
 \end{openingstyle}

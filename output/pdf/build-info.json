@@ -9,7 +9,7 @@
     "defense.tex"
   ],
   "latexmk": "Initial Win CP for (console input, console output, system): (CP850, CP65001, CP1252)\nI changed them all to CP1252\nLatexmk, John Collins, 9 March 2026. Version 4.88",
-  "sha256": "a51e81adfb393a56605e4a35ec6568032ce68b592268600123c5d0f99864459d",
+  "sha256": "ed517a96c91e7be78c7883693e969496c871ad793e534fcc220becef61c3417e",
   "source_files": {
     "defense.tex": "f369eb28958e54174486d8189299c3ffe2120ca48241ba1b78c5d8b28749566d",
     "latexmkrc": "7ab0bdfb3bcd798e4c618162cd9b849dd50295c0d2eb00963e84e32de02f2e5f",
@@ -51,7 +51,7 @@
     "assets/authored/methods/method-4-operators.pdf": "3b6e36fb60acf3e0b06711e5aa5338bf40261b4087de8cf9e0fed54b29b98715",
     "assets/authored/methods/method-4.pdf": "994e6bd9deda5dc65c0c9a83bf6a0c24ce37e52c2d29f13a8e53cf0c75ca66b0",
     "assets/authored/methods/method-5.pdf": "131d01f64116df03f3e60965b6f1ff466be51c0fad11ea5bcc5d53847a388987",
-    "tools/cavity_figures.py": "669033cd2fda7cb11269bc6f401ecccf06962df987fa39ec7ca53d374b0b10cc",
+    "tools/cavity_figures.py": "1467d1cf6ed923234034417d13d82174b972111d5257b31fe05ac1e6dbbb9256",
     "assets/authored/cavity/build.json": "9790e786451373b649e3efcdd4abb31cecc753139ff44bdffe2ba9e5c0f01bc5",
     "assets/authored/cavity/discrepancies.pdf": "d0e589759a0c3194eef661f257a2463827efbdba63c879359d64630f19c32217",
     "assets/authored/cavity/lid.pdf": "4ad2dfece7ae67f39158c074d2e7c8d05a079a75454a8a5e2c28665772ef66b4",
@@ -80,10 +80,10 @@
     "assets/external/thesis-cavity-temperature.pdf": "d6be0e348279752aa8f713818811d31f6a3f23c5d1b92f13f3f362c79b7af156",
     "assets/external/thesis-coupled-physics.pdf": "e61430fdebbe212b646966f615ab7368c8b89ec1656e7448118a9f475ad76ab3",
     "slides/01-introduction.tex": "3edfdd4a126c42a97cc7ec587f8abfd1559f15c4161bb2c04dc61f23f69293b4",
-    "slides/02-loop.tex": "14280712bb6f5cfc38facb5c178de1a7c41c9f98766e49a58c0d26f48cf1da59",
-    "slides/03-cavity.tex": "bf581c2ee2dbaf889f5d9e14932dfb6c93408f3731e57625e56ac56c211f92bd",
-    "slides/04-adjoint.tex": "778b2bde72af8a868f070e8396f1d136c40b9b21ae50d2d89ab65a4d2fbc252d",
-    "slides/05-conclusions.tex": "d7c1dbf201610f8d9dce1f90bfa4e5a7f116a189c8b33a10646357eb84845690",
+    "slides/02-loop.tex": "cd853739ab91f20420ddaa34d6515bbff90a16472b805a1d4bb44c2e6e1cf629",
+    "slides/03-cavity.tex": "e840f9cde81e84aafae34488ff6756740333dd0efc8c9da35512a8d59f8638a9",
+    "slides/04-adjoint.tex": "2073b99c9cb02098409c218f7496e6a24195baad5aee7042108b780f5c48c468",
+    "slides/05-conclusions.tex": "567a7d956fe11c95a160218203c065eb85cb66ca91f58315e0600cd95b310136",
     "slides/backup.tex": "3b31d13bfe5b51523d9dea9fc27f91c0f20e2216cf8c423cddba879c375a0d80",
     "slides/intro-circuit.tex": "7994349486b4e87019b0a415ee039e33cdef15e072fa33ffaa08cf98fe12fc34",
     "slides/titlepage.tex": "73d548e2ea39363382c12f931ed63ab5bb4ce29f5e63357d45f92b1b34a2a67c"
