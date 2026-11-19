@@ -10,12 +10,13 @@ from opening_figures import BLUE, INK, RED, ROOT
 
 OUT = ROOT / 'assets/authored/cavity'
 STAGES = ('thermal', 'flux', 'precursors', 'normalise')
-NAMES = ('discrepancies', 'lid', *(f'split-{stage}' for stage in STAGES))
+NAMES = ('discrepancies', 'lid', 'lid-profile', *(f'split-{stage}' for stage in STAGES))
+LID_STUDY = OUT / 'lid-study.json'
 
 
 def source_hash():
     sources = (Path(__file__), ROOT / 'tools/opening_figures.py',
-               ROOT / 'defensefonts.sty', ROOT / 'requirements-figures.txt')
+               ROOT / 'defensefonts.sty', ROOT / 'requirements-figures.txt', LID_STUDY)
     return hashlib.sha256(''.join(path.read_text(encoding='utf-8')
                                   for path in sources).encode()).hexdigest()
 
@@ -41,6 +42,7 @@ def generate():
     import matplotlib as mpl
     mpl.use('pgf')
     import matplotlib.pyplot as plt
+    import numpy as np
     from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
     from matplotlib.ticker import LogFormatterMathtext, LogLocator, NullFormatter
 
@@ -117,6 +119,26 @@ def generate():
     arrow(ax, (3.08, 2.93), (3.08, 4.53))
     ax.text(3.28, 3.41, r'$n$', color=BLUE, va='center')
     save(fig, 'lid')
+
+    study = json.loads(LID_STUDY.read_text(encoding='utf-8'))
+    width = study['lid_length_m']
+    amplitude = study['nominal_peak_speed_mps']
+    ramp_width = width * next(case['ramp_fraction_per_side'] for case in study['cases']
+                             if case['profile'] == 'smooth')
+    x = np.linspace(0, width, 601)
+    s = np.clip(np.minimum(x, width - x) / ramp_width, 0, 1)
+    speed = amplitude * s**3 * (10 - 15*s + 6*s**2)
+    fig = plt.figure(figsize=(6.7 / 2.54, 5.3 / 2.54))
+    ax = fig.add_axes([.22, .22, .74, .71])
+    ax.plot(x, speed, color=BLUE, lw=1.7, label='Tapered')
+    ax.hlines(amplitude, 0, width, color=RED, linestyles='--', lw=1.1, label='Sharp')
+    ax.set(xlim=(0, width), ylim=(-.015, .6), xticks=(0, .5, 1, 1.5, 2),
+           yticks=(0, .25, .5), xlabel=r'Position along lid (m)',
+           ylabel=r'Lid speed (m/s)')
+    ax.grid(color='#d4d7df', linewidth=.45)
+    ax.set_axisbelow(True)
+    ax.legend(loc='lower center', frameon=False, fontsize=8.5)
+    save(fig, 'lid-profile')
 
     # Chapter 5 maxima for operator data and individual scalar discrepancies.
     rows = [

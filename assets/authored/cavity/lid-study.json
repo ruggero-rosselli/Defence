@@ -1,0 +1,37 @@
+{
+  "base_commit": "6f9036831149f6c49b79faca1360cc733d622a28",
+  "mesh": [
+    100,
+    100
+  ],
+  "supg": true,
+  "nominal_peak_speed_mps": 0.5,
+  "fission_power_w": 1000000000.0,
+  "outer_update_tolerance": 1e-10,
+  "cases": [
+    {
+      "profile": "sharp",
+      "ramp_fraction_per_side": 0.0,
+      "adjoint_pcm_per_mps": 28.44099570218748,
+      "forward_pcm_per_mps": 27.074827713136074,
+      "relative_discrepancy_percent": 5.045897257505252,
+      "amplitude_step_mps": 5e-05,
+      "nominal_reactivity_pcm": -726.7042003073376,
+      "perturbed_reactivity_pcm": -726.702846565952,
+      "final_maximum_relative_update": 4.635402903884576e-11
+    },
+    {
+      "profile": "smooth",
+      "ramp_fraction_per_side": 0.1,
+      "adjoint_pcm_per_mps": 26.445635017578073,
+      "forward_pcm_per_mps": 26.350480021933297,
+      "relative_discrepancy_percent": 0.36111294961447526,
+      "amplitude_step_mps": 5e-05,
+      "nominal_reactivity_pcm": -726.8965788474802,
+      "perturbed_reactivity_pcm": -726.8952613234791,
+      "final_maximum_relative_update": 5.355374181467533e-11
+    }
+  ],
+  "lid_length_m": 2.0,
+  "smooth_profile": "U*s^3*(10-15*s+6*s^2), s=clip(min(x,L-x)/(0.1*L),0,1). The direct and adjoint use the same P2 trace."
+}
