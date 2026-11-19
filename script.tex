@@ -252,7 +252,9 @@ These are vertical cuts through the cavity. Look at the zooms on the temperature
 
 \subsubsection*{The fully coupled reference state}
 
-At the reference point I impose a lid speed of $0.5\,\mathrm{m\,s^{-1}}$ and a fission power of $1\,\mathrm{GW}$. The two fields show circulation and the resulting temperature distribution. The temperature changes where and how strongly the neutrons interact, completing the feedback loop. Across the thirty benchmark points in power and lid speed, the change in reactivity agrees with CEA's diffusion calculation to within $2.7\,\mathrm{pcm}$. That is a code-to-code comparison. I now take this one reference state and check its derivatives independently.
+At the reference point I impose a lid speed of $0.5\,\mathrm{m\,s^{-1}}$ and a fission power of $1\,\mathrm{GW}$. The four maps show how the fields fit together. Fission supplies heat, the flow transports it, and temperature feeds back on the nuclear coefficients. The precursor activity shows where delayed neutrons are emitted after the precursors have been carried by the flow.
+
+The table shows how reactivity changes from the neutronics-only calculation to the fully coupled solution at four operating points. The rightmost column is the reference case. Across all thirty points in the benchmark grid, FreeFEM agrees with CEA's diffusion calculation to within $2.7\,\mathrm{pcm}$ for this change. I now take the reference state and check its derivatives independently.
 
 \subsection{Sensitivity problem and split solve}
 

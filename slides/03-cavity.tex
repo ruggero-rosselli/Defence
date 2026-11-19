@@ -60,18 +60,45 @@
     \note{Both panels share the left legend. These are separate benchmark steps. The comparison changes the scalar element order and adds SUPG, so it does not isolate their individual effects. Velocity and pressure use P2 and P1 respectively.}
   \end{frame}
 
-  \begin{frame}[c]{The fully coupled reference state}
-    \framesubtitle{Lid speed $0.5\,\mathrm{m\,s^{-1}}$ and fission power $1\,\mathrm{GW}$}
-    \begin{columns}[T,onlytextwidth]
-      \begin{column}{0.49\textwidth}
-        \cavitypanel[4.75cm]{Velocity}{assets/external/thesis-cavity-streamlines.pdf}
-      \end{column}
-      \begin{column}{0.49\textwidth}
-        \cavitypanel[4.75cm]{Temperature}{assets/external/thesis-cavity-temperature.pdf}
-      \end{column}
-    \end{columns}
-    \begin{exampleblock}{Reactivity across 30 benchmark points}
-      Reactivity changes agree with CEA's diffusion calculation to within $2.7\,\mathrm{pcm}$.
-    \end{exampleblock}
+  \begin{frame}[c]
+    \frametitle{\alt<1>{The fully coupled reference state}{Reactivity changes across the benchmark}}
+    \framesubtitle{\alt<1>{Lid speed $0.5\,\mathrm{m\,s^{-1}}$ and fission power $1\,\mathrm{GW}$}%
+        {$\Delta\varrho$ from Step 0.2 to Step 1.4 (pcm)}}
+    \only<1>{%
+        \begin{columns}[T,onlytextwidth]
+          \begin{column}{0.24\textwidth}
+            \cavitypanel[4.75cm]{Velocity}{assets/external/thesis-cavity-streamlines.pdf}
+          \end{column}
+          \begin{column}{0.24\textwidth}
+            \cavitypanel[4.75cm]{Temperature}{assets/external/thesis-cavity-temperature.pdf}
+          \end{column}
+          \begin{column}{0.24\textwidth}
+            \cavitypanel[4.75cm]{Fission power}{assets/external/thesis-cavity-power.pdf}
+          \end{column}
+          \begin{column}{0.24\textwidth}
+            \cavitypanel[4.75cm]{DNP activity}{assets/external/thesis-cavity-dnp-activity.pdf}
+          \end{column}
+        \end{columns}
+      }
+    \only<2>{%
+        \begin{center}
+          \begin{tabular}{@{}l *{4}{S[table-format=-4.1]} @{}}
+            \toprule
+                     & \multicolumn{2}{c}{$u_{\mathrm{lid}}=0\,\mathrm{m\,s^{-1}}$}
+                     & \multicolumn{2}{c}{$u_{\mathrm{lid}}=0.5\,\mathrm{m\,s^{-1}}$}                                                               \\
+            \cmidrule(lr){2-3}\cmidrule(l){4-5}
+            Code     & {$0.2\,\mathrm{GW}$}                                           & {$1\,\mathrm{GW}$} & {$0.2\,\mathrm{GW}$} & {\textbf{1 GW}} \\
+            \midrule
+            FreeFEM  & -262.2                                                         & -1205.3            & -271.0               & -1190.6         \\
+            CEA-diff & -263.4                                                         & -1206.2            & -273.7               & -1191.4         \\
+            PoliMi   & -266.0                                                         & -1227.0            & -284.0               & -1214.0         \\
+            PSI      & -268.0                                                         & -1215.1            & -278.1               & -1199.8         \\
+            \bottomrule
+          \end{tabular}
+        \end{center}
+        \begin{exampleblock}{Reactivity across 30 benchmark points}
+          FreeFEM and CEA-diff agree within $2.7\,\mathrm{pcm}$ across the full grid.
+        \end{exampleblock}
+      }
   \end{frame}
 \end{openingstyle}

@@ -69,6 +69,22 @@
       "source_path": "../adjoint-msr-thesis/figures/benchmark/14/direct/T.pdf",
       "source_sha256": "d6be0e348279752aa8f713818811d31f6a3f23c5d1b92f13f3f362c79b7af156",
       "sha256": "d6be0e348279752aa8f713818811d31f6a3f23c5d1b92f13f3f362c79b7af156"
+    },
+    {
+      "asset": "assets/external/thesis-cavity-power.pdf",
+      "credit": "Ruggero Rosselli",
+      "source_title": "PhD thesis: Step 1.4 reference fission-power density",
+      "source_path": "../adjoint-msr-thesis/figures/benchmark/14/direct/power.pdf",
+      "source_sha256": "c1bcd5c0f870b3597304171dbe064ab8a35f0c0da83059bf50c78af24fb821b8",
+      "sha256": "c1bcd5c0f870b3597304171dbe064ab8a35f0c0da83059bf50c78af24fb821b8"
+    },
+    {
+      "asset": "assets/external/thesis-cavity-dnp-activity.pdf",
+      "credit": "Ruggero Rosselli",
+      "source_title": "PhD thesis: Step 1.4 reference total DNP activity density",
+      "source_path": "../adjoint-msr-thesis/figures/benchmark/14/direct/DNP_activity.pdf",
+      "source_sha256": "de53970ea66f24f217a96e3128b9583e383d711d1214398d19532a52d9a8f772",
+      "sha256": "de53970ea66f24f217a96e3128b9583e383d711d1214398d19532a52d9a8f772"
     }
   ]
 }
