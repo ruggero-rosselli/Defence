@@ -9,7 +9,7 @@
     "defense.tex"
   ],
   "latexmk": "Initial Win CP for (console input, console output, system): (CP850, CP65001, CP1252)\nI changed them all to CP1252\nLatexmk, John Collins, 9 March 2026. Version 4.88",
-  "sha256": "df19c0b9bf40525a8f2d827db45e312f592204c1106cdd49c2a931998cfb168d",
+  "sha256": "85669794499867ba15b06a2b4946b89910add4789e15dc348f2dcae5fcf511c4",
   "source_files": {
     "defense.tex": "f369eb28958e54174486d8189299c3ffe2120ca48241ba1b78c5d8b28749566d",
     "latexmkrc": "7ab0bdfb3bcd798e4c618162cd9b849dd50295c0d2eb00963e84e32de02f2e5f",
@@ -85,8 +85,8 @@
     "assets/external/thesis-coupled-physics.pdf": "e61430fdebbe212b646966f615ab7368c8b89ec1656e7448118a9f475ad76ab3",
     "slides/01-introduction.tex": "3edfdd4a126c42a97cc7ec587f8abfd1559f15c4161bb2c04dc61f23f69293b4",
     "slides/02-loop.tex": "15a60458237a305c34091e736c5663451657a81b393789885c8f2b4c103faabb",
-    "slides/03-cavity.tex": "be3af23e0fe15b35caa76e55cb2ca69396db77945c82ee8b53971d15171ff5c5",
-    "slides/04-adjoint.tex": "34f7fc97d865451da62d2302bd22a63f25441e1c39846caca8d3d7d7310538a0",
+    "slides/03-cavity.tex": "dfdaf34c4128d29b54afd7ab439c3e31626b5a696f2e0de50a3c28c52f08002f",
+    "slides/04-adjoint.tex": "97a6dec1e1f946bfad17be832896b115e4ccb0938dc93faea0f14ce72c54c6b9",
     "slides/05-conclusions.tex": "31c38ea5e2bd3ce59f3ddd68814477eabb0e4475bf6ca43e68acc0d5a57ecc3c",
     "slides/backup.tex": "3b31d13bfe5b51523d9dea9fc27f91c0f20e2216cf8c423cddba879c375a0d80",
     "slides/intro-circuit.tex": "7994349486b4e87019b0a415ee039e33cdef15e072fa33ffaa08cf98fe12fc34",

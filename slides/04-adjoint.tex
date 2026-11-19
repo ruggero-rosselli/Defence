@@ -1,7 +1,7 @@
 ﻿\subsection{Sensitivity problem and split solve}
 
 \begin{openingstyle}
-  \begin{frame}[c]{Same Lagrangian, with the flow as a constraint}
+  \begin{frame}[c]{From the Lagrangian to the Navier--Stokes adjoint}
     \begin{columns}[T,onlytextwidth]
       \begin{column}{0.32\textwidth}
         \begin{block}{Response}
@@ -21,6 +21,7 @@
         \frac{\mathrm d\varrho}{\mathrm d\alpha}
         =\left.\frac{\partial\Lagr}{\partial\alpha}\right|_{\text{direct and adjoint solutions}}
       \]
+      The Navier--Stokes adjoint accounts for changes in velocity induced by the perturbation.
     \end{exampleblock}
   \end{frame}
 
@@ -74,26 +75,36 @@
 \subsection{Results and the moving lid}
 
 \begin{openingstyle}
-  \begin{frame}[c]{Flow reshapes precursor importance}
+  \begin{frame}[c]{Reactivity sensitivities to neutronics data}
     \begin{columns}[T,onlytextwidth]
       \begin{column}{0.49\textwidth}
-        \cavitypanel[5.3cm]{Long-lived group $c_1^*$}{assets/gt/Cavity/Adjoint/cstar_1.pdf}
+        \only<1>{\cavitypanel[5.2cm]{Diffusion coefficients}{assets/adjoint/sensitivities/diffusion_coefficients.pdf}}
+        \only<2>{\cavitypanel[5.2cm]{Fission cross-sections}{assets/adjoint/sensitivities/fission_cross_sections.pdf}}
       \end{column}
       \begin{column}{0.49\textwidth}
-        \cavitypanel[5.3cm]{Short-lived group $c_8^*$}{assets/gt/Cavity/Adjoint/cstar_8.pdf}
+        \only<1>{\cavitypanel[5.2cm]{Total cross-sections}{assets/adjoint/sensitivities/total_cross_sections.pdf}}
+        \only<2>{\cavitypanel[5.2cm]{Scattering transfers}{assets/adjoint/sensitivities/sigma_s_matrix_3d.pdf}}
       \end{column}
     \end{columns}
-    \note{These are signed precursor adjoints for the reactivity response. The sign follows the convention $\Lagr=J+\mathcal R$. Compare spatial patterns.}
+    \note{Point out the signs and the variation across energy groups. For scattering, each pair is one source--destination transfer. The adjoint and forward finite differences nearly overlap in all four families.}
   \end{frame}
 
-  \begin{frame}[c]{Reactivity sensitivity to neutron diffusion}
-    \cavityfigure[5.6cm]{assets/adjoint/sensitivities/diffusion_coefficients.pdf}
-    \note{Increasing a diffusion coefficient increases leakage and reduces reactivity at this reference point. Compare across the six energy groups and point out that the adjoint and forward differences are visually superposed.}
-  \end{frame}
-
-  \begin{frame}[c]{103 sensitivities from one coupled adjoint}
-    \cavityfigure[5.0cm]{assets/authored/cavity/discrepancies.pdf}
-    \openingcaption{Selected comparisons at the reference state. Each nuclear-data point is the maximum over its family.}
+  \begin{frame}[c]
+    \frametitle{\alt<1>{Reactivity sensitivities to delayed-neutron data}{103 sensitivities from one coupled adjoint}}
+    \only<1>{%
+        \begin{columns}[T,onlytextwidth]
+          \begin{column}{0.49\textwidth}
+            \cavitypanel[5.2cm]{Precursor decay constants}{assets/adjoint/sensitivities/delayed_neutron_decay_constants.pdf}
+          \end{column}
+          \begin{column}{0.49\textwidth}
+            \cavitypanel[5.2cm]{Delayed-neutron fractions}{assets/adjoint/sensitivities/delayed_neutron_fractions.pdf}
+          \end{column}
+        \end{columns}
+      }
+    \only<2>{%
+        \cavityfigure[5.0cm]{assets/authored/cavity/discrepancies.pdf}
+        \openingcaption{Selected comparisons at the reference state. Each nuclear-data point is the maximum over its family.}
+      }
     \note{The reference was reused for 103 additional forward finite-difference solves. Gravity probes the path through momentum. Some weak sensitivities and delayed-neutron derivatives also have larger relative discrepancies. The continuous adjoint is stabilised after derivation and explicit SUPG derivatives are omitted in sensitivity post-processing.}
   \end{frame}
 

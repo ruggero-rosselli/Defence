@@ -260,7 +260,7 @@ The table shows how reactivity changes from the neutronics-only calculation to t
 
 \subsubsection*{Reuse the Lagrangian}
 
-I use the same Lagrangian construction as for the loop. The response in this test is reactivity. The constraints are neutronics with delayed precursors, momentum and incompressibility, the energy balance and prescribed power. I solve the adjoint at the reference state, then differentiate the explicit parameter dependence of the Lagrangian. The new part is that the momentum equation and its boundary data are now among the constraints. The derivative can therefore include the chain from a change in flow to a change in reactivity.
+I use the same Lagrangian construction as for the loop, with reactivity as the response. The direct cavity model already solves for velocity and pressure. The contribution here is to differentiate the Navier--Stokes equations as part of the coupled adjoint. The derivative then accounts for changes in velocity and their effects on heat and precursor transport. I solve the adjoint at the reference state, then differentiate the explicit parameter dependence of the Lagrangian.
 
 \subsubsection*{Split the singular neutronics block}
 
@@ -274,13 +274,11 @@ I can reuse the three block factorisations because the direct state is fixed. Th
 
 \subsection{Results and the moving lid}
 
-\subsubsection*{The precursor adjoint reveals transport}
-
-Compare a long-lived group with a short-lived group. For the long-lived group the flow redistributes the importance of adding a precursor because it can travel before decaying. For the short-lived group the field is more concentrated towards the centre, where adding a neutron matters most. With my Lagrangian sign convention, the negative adjoint values here correspond to a positive reactivity response to local precursor addition.
-
 \subsubsection*{Compare derivatives with finite differences}
 
-Here are the sensitivities to the six neutron diffusion coefficients. Increasing a diffusion coefficient increases leakage and reduces reactivity in this case. The size of that effect depends on the energy group. The two methods give nearly identical bars.
+Here are four families of sensitivities for the six-group neutronics model. Increasing a diffusion coefficient or a total cross-section reduces reactivity at this reference point. Increasing a fission cross-section raises it. The scattering plot shows derivatives for transfers between pairs of energy groups. The adjoint and forward differences are nearly superposed across all four families.
+
+For delayed neutrons, I vary the precursor decay constants and the delayed-neutron fractions. Several of the shortest-lived groups contribute very small sensitivities. A small absolute difference there can give a large relative difference.
 
 I used one coupled adjoint solution for 103 derivatives. The comparison required 103 additional direct solves with forward finite differences. For neutron diffusion coefficients, total and fission cross-sections and scattering transfers, the largest relative discrepancy was $0.0582\%$. Gravity is a useful different test. It enters through momentum, so its $0.124\%$ discrepancy checks the response transmitted through the flow.
 
