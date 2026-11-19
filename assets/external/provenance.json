@@ -26,6 +26,19 @@
       "sha256": "7b98b9ac9978858cefb2733145b36bae50c3928e508d14a7ecc1e1db353b197f"
     },
     {
+      "asset": "assets/external/thesis-coupled-physics.pdf",
+      "credit": "Ruggero Rosselli",
+      "source_title": "PhD thesis, Figure 2.9: Neutronic - thermal hydraulic couplings",
+      "source_path": "../adjoint-msr-thesis/figures/background/coupled_physics.tex",
+      "source_sha256": "5d89e7c01f646fc0d836ff304038e0b17a8f38741db5a6abbc49e97eedea6e77",
+      "figure": "2.9",
+      "adaptation": "Original TikZ: yscale=0.48; compact block padding and line spacing; legend lowered; lower DHP-transport edge given clearance and 3pt bends. Labels and coupling directions unchanged.",
+      "build_command": "python tools/import_thesis_couplings.py",
+      "font_policy": "defensefonts.sty",
+      "font_policy_sha256": "55c6778b3d95bf510b6aba9c1af390f9c7f6f95f69563c4c0c8f66858591f810",
+      "sha256": "e61430fdebbe212b646966f615ab7368c8b89ec1656e7448118a9f475ad76ab3"
+    },
+    {
       "asset": "assets/external/thesis-cavity-coupling.pdf",
       "credit": "Ruggero Rosselli",
       "source_title": "PhD thesis: Couplings in the stationary core model",
@@ -56,19 +69,6 @@
       "source_path": "../adjoint-msr-thesis/figures/benchmark/14/direct/T.pdf",
       "source_sha256": "d6be0e348279752aa8f713818811d31f6a3f23c5d1b92f13f3f362c79b7af156",
       "sha256": "d6be0e348279752aa8f713818811d31f6a3f23c5d1b92f13f3f362c79b7af156"
-    },
-    {
-      "asset": "assets/external/thesis-coupled-physics.pdf",
-      "credit": "Ruggero Rosselli",
-      "source_title": "PhD thesis, Figure 2.9: Neutronic - thermal hydraulic couplings",
-      "source_path": "../adjoint-msr-thesis/figures/background/coupled_physics.tex",
-      "source_sha256": "5d89e7c01f646fc0d836ff304038e0b17a8f38741db5a6abbc49e97eedea6e77",
-      "figure": "2.9",
-      "adaptation": "Original TikZ: yscale=0.48; compact block padding and line spacing; legend lowered; lower DHP-transport edge given clearance and 3pt bends. Labels and coupling directions unchanged.",
-      "build_command": "python tools/import_thesis_couplings.py",
-      "font_policy": "defensefonts.sty",
-      "font_policy_sha256": "56b08cb52535ed945022388d446cedde9fab48d99f0a7d0e81a7cdf960799fad",
-      "sha256": "dbb0cde7afb626963a1634e3143bfe9196079aff2216d8e0cc918bad49922904"
     }
   ]
 }
