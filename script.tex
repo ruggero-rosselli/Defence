@@ -226,13 +226,13 @@ The core length has the largest scaled sensitivity in this test. The exchanger t
 
 One term illustrates what can make an adjoint tricky to implement. When I differentiate neutron diffusion with respect to temperature, the weak form gives a product of the direct and adjoint flux gradients. In my cell-centred finite-volume code, I have to reconstruct those gradients and assemble their product for the thermal adjoint. For the two-dimensional cavity, I wanted to write these coupling terms directly as weak integrals.
 
-\section{CNRS benchmark in FreeFEM}
+\section{2D cavity benchmark and coupled adjoint}
 
 \subsection{Cavity and physical coupling}
 
 \subsubsection*{Why I switched to FreeFEM}
 
-FreeFEM is an open-source finite-element environment. I specify the mesh, finite-element spaces and weak forms, and FreeFEM assembles the matrices. I still derive the adjoint equations and their coupling terms. The advantage is that I can write a term like the gradient product directly in the weak form and let FreeFEM handle the finite-element assembly. With that in place, I can ask what happens when the flow itself responds to a perturbation.
+FreeFEM is an open-source finite-element environment with tools for meshing and solving sparse systems. For this work, its main advantage is that I can write the gradient product directly as a weak integral and let FreeFEM assemble it. In the cavity, I can then account for how the flow itself responds to a perturbation.
 
 \subsubsection*{A benchmark in which the velocity is solved}
 
@@ -253,8 +253,6 @@ These are vertical cuts through the cavity. Look at the zooms on the temperature
 \subsubsection*{The fully coupled reference state}
 
 At the reference point I impose a lid speed of $0.5\,\mathrm{m\,s^{-1}}$ and a fission power of $1\,\mathrm{GW}$. The two fields show circulation and the resulting temperature distribution. The temperature changes where and how strongly the neutrons interact, completing the feedback loop. Across the thirty benchmark points in power and lid speed, the change in reactivity agrees with CEA's diffusion calculation to within $2.7\,\mathrm{pcm}$. That is a code-to-code comparison. I now take this one reference state and check its derivatives independently.
-
-\section{Adjoint method application}
 
 \subsection{Sensitivity problem and split solve}
 

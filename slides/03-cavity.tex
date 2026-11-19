@@ -1,22 +1,14 @@
-﻿\section{CNRS benchmark in FreeFEM}
+﻿\section{2D cavity benchmark and coupled adjoint}
 
 \subsection{Cavity and physical coupling}
 
 \begin{openingstyle}
   \begin{frame}[c]{FreeFEM for the coupled cavity}
     \framesubtitle{An open-source finite-element environment}
-    \begin{columns}[T,onlytextwidth]
-      \begin{column}{0.47\textwidth}
-        \begin{block}{What we specify}
-          Mesh, finite-element spaces and the weak forms of the direct and adjoint equations.
-        \end{block}
-      \end{column}
-      \begin{column}{0.47\textwidth}
-        \begin{block}{What FreeFEM assembles}
-          Sparse matrices and right-hand sides from the weak integrals.
-        \end{block}
-      \end{column}
-    \end{columns}
+    \begin{itemize}
+      \item Mesh generation, finite-element spaces and sparse solvers
+      \item Assembly directly from weak integrals
+    \end{itemize}
     \begin{exampleblock}{The same diffusion term in two dimensions}
       \[
         \sum_g\int_\Omega
