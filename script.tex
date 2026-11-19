@@ -224,15 +224,15 @@ The other terms in the Lagrangian give similar interface contributions. Diffusio
 
 The core length has the largest scaled sensitivity in this test. The exchanger temperature is another useful check: warming the salt entering the core decreases reactivity through temperature feedback. Across all sixteen inputs, the discrepancies with centred finite differences were below $0.01\%$ on the chosen mesh. The practical result is that one adjoint solve supplied all sixteen derivatives. Checking them by centred differences required thirty-two perturbed direct calculations.
 
-That agreement took work. Take the diffusion term in one neutron energy group and perturb the temperature by a spatially varying field $T'(x)$. In the weak form, differentiating the diffusion coefficient gives a product of the direct and adjoint flux gradients, weighted by $D_T^g T'$. This contributes to the thermal adjoint source.
-
-In the strong variation, $T'$ sits inside the spatial derivative. Integrating by parts against the adjoint flux gives the weak expression above. My earlier code applied the diffusion operator assembled with $D_T^g$ to the direct flux, then weighted the result locally by the adjoint flux. Its continuous counterpart puts $T'$ outside the derivative and drops the term involving $\partial_x T'$. In the finite-volume code I now reconstruct both gradients from the face currents and integrate their product.
-
-The loop gives me a verified starting point. In the cavity I can ask what happens when the flow itself also responds to a perturbation.
+One term illustrates what can make an adjoint tricky to implement. When I differentiate neutron diffusion with respect to temperature, the weak form gives a product of the direct and adjoint flux gradients. In my cell-centred finite-volume code, I have to reconstruct those gradients and assemble their product for the thermal adjoint. For the two-dimensional cavity, I wanted to write these coupling terms directly as weak integrals.
 
 \section{CNRS benchmark in FreeFEM}
 
 \subsection{Cavity and physical coupling}
+
+\subsubsection*{Why I switched to FreeFEM}
+
+FreeFEM is an open-source finite-element environment. I specify the mesh, finite-element spaces and weak forms, and FreeFEM assembles the matrices. I still derive the adjoint equations and their coupling terms. The advantage is that I can write a term like the gradient product directly in the weak form and let FreeFEM handle the finite-element assembly. With that in place, I can ask what happens when the flow itself responds to a perturbation.
 
 \subsubsection*{A benchmark in which the velocity is solved}
 

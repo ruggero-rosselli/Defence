@@ -3,6 +3,30 @@
 \subsection{Cavity and physical coupling}
 
 \begin{openingstyle}
+  \begin{frame}[c]{FreeFEM for the coupled cavity}
+    \framesubtitle{An open-source finite-element environment}
+    \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.47\textwidth}
+        \begin{block}{What we specify}
+          Mesh, finite-element spaces and the weak forms of the direct and adjoint equations.
+        \end{block}
+      \end{column}
+      \begin{column}{0.47\textwidth}
+        \begin{block}{What FreeFEM assembles}
+          Sparse matrices and right-hand sides from the weak integrals.
+        \end{block}
+      \end{column}
+    \end{columns}
+    \begin{exampleblock}{The same diffusion term in two dimensions}
+      \[
+        \sum_g\int_\Omega
+        \frac{\partial D^g}{\partial T}\,
+        \nabla\phi_g\cdot\nabla\phi_g^*\,T'\,\mathrm dx
+      \]
+    \end{exampleblock}
+    \note{FreeFEM is an open-source finite-element environment. We derive the weak adjoint terms and supply them to FreeFEM for assembly.}
+  \end{frame}
+
   \begin{frame}[c]{A cavity with solved flow}
     \begin{columns}[c,onlytextwidth]
       \begin{column}{0.52\textwidth}

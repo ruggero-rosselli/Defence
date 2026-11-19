@@ -160,29 +160,17 @@
   \end{frame}
 
   \begin{frame}[c]{A diffusion term that matters in the adjoint}
-    For one neutron group, perturb the temperature by \(T'(x)\) and write \(D_T^g=\partial D^g/\partial T\).
-    \begin{block}{Weak variation paired with the adjoint flux}
+    \begin{block}{Temperature feedback in neutron diffusion}
+      Differentiating the weak form gives the gradient product
       \[
-        \int_\Omega D_T^g\,\alert{T'}\,(\partial_x\phi_g)\,(\partial_x\phi_g^*)\,\mathrm dx
+        \sum_g
+        \frac{\partial D^g}{\partial T}\,
+        (\partial_x\phi_g)\,(\partial_x\phi_g^*)
       \]
     \end{block}
-    \begin{columns}[T,onlytextwidth]
-      \begin{column}{0.48\textwidth}
-        \uncover<2->{%
-            \begin{exampleblock}{Correct strong variation}
-              \centering
-              \(\displaystyle -\partial_x\p{D_T^g\,\alert{T'}\,\partial_x\phi_g}\)
-            \end{exampleblock}}
-      \end{column}
-      \begin{column}{0.48\textwidth}
-        \uncover<3->{%
-            \begin{block}{\alert{Earlier implementation}}
-              \centering
-              \(\displaystyle -\alert{T'}\,\partial_x\p{D_T^g\,\partial_x\phi_g}\)
-            \end{block}}
-      \end{column}
-    \end{columns}
-    \uncover<3->{\medskip The old code drops the term involving \(\partial_x T'\) before pairing with \(\phi_g^*\).}
-    \note{Pair each strong variation with \(\phi_g^*\). Periodic integration by parts, with diffusion understood weakly across material interfaces, gives the displayed weak form from the first variation. Its local density per unit \(T'\) is \(D_T^g(\partial_x\phi_g)(\partial_x\phi_g^*)\); the thermal adjoint right-hand side takes its negative. The earlier thermal source used the pointwise product of the adjoint flux with the diffusion operator built from \(D_T^g\) applied to the direct flux, with the corresponding overall source sign.}
+    \begin{exampleblock}{Assembly on the finite-volume mesh}
+      Reconstruct both flux gradients and integrate their product in the thermal adjoint.
+    \end{exampleblock}
+    \note{The derivative is compact in weak form. Putting it into a cell-centred finite-volume code takes care with the gradient reconstruction. This motivates writing the weak integrals directly in FreeFEM for the cavity.}
   \end{frame}
 \end{openingstyle}
