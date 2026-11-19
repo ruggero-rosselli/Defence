@@ -9,9 +9,9 @@
     "script.tex"
   ],
   "latexmk": "Initial Win CP for (console input, console output, system): (CP850, CP65001, CP1252)\nI changed them all to CP1252\nLatexmk, John Collins, 9 March 2026. Version 4.88",
-  "sha256": "0ee9c4ac905e3e14d5821e33887760aeff53bcb0107b0e562e41a308ffa7425c",
+  "sha256": "c1119a9da36cd1eee3450f170b48b813af582e3152710380e7e72d6318f0b94c",
   "source_files": {
-    "script.tex": "3ef5d11a7001223289e9d81a00d20b9f62a8cbd6e6a4226cea80180cd2e85342",
+    "script.tex": "7ea560ff7bdffe301bdd09ada00cef15827003378f01b51caa1233e66a946efc",
     "latexmkrc": "7ab0bdfb3bcd798e4c618162cd9b849dd50295c0d2eb00963e84e32de02f2e5f",
     "tools/build.py": "ab9acf22085f8bba641859a9e6ee07f1174a008a8a18831429ba8dedf644e8a7",
     "tools/format_tex.py": "c9ab3636a7ef85dc090eaad0198bd5917cde5fbc2bb00c385cc27c375284c9ac",

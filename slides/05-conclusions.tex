@@ -1,17 +1,29 @@
 ﻿\section{Conclusions}
 
-\subsection{Contributions and next responses}
+\subsection{Conclusions and perspectives}
 
 \begin{openingstyle}
-  \begin{frame}[c]{Coupled derivatives for circulating-fuel models}
+  \begin{frame}[c]{Conclusions}
+    \begin{block}{Coupled continuous adjoint}
+      The Lagrangian gives the adjoint equations and conditions. One coupled adjoint per response gives many derivatives at the reference state.
+    \end{block}
     \begin{block}{1D loop}
-      Verified the Lagrangian formulation against centred differences, including a moving core boundary.
+      All 16 reactivity derivatives agree with centred differences within \(0.01\%\), including the moving core outlet.
     \end{block}
     \begin{block}{2D cavity}
-      Differentiated the solved flow and obtained 103 reactivity sensitivities from one coupled adjoint.
+      Benchmarked the FreeFEM direct solver. Included the flow response and obtained 103 reactivity derivatives from one coupled adjoint.
     \end{block}
-    \begin{exampleblock}{Next responses}
-      Power peaking and maximum fuel temperature, for design changes and uncertainty propagation.
+  \end{frame}
+
+  \begin{frame}[c]{Perspectives}
+    \begin{block}{Transfer to reactor-analysis tools}
+      Adapt and verify the adjoint in APOLLO3--TRUST/TrioCFD or TRUST-NK.
+    \end{block}
+    \begin{block}{Extend the physical model}
+      Model the core and external fuel circuit together. Extend to 3D and include turbulence where needed.
+    \end{block}
+    \begin{exampleblock}{Use derivatives in design and uncertainty studies}
+      Target power peaking and maximum fuel temperature. Use shape derivatives for design and input covariances for uncertainty propagation.
     \end{exampleblock}
   \end{frame}
 \end{openingstyle}

@@ -294,15 +294,21 @@ The adjoint gives $28.44\,\mathrm{pcm}/(\mathrm{m\,s^{-1}})$ and the forward dif
 
 \section{Conclusions}
 
-\subsection{Contributions and next responses}
+\subsection{Conclusions and perspectives}
 
 \subsubsection*{What the two applications establish}
 
-I derived a coupled continuous adjoint for circulating-fuel reactor models and implemented it in two settings. The loop verified the formulation, including a moving core boundary. The cavity adds the velocity response and shows how to split the critical neutronics adjoint into smaller solves. Together they show how one adjoint at a given reference state can be reused to evaluate many derivatives of the same response.
+The main contribution is a continuous adjoint for coupled neutronics and thermal hydraulics in circulating-fuel reactors. The Lagrangian gives the adjoint equations, their boundary and scalar conditions, and the expressions for the derivatives. Once the direct and adjoint states are known, I can evaluate many derivatives for the same response without further state solves.
+
+The one-dimensional loop gave me a first verification, including a derivative with respect to the position of the core outlet. All sixteen comparisons with centred finite differences agreed within $0.01\%$. In the CNRS cavity I benchmarked the direct FreeFEM solver, then included momentum and incompressibility in the adjoint. Flow changes therefore contribute through both heat and precursor transport. One coupled adjoint gave 103 reactivity derivatives. The comparison with finite differences supports the formulation and identifies where the numerical agreement needs more work.
 
 \subsubsection*{Where to take the method next}
 
-I would first quantify the effect of the lid corners and of the stabilisation on the derivative comparisons. The next responses I want to calculate are power peaking and maximum fuel temperature. The response changes the adjoint source, so I can reuse the formulation and solution strategy. A spatial maximum may need a smooth approximation, whose effect on the resulting derivative has to be checked. Those responses connect back to the questions at the beginning: which design changes reduce peaks, and which uncertain data matter most for the predicted margins?
+The thesis points to three extensions. First, adapt and verify the coupled adjoint in reactor-analysis tools such as APOLLO3--TRUST/TrioCFD or TRUST-NK. The partitioned solve is a starting point when neutronics and thermal hydraulics run in separate codes.
+
+Second, use the FreeFEM model to include the core and external fuel circuit in the same calculation. More detailed configurations would bring further requirements, including parallelisation for resolved three-dimensional models and differentiated turbulence closures where needed.
+
+Third, calculate derivatives for responses such as power peaking and maximum fuel temperature. A smooth approximation to a spatial maximum can give a regular adjoint source, and we would check its effect on the calculated derivatives. This brings us back to the opening examples. Shape derivatives could guide changes to the core and loop geometry, and sensitivities combined with input covariances could show which uncertain data matter most for the predicted margins.
 
 Thank you.
 
