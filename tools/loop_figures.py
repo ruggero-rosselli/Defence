@@ -212,19 +212,24 @@ def generate():
     rows = json.loads(source.read_text(encoding='utf-8'))['rows']
     figure, axis = plt.subplots(figsize=(14/2.54, 3.95/2.54), layout='constrained')
     families = [('Global inputs', [row for row in rows if not row['parameter'].startswith('beta_')]),
-                ('Delayed neutrons', [row for row in rows if row['parameter'].startswith('beta_') and not row['parameter'].startswith('beta_heat_')]),
-                ('Decay heat', [row for row in rows if row['parameter'].startswith('beta_heat_')])]
+                ('Delayed-neutron fractions', [row for row in rows if row['parameter'].startswith('beta_') and not row['parameter'].startswith('beta_heat_')]),
+                ('Decay-heat fractions', [row for row in rows if row['parameter'].startswith('beta_heat_')])]
+    maximum = max(rows, key=lambda row: row['relative_gap_percent'])
     for i, (_, group) in enumerate(families):
         offsets = [(j-(len(group)-1)/2)*.058 for j in range(len(group))]
         for offset, row in zip(offsets, group):
             core = row['parameter'] == 'core_length'
-            axis.scatter(i + offset, row['relative_gap_percent'], s=23, color=RED if core else BLUE)
-            if core:
-                axis.annotate('Core length', (i+offset, row['relative_gap_percent']),
-                              xytext=(11, 0), textcoords='offset points', va='center', color=RED, fontsize=8)
+            highlighted = core or row is maximum
+            axis.scatter(i + offset, row['relative_gap_percent'], s=23, color=RED if highlighted else BLUE)
+            if highlighted:
+                name = {'core_length': 'Core length', 'precursor_diffusion': 'Precursor diffusivity'}
+                label_text = name.get(row['parameter'], row['parameter'].replace('_', ' ').capitalize())
+                axis.annotate(label_text, (i+offset, row['relative_gap_percent']),
+                              xytext=(11, 0 if core else -6), textcoords='offset points',
+                              va='center', color=RED, fontsize=8)
     axis.axhline(.01, color=INK, lw=.7, ls='--')
     axis.set(yscale='log', ylim=(3e-6, .027), xlim=(-.45, 2.45),
-             ylabel=r'Relative difference (\%)', xticks=range(len(families)),
+             ylabel=r'Rel. difference (\%)', xticks=range(len(families)),
              xticklabels=[label for label, _ in families])
     axis.grid(axis='y', alpha=.18)
     axis.spines[['top', 'right']].set_visible(False)

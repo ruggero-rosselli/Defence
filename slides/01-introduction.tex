@@ -116,32 +116,27 @@
     \modelprogress
     \begin{modelequations}
       \begin{overlayarea}{\textwidth}{6.14cm}
-        \only<1-2>{
+        \only<1-3>{
             \modelheading{Neutron balance}{Fluxes $\phi_g(x,t)$}
             \modeloneline{
               \underbrace{\frac{1}{v^g}\frac{\partial\phi_g}{\partial t}}_{\text{storage}}
               \underbrace{-\nabla\!\cdot(D^g\nabla\phi_g)}_{\text{leakage}}
               +\underbrace{\Sigma_t^g\phi_g}_{\text{collisions}}
               =\underbrace{\sum_{g'}\Sigma_{s,0}^{g'\to g}\phi_{g'}}_{\text{scattering}}
-              +\underbrace{\only<2>{\alert{(1-\beta)}}\chi_p^g
+              +\underbrace{\only<2-3>{\alert{(1-\beta)}}\chi_p^g
                 \sum_{g'}(\nu\Sigma_f)^{g'}\phi_{g'}}_{\alt<1>{\text{fission}}{\text{prompt neutrons}}}
-              \uncover<2>{+\underbrace{\alert{\chi_d^g\sum_i\lambda_i c_i}}_{\text{delayed neutrons}}}
+              \uncover<2-3>{+\underbrace{\alert{\chi_d^g\sum_i\lambda_i c_i}}_{\text{delayed neutrons}}}
             }
           }
         \only<3>{
-            \modelheading{Delayed-neutron precursor balance}{Concentrations $c_i(x,t)$}
-            \[
+            \modelheading{Delayed-neutron precursors (DNPs)}{Concentrations $c_i(x,t)$}
+            \modeloneline[c]{
               \underbrace{\frac{\partial c_i}{\partial t}}_{\text{storage}}
               +\underbrace{\alert{u\!\cdot\nabla c_i}}_{\text{advection}}\quad
               \underbrace{-\nabla\!\cdot(D\nabla c_i)}_{\text{mixing}}
               +\underbrace{\lambda_i c_i}_{\text{decay}}
               =\underbrace{\beta_i\sum_g(\nu\Sigma_f)^g\phi_g}_{\text{production}}
-            \]
-            \bigskip
-            \[
-              \text{Fission}\ \longrightarrow\ c_i\ \xrightarrow{\ \lambda_i\ }\ \text{delayed neutrons}
-            \]
-
+            }
           }
         \only<4>{
             \modelheading{Mass and momentum conservation}{Velocity $u(x,t)$; pressure $p(x,t)$}
@@ -296,7 +291,7 @@
     \alt<1>{\uncertaintyfigure{nuclear-data-input}}{\uncertaintyfigure{nuclear-data-propagation}}
     \exampleresult<2->{s_k=\frac{\mathrm{d}\varrho}{\mathrm{d}\alpha_k}
         \qquad \operatorname{Var}(\varrho)\simeq s^{\mathsf T}C_\alpha s}
-    \examplecredit{Coefficient families from the six-group model; input marginals and output density are schematic. First-order propagation.}
+    % \examplecredit{Coefficient families from the six-group model; input marginals and output density are schematic. First-order propagation.}
     \note{One response, many input directions. Show six-entry vectors for diffusion, total and fission coefficients, then the six-by-six scattering matrix. The small bell curves schematically represent marginal input uncertainties. Their widths do not encode measured uncertainties, Gaussianity is illustrative, and independence is not assumed. These are the effective coefficient families differentiated in the thesis. Hold total fission power fixed while the full coupled state changes. Reveal the response spread and variance formula. Leave adjoint methods for the following methods discussion. A compatible covariance matrix for the effective coefficients would be an additional input to uncertainty propagation. The thesis calculates the sensitivities; it does not perform the full uncertainty study. The bell curve is conceptual and is not implied by the variance formula alone.}
   \end{frame}
 \end{openingstyle}

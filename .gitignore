@@ -21,3 +21,6 @@ Thumbs.db
 *.synctex.gz
 *.toc
 *.vrb
+
+# Personal notes
+notes.txt

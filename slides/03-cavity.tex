@@ -5,17 +5,25 @@
 \begin{openingstyle}
   \begin{frame}[c]{FreeFEM for the coupled cavity}
     \framesubtitle{An open-source finite-element environment}
-    \begin{itemize}
-      \item Mesh generation, finite-element spaces and sparse solvers
-      \item Assembly directly from weak integrals
-    \end{itemize}
-    \begin{exampleblock}{The same diffusion term in two dimensions}
-      \[
-        \sum_g\int_\Omega
-        \frac{\partial D^g}{\partial T}\,
-        \nabla\phi_g\cdot\nabla\phi_g^*\,T'\,\mathrm dx
-      \]
-    \end{exampleblock}
+    \begin{columns}[c,onlytextwidth]
+      \begin{column}{0.60\textwidth}
+        \begin{itemize}
+          \item Mesh generation, finite-element spaces and sparse solvers
+          \item Assembly directly from weak integrals
+        \end{itemize}
+        \begin{exampleblock}{The same diffusion term in two dimensions}
+          \[
+            \sum_g\int_\Omega
+            \frac{\partial D^g}{\partial T}\,
+            \nabla\phi_g\cdot\nabla\phi_g^*\,T'\,\mathrm dx
+          \]
+        \end{exampleblock}
+      \end{column}
+      \begin{column}{0.36\textwidth}
+        \cavityfigure[5.35cm]{assets/gt/image.png}
+        \conceptdescription{FreeFEM magnetostatic calculation}
+      \end{column}
+    \end{columns}
     \note{FreeFEM is an open-source finite-element environment. We derive the weak adjoint terms and supply them to FreeFEM for assembly.}
   \end{frame}
 

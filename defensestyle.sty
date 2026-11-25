@@ -129,8 +129,8 @@
   \begin{beamercolorbox}[wd=\linewidth,sep=4pt]{model heading}%
     #1\hfill #2
   \end{beamercolorbox}\endgroup\medskip}
-\newcommand{\modeloneline}[1]{%
-  \[\makebox[\linewidth][l]{$\displaystyle #1$}\]}
+\newcommand{\modeloneline}[2][l]{%
+  \par\noindent\makebox[\linewidth][#1]{$\displaystyle #2$}\par}
 \newcommand{\modeltime}[2]{%
   \alt<7>{#1#2+}{\alt<8>{#1\cancel{#2}+}{\phantom{#1#2+}}}}
 \newcommand{\modelother}[1]{\alt<9>{{\color{defenseInactive}#1}}{#1}}
