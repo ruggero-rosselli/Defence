@@ -2,6 +2,8 @@
 % Jury names: thesis frontmatter/covers/metadata.tex.
 % Presentation role labels follow Ruggero's requested simplification.
 \begingroup
+\newcommand{\coverlistheading}[1]{%
+  \multicolumn{2}{@{}l@{}}{{\color{CEAred}\fontsize{9pt}{11pt}\selectfont\textbf{#1}}}}
 \begin{frame}[plain,noframenumbering]
   \begin{textblock*}{\widthof{\inserttitlepagelogo}}[0,2.2](\textleftmargin,\paperheight)
     \vfill \inserttitlepagelogo \vspace*{12.5mm}
@@ -20,31 +22,31 @@
   \end{textblock*}
   \begin{textblock*}{14.2cm}(0.9cm,6.15cm)
     \color{black}\fontsize{8pt}{10pt}\selectfont
-    PhD defense, \insertdate\enspace---\enspace\defenseplace
+    PhD defence, \insertdate\enspace---\enspace\defenseplace
   \end{textblock*}
   \begin{textblock*}{14.2cm}(0.9cm,6.75cm)
-    {\color{CEAred}\fontsize{9pt}{11pt}\selectfont\textbf{Jury}}
-  \end{textblock*}
-  \begin{textblock*}{14.2cm}(0.9cm,7.20cm)
     \color{black}\fontsize{7pt}{8.5pt}\selectfont
     \setlength{\tabcolsep}{2pt}
     \begin{columns}[T,onlytextwidth,totalwidth=14.2cm]
       \begin{column}{6.461cm}
         \begin{tabular}{@{}l@{\hspace{1.5em}}l@{}}
+          \coverlistheading{Jury}                                \\[3pt]
           \textbf{Jean Ragusa} (Texas A\&M)           & Reviewer \\
           \textbf{Adrien Bidaud} (Grenoble INP--UGA)  & Reviewer \\
           \textbf{Anca Belme} (Sorbonne Universit\'e) & Examiner \\
           \textbf{Romain Le Tellier} (CEA Cadarache)  & Examiner \\
-          \textbf{Patrick Blaise} (Framatome)         & Examiner
+          \textbf{Patrick Blaise} (Framatome)         & Examiner \\
+          \textbf{Marco Tiberga} (EDF R\&D)           & Examiner
         \end{tabular}
       \end{column}
       \begin{column}{7.3cm}
         \begin{tabular}{@{}l@{\hspace{1.5em}}l@{}}
-          \textbf{Marco Tiberga} (EDF R\&D)                   & Examiner        \\
-          \textbf{Gr\'egoire Allaire} (\'Ecole polytechnique) & Thesis director \\
-          \textbf{Cyril Patricot} (CEA/SERMA)                 & Supervisor      \\
-          \textbf{Maria-Adela Puscas} (CEA/STMF)              & Supervisor      \\
-          \textbf{Fran\c{c}ois Madiot} (CEA/SERMA)            & Supervisor
+          \coverlistheading{Supervisors}                                              \\[3pt]
+          \textbf{Gr\'egoire Allaire} (\'Ecole polytechnique) & Thesis director, jury \\
+          \textbf{Maria-Adela Puscas} (CEA/STMF)              & Jury                  \\
+          \textbf{Cyril Patricot} (CEA/SERMA)                 &                       \\
+          \textbf{Fran\c{c}ois Madiot} (CEA/SERMA)            &                       \\
+          \textbf{Nathan Greiner}                             &
         \end{tabular}
       \end{column}
     \end{columns}
