@@ -331,6 +331,32 @@
 
 % Thesis background chapter, Applications to Reactor Physics.
 \begin{openingstyle}
+  \begin{frame}[c]{The roots of adjoint sensitivity analysis}
+    \begin{columns}[c,onlytextwidth]
+      \begin{column}{.51\linewidth}
+        \begin{block}{Classical perturbation theory}
+          The adjoint neutron flux weights changes that affect reactivity.
+        \end{block}
+        \begin{exampleblock}{Generalised perturbation theory (GPT)}
+          A response-specific importance for quantities such as reaction-rate ratios.
+          \examplecredit{\href{https://doi.org/10.1016/0368-3230(64)90142-9}{Usachev (1964)}, \href{https://doi.org/10.1016/0022-3107(67)90086-X}{Gandini (1967)}}
+        \end{exampleblock}
+        \begin{block}{Depletion perturbation theory}
+          Differentiate the coupled evolution of neutrons and nuclides during irradiation.
+        \end{block}
+      \end{column}
+      \begin{column}{.44\linewidth}
+        % Title crops from page 1 of the OECD NEA and OSTI scans linked below.
+        \includegraphics[width=\linewidth]{assets/external/gandini-1975-title.png}
+        \examplecredit{\href{https://www.oecd-nea.org/upload/docs/application/pdf/2020-01/neacrp-l-1975-130.pdf}{Gandini (1975), OECD NEA archive}}
+        \medskip
+        \includegraphics[width=\linewidth]{assets/external/williams-1978-title.png}
+        \examplecredit{\href{https://www.osti.gov/servlets/purl/6610866}{Williams (1978), Oak Ridge report}}
+      \end{column}
+    \end{columns}
+    \note{Relate GPT's response-specific importance to the adjoint for \(J_i\) on the preceding slide. The 1975 and 1978 crops are early reports on time-dependent GPT and depletion perturbation theory. Williams's journal article followed in 1979.}
+  \end{frame}
+
   \begin{frame}[c]{State of the art in reactor-physics sensitivities}
     \begin{columns}[T,onlytextwidth]
       \begin{column}{.31\linewidth}
