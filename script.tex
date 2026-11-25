@@ -184,11 +184,9 @@ The same idea reached burnup calculations in the 1970s. During irradiation the n
 \subsubsection*{State of the art in reactor-physics applications}
 \textit{Target: about one minute.}
 
-Depletion sensitivities are still used today. Linden and colleagues used them to propagate nuclear-data uncertainty to decay heat. The sensitivity follows the irradiation history because the heat after shutdown depends on which nuclides were produced during operation.
+Perk\'o and colleagues coupled neutronics to heat conduction in a reactor slab and showed that the operating constraint determines what the sensitivity measures. At fixed power, the multiplication factor can change. At fixed criticality, power can change. Keeping both fixed requires adjusting a control parameter. The same input perturbation can therefore lead to different derivatives in the same model.
 
-For coupled criticality, Perk\'o and colleagues showed that the operating constraint matters. If I hold power fixed, the multiplication factor can change. If I hold the reactor critical, power can change instead. Those are different sensitivity questions, even for the same reactor model.
-
-The closest precedent is Jeong's work on liquid fuel. The loop study included temperature feedback and precursor transport at a prescribed flow rate. The spatial study solved for the velocity in the reference calculation and held it fixed when calculating sensitivities. That leads to the question I address in the cavity: how does the response change when the perturbation also changes the flow that carries heat and precursors?
+Jeong and colleagues brought the coupled adjoint to circulating liquid fuel. Their loop study included temperature feedback and precursor transport at a prescribed flow rate. In Jeong's spatial calculations, the reference velocity came from the momentum equations. The sensitivity calculation held that velocity field fixed, so it accounted for changes in temperature and neutronics at the reference flow.
 
 \clearpage
 \subsubsection*{Objective and overview}

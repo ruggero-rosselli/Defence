@@ -9,7 +9,7 @@
     "defense.tex"
   ],
   "latexmk": "Initial Win CP for (console input, console output, system): (CP850, CP65001, CP1252)\nI changed them all to CP1252\nLatexmk, John Collins, 9 March 2026. Version 4.88",
-  "sha256": "a6b33acb242b697c7f1abd2c39eccef3bc753883d613ff1b12ffbb6b2a999ce4",
+  "sha256": "b45704ded1a71e47d689bee52f986cd3f2d95359f86fa0e7cd15f252515d691c",
   "source_files": {
     "defense.tex": "f369eb28958e54174486d8189299c3ffe2120ca48241ba1b78c5d8b28749566d",
     "latexmkrc": "d2f7da33fbad67ff399b40977981a7a8b58c8a158f5645e2ec251acacff5f371",
@@ -79,6 +79,8 @@
     "assets/external/aramis-a.jpeg": "490abf601ca82ebc50e9d87214fd36f214a3159dcd8e5d23d5977fa93d55a096",
     "assets/external/gandini-1975-title.png": "db102358d729cfb24a4e2dba40cb4913a78a4dd0d7233cb91a2094e6025fb6e1",
     "assets/external/gandini-1987-title.png": "b76cb79fb99effa96df09e90578c141f8bdff1cb79b437faa1d0bc18b6da53f8",
+    "assets/external/jeong-2019-title.png": "273b5a75d87b7f7240f9322a9c17688e3942ae6e4338f50eab4c19fcb8f0ee90",
+    "assets/external/perko-2013-title.png": "6d5e2ac0199f7cee5799a874b663ae7e06fb478a1e7e1ef0ca09b45d934c7150",
     "assets/external/provenance.json": "aacea1e4a37aa06ff79069c5e7b1e2803afcd1c5459ec4a2e5b00758fa341932",
     "assets/external/stellarium.jpeg": "7b98b9ac9978858cefb2733145b36bae50c3928e508d14a7ecc1e1db353b197f",
     "assets/external/thesis-cavity-coupling.pdf": "8e01e813944243a64c74fa13a243f5d5594d9b35bd23307bb8e0cebaabf38305",
@@ -90,7 +92,7 @@
     "assets/external/thesis-coupled-physics.pdf": "e61430fdebbe212b646966f615ab7368c8b89ec1656e7448118a9f475ad76ab3",
     "assets/external/wigner-1945-title.png": "8ca0ff3d8be316c2b33a1af79b2b9c8da9155034a97ea314e7a7e695f2233696",
     "assets/external/williams-1978-title.png": "e05e3c69492650193909de64a17e2e6e10bbee7b22f301e6e01d0866cd03fe83",
-    "slides/01-introduction.tex": "bfbc1e672ece4c21e2299714f09fe14114078fa0fa57214a62944c8f079e8014",
+    "slides/01-introduction.tex": "00c95d0c96e7434b24824cace2950337c2d3c474d3238b12511c151ac7d2a7de",
     "slides/02-loop.tex": "9bae54bbbb454c2c9fcdd62d89379091ff16ba7afebd18c5e2ff3905b286be44",
     "slides/03-cavity.tex": "c241204353df89e1adba40593f461f8152d40bd2a5c2dd86f9d95fb2b2f7366c",
     "slides/04-adjoint.tex": "d66c2b62c1621f5d95715239908b874c52f928be23c5973e2f2f4a403ce663cb",
