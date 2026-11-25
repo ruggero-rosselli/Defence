@@ -97,6 +97,24 @@
   \includegraphics[width=\linewidth]{assets/authored/sensitivity/#1.pdf}}
 \newcommand{\examplecredit}[1]{%
   \par\smallskip{\scriptsize\color{defenseMuted}#1\par}}
+\newcommand{\historyrow}[6]{%
+  \begin{columns}[c,onlytextwidth]
+  \begin{column}{.51\linewidth}
+  \setbeamercovered{transparent=28}
+  \begin{uncoverenv}<#1->
+  \begin{#2}{#3}
+  #4
+  \end{#2}
+  \end{uncoverenv}
+  \end{column}
+  \begin{column}{.44\linewidth}
+    \begin{visibleenv}<#1->
+      \centering
+      \includegraphics[width=\linewidth,height=1.46cm,keepaspectratio]{assets/external/#5-title.png}
+      \examplecredit{#6}
+    \end{visibleenv}
+  \end{column}
+  \end{columns}}
 \newcommand<>{\exampleresult}[1]{%
     \par\smallskip\noindent\makebox[\linewidth][c]{\uncover#2{$\displaystyle #1$}}\par}
 \newcommand<>{\modelstep}[3]{%
