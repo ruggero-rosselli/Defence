@@ -172,6 +172,15 @@ Write the linearised equation as $Lu'_k=-b_k$, with $L=F'_u$, $b_k=F'_{\alpha_k}
 Once we have $v_i$, only $b_k$ changes across inputs. We trade a linearised solve per input for one adjoint solve per response, followed by pairings.
 
 \clearpage
+\subsubsection*{State of the art in reactor-physics applications}
+\textit{Target: about one minute.}
+
+In reactor physics, adjoints already let us follow a perturbation across different parts of a calculation. Linden and colleagues used them to propagate nuclear-data uncertainty to decay heat. The sensitivity follows the irradiation history because the heat after shutdown depends on which nuclides were produced during operation.
+
+For coupled criticality, Perk\'o and colleagues showed that the operating constraint matters. If I hold power fixed, the multiplication factor can change. If I hold the reactor critical, power can change instead. Those are different sensitivity questions, even for the same reactor model.
+
+The closest precedent is Jeong's work on liquid fuel. The loop study included temperature feedback and precursor transport at a prescribed flow rate. The spatial study solved for the velocity in the reference calculation and held it fixed when calculating sensitivities. That leads to the question I address in the cavity: how does the response change when the perturbation also changes the flow that carries heat and precursors?
+
 \subsubsection*{Objective and overview}
 \textit{Target: about one minute.}
 

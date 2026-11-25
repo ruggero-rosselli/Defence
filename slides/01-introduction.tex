@@ -11,7 +11,7 @@
           \begin{center}
             \openingfigure{assets/authored/opening/fission.pdf}
           \end{center}
-          \centering The reactor is \alert{critical} when each fission\newline leads to one more, on average.
+          \centering The reactor is \alert{critical} when\newline the chain reaction is stable.
         \end{block}
       \end{column}
       \begin{column}{0.49\textwidth}
@@ -326,6 +326,37 @@
           \end{aligned}}}
     \only<14>{\analysisremarks{All selected input sensitivities.\\Avoids explicit state-variation solves.}{Intrusive: adjoint implementation.\\$n$ adjoint solves: $\mathcal{O}(n)$, plus evaluations.}}
     \note{The perturbation vector \(\delta\boldsymbol{\alpha}_k\) has only component \(k\) nonzero, of size \(\delta\alpha_k>0\). Each response uses the state solved at its own inputs. The forward and backward differences each compare with the reference, and the centred formula compares both perturbed responses directly. All three use the existing solver and are sensitive to the step size. Compare additional solves after the reference solution. The direct state derivative is \(u'_{\alpha_k}=\partial u_\alpha/\partial\alpha_k\), which the thesis also writes as \(u_\alpha^{\prime}\p{e_k}\). The response is \(J_i\p{u_\alpha}\), and \(J'_i\) is its derivative with respect to the state. Abbreviate the state derivative as \(u'_k\) and write \(Lu'_k=-b_k\). Pair with an arbitrary \(v\), move \(L\) across the pairing, then solve \(L^*v_i=J'_i\). The sensitivity is \(-\sprod{b_k}{v_i}\).}
+  \end{frame}
+\end{openingstyle}
+
+% Thesis background chapter, Applications to Reactor Physics.
+\begin{openingstyle}
+  \begin{frame}[c]{State of the art in reactor-physics sensitivities}
+    \begin{columns}[T,onlytextwidth]
+      \begin{column}{.31\linewidth}
+        \begin{block}{Decay heat}
+          Propagate nuclear-data uncertainty through neutron transport and depletion.
+          \examplecredit{\href{https://doi.org/10.1016/j.anucene.2023.109743}{Linden et al. (2023)}}
+        \end{block}
+      \end{column}
+      \begin{column}{.31\linewidth}
+        \begin{block}{Coupled criticality}
+          Differentiate neutronics and heat conduction at fixed power or fixed criticality.
+          \examplecredit{\href{https://doi.org/10.13182/nse12-18}{Perk\'o et al. (2013)}}
+        \end{block}
+      \end{column}
+      \begin{column}{.33\linewidth}
+        \begin{block}{Circulating liquid fuel}
+          Include precursor transport and thermal feedback. Hold the velocity field fixed in the spatial sensitivity calculation.
+          \examplecredit{Jeong (2019), \href{https://doi.org/10.1002/er.5195}{Jeong et al. (2020)}}
+        \end{block}
+      \end{column}
+    \end{columns}
+    \medskip
+    \begin{exampleblock}{Question for the cavity}
+      How can the adjoint account for changes in the flow?
+    \end{exampleblock}
+    \note{Follow the state-of-the-art passage in script.tex. Jeong et al. (2020) prescribed the mass flux in the 1D loop. In the spatial cases of Jeong (2019), momentum is solved in the direct model and the resulting velocity is held fixed in the sensitivity calculation.}
   \end{frame}
 \end{openingstyle}
 

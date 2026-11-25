@@ -9,7 +9,7 @@
     "defense.tex"
   ],
   "latexmk": "Initial Win CP for (console input, console output, system): (CP850, CP65001, CP1252)\nI changed them all to CP1252\nLatexmk, John Collins, 9 March 2026. Version 4.88",
-  "sha256": "77d582a0eef39a0f2c17645fdb5ebe3e3a03b092ce1361bc9c09b2ba2f54739f",
+  "sha256": "a1ca09bfba29d8442c8f03214ac6d3af6d8ed6f94dbd031829ae40b2c6f89882",
   "source_files": {
     "defense.tex": "f369eb28958e54174486d8189299c3ffe2120ca48241ba1b78c5d8b28749566d",
     "latexmkrc": "d2f7da33fbad67ff399b40977981a7a8b58c8a158f5645e2ec251acacff5f371",
@@ -86,7 +86,7 @@
     "assets/external/thesis-cavity-streamlines.pdf": "6585d1b8b271de8f7a7df03415a5d76a0b12bb2712503552929e91143550199b",
     "assets/external/thesis-cavity-temperature.pdf": "d6be0e348279752aa8f713818811d31f6a3f23c5d1b92f13f3f362c79b7af156",
     "assets/external/thesis-coupled-physics.pdf": "e61430fdebbe212b646966f615ab7368c8b89ec1656e7448118a9f475ad76ab3",
-    "slides/01-introduction.tex": "0f68b1c34006487a4c3344ca1f552ffef1d742e2b255d087be80c3c6ee8db80a",
+    "slides/01-introduction.tex": "4b4bf0a6b569498e94a61fcc9dd0ee2b6255b0e8d7b861b192d2e3da316fba15",
     "slides/02-loop.tex": "9bae54bbbb454c2c9fcdd62d89379091ff16ba7afebd18c5e2ff3905b286be44",
     "slides/03-cavity.tex": "c241204353df89e1adba40593f461f8152d40bd2a5c2dd86f9d95fb2b2f7366c",
     "slides/04-adjoint.tex": "d66c2b62c1621f5d95715239908b874c52f928be23c5973e2f2f4a403ce663cb",
