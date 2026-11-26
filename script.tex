@@ -315,6 +315,12 @@ I can reuse the three block factorisations because the direct state is fixed. Th
 
 \subsection{Results and the moving lid}
 
+\subsubsection*{Look at the thermal-hydraulic adjoint fields}
+
+Here are three fields from the reactivity adjoint at the same cavity reference state. The velocity adjoint weights perturbations to momentum, and the pressure adjoint is the multiplier for incompressibility. The velocity streamlines show the structure of that adjoint field. We'll use its wall-normal gradient when we look at the lid-speed sensitivity.
+
+The temperature adjoint weights the effect of a local heat source on reactivity. With my residual sign convention, its positive values mean that adding heat locally would lower reactivity at this reference state. I use this same coupled adjoint solution to evaluate the parameter derivatives on the next slides.
+
 \subsubsection*{Compare derivatives with finite differences}
 
 Here are four families of sensitivities for the six-group neutronics model. Increasing a diffusion coefficient or a total cross-section reduces reactivity at this reference point. Increasing a fission cross-section raises it. The scattering plot shows derivatives for transfers between pairs of energy groups. The adjoint and forward differences are nearly superposed across all four families.

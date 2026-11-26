@@ -211,9 +211,9 @@
   \concepttitle{#2}{}%
   \cavityfigure[#1]{#3}}
 % The reference-state exports share one page size and one plot position.
-\newcommand{\cavityreferencepanel}[2]{%
-  \par\centering\textbf{#1}\par\smallskip
-  \includegraphics[width=\linewidth,trim=4bp 19bp 41bp 20bp,clip]{assets/external/thesis-cavity-#2.pdf}\par}
+\newcommand{\cavityfieldpanel}[3][19bp]{%
+  \par\centering\textbf{#2}\par\smallskip
+  \includegraphics[width=\linewidth,trim=4bp #1 41bp 20bp,clip]{assets/external/thesis-cavity-#3.pdf}\par}
 \newcommand{\backupsensitivity}[2]{%
   \cavitypanel[5.8cm]{#1}{assets/adjoint/sensitivities/#2.pdf}}
 \newcommand{\cavityequation}[1]{%
