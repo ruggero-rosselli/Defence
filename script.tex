@@ -3,7 +3,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[british]{babel}
 \usepackage{lmodern,microtype}
-\usepackage{amsmath}
+\usepackage{amsmath,amssymb}
 \usepackage[margin=25mm]{geometry}
 \usepackage{parskip}
 \usepackage{enumitem}
@@ -56,9 +56,9 @@ The idea has an experimental history. Circulating-fuel reactors operated at Oak 
 
 Compared with water-cooled reactors, suitable salts allow high-temperature heat production at low primary pressure. Higher temperatures can improve electricity-generation efficiency and serve industrial processes. Other advanced reactor concepts share some of these attractions.
 
-Liquid fuel also offers possibilities for adjusting the composition during operation and recycling actinides. Depending on the chosen design, temperature feedback and systems that drain fuel to separate tanks can contribute to safety. These are design options whose benefits depend on the reactor and fuel cycle.
+Liquid fuel makes different fuel cycles possible. Depending on the design, a fast-spectrum reactor can breed new fuel or consume actinides recovered from spent fuel. Temperature feedback and systems that drain fuel to separate tanks can contribute to safety, depending on the design. These are design options whose benefits depend on the reactor and fuel cycle.
 
-Developing these reactors still requires compatible materials and control of salt chemistry to limit corrosion. Equipment must also withstand irradiation, and radioactive fuel has to be handled and maintained outside the core. These challenges require experiments, qualification and numerical studies alongside design development.
+Developing these reactors still requires compatible materials and control of salt chemistry to limit corrosion. Fuel composition also changes during operation and must be monitored and controlled. Equipment must also withstand irradiation, and radioactive fuel has to be handled and maintained outside the core. These challenges require experiments, qualification and numerical studies alongside design development.
 
 \subsubsection*{Which kind this thesis concerns, and why}
 
@@ -70,57 +70,10 @@ The extensively studied MSFR provides a documented reference for this reactor cl
 
 To model these reactors, we need to understand how the nuclear reaction interacts with the moving liquid.
 
-\clearpage
 \subsection{Coupled behaviour of circulating fuel}
-\textit{Target: about five minutes, to be checked aloud. The seven stages follow the model slide; stage 1 has two source reveals and stage 7 has six transition reveals.}
-
-\subsubsection*{1a. Neutronics: prompt source}
-
-Let us build the model one physical process at a time. The neutron flux $\phi_g(x,t)$ determines reaction rates for neutrons in energy group $g$. For now, assume that all fission neutrons appear immediately. Read the balance from left to right: time variation, leakage by diffusion and interactions with matter are balanced by scattering into the group and production by fission. The cross-sections $\Sigma$ describe the interaction rates, while $\nu$ gives the neutron yield per fission.
-
-\subsubsection*{1b. Neutronics: prompt and delayed sources}
-
-Most fission neutrons are prompt, but a fraction $\beta$ appears after radioactive products decay. We therefore multiply the prompt source by $1-\beta$ and add the delayed source. The concentrations $c_i$ count these delayed-neutron precursors, or DNPs, and $\lambda_i c_i$ gives their decay rate. The factors $\chi_p^g$ and $\chi_d^g$ distribute the emitted neutrons among energy groups.
-
-\subsubsection*{2. Transport the delayed-neutron precursors}
-
-The precursor equation balances production by fission against decay, while accounting for storage, transport by the salt velocity $u$ and diffusive mixing. A precursor can therefore emit its neutron somewhere other than its production site, including outside the core. This couples the neutron source to fuel motion. The species diffusivity $D$ is distinct from the neutron diffusion coefficients $D^g$.
-
-\subsubsection*{3. Calculate the flow}
-
-The mass and momentum balances determine velocity $u$ and pressure $p$. They account for acceleration, viscosity, pressure forces and buoyancy. Hotter salt is less dense, so temperature differences can drive the flow. We represent this effect through the temperature-dependent body force $f(T)$.
-
-\subsubsection*{4. Calculate the temperature}
-
-The energy balance gives the salt temperature $T$. Heat is stored, carried by the flow and redistributed by conduction. Fission supplies energy, while cooling removes it. The fission power density $p_{\mathrm{fis}}$ follows from the flux and the recoverable energy per fission. Initially, we deposit all that energy where fission occurs.
-
-\subsubsection*{5. Transport delayed heat}
-
-Some energy is released later by radioactive decay. We introduce the decay-heat inventories $d_i$: energy stored per unit volume in products that move with the salt. Their equation has the same transport-and-decay structure as the neutron-precursor equation. The heat source now combines prompt heating with $\sum_i\lambda_i^h d_i$, released where these inventories decay.
-
-\subsubsection*{6. Collect the operators}
-
-We can now group the processes into operators. $L-H$ collects neutron leakage and interactions, $F_p$ and $F_d$ describe prompt-neutron and precursor production, and $S_d$ supplies delayed neutrons. $B$ and $B_h$ collect transport and decay of the two inventories. $F_h$ produces decay-energy inventories, while $\Theta$ groups heat transport and cooling. These are compact versions of the same balances.
-
-\subsubsection*{7. Seek a stationary state and prescribe its power}
-
-My calculations seek fields that do not change with time. We can therefore cross out each time derivative. Advection remains: fuel still moves through these stationary fields.
-
-Now focus on the neutron flux and delayed-neutron precursor equations, keeping temperature and velocity fixed for the moment. The remaining balances still determine the rest of the coupled state. Moving the delayed-neutron source to the left lets us collect the two neutron--precursor equations into one block equation.
-
-The vector $\varphi=(\phi,c)$ contains both fields. The block $A$ collects neutron leakage and interactions, precursor transport and decay, and the delayed-neutron source coupling. The block $F$ contains prompt-neutron and precursor production. The physical stationary balance is therefore $A\varphi=F\varphi$. Without an external source, a nonzero neutron population can satisfy this balance only at criticality.
-
-A given configuration need not be critical. We introduce the unknown multiplication factor $k_{\mathrm{eff}}$ and divide both prompt-neutron and precursor production by it. This gives the eigenvalue problem
-\[
-  A(T,u)\varphi=\frac{1}{k_{\mathrm{eff}}}F(T)\varphi.
-\]
-The delayed-neutron decay source is already included through the precursor concentrations; it is not divided by the multiplication factor again. At $k_{\mathrm{eff}}=1$, no production rescaling is needed and the configuration is critical.
-
-Finally, the eigenvector has an arbitrary amplitude at fixed temperature and velocity. We fix it by prescribing total fission power, $P_{\mathrm{fis}}$. The multiplication factor remains an output. The stationary flow, temperature and decay-heat balances complete the coupled calculation, so the power level also determines the feedback on the neutron problem.
-
 \subsubsection*{Follow the complete coupling diagram}
 
-The diagram brings these exchanges together. Neutronics supplies prompt heat and produces decay-heat inventories. Velocity transports heat and both inventories. Temperature acts back through buoyancy and the nuclear coefficients. The delayed heat is therefore deposited according to both production and fuel motion. The loop and cavity applications retain different parts of this common physical picture; I will specify those choices when introducing each model.
+Fission heats the salt. The moving salt carries heat and precursors around the circuit. Temperature in turn changes the neutron balance and drives flow through buoyancy. Decay heat can be released away from where fission happened.
 
 \clearpage
 \subsection{Sensitivity analysis and thesis objectives}
@@ -128,7 +81,7 @@ The diagram brings these exchanges together. Neutronics supplies prompt heat and
 
 \subsubsection*{Change a design: shape optimisation}
 
-We now have a model that predicts a reactor state. How can we use that model to improve a design, or to understand how reliable a prediction is? Let me start with two examples.
+A model of these coupled processes can predict a reactor state. How can we use that model to improve a design, or to understand how reliable a prediction is? Let me start with two examples.
 
 The first comes from Schmitt and colleagues, who considered a sodium-cooled fast reactor. In this kind of reactor, a decrease in sodium density can increase reactivity. Their objective was to reduce the reactivity increase caused by a one-percent decrease in sodium density.
 
@@ -155,15 +108,17 @@ The first-order approximation must be checked if the response is nonlinear over 
 
 \subsubsection*{The common sensitivity question}
 
-Both examples concern one response and many possible input perturbations. In optimisation, we choose perturbations to improve the design. In uncertainty propagation, we estimate their combined effect on the prediction. The inputs $\alpha_k$ may be material properties, nuclear data, geometry or operating conditions. Solving the governing equations gives the state, and a response $J_i$ extracts the quantity we need. A local sensitivity $\mathrm{d}J_i/\mathrm{d}\alpha_k$ includes the changes in the state induced by the input perturbation.
+Both examples concern one response and many possible input perturbations. In optimisation, we choose perturbations to improve the design. In uncertainty propagation, we estimate their combined effect on the prediction. The inputs $\alpha_k$ may be material properties, nuclear data, geometry or operating conditions. Solving the governing equations gives the state, and the response map $J$ extracts the quantities we need. A local sensitivity $\mathrm{d}\mathcal{J}_i/\mathrm{d}\alpha_k$ includes the changes in the state induced by the input perturbation.
 
 In a circulating-fuel reactor, those induced changes pass through the physical couplings we have just seen. Changing heat removal, for example, changes temperature, nuclear coefficients and reactivity.
 
 \subsubsection*{From inputs to sensitivities}
 
-Write the coupled equations and operating constraints as $F(\alpha,u_\alpha)=0$. The state $u_\alpha$ collects the physical fields. The response $J_i$ is a function of the state, so $\mathcal{J}_i(\alpha)=J_i(u_\alpha)$.
+Write the coupled equations and operating constraints as $F(\alpha,u_\alpha)=0$. The state $u_\alpha$ collects the physical fields. The response map $J(u_\alpha)\in\mathbb{R}^n$ returns $n$ quantities. Composing it with the solution gives $\mathcal{J}(\alpha)=J(u_\alpha)$. From here we can follow a single component $i$.
 
 The vector $\delta\boldsymbol{\alpha}_k$ changes only input $k$, by $\delta\alpha_k$. The forward and backward differences compare one perturbed response with the reference. The centred difference compares both perturbed responses over twice the step. It improves the truncation error from first to second order for smooth responses, using two perturbed solves. All three use the existing solver and depend on the step size.
+
+The small plot comes from a centred-difference sweep for circulation velocity. At large steps the response is curved and the estimate drifts. In the middle the estimate is stable. At very small steps we subtract nearly equal calculated reactivities, so numerical errors dominate the difference. The backup slide gives the full sweep and solver settings.
 
 Next, differentiate the model, state and response with respect to $\alpha_k$. The linearised equations give $u'_{\alpha_k}=\partial u_\alpha/\partial\alpha_k$. Pair this state derivative with $J'_i$ to obtain the response sensitivity. The same state derivative serves several responses.
 
@@ -202,6 +157,55 @@ Then I'll move to a two-dimensional cavity, where the flow is part of the soluti
 \clearpage
 \section{1D circulating-fuel model}
 \subsection{Model and physical balances}
+
+\subsubsection*{Building the coupled model}
+\textit{Target: about five minutes, to be checked aloud. The seven stages follow the model slide; stage 1 has two source reveals and stage 7 has six transition reveals.}
+
+\subsubsection*{1a. Neutronics: prompt source}
+
+Let us build the model one physical process at a time. The neutron flux $\phi_g(x,t)$ determines reaction rates for neutrons in energy group $g$. For now, assume that all fission neutrons appear immediately. Read the balance from left to right: time variation, leakage by diffusion and interactions with matter are balanced by scattering into the group and production by fission. The cross-sections $\Sigma$ describe the interaction rates, while $\nu$ gives the neutron yield per fission.
+
+\subsubsection*{1b. Neutronics: prompt and delayed sources}
+
+Most fission neutrons are prompt, but a fraction $\beta$ appears after radioactive products decay. We therefore multiply the prompt source by $1-\beta$ and add the delayed source. The concentrations $c_i$ count these delayed-neutron precursors, or DNPs, and $\lambda_i c_i$ gives their decay rate. The factors $\chi_p^g$ and $\chi_d^g$ distribute the emitted neutrons among energy groups.
+
+\subsubsection*{2. Transport the delayed-neutron precursors}
+
+The precursor equation balances production by fission against decay, while accounting for storage, transport by the salt velocity $u$ and diffusive mixing. A precursor can therefore emit its neutron somewhere other than its production site, including outside the core. This couples the neutron source to fuel motion. The species diffusivity $D$ is distinct from the neutron diffusion coefficients $D^g$.
+
+\subsubsection*{3. Calculate the flow}
+
+The first line imposes incompressibility. The momentum balance then determines the velocity $u$ and pressure $p$ through acceleration, viscosity, pressure forces and buoyancy. Hotter salt is less dense, so temperature differences can drive the flow. We represent this effect through the temperature-dependent body force $f(T)$.
+
+\subsubsection*{4. Calculate the temperature}
+
+The energy balance gives the salt temperature $T$. Heat is stored, carried by the flow and redistributed by conduction. Fission supplies energy, while cooling removes it. The fission power density $p_{\mathrm{fis}}$ follows from the flux and the recoverable energy per fission. Initially, we deposit all that energy where fission occurs.
+
+\subsubsection*{5. Transport delayed heat}
+
+Some energy is released later by radioactive decay. We introduce the decay-heat inventories $d_i$: energy stored per unit volume in products that move with the salt. Their equation has the same transport-and-decay structure as the neutron-precursor equation. The heat source now combines prompt heating with $\sum_i\lambda_i^h d_i$, released where these inventories decay.
+
+\subsubsection*{6. Collect the operators}
+
+We can now group the processes into operators. $L-H$ collects neutron leakage and interactions, $F_p$ and $F_d$ describe prompt-neutron and precursor production, and $S_d$ supplies delayed neutrons. $B$ and $B_h$ collect transport and decay of the two inventories. $F_h$ produces decay-energy inventories, while $\Theta$ groups heat transport and cooling. These are compact versions of the same balances.
+
+\subsubsection*{7. Seek a stationary state and prescribe its power}
+
+My calculations seek fields that do not change with time. We can therefore cross out each time derivative. Advection remains: fuel still moves through these stationary fields.
+
+Now focus on the neutron flux and delayed-neutron precursor equations, keeping temperature and velocity fixed for the moment. The remaining balances still determine the rest of the coupled state. Moving the delayed-neutron source to the left lets us collect the two neutron--precursor equations into one block equation.
+
+The vector $\varphi=(\phi,c)$ contains both fields. The block $A$ collects neutron leakage and interactions, precursor transport and decay, and the delayed-neutron source coupling. The block $F$ contains prompt-neutron and precursor production. The physical stationary balance is therefore $A\varphi=F\varphi$. Without an external source, a nonzero neutron population can satisfy this balance only at criticality.
+
+A given configuration need not be critical. We introduce the unknown multiplication factor $k_{\mathrm{eff}}$ and divide both prompt-neutron and precursor production by it. This gives the eigenvalue problem
+\[
+  A(T,u)\varphi=\frac{1}{k_{\mathrm{eff}}}F(T)\varphi.
+\]
+The delayed-neutron decay source is already included through the precursor concentrations; it is not divided by the multiplication factor again. At $k_{\mathrm{eff}}=1$, no production rescaling is needed and the configuration is critical.
+
+Finally, the eigenvector has an arbitrary amplitude at fixed temperature and velocity. We fix it by prescribing total fission power, $P_{\mathrm{fis}}$. The stationary flow, temperature and decay-heat balances complete the coupled calculation, so the power level also determines the feedback on the neutron problem.
+
+\subsubsection*{A periodic fuel loop}
 
 I start with a closed loop. Fuel passes through the core, carries heat to the exchanger, and comes back through the cold leg. We follow the salt along a single coordinate and prescribe a uniform circulation velocity. That isolates the effect of the other couplings before we let the flow respond in two dimensions. For the reference calculation I use data representative of the Molten Salt Fast Reactor.
 
@@ -356,8 +360,8 @@ and why fuel motion matters before proceeding.
 
 \subsection*{Coupled physics: scope and emphasis}
 The equations follow Chapter 2's neutron balance, DNP transport, fluid conservation,
-heat balance and stationary-criticality descriptions. Follow the seven stages and thirteen reveals, explaining each new source or transported quantity before introducing
-operator notation. The first neutronics reveal deliberately takes $\beta=0$; the next restores
+heat balance and stationary-criticality descriptions. Follow the seven stages and thirteen reveals,
+introducing the operators under the terms they collect. The first neutronics reveal deliberately takes $\beta=0$; the next restores
 delayed production. Use incompressible advection and the constant-property,
 Boussinesq assumptions of the thesis. Boundary and initial conditions are required
 for a complete calculation but need not be catalogued in this introduction.
@@ -373,9 +377,7 @@ physical steady operation.
 
 The complete diagram is Chapter 2, Fig.~2.9, ``Neutronic - thermal hydraulic
 couplings in a circulating-fuel MSR model''. It includes the separate decay-heat
-block. Its native figure source is reflowed vertically for the slide, preserving
-the physics, labels and coupling paths. The line-style
-hierarchy is qualitative and depends on configuration and operating point.
+block. The opening version retains the coupling paths and uses short verbal labels.
 
 The applications retain different parts of this picture. The 1D loop prescribes
 the circulation and transports both delayed-neutron and decay-heat inventories.

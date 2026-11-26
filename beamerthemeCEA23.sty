@@ -392,7 +392,7 @@
     \end{beamercolorbox}%
     \begin{beamercolorbox}[wd=.5\paperwidth,ht=2.5ex,dp=\footlinesep,right,leftskip=.3cm,rightskip=0.85\textrightmargin,#1]{footline}%
       \usebeamerfont{footline}
-      \hfill\insertshortseminar{} \hspace{20pt} \insertshortdate{} \hspace{20pt} \textbf{\usebeamercolor[fg]{page number}\ifbeamer@inappendix B\insertframenumberinappendix{} / \insertappendixframenumber\else\insertframenumber{} / \insertmainframenumber\fi}
+      \hfill\insertshortseminar{} \hspace{20pt} \insertshortdate{} \hspace{20pt} \textbf{\usebeamercolor[fg]{page number}\ifbeamer@inappendix B\ifx\beamer@startpageofappendix\@empty \insertpagenumber\else\number\numexpr\insertpagenumber-\beamer@startpageofappendix+1\relax{} / \number\numexpr\insertdocumentendpage-\beamer@startpageofappendix+1\relax\fi\else\insertpagenumber{} / \insertpresentationendpage\fi}
   \end{beamercolorbox}}%
   \vskip0pt%
   \checkDiffusion

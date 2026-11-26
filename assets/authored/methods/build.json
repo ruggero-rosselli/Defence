@@ -1,16 +1,18 @@
 {
-  "source_sha256": "1de56e1436cc5682d60f2870c890ced1314840b104c8433f528d263a806ceb2c",
+  "source_sha256": "767a5d68295f4813c2d947cb89cd6e3ee6009b45b9a68495515bda76506d1be6",
   "matplotlib": "3.11.2",
   "tex_engine": "pdflatex",
   "outputs": {
-    "method-1.pdf": "97ae6f9321fbca679281f49e8f50204b17fcf8f6038aa3af3d7b57596b17941a",
-    "method-2.pdf": "d5e8cde9aa7d497bf6d9ab82f324a5b190b64a239f4ca52cc70711276b24aa6d",
-    "method-3.pdf": "927d0ebf194ab7044810d3f7d0e9cd1f63889924982f142d6603717943b0b7f0",
-    "method-3-backward.pdf": "d13ada5be7818d3935dc4bca307290f303cefc2f231a78ff8dcf0b3f9aee8ce2",
-    "method-3-centred.pdf": "d675aeb3463cf11673d2d0cc2cee02668cb5e3e7a36db1b790d53d8fe8258ca5",
-    "method-4.pdf": "994e6bd9deda5dc65c0c9a83bf6a0c24ce37e52c2d29f13a8e53cf0c75ca66b0",
-    "method-4-operators.pdf": "3b6e36fb60acf3e0b06711e5aa5338bf40261b4087de8cf9e0fed54b29b98715",
-    "method-4-cost.pdf": "520b4ae2225e5f13b225faca6622f5d30d4e53660203a8f2c378b13d9a5d3390",
-    "method-5.pdf": "131d01f64116df03f3e60965b6f1ff466be51c0fad11ea5bcc5d53847a388987"
+    "method-1.pdf": "da0f1452831f41ad913ed6466432e3654603eef6dd3e4802ce7a0954923bd9fa",
+    "method-2.pdf": "4bb29b65438deaa549106f422308b6d6df9b4d6943c89887a2b7a2dd05ad4d13",
+    "method-3.pdf": "6b0dd77efc175e25633121bdeea1e951d6dcb66cccbe6e0e2867793f6e43234e",
+    "method-3-backward.pdf": "80f9abbd1738727c0e0cd0630dce2cc07acbf99d4cd6ed3c39ec9b1f1bcf9578",
+    "method-3-centred.pdf": "1386491d0c1edd932d9fbee4dac43f6e96921c5ebb16183b2853a53556557580",
+    "method-4.pdf": "9369ff0eb4ceefce19fdcbb7632310911b58d5cde4c3ce2aaadcafd0acad3d04",
+    "method-4-operators.pdf": "58e51aff1f1cdc19bf62d7577723971a7a7bcf21792c4601b6ec842fa9052af3",
+    "method-4-cost.pdf": "fca726c34d14f3076a2aca451d7f9bc90fb33e4687e51efeaa76820c17aa7014",
+    "method-5.pdf": "7e89ac7dcb5290bd64140231cc93873b67ee4c10b426dccfea299af6f25092cf",
+    "fd-step-small.pdf": "8677f442bb0595dd46492e2258502da821fb7fd0965e27da27dd9acb87f64529",
+    "fd-step-full.pdf": "dba6d3efd3bc84317e040d97bad9885a187c7607105a7372e5862fa4a903e3c0"
   }
 }

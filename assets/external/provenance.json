@@ -26,19 +26,6 @@
       "sha256": "7b98b9ac9978858cefb2733145b36bae50c3928e508d14a7ecc1e1db353b197f"
     },
     {
-      "asset": "assets/external/thesis-coupled-physics.pdf",
-      "credit": "Ruggero Rosselli",
-      "source_title": "PhD thesis, Figure 2.9: Neutronic - thermal hydraulic couplings",
-      "source_path": "../adjoint-msr-thesis/figures/background/coupled_physics.tex",
-      "source_sha256": "5d89e7c01f646fc0d836ff304038e0b17a8f38741db5a6abbc49e97eedea6e77",
-      "figure": "2.9",
-      "adaptation": "Original TikZ: yscale=0.48; compact block padding and line spacing; legend lowered; lower DHP-transport edge given clearance and 3pt bends. Labels and coupling directions unchanged.",
-      "build_command": "python tools/import_thesis_couplings.py",
-      "font_policy": "defensefonts.sty",
-      "font_policy_sha256": "55c6778b3d95bf510b6aba9c1af390f9c7f6f95f69563c4c0c8f66858591f810",
-      "sha256": "e61430fdebbe212b646966f615ab7368c8b89ec1656e7448118a9f475ad76ab3"
-    },
-    {
       "asset": "assets/external/thesis-cavity-coupling.pdf",
       "credit": "Ruggero Rosselli",
       "source_title": "PhD thesis: Couplings in the stationary core model",
@@ -85,6 +72,20 @@
       "source_path": "../adjoint-msr-thesis/figures/benchmark/14/direct/DNP_activity.pdf",
       "source_sha256": "de53970ea66f24f217a96e3128b9583e383d711d1214398d19532a52d9a8f772",
       "sha256": "de53970ea66f24f217a96e3128b9583e383d711d1214398d19532a52d9a8f772"
+    },
+    {
+      "asset": "assets/external/thesis-coupled-physics.pdf",
+      "credit": "Ruggero Rosselli",
+      "source_title": "PhD thesis, Figure 2.9: Neutronic - thermal hydraulic couplings",
+      "source_path": "../adjoint-msr-thesis/figures/background/coupled_physics.tex",
+      "source_sha256": "5d89e7c01f646fc0d836ff304038e0b17a8f38741db5a6abbc49e97eedea6e77",
+      "generator_sha256": "09a4c5ddc9cb86b91e02e675bf15a2d60854b545c57c64686902f7cdf5418f5f",
+      "figure": "2.9",
+      "adaptation": "Compact layout with verbal labels, uniform arrow styles and the original coupling directions.",
+      "build_command": "python tools/import_thesis_couplings.py",
+      "font_policy": "defensefonts.sty",
+      "font_policy_sha256": "55c6778b3d95bf510b6aba9c1af390f9c7f6f95f69563c4c0c8f66858591f810",
+      "sha256": "81a7fa218bf7fa9dd551c0b1efb85c890139a1127e0452feccab4d7ce8611f83"
     }
   ]
 }

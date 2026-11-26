@@ -1,12 +1,12 @@
 """Reuse thesis Fig. 2.9, reflowing its native source for a widescreen slide.
 
-Physics, labels, connections and line styles are unchanged. Vertical coordinates
-and block heights are reduced so text can remain readable at full slide width.
+Keep the coupling paths and use verbal labels for the opening discussion.
 """
 from pathlib import Path
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -17,10 +17,12 @@ asset = ROOT / 'assets/external/thesis-coupled-physics.pdf'
 manifest = ROOT / 'assets/external/provenance.json'
 font_policy = ROOT / 'defensefonts.sty'
 relative = asset.relative_to(ROOT).as_posix()
+generator_sha256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 if '--if-stale' in sys.argv and manifest.exists() and asset.exists():
     figures = json.loads(manifest.read_text(encoding='utf-8'))['figures']
     previous = next((r for r in figures if r['asset'] == relative), {})
     expected = {'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
+                'generator_sha256': generator_sha256,
                 'font_policy_sha256': hashlib.sha256(font_policy.read_bytes()).hexdigest(),
                 'sha256': hashlib.sha256(asset.read_bytes()).hexdigest()}
     if all(previous.get(key) == value for key, value in expected.items()):
@@ -41,6 +43,16 @@ diagram = diagram.replace(
     r'\draw[coupling,strong,rounded corners=3pt] (flow.south)')
 diagram = diagram.replace('-9.1', '-9.4')
 diagram = diagram.replace(r'\acs*{DNP}', 'DNP').replace(r'\acs*{DHP}', 'DHP')
+diagram = re.sub(r'\\\\(?:\[1pt\])?\$[^$]*\$', '', diagram)
+diagram = re.sub(r', \$[^$]*\$', '', diagram)
+diagram = diagram.replace('Temperature' + r'\\' + 'feedback', 'Temperature feedback')
+diagram = diagram.replace('DNP transport', 'Neutron precursor transport')
+diagram = diagram.replace('DHP production', 'Decay precursor production')
+diagram = diagram.replace('DHP transport', 'Decay precursor transport')
+diagram = diagram.replace('[coupling,weak]', '[coupling,strong]').replace('[coupling,weaker]', '[coupling,strong]')
+legend_start = diagram.index(r'\node[anchor=west,inner sep=0pt]')
+legend_end = diagram.index('% Reserve exactly', legend_start)
+diagram = diagram[:legend_start] + diagram[legend_end:]
 driver = (r'\documentclass[10pt,border=3pt]{standalone}' '\n'
           r'\usepackage[T1]{fontenc}\usepackage{defensefonts,physics,tikz}' '\n'
           r'\usetikzlibrary{arrows.meta}' '\n'
@@ -60,8 +72,9 @@ record['figures'].append({
     'source_title': 'PhD thesis, Figure 2.9: Neutronic - thermal hydraulic couplings',
     'source_path': '../adjoint-msr-thesis/figures/background/coupled_physics.tex',
     'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
+    'generator_sha256': generator_sha256,
     'figure': '2.9',
-    'adaptation': 'Original TikZ: yscale=0.48; compact block padding and line spacing; legend lowered; lower DHP-transport edge given clearance and 3pt bends. Labels and coupling directions unchanged.',
+    'adaptation': 'Compact layout with verbal labels, uniform arrow styles and the original coupling directions.',
     'build_command': 'python tools/import_thesis_couplings.py',
     'font_policy': 'defensefonts.sty',
     'font_policy_sha256': hashlib.sha256(font_policy.read_bytes()).hexdigest(),

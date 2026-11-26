@@ -20,11 +20,12 @@ STAGES = {
     'method-4-cost.pdf': 'direct_cost',
     'method-5.pdf': 'adjoint',
 }
-NAMES = tuple(STAGES)
+STEP_DATA = OUT / 'fd-step-velocity.json'
+NAMES = (*STAGES, 'fd-step-small.pdf', 'fd-step-full.pdf')
 
 def source_hash():
     inputs = [Path(__file__), ROOT/'tools/opening_figures.py',
-              ROOT/'requirements-figures.txt', ROOT/'defensefonts.sty']
+              ROOT/'requirements-figures.txt', ROOT/'defensefonts.sty', STEP_DATA]
     return hashlib.sha256(''.join(p.read_text(encoding='utf-8') for p in inputs).encode()).hexdigest()
 
 
@@ -40,6 +41,40 @@ def ensure_figures(force=False):
     python = ROOT/'.venv'/('Scripts/python.exe' if sys.platform == 'win32' else 'bin/python')
     subprocess.run([str(python) if python.exists() else sys.executable,
                     str(Path(__file__).resolve()), '--generate'], cwd=ROOT, check=True)
+
+
+def plot_fd_step(plt):
+    sweep = json.loads(STEP_DATA.read_text(encoding='utf-8'))
+    plateau = sweep['metadata']['plateau_pcm']
+    rows = sorted(sweep['rows'], key=lambda row: row['relative_step'])
+    for compact, name in [(True, 'fd-step-small.pdf'), (False, 'fd-step-full.pdf')]:
+        points = [r for r in rows if 9.9e-11 <= r['relative_step'] <= .2] if compact else rows
+        fig, ax = plt.subplots(figsize=(6.6/2.54, 1.85/2.54) if compact else (9.3/2.54, 5.25/2.54),
+                              layout='constrained')
+        ax.axvspan(1e-5, 1e-3, color=PALETTE['cool_tint'])
+        ax.axhline(plateau if compact else 0, color=METHOD_PALETTE['muted'], lw=.65, ls='--')
+        ax.plot([r['relative_step'] for r in points],
+                [r['scaled_pcm_fd'] if compact else r['deviation_from_plateau_pcm'] for r in points],
+                'o-', color=BLUE, lw=1, ms=2.4 if compact else 3.3)
+        ax.set_xscale('log')
+        ax.spines[['right','top']].set_visible(False)
+        ax.tick_params(labelsize=7 if compact else 8)
+        ax.set_xlabel(r'Relative step $h/u_0$', fontsize=8 if compact else 9, labelpad=1)
+        if compact:
+            ax.set_yticks([])
+            ax.set_xticks([1e-10, 1e-6, 1e-3, .1])
+            ax.set_ylim(9.29, 11.4)
+            for x, label in [(1e-9, 'Noise'), (1e-4, 'Plateau'), (.012, 'Truncation')]:
+                ax.text(x, .92, label, transform=ax.get_xaxis_transform(), ha='center', va='top', fontsize=7)
+        else:
+            ax.set_yscale('symlog', linthresh=1e-4)
+            ax.set_ylim(-1e5, 1e4)
+            ax.set_yticks([-1e4, -1, -1e-4, 0, 1e-4, 1, 1e3])
+            ax.set_ylabel(r'$S(h)-S_{\mathrm{plateau}}$ (pcm)', fontsize=9)
+            ax.set_xticks([1e-14, 1e-11, 1e-8, 1e-5, 1e-2])
+            ax.grid(axis='y', alpha=.23)
+        fig.savefig(OUT/name, backend='pgf')
+        plt.close(fig)
 
 
 def generate():
@@ -110,7 +145,7 @@ def generate():
         else:
             titles = [r'Inputs ($m$)', 'Coupled model', 'State', r'Responses ($n$)']
             forms = [r'$\alpha\in\mathbb{R}^m$', r'$F\pqty{\alpha,u_\alpha}=0$',
-                     r'$u_\alpha$', r'$J_i\pqty{u_\alpha}$']
+                     r'$u_\alpha$', r'$J\pqty{u_\alpha}\in\mathbb{R}^n$' if stage in ('model', 'sensitivity') else r'$J_i\pqty{u_\alpha}$']
             is_forward = stage in ('model', 'sensitivity')
             for i in range(4):
                 box(i, upper_y, titles[i], forms[i],
@@ -132,7 +167,8 @@ def generate():
             ax.add_patch(FancyArrowPatch(path=path,arrowstyle='-|>',
                 mutation_scale=10,color=RED,lw=1.2,joinstyle='round'))
             label(7.15,3.02,'Change an input: how does the response change?',fontsize=10,color=RED)
-            label(7.15,1.8,r'$\displaystyle\frac{\mathrm{d}J_i}{\mathrm{d}\alpha_k}$',fontsize=10)
+            label(7.15,2.15,r'$\mathcal{J}(\alpha)=J(u_\alpha)$',fontsize=9)
+            label(7.15,1.4,r'$\displaystyle\frac{\mathrm{d}\mathcal{J}_i}{\mathrm{d}\alpha_k}$',fontsize=10)
         elif finite_difference:
             label(7.15, 4.97, rf'\textbf{{{stage.capitalize()} difference}}',
                   color=BLUE, fontsize=9)
@@ -143,11 +179,11 @@ def generate():
                 vertical_arrow(0, '-|>', r'$-\delta\alpha_k$')
             else:
                 vertical_arrow(0, '<->', r'$2\,\delta\alpha_k$')
-            vertical_arrow(3, '<->', r'$\Delta J_i$')
+            vertical_arrow(3, '<->', r'$\Delta\mathcal{J}_i$')
             high = r'\mathcal{J}_i\pqty{\alpha}' if stage == 'backward' else r'\mathcal{J}_i\pqty{\alpha+\delta\boldsymbol{\alpha}_k}'
             low = r'\mathcal{J}_i\pqty{\alpha}' if stage == 'forward' else r'\mathcal{J}_i\pqty{\alpha-\delta\boldsymbol{\alpha}_k}'
             denominator = r'2\,\delta\alpha_k' if stage == 'centred' else r'\delta\alpha_k'
-            label(7.15,1.27,r'$\displaystyle\frac{\mathrm{d}J_i}{\mathrm{d}\alpha_k}'
+            label(7.15,1.27,r'$\displaystyle\frac{\mathrm{d}\mathcal{J}_i}{\mathrm{d}\alpha_k}'
                 rf'\simeq\frac{{{high}-{low}}}{{{denominator}}}$',fontsize=10)
         elif direct:
             vertical_arrow(1, '-|>', r'Differentiate with respect to $\alpha_k$', left_label=True)
@@ -161,22 +197,23 @@ def generate():
                  if stage != 'direct'
                  else r'$F^{\prime}_u\,u^{\prime}_{\alpha_k}=-F^{\prime}_{\alpha_k}$'),
                 ('State derivative', f'${state_derivative}$'),
-                ('Response sensitivity', r'$\mathrm{d}J_i/\mathrm{d}\alpha_k$'),
+                ('Response sensitivity', r'$\mathrm{d}\mathcal{J}_i/\mathrm{d}\alpha_k$'),
             ]
             for i, (title, formula) in enumerate(lower, 1):
                 box(i, lower_y, title, formula)
             for i in (1, 2):
                 arrow(i, i+1, lower_y)
-            label(7.15, 1.27, r'$\displaystyle\frac{\mathrm{d}J_i}{\mathrm{d}\alpha_k}'
+            label(7.15, 1.27, r'$\displaystyle\frac{\mathrm{d}\mathcal{J}_i}{\mathrm{d}\alpha_k}'
                   rf'=\left\langle {state_derivative},J_i^{{\prime}}\right\rangle$', fontsize=10)
         else:
-            lower=[r'$\mathrm{d}J_i/\mathrm{d}\alpha_k$',r'$L^*v_i=J_i^{\prime}$',r'$J_i^{\prime}$',r'$J_i$']
+            lower=[r'$\mathrm{d}\mathcal{J}_i/\mathrm{d}\alpha_k$',r'$L^*v_i=J_i^{\prime}$',r'$J_i^{\prime}$',r'$J_i$']
             for i in range(4): box(i,2.32,['All inputs','Adjoint solve','Response data','One response'][i],lower[i])
             for i in (3,2,1): arrow(i,i-1,2.32,RED)
-            label(7.15,1.25,r'$\displaystyle\frac{\mathrm{d}J_i}{\mathrm{d}\alpha_k}'
+            label(7.15,1.25,r'$\displaystyle\frac{\mathrm{d}\mathcal{J}_i}{\mathrm{d}\alpha_k}'
                 r'=\left\langle u^{\prime}_k,J_i^{\prime}\right\rangle'
                 r'=-\left\langle b_k,v_i\right\rangle$',fontsize=10)
         fig.savefig(OUT/name,backend='pgf'); plt.close(fig)
+    plot_fd_step(plt)
     (OUT/'build.json').write_text(json.dumps({
         'source_sha256':source_hash(),'matplotlib':mpl.__version__,'tex_engine':'pdflatex',
         'outputs':{n:hashlib.sha256((OUT/n).read_bytes()).hexdigest() for n in NAMES}},indent=2)+'\n')

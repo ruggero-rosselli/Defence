@@ -1,6 +1,6 @@
 % Adapted directly from GT_SELTICS_26, frame index 24.
 \begin{frame}{Sensitivity: Diffusion coefficients}
-  
+
   \begin{figure}
     \centering
     \includegraphics[width=0.88\linewidth,height=0.70\textheight,keepaspectratio]{assets/adjoint/sensitivities/diffusion_coefficients.pdf}
@@ -8,7 +8,7 @@
 \end{frame}
 % Adapted directly from GT_SELTICS_26, frame index 25.
 \begin{frame}{Sensitivity: Total cross-sections}
-  
+
   \begin{figure}
     \centering
     \includegraphics[width=0.88\linewidth,height=0.70\textheight,keepaspectratio]{assets/adjoint/sensitivities/total_cross_sections.pdf}
@@ -16,7 +16,7 @@
 \end{frame}
 % Adapted directly from GT_SELTICS_26, frame index 26.
 \begin{frame}{Sensitivity: Scattering transfers}
-  
+
   \begin{figure}
     \centering
     \includegraphics[width=0.88\linewidth,height=0.70\textheight,keepaspectratio]{assets/adjoint/sensitivities/sigma_s_matrix_3d.pdf}
@@ -24,7 +24,7 @@
 \end{frame}
 % Adapted directly from GT_SELTICS_26, frame index 27.
 \begin{frame}{Sensitivity: Fission cross-sections}
-  
+
   \begin{figure}
     \centering
     \includegraphics[width=0.88\linewidth,height=0.70\textheight,keepaspectratio]{assets/adjoint/sensitivities/fission_cross_sections.pdf}
@@ -32,7 +32,7 @@
 \end{frame}
 % Adapted directly from GT_SELTICS_26, frame index 28.
 \begin{frame}{Sensitivity: Prompt neutron spectrum}
-  
+
   \begin{figure}
     \centering
     \includegraphics[width=0.88\linewidth,height=0.70\textheight,keepaspectratio]{assets/adjoint/sensitivities/prompt_spectrum.pdf}
@@ -40,7 +40,7 @@
 \end{frame}
 % Adapted directly from GT_SELTICS_26, frame index 29.
 \begin{frame}{Sensitivity: Delayed neutron spectrum}
-  
+
   \begin{figure}
     \centering
     \includegraphics[width=0.88\linewidth,height=0.70\textheight,keepaspectratio]{assets/adjoint/sensitivities/delayed_spectrum.pdf}
@@ -48,7 +48,7 @@
 \end{frame}
 % Adapted directly from GT_SELTICS_26, frame index 30.
 \begin{frame}{Sensitivity: Neutron yield}
-  
+
   \begin{figure}
     \centering
     \includegraphics[width=0.88\linewidth,height=0.70\textheight,keepaspectratio]{assets/adjoint/sensitivities/neutron_yield.pdf}
@@ -56,7 +56,7 @@
 \end{frame}
 % Adapted directly from GT_SELTICS_26, frame index 31.
 \begin{frame}{Sensitivity: Fission energy}
-  
+
   \begin{figure}
     \centering
     \includegraphics[width=0.88\linewidth,height=0.70\textheight,keepaspectratio]{assets/adjoint/sensitivities/fission_energy.pdf}
@@ -64,7 +64,7 @@
 \end{frame}
 % Adapted directly from GT_SELTICS_26, frame index 32.
 \begin{frame}{Sensitivity: Delayed-neutron fractions}
-  
+
   \begin{figure}
     \centering
     \includegraphics[width=0.88\linewidth,height=0.70\textheight,keepaspectratio]{assets/adjoint/sensitivities/delayed_neutron_fractions.pdf}
@@ -72,9 +72,30 @@
 \end{frame}
 % Adapted directly from GT_SELTICS_26, frame index 33.
 \begin{frame}{Sensitivity: Delayed-neutron decay constants}
-  
+
   \begin{figure}
     \centering
     \includegraphics[width=0.88\linewidth,height=0.70\textheight,keepaspectratio]{assets/adjoint/sensitivities/delayed_neutron_decay_constants.pdf}
   \end{figure}
+\end{frame}
+\begin{frame}[c]{Finite-difference step selection in the fuel loop}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.60\linewidth}
+      \includegraphics[width=\linewidth]{assets/authored/methods/fd-step-full.pdf}
+    \end{column}
+    \begin{column}{.37\linewidth}
+      \begin{block}{Circulation velocity}
+        \(u_0=1.5\,\mathrm{m\,s^{-1}}\), 1,200 cells, upwind advection.
+        Two centred solves per step from the same nominal state.
+        Coupled residual tolerance \(10^{-10}\), at most 20 iterations.
+      \end{block}
+      \small
+      \[
+        S(h)=10^5u_0
+        \frac{\varrho(u_0+h)-\varrho(u_0-h)}{2h}
+      \]
+      \(S_{\mathrm{plateau}}=9.69724\,\mathrm{pcm}\), median over the sampled steps from \(h/u_0=10^{-5}\) to \(10^{-3}\).
+    \end{column}
+  \end{columns}
+  \note{Nineteen steps from \(h/u_0=10^{-14}\) to \(0.5\). Between \(0.1\) and \(0.01\) the deviation falls approximately quadratically. The signed deviation is relative to the median of four finite-difference samples on the plateau. Solver revision cf54c79. The archived data and reproduction settings are in assets/authored/methods/fd-step-velocity.json.}
 \end{frame}
