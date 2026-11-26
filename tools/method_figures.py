@@ -96,11 +96,15 @@ def generate():
     widths = [2.58, 3.7, 2.3, 3.22]
     upper_y, lower_y = 4.12, 2.49
     for name, stage in STAGES.items():
-        fig=plt.figure(figsize=(14.3/2.54,4.05/2.54))
+        introductory = stage in ('model', 'sensitivity')
         finite_difference = stage in ('forward', 'backward', 'centred')
         direct = stage in ('direct', 'direct_operators', 'direct_cost')
         top = 5.25 if finite_difference else 4.8
-        ax=fig.add_axes([0,0,1,1],xlim=(0,14.3),ylim=(.75,top)); ax.axis('off')
+        bottom = -.50 if introductory else .75
+        height = top - bottom if introductory else 4.05
+        fig = plt.figure(figsize=(14.3/2.54, height/2.54))
+        ax = fig.add_axes([0, 0, 1, 1], xlim=(0, 14.3), ylim=(bottom, top))
+        ax.axis('off')
         def label(x,y,s,**kwargs):
             ax.text(x,y,s,ha='center',va='center',**kwargs)
         def box(i,y,title,formula,active=True,math_size=10):
@@ -155,20 +159,21 @@ def generate():
                 arrow(i, i+1, upper_y, BLUE if is_forward else METHOD_PALETTE['inactive_arrow'])
 
         if stage == 'model':
-            for x,s in zip(positions,['Nuclear data,\nproperties, geometry,\noperating conditions',
+            for x,s in zip(positions,['Nuclear data,\nmaterial properties,\ngeometry,\noperating settings',
                 'Governing equations\nand operating constraints',
                 'Flux, temperature,\nvelocity, precursors,\n'+r'$k_{\mathrm{eff}}$',
                 'Reactivity,\ntemperatures,\npower peaking']):
-                label(x,2.8,s,fontsize=9)
+                ax.plot([x, x], [2.4, 3.53], color=METHOD_PALETTE['inactive_arrow'], lw=.8)
+                ax.text(x, 2.18, s, ha='center', va='top', fontsize=9.5)
         elif stage == 'sensitivity':
             left, right = positions[0], positions[-1]
-            path=PlotPath([(left,3.55),(left,2.6),(right,2.6),(right,3.55)],
+            path=PlotPath([(left,3.55),(left,1.7),(right,1.7),(right,3.55)],
                           [PlotPath.MOVETO,PlotPath.LINETO,PlotPath.LINETO,PlotPath.LINETO])
             ax.add_patch(FancyArrowPatch(path=path,arrowstyle='-|>',
                 mutation_scale=10,color=RED,lw=1.2,joinstyle='round'))
-            label(7.15,3.02,'Change an input: how does the response change?',fontsize=10,color=RED)
-            label(7.15,2.15,r'$\mathcal{J}(\alpha)=J(u_\alpha)$',fontsize=9)
-            label(7.15,1.4,r'$\displaystyle\frac{\mathrm{d}\mathcal{J}_i}{\mathrm{d}\alpha_k}$',fontsize=10)
+            label(7.15, 2.45, 'Change an input: how does the response change?', fontsize=12, color=RED)
+            label(7.15, 1.05, r'$\mathcal{J}(\alpha)=J(u_\alpha)$', fontsize=11)
+            label(7.15, .11, r'$\displaystyle\frac{\mathrm{d}\mathcal{J}_i}{\mathrm{d}\alpha_k}$', fontsize=13)
         elif finite_difference:
             label(7.15, 4.97, rf'\textbf{{{stage.capitalize()} difference}}',
                   color=BLUE, fontsize=9)

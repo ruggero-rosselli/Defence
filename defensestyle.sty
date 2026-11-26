@@ -22,10 +22,10 @@
   \noindent\hbox to\linewidth{%
     \analysisstep<1>{1}{Model}\hfill
     \analysisstep<2>{2}{Sensitivity}\hfill
-    \analysisstep<3-5>{3}{Finite differences}\hfill
-    \analysisstep<6-7>{4}{Direct}\hfill
-    \analysisstep<8-13>{5}{Direct \(\to\) Adjoint}\hfill
-    \analysisstep<14>{6}{Adjoint}}\par\smallskip}
+    \analysisstep<3-6>{3}{Finite differences}\hfill
+    \analysisstep<7-8>{4}{Direct}\hfill
+    \analysisstep<9-14>{5}{Direct \(\to\) Adjoint}\hfill
+    \analysisstep<15>{6}{Adjoint}}\par\smallskip}
 \newcommand{\analysisremarks}[2]{%
   \par\vspace{-8pt}%
   \begin{columns}[T,onlytextwidth]
@@ -37,35 +37,24 @@
     \end{column}
   \end{columns}}
 \newcommand{\analysisfigure}[1]{\noindent\includegraphics[width=\linewidth]{#1}}
-\newcommand{\analysisfdremarks}{%
-  \par\vspace{-11pt}%
-  \begin{columns}[c,onlytextwidth]
-    \begin{column}{.51\linewidth}
-      \begin{exampleblock}{Centred difference}
-        \small Existing solver, two perturbed solves per input.
-        Second order for smooth responses.\\
-        Both perturbations must be admissible.
-      \end{exampleblock}
-    \end{column}
-    \begin{column}{.46\linewidth}
-      \centering
-      \includegraphics[width=\linewidth,height=1.85cm,keepaspectratio]{assets/authored/methods/fd-step-small.pdf}
-    \end{column}
-  \end{columns}}
+\newcommand<>{\analysisfdfigure}[1]{%
+    \analysisfigure{#1}%
+    \only#2{\makebox[0pt][r]{\raisebox{-.24cm}[0pt][0pt]{%
+          \includegraphics[width=4.1cm]{assets/authored/methods/fd-step-small.pdf}}}}}
 \newcommand{\analysisbridgefigure}[1]{%
   \noindent\includegraphics[trim=0 1.02cm 0 0,clip,width=\linewidth]{#1}}
-\newcommand{\analysisv}{v_{\alt<12->{\alert<12>{i}}{\phantom{i}}}}
+\newcommand{\analysisv}{v_{\alt<13->{\alert<13>{i}}{\phantom{i}}}}
 \newcommand{\analysisderivation}[2]{%
   \par\vspace{-7pt}%
   \noindent\begin{tikzpicture}[x=\linewidth,y=1cm]
     \path[use as bounding box] (0,0) rectangle (1,2.15);
     \node[anchor=north west,inner sep=0pt] (sensitivity) at (.412,2.15)
     {\(\displaystyle #1\)};
-    \only<9-13>{%
+    \only<10-14>{%
         \node[anchor=east,fill=defenseNeutronics,text width=.33\linewidth,
           minimum height=1.7cm,align=center,inner xsep=0pt] (derivation) at (.99,1.1)
         {\small\(\displaystyle #2\)};}
-    \only<13>{%
+    \only<14>{%
         \draw[-{Latex},CEAred,line width=.85pt,shorten >=2pt,shorten <=2pt]
         (derivation.west |- 0,.89) -- (sensitivity.east |- 0,.89);}
   \end{tikzpicture}\par}

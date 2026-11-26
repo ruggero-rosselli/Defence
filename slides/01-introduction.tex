@@ -207,29 +207,29 @@
     \analysisprogress
     \only<1>{\analysisfigure{assets/authored/methods/method-1.pdf}}
     \only<2>{\analysisfigure{assets/authored/methods/method-2.pdf}}
-    \only<3>{\analysisfigure{assets/authored/methods/method-3.pdf}}
-    \only<4>{\analysisfigure{assets/authored/methods/method-3-backward.pdf}}
-    \only<5>{\analysisfigure{assets/authored/methods/method-3-centred.pdf}}
-    \only<6>{\analysisfigure{assets/authored/methods/method-4.pdf}}
-    \only<7>{\analysisfigure{assets/authored/methods/method-4-operators.pdf}}
-    \only<8>{\analysisbridgefigure{assets/authored/methods/method-4-cost.pdf}}
-    \only<9-13>{\analysisbridgefigure{assets/authored/methods/method-4-operators.pdf}}
-    \only<14>{\analysisfigure{assets/authored/methods/method-5.pdf}}
-    \only<3-4>{\analysisremarks{Non-intrusive: existing solver.\\All responses from each state.}{First order; step size affects accuracy.\\$m$ perturbed solves: $\mathcal{O}(m)$.}}
-    \only<5>{\analysisfdremarks}
-    \only<6-7>{\analysisremarks{Full state derivatives.\\Reusable for many responses.}{Intrusive: differentiated model.\\$m$ linearised solves: $\mathcal{O}(m)$.}}
-    \only<8-13>{\analysisderivation{
+    \only<3-4>{\analysisfdfigure<4>{assets/authored/methods/method-3.pdf}}
+    \only<5>{\analysisfdfigure<5>{assets/authored/methods/method-3-backward.pdf}}
+    \only<6>{\analysisfdfigure<6>{assets/authored/methods/method-3-centred.pdf}}
+    \only<7>{\analysisfigure{assets/authored/methods/method-4.pdf}}
+    \only<8>{\analysisfigure{assets/authored/methods/method-4-operators.pdf}}
+    \only<9>{\analysisbridgefigure{assets/authored/methods/method-4-cost.pdf}}
+    \only<10-14>{\analysisbridgefigure{assets/authored/methods/method-4-operators.pdf}}
+    \only<15>{\analysisfigure{assets/authored/methods/method-5.pdf}}
+    \only<3-5>{\analysisremarks{Non-intrusive: existing solver.\\All responses from each state.}{First order; step size affects accuracy.\\$m$ perturbed solves: $\mathcal{O}(m)$.}}
+    \only<6>{\analysisremarks{Non-intrusive: existing solver.\\Second order for a smooth response.}{Both perturbations must be admissible.\\$2m$ perturbed solves: $\mathcal{O}(m)$.}}
+    \only<7-8>{\analysisremarks{Full state derivatives.\\Reusable for many responses.}{Intrusive: differentiated model.\\$m$ linearised solves: $\mathcal{O}(m)$.}}
+    \only<9-14>{\analysisderivation{
           \begin{aligned}
-            \frac{\mathrm{d}\mathcal{J}_i}{\mathrm{d}\alpha_k} & = \sprod{\alert<8>{u'_k}}{\alert<11>{J'_i}}                                   \\[3pt]
-                                                               & =\alt<13>{\alert{-\sprod{b_k}{v_i}}}{\mathrlap{?}\phantom{-\sprod{b_k}{v_i}}}
+            \frac{\mathrm{d}\mathcal{J}_i}{\mathrm{d}\alpha_k} & = \sprod{\alert<9>{u'_k}}{\alert<12>{J'_i}}                                   \\[3pt]
+                                                               & =\alt<14>{\alert{-\sprod{b_k}{v_i}}}{\mathrlap{?}\phantom{-\sprod{b_k}{v_i}}}
           \end{aligned}}{
           \begin{aligned}
-            \sprod{Lu'_k}{\alert<9>{\analysisv}} & =-\sprod{b_k}{\alert<9>{\analysisv}}                 \\[3pt]
-            \uncover<10->{\sprod{u'_k}{\alert<10-11>{L^*\analysisv}}}
-                                                 & \uncover<10->{=\alert<13>{-\sprod{b_k}{\analysisv}}} \\[3pt]
-            \uncover<12->{\alert<12>{L^*v_i}}    & \uncover<12->{=\alert<12>{J'_i}}
+            \sprod{Lu'_k}{\alert<10>{\analysisv}} & =-\sprod{b_k}{\alert<10>{\analysisv}}                \\[3pt]
+            \uncover<11->{\sprod{u'_k}{\alert<11-12>{L^*\analysisv}}}
+                                                  & \uncover<11->{=\alert<14>{-\sprod{b_k}{\analysisv}}} \\[3pt]
+            \uncover<13->{\alert<13>{L^*v_i}}     & \uncover<13->{=\alert<13>{J'_i}}
           \end{aligned}}}
-    \only<14>{\analysisremarks{All selected input sensitivities.\\Avoids explicit state-variation solves.}{Intrusive: adjoint implementation.\\$n$ adjoint solves: $\mathcal{O}(n)$, plus evaluations.}}
+    \only<15>{\analysisremarks{All selected input sensitivities.\\Avoids explicit state-variation solves.}{Intrusive: adjoint implementation.\\$n$ adjoint solves: $\mathcal{O}(n)$, plus evaluations.}}
     \note{The perturbation vector \(\delta\boldsymbol{\alpha}_k\) has only component \(k\) nonzero, of size \(\delta\alpha_k>0\). Each response uses the state solved at its own inputs. The forward and backward differences each compare with the reference, and the centred formula compares both perturbed responses directly. All three use the existing solver and are sensitive to the step size. Compare additional solves after the reference solution. The direct state derivative is \(u'_{\alpha_k}=\partial u_\alpha/\partial\alpha_k\), which the thesis also writes as \(u_\alpha^{\prime}\p{e_k}\). The response is \(J_i\p{u_\alpha}\), and \(J'_i\) is its derivative with respect to the state. Abbreviate the state derivative as \(u'_k\) and write \(Lu'_k=-b_k\). Pair with an arbitrary \(v\), move \(L\) across the pairing, then solve \(L^*v_i=J'_i\). The sensitivity is \(-\sprod{b_k}{v_i}\).}
   \end{frame}
 \end{openingstyle}

@@ -1,10 +1,10 @@
 {
-  "source_sha256": "767a5d68295f4813c2d947cb89cd6e3ee6009b45b9a68495515bda76506d1be6",
+  "source_sha256": "8d437a6efcd243efd40332747dd878dc844dd24b8ca155aca1d7354e49988694",
   "matplotlib": "3.11.2",
   "tex_engine": "pdflatex",
   "outputs": {
-    "method-1.pdf": "da0f1452831f41ad913ed6466432e3654603eef6dd3e4802ce7a0954923bd9fa",
-    "method-2.pdf": "4bb29b65438deaa549106f422308b6d6df9b4d6943c89887a2b7a2dd05ad4d13",
+    "method-1.pdf": "0721390ebc59adb100065bec69e7be5da1738dc4a7e35851d39865d4d71d7576",
+    "method-2.pdf": "1750ad64fe00959956cb5b01c61db5ae44054066a5ced6d9c22d5fc76f56f0d7",
     "method-3.pdf": "6b0dd77efc175e25633121bdeea1e951d6dcb66cccbe6e0e2867793f6e43234e",
     "method-3-backward.pdf": "80f9abbd1738727c0e0cd0630dce2cc07acbf99d4cd6ed3c39ec9b1f1bcf9578",
     "method-3-centred.pdf": "1386491d0c1edd932d9fbee4dac43f6e96921c5ebb16183b2853a53556557580",
