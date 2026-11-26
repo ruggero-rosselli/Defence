@@ -159,16 +159,14 @@ Jeong and colleagues brought the coupled adjoint to circulating liquid fuel. The
 
 My goal in this PhD was to develop and verify an adjoint method for circulating-fuel reactors that accounts for how the physical fields respond together.
 
-I'll start with a one-dimensional fuel loop. I prescribe the circulation so I can focus on how neutronics, precursor transport and temperature feedback enter the adjoint. I'll show how I derived it and checked the resulting sensitivities against finite differences.
+First I'll set out the governing balances and show how they lead to a stationary model. Then I'll apply that model to a one-dimensional fuel loop. I prescribe the circulation so I can focus on how neutronics, precursor transport and temperature feedback enter the adjoint. I'll show how I derived it and checked the resulting sensitivities against finite differences.
 
 Then I'll move to a two-dimensional cavity, where the flow is part of the solution. I'll first show how I checked the FreeFEM model against independent calculations for the CNRS benchmark. I'll then include the flow equations in the adjoint, so the sensitivities also account for changes in how the fuel carries heat and precursors. I'll show how well these sensitivities agree with finite differences.
 
 
 \clearpage
-\section{1D circulating-fuel model}
-\subsection{Model and physical balances}
-
-\subsubsection*{Building the coupled model}
+\section{Building the coupled model}
+\subsection{From time-dependent balances to steady state}
 \textit{Target: about five minutes, to be checked aloud. The seven stages follow the model slide; stage 1 has two source reveals and stage 7 has six transition reveals.}
 
 \subsubsection*{1a. Neutronics: prompt source}
@@ -214,6 +212,10 @@ A given configuration need not be critical. We introduce the unknown multiplicat
 The delayed-neutron decay source is already included through the precursor concentrations; it is not divided by the multiplication factor again. At $k_{\mathrm{eff}}=1$, no production rescaling is needed and the configuration is critical.
 
 Finally, the eigenvector has an arbitrary amplitude at fixed temperature and velocity. We fix it by prescribing total fission power, $P_{\mathrm{fis}}$. The stationary flow, temperature and decay-heat balances complete the coupled calculation, so the power level also determines the feedback on the neutron problem.
+
+\clearpage
+\section{1D circulating-fuel model}
+\subsection{Model and physical balances}
 
 \subsubsection*{A periodic fuel loop}
 

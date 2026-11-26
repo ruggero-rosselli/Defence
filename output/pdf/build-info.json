@@ -9,9 +9,9 @@
     "defense.tex"
   ],
   "latexmk": "Initial Win CP for (console input, console output, system): (CP850, CP65001, CP1252)\nI changed them all to CP1252\nLatexmk, John Collins, 9 March 2026. Version 4.88",
-  "sha256": "6624bd9f77c5cebccec52b6b527e260309fe3fccce2fc473be748900000f43dd",
+  "sha256": "a28a7e8d64c8e2b7dc698412db6567b8b2948c266267322af767be66794bed9d",
   "source_files": {
-    "defense.tex": "b40735520c84534970b21690e00f668bb6c649d695cc9cda33fb6fb29f53f0a1",
+    "defense.tex": "742fee7a1ec480b1812179436de252e5dc92878f02d03bc0a175f2d934375266",
     "latexmkrc": "d2f7da33fbad67ff399b40977981a7a8b58c8a158f5645e2ec251acacff5f371",
     "tools/build.py": "ab9acf22085f8bba641859a9e6ee07f1174a008a8a18831429ba8dedf644e8a7",
     "tools/format_tex.py": "c9ab3636a7ef85dc090eaad0198bd5917cde5fbc2bb00c385cc27c375284c9ac",
@@ -96,11 +96,12 @@
     "assets/external/wigner-1945-title.png": "8ca0ff3d8be316c2b33a1af79b2b9c8da9155034a97ea314e7a7e695f2233696",
     "assets/external/williams-1978-title.png": "e05e3c69492650193909de64a17e2e6e10bbee7b22f301e6e01d0866cd03fe83",
     "slides/01-introduction.tex": "ffd07c62eeebace94213327a9d4bae706ea05bb30e26d51bef85d2201a237f5d",
-    "slides/02-loop.tex": "cd7739e299e64ec7c00b50909e792885eb9d0975ee97d9c508a9fde88ade1305",
+    "slides/02-loop.tex": "fe5ee039796d8e1bb8f3625888a4022ffbf843160a8433bf2a0a3c3b4c2e665b",
     "slides/03-cavity.tex": "b6490bd30eac2efd149787b73e8b95bf42f4cd5bfab1ef75964fc7da8c3af902",
     "slides/04-adjoint.tex": "2d9c69919575c00dd05e7ee1cb316379a0341e385c06a2d0eaf1c9c0beddf06f",
     "slides/05-conclusions.tex": "7587091e120e6079feec260139c51a67a8a733cdd6c529c4bac8cad96a85ddc4",
     "slides/backup.tex": "623cfd3f240d939976436c485b67583181293091eb2e00801a22ba9dbcea57fc",
+    "slides/coupled-model.tex": "d02e6049745229fd0d1350add2f5950a593429d5875b6633640d36aa7b3f7f77",
     "slides/intro-circuit.tex": "ff5c975692190d088c638f56c5ae0977a547717e4dae2408b388a05e0dbf8165",
     "slides/titlepage.tex": "b5af617db5faeb040a8ba23aa9e12a44e80d4e5020477bd4ef4d7be808c74ac2"
   }

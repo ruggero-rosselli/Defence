@@ -1,0 +1,137 @@
+\section{Building the coupled model}
+\subsection{From time-dependent balances to steady state}
+
+\begin{openingstyle}
+  \begin{frame}{Building the coupled model}
+    \modelprogress
+    \begin{modelequations}
+      \begin{overlayarea}{\textwidth}{6.14cm}
+        \only<1-3>{
+            \modelheading{Neutron balance}{Fluxes $\phi_g(x,t)$}
+            \modeloneline{
+              \underbrace{\frac{1}{v^g}\frac{\partial\phi_g}{\partial t}}_{\text{storage}}
+              \underbrace{-\nabla\!\cdot(D^g\nabla\phi_g)+\Sigma_t^g\phi_g}_{(L\phi)_g\;\text{leakage and collisions}}
+              =\underbrace{\sum_{g'}\Sigma_{s,0}^{g'\to g}\phi_{g'}}_{(H\phi)_g\;\text{scattering}}
+              +\underbrace{\only<2-3>{\alert{(1-\beta)}}\chi_p^g
+                \sum_{g'}(\nu\Sigma_f)^{g'}\phi_{g'}}_{\alt<1>{\text{fission}}{(F_p\phi)_g\;\text{prompt}}}
+              \uncover<2-3>{+\underbrace{\alert{\chi_d^g\sum_i\lambda_i c_i}}_{(S_dc)_g\;\text{delayed}}}
+            }
+          }
+        \only<3>{
+            \modelheading{Delayed-neutron precursors (DNPs)}{Concentrations $c_i(x,t)$}
+            \modeloneline[c]{
+              \underbrace{\frac{\partial c_i}{\partial t}}_{\text{storage}}
+              +\underbrace{\alert{u\!\cdot\nabla c_i}-\nabla\!\cdot(D\nabla c_i)+\lambda_i c_i}_{(B(u)c)_i\;\text{transport and decay}}
+              =\underbrace{\beta_i\sum_g(\nu\Sigma_f)^g\phi_g}_{(F_d\phi)_i\;\text{production}}
+            }
+          }
+        \only<4>{
+            \modelheading{Mass and momentum conservation}{Velocity $u(x,t)$; pressure $p(x,t)$}
+            \[
+              \nabla\!\cdot u=0
+            \]
+            \[
+              \rho\left(\frac{\partial u}{\partial t}+(u\!\cdot\nabla)u\right)
+              \underbrace{-\mu\Delta u}_{\text{viscosity}}
+              +\underbrace{\nabla p}_{\text{pressure}}=\alert{f(T)}
+            \]
+            \[
+              f(T)=\rho g-\underbrace{\alert{\rho\alpha_V(T-T_{\mathrm{ref}})g}}_{\text{temperature-dependent buoyancy}}
+            \]
+
+          }
+        \only<5>{
+            \modelheading{Energy balance}{Temperature $T(x,t)$}
+            \[
+              \underbrace{\rho c_p\frac{\partial T}{\partial t}}_{\text{storage}}
+              +\underbrace{\rho c_p u\!\cdot\nabla T-\nabla\!\cdot(k\nabla T)+\gamma T}_{\Theta(u)T\;\text{heat transport and cooling}}
+              =q_{\mathrm{heat}}+\gamma T_{\mathrm{HX}}
+            \]
+            \[
+              p_{\mathrm{fis}}=\sum_g(\kappa\Sigma_f)^g\phi_g
+            \]
+
+          }
+        \only<6>{
+            \modelheading{Decay-heat transport and release}{Energy inventories $d_i(x,t)$}
+            \[
+              \frac{\partial d_i}{\partial t}
+              +\underbrace{u\!\cdot\nabla d_i-\nabla\!\cdot(D\nabla d_i)+\lambda_i^h d_i}_{(B_h(u)d)_i\;\text{transport and decay}}
+              =\underbrace{\beta_i^h p_{\mathrm{fis}}}_{(F_h\phi)_i\;\text{production}}
+            \]
+            \[
+              q_{\mathrm{heat}}=
+              \underbrace{\left(1-\sum_i\beta_i^h\right)p_{\mathrm{fis}}}_{\text{prompt heat}}
+              +\underbrace{\alert{\sum_i\lambda_i^h d_i}}_{\text{transported decay heat}}
+            \]
+
+          }
+        \only<7-9>{
+            \only<7>{\modelheading{Operator form}{Time-dependent balances}}
+            \only<8>{\modelheading{Take the stationary limit}{Time derivatives vanish}}
+            \only<9>{\modelheading{Isolate the neutron--precursor block}{At fixed $T$ and $u$}}
+            \begin{center}
+              \begin{tikzpicture}
+                \matrix (balances) [modelbalances] {
+                  \displaystyle\modeltime{V^{-1}}{\partial_t\phi}(L-H)\phi
+                  \& \displaystyle=F_p\phi+S_dc                                          \\
+                  \displaystyle\modeltime{}{\partial_t c}B(u)c
+                  \& \displaystyle=F_d\phi                                               \\
+                  \displaystyle\modelother{\modeltime{}{\partial_t d}B_h(u)d}
+                  \& \displaystyle\modelother{=F_h\phi}                                  \\
+                  \displaystyle\modelother{\modeltime{\rho c_p}{\partial_t T}\Theta(u)T}
+                  \& \displaystyle\modelother{=q_{\mathrm{heat}}+\gamma T_{\mathrm{HX}}} \\
+                  \displaystyle\modelother{\nabla\!\cdot u}
+                  \& \displaystyle\modelother{=0}                                        \\
+                  \displaystyle\modelother{\modeltime{\rho}{\partial_t u}\rho(u\!\cdot\nabla)u-\mu\Delta u+\nabla p}
+                  \& \displaystyle\modelother{=f(T)}                                     \\
+                };
+                \node<9>[modeloutline,fit=(balances-1-1)(balances-1-2)(balances-2-1)(balances-2-2)] {};
+              \end{tikzpicture}
+            \end{center}
+          }
+        \only<10>{
+            \modelheading{Collect the stationary neutron--precursor balance}{$\varphi=(\phi,c)$}
+            \noindent\makebox[\linewidth][c]{%
+              \begin{tikzpicture}[modelwalk]
+                \modelwalkpositions
+                \node at (modeltop) {\modelphysicsbox{\begin{aligned}
+                      (L-H)\phi-S_dc & =F_p\phi \\ Bc&=F_d\phi
+                    \end{aligned}}};
+                \node[anchor=center] at (modelarrow) {$\Downarrow$};
+                \node at (modelresult) {$\displaystyle
+                    \underbrace{\begin{pmatrix}L-H&-S_d\\0&B\end{pmatrix}}_{A(T,u)}
+                    \underbrace{\begin{pmatrix}\phi\\c\end{pmatrix}}_{\varphi}
+                    =
+                    \underbrace{\begin{pmatrix}F_p&0\\F_d&0\end{pmatrix}}_{F(T)}
+                    \underbrace{\begin{pmatrix}\phi\\c\end{pmatrix}}_{\varphi}
+                  $};
+              \end{tikzpicture}}
+          }
+        \only<11-13>{
+            \only<11>{\modelheading{Write the block balance compactly}{Physical critical balance}}
+            \only<12>{\modelheading{Introduce the multiplication factor}{Scale fission production}}
+            \only<13>{\modelheading{Normalise the coupled state}{Prescribed fission power}}
+            \noindent\makebox[\linewidth][c]{%
+              \begin{tikzpicture}[modelwalk]
+                \modelwalkpositions
+                \node at (modeltop) {$\displaystyle
+                    \underbrace{\begin{pmatrix}L-H&-S_d\\0&B\end{pmatrix}}_{A(T,u)}
+                    \underbrace{\begin{pmatrix}\phi\\c\end{pmatrix}}_{\varphi}
+                    =\only<12->{\alert{\frac{1}{\keff}}}
+                    \underbrace{\begin{pmatrix}F_p&0\\F_d&0\end{pmatrix}}_{F(T)}
+                    \underbrace{\begin{pmatrix}\phi\\c\end{pmatrix}}_{\varphi}
+                  $};
+                \node[anchor=center] at (modelarrow) {$\Downarrow$};
+                \node at (modelresult) {\modelphysicsbox{A(T,u)\varphi=
+                    \only<12->{\alert{\frac{1}{\keff}}}F(T)\varphi}};
+                \node<13> at (modelconstraint) {$\displaystyle
+                      \underbrace{\int_\Omega p_{\mathrm{fis}}(\phi)\,\mathrm{d}x=P_{\mathrm{fis}}}_{\text{prescribed total fission power}}
+                    $};
+              \end{tikzpicture}}
+          }
+      \end{overlayarea}
+    \end{modelequations}
+    \note{Follow the seven stages (thirteen reveals) of script.tex. Begin with multigroup diffusion and all fission neutrons prompt, then split the neutron source, introduce DNP transport, flow, temperature, and DHP energy inventories. Equations assume no imposed external neutron source, incompressible Newtonian flow, constant fluid coefficients and a common precursor diffusivity. Nuclear coefficients depend on temperature. D is a species diffusivity, distinct from neutron diffusion coefficients Dg. The constant-viscosity momentum equation uses Boussinesq buoyancy. Gamma is the thesis background volumetric cooling coefficient. V inverse is the diagonal inverse neutron-speed matrix. Theta groups advection, conduction and gamma T; the 1D chapter writes the cooling coefficient as H. In the physical time-dependent balances production is unscaled. Stationary transition: first cross out all time derivatives, then retain their space while grouping the first two balances and fading the remaining physics. Move the delayed source to the left, form the block matrices, abbreviate them as A and F, and only then introduce the multiplication factor. The unscaled source-free stationary neutron block has a nonzero solution only at criticality. Only at the eigenproblem stage divide prompt-neutron and DNP production by keff. DHP production remains tied to unscaled recoverable fission power. The eigenmode at keff different from one diagnoses criticality, rather than an unmodified source-free physical steady operation. The full model is a common reference picture: the loop prescribes flow; the cavity solves flow and deposits all fission energy locally without separate DHP inventories.}
+  \end{frame}
+\end{openingstyle}
