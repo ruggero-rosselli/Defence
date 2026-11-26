@@ -9,7 +9,7 @@
     "defense.tex"
   ],
   "latexmk": "Initial Win CP for (console input, console output, system): (CP850, CP65001, CP1252)\nI changed them all to CP1252\nLatexmk, John Collins, 9 March 2026. Version 4.88",
-  "sha256": "204c7b56abd5239465623bbf9cc81137eb42ff8b72b5059314f38766015f32e9",
+  "sha256": "ea3f0087b332043a7cabd467da3a6decf32ccadb59daa5fd9864a29132cbfc60",
   "source_files": {
     "defense.tex": "742fee7a1ec480b1812179436de252e5dc92878f02d03bc0a175f2d934375266",
     "latexmkrc": "d2f7da33fbad67ff399b40977981a7a8b58c8a158f5645e2ec251acacff5f371",
@@ -21,7 +21,7 @@
     "preamble.tex": "37897412bea257281dbbac4fdea70204e49e03bdd0cfa69f3fa021953b85320f",
     "references.bib": "60002557f5f117f74f344592db7b3b0314ab34b122ffd96d8654a473bca4e6f8",
     "beamerthemeCEA23.sty": "16e1c0826c7f77480ae84bfecbf81cc80e11292ec678ae8173b1f359e477617b",
-    "defensestyle.sty": "df3c45300c40108193c151b9f061a4649767afd674109734e2f1589f8c00ddfc",
+    "defensestyle.sty": "3f0783bbbbb1884c26bf6b508de1488a4023ba6a39aee3c571743efc16ceeacc",
     "defensefonts.sty": "55c6778b3d95bf510b6aba9c1af390f9c7f6f95f69563c4c0c8f66858591f810",
     "tools/opening_figures.py": "fa840e1540a879ff4f50b81e7b250e7368753d4d1947f1f9c3c66e1570b223d1",
     "tools/import_thesis_couplings.py": "09a4c5ddc9cb86b91e02e675bf15a2d60854b545c57c64686902f7cdf5418f5f",
@@ -104,7 +104,7 @@
     "slides/03-cavity.tex": "047a3c98d6aa60c487314f797b2c6a1013e713c6c733b910fad5fcdca14849ff",
     "slides/04-adjoint.tex": "0da5ee380102ec6e0bbf0a0fb48fa65286fb7da9a1e651e2c82f47bdcc799f3a",
     "slides/05-conclusions.tex": "7587091e120e6079feec260139c51a67a8a733cdd6c529c4bac8cad96a85ddc4",
-    "slides/backup.tex": "623cfd3f240d939976436c485b67583181293091eb2e00801a22ba9dbcea57fc",
+    "slides/backup.tex": "b3163d18cb726cc3ad908d7a3be13f9c659be767e295714c00b2fd06bbc72988",
     "slides/coupled-model.tex": "23abadde79ff621a55d79c5dbc16ac88e4beb6a21f9b817c4aabc9d2cb669692",
     "slides/intro-circuit.tex": "ff5c975692190d088c638f56c5ae0977a547717e4dae2408b388a05e0dbf8165",
     "slides/titlepage.tex": "9def1e0dd337cde0de4308dff2907ff41f4e6e1ed8d04fe52ccb8b3af3fde4f9"
