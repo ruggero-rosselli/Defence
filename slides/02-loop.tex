@@ -194,30 +194,29 @@
   \end{frame}
 
   \begin{frame}[c]{Why the adjoint neutronics operator is singular}
-    \begin{block}{Evaluate both operators at the direct eigenvalue}
+    \begin{block}{At the direct eigenvalue}
       \[
         M=A-\frac{F}{\keff},\qquad
-        \underbrace{M\varphi=0}_{\text{direct mode}},\qquad
-        \underbrace{M^*\varphi_0^*=0}_{\text{adjoint null mode}},\qquad
-        \underbrace{M^*\varphi^*=s^*}_{\text{adjoint with a source}}
+        M\varphi=0,\quad\varphi\ne0
+        \quad\Longrightarrow\quad \ker M\ne\{0\}
+        \quad\Longrightarrow\quad M^*\text{ is not invertible}
       \]
-      On the finite-volume mesh, \(M\) and \(M^*\) have the same rank.
     \end{block}
     \uncover<2->{%
-        \begin{block}{Existence requires a source orthogonal to the direct mode}
+        \begin{block}{The source must lie in the image of the adjoint operator}
           \[
-            \sprod{\varphi}{s^*}=\sprod{\varphi}{M^*\varphi^*}
-            =\sprod{M\varphi}{\varphi^*}=0,
-            \qquad s^*=s_{\mathrm{heat}}^*-P^*\frac{\partial p_{\mathrm{fis}}}{\partial\varphi}
+            M^*\varphi^*=s^*\quad\Longrightarrow\quad
+            s^*\in\operatorname{Im}(M^*)=\bigl(\ker M\bigr)^\perp
+            \quad\Longleftrightarrow\quad \sprod{\varphi}{s^*}=0
           \]
-          Choose \(P^*\) to enforce this condition.
+          The range is closed here. Choose \(P^*\) to enforce compatibility.
         \end{block}}
     \uncover<3->{%
         \begin{exampleblock}{Normalise the whole coupled adjoint}
-          For reactivity, the coupled adjoint balances are homogeneous. Rescale
-          \((\varphi^*,d^*,T^*,P^*)\) together so that \(\sprod{F\varphi}{\varphi^*}=-1\).
+          For reactivity, rescale \((\varphi^*,d^*,T^*,P^*)\) together so that
+          \(\sprod{F\varphi}{\varphi^*}=-1\).
         \end{exampleblock}}
-    \note{Here \(s_{\mathrm{heat}}^*\) collects the thermal and decay-heat contributions. Adding an isolated neutronics null mode generally changes the thermal adjoint equation. For the reactivity response, the homogeneous coupled subsystem is assumed to have a one-dimensional null space. Eigenvalue stationarity fixes the scale of the entire coupled adjoint.}
+    \note{The Fredholm assumption gives closed range, and the simple direct eigenmode spans the kernel. The orthogonal complement is required: the source is orthogonal to the direct null mode. The power multiplier enforces this condition in the neutronics equation. Stationarity with respect to the multiplication factor fixes the scale of the whole reactivity adjoint.}
   \end{frame}
 
   \begin{frame}[c]{One iteration of the split adjoint}
@@ -288,18 +287,4 @@
     \end{exampleblock}
   \end{frame}
 
-  \begin{frame}[c]{A diffusion term that matters in the adjoint}
-    \begin{block}{Temperature feedback in neutron diffusion}
-      Differentiating the weak form gives the gradient product
-      \[
-        \sum_g
-        \frac{\partial D^g}{\partial T}\,
-        (\partial_x\phi_g)\,(\partial_x\phi_g^*)
-      \]
-    \end{block}
-    \begin{exampleblock}{Assembly on the finite-volume mesh}
-      Reconstruct both flux gradients and integrate their product in the thermal adjoint.
-    \end{exampleblock}
-    \note{The derivative is compact in weak form. Putting it into a cell-centred finite-volume code takes care with the gradient reconstruction. This motivates writing the weak integrals directly in FreeFEM for the cavity.}
-  \end{frame}
 \end{openingstyle}

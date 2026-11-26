@@ -193,6 +193,40 @@
   \end{frame}
 \end{openingstyle}
 
+% Thesis background chapter, Continuous and Discrete Adjoint Formulations.
+\begin{openingstyle}
+  \begin{frame}[c]{Two routes to the adjoint}
+    \begin{center}
+      \textbf{Continuous model and response}
+    \end{center}
+    \begin{columns}[T,onlytextwidth]
+      \begin{column}{.47\linewidth}
+        \begin{exampleblock}{Continuous adjoint}
+          \centering
+          Linearise the governing equations\par
+          \(\Downarrow\)\par
+          Derive its adjoint and boundary conditions\par
+          \(\Downarrow\)\par
+          Discretise the adjoint equations\par
+        \end{exampleblock}
+      \end{column}
+      \begin{column}{.47\linewidth}
+        \begin{block}{Discrete adjoint}
+          \centering
+          Discretise the model and response\par
+          \(\Downarrow\)\par
+          Linearise the algebraic equations\par
+          \(\Downarrow\)\par
+          Transpose the discrete Jacobian\par
+        \end{block}
+      \end{column}
+    \end{columns}
+    \medskip
+    \centering This work derives the continuous adjoint for both applications.\par
+    \note{The order of discretisation and adjoint derivation changes where the linearisation is taken. A discrete adjoint differentiates the numerical response up to solver error. This work derives the continuous adjoint, discretises it and checks the numerical sensitivities against finite differences.}
+  \end{frame}
+\end{openingstyle}
+
 % Thesis background chapter, Applications to Reactor Physics.
 \begin{openingstyle}
   \begin{frame}[c]{The roots of adjoint sensitivity analysis}

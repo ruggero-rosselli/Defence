@@ -9,7 +9,7 @@
     "defense.tex"
   ],
   "latexmk": "Initial Win CP for (console input, console output, system): (CP850, CP65001, CP1252)\nI changed them all to CP1252\nLatexmk, John Collins, 9 March 2026. Version 4.88",
-  "sha256": "1c73b6913f6c7870738961d4c9778e6e8d5fd221801540c3a1acd1c44f9713f4",
+  "sha256": "4816c11f567f0725980b243099045d6b1add895a6677634c2707c8a37dc1d4b1",
   "source_files": {
     "defense.tex": "b40735520c84534970b21690e00f668bb6c649d695cc9cda33fb6fb29f53f0a1",
     "latexmkrc": "d2f7da33fbad67ff399b40977981a7a8b58c8a158f5645e2ec251acacff5f371",
@@ -95,12 +95,12 @@
     "assets/external/thesis-coupled-physics.pdf": "81a7fa218bf7fa9dd551c0b1efb85c890139a1127e0452feccab4d7ce8611f83",
     "assets/external/wigner-1945-title.png": "8ca0ff3d8be316c2b33a1af79b2b9c8da9155034a97ea314e7a7e695f2233696",
     "assets/external/williams-1978-title.png": "e05e3c69492650193909de64a17e2e6e10bbee7b22f301e6e01d0866cd03fe83",
-    "slides/01-introduction.tex": "0d05b70c95e5a603690fd11b99c8f80c045190483157a1f39d0c0c76deb6e3c1",
-    "slides/02-loop.tex": "9073b06df87a6f3675e6a66c5baf73871991b49509f5456dddba313563f3b25c",
-    "slides/03-cavity.tex": "c241204353df89e1adba40593f461f8152d40bd2a5c2dd86f9d95fb2b2f7366c",
-    "slides/04-adjoint.tex": "d66c2b62c1621f5d95715239908b874c52f928be23c5973e2f2f4a403ce663cb",
-    "slides/05-conclusions.tex": "fcb859beb971e7dd91131d4edb98aad3359dd08cb44c68f325d746ba6fda3248",
-    "slides/backup.tex": "5b59cceec4623d4a47f3cc9d7b7e4f01c7957dc36fd540d79b4f994605661569",
+    "slides/01-introduction.tex": "4539beccdb75991e959f08d0a2ad262d36a1b1f8d1247e77821c7e9380446b71",
+    "slides/02-loop.tex": "cd7739e299e64ec7c00b50909e792885eb9d0975ee97d9c508a9fde88ade1305",
+    "slides/03-cavity.tex": "b6490bd30eac2efd149787b73e8b95bf42f4cd5bfab1ef75964fc7da8c3af902",
+    "slides/04-adjoint.tex": "2d9c69919575c00dd05e7ee1cb316379a0341e385c06a2d0eaf1c9c0beddf06f",
+    "slides/05-conclusions.tex": "7587091e120e6079feec260139c51a67a8a733cdd6c529c4bac8cad96a85ddc4",
+    "slides/backup.tex": "623cfd3f240d939976436c485b67583181293091eb2e00801a22ba9dbcea57fc",
     "slides/intro-circuit.tex": "ff5c975692190d088c638f56c5ae0977a547717e4dae2408b388a05e0dbf8165",
     "slides/titlepage.tex": "b5af617db5faeb040a8ba23aa9e12a44e80d4e5020477bd4ef4d7be808c74ac2"
   }

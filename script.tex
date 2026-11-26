@@ -126,7 +126,10 @@ Write the linearised equation as $Lu'_k=-b_k$, with $L=F'_u$, $b_k=F'_{\alpha_k}
 
 Once we have $v_i$, only $b_k$ changes across inputs. We trade a linearised solve per input for one adjoint solve per response, followed by pairings.
 
-\clearpage
+\subsubsection*{Two routes to the adjoint}
+
+Linearising the model gives the operator that we take the adjoint of. In the continuous route, I linearise the governing equations, derive the adjoint and its boundary conditions, then discretise. In the discrete route, I discretise the model and response first, then take the transpose of the resulting Jacobian. This gives derivatives of the numerical response to within solver accuracy. I use the continuous route in both applications and check the computed sensitivities against finite differences.
+
 \subsubsection*{From neutron importance to coupled adjoints}
 \textit{Target: about one minute.}
 
@@ -224,9 +227,9 @@ First vary the multipliers. Setting these derivatives to zero makes the residual
 \clearpage
 \subsubsection*{Why the adjoint neutronics needs special treatment}
 
-In the direct problem we chose $k_{\mathrm{eff}}$ so that the neutron balance has a nonzero solution. Call that operator $M$. At this same eigenvalue, the adjoint operator $M^*$ also has a null mode, $\varphi_0^*$. Now the adjoint neutronics has a source from the other equations. Can we solve for the adjoint flux and precursors with that source?
+At the direct eigenvalue, $M\varphi=0$ with $\varphi\ne0$, so the kernel of $M$ is nontrivial. The adjoint $M^*$ cannot be onto: its image is orthogonal to that kernel. To solve $M^*\varphi^*=s^*$, the source must belong to the image of $M^*$.
 
-Pair both sides with the direct mode $\varphi$. On the left, moving $M^*$ across the product gives $M\varphi$, which is zero. The source must therefore have zero component along the direct mode. I choose the power multiplier $P^*$ to cancel that component.
+Because the image is closed here, it is exactly $(\ker M)^\perp$. For a simple direct eigenmode, that leaves one condition, $\langle\varphi,s^*\rangle=0$. I choose the power multiplier $P^*$ to cancel the component of the source along the direct mode.
 
 Now consider all the adjoint equations together. Reactivity depends only on the multiplication factor, so the coupled equations for $\varphi^*,d^*,T^*,P^*$ are homogeneous. They give a direction for the whole adjoint. I fix its common scale with the remaining Lagrangian condition, the derivative with respect to $k_{\mathrm{eff}}$. For reactivity this gives $\langle F\varphi,\varphi^*\rangle=-1$.
 
@@ -245,15 +248,13 @@ The other terms in the Lagrangian give similar interface contributions. Diffusio
 
 The core length has the largest scaled sensitivity in this test. The exchanger temperature is another useful check: warming the salt entering the core decreases reactivity through temperature feedback. Across all sixteen inputs, the discrepancies with centred finite differences were below $0.01\%$ on the chosen mesh. The practical result is that one adjoint solve supplied all sixteen derivatives. Checking them by centred differences required thirty-two perturbed direct calculations.
 
-One term illustrates what can make an adjoint tricky to implement. When I differentiate neutron diffusion with respect to temperature, the weak form gives a product of the direct and adjoint flux gradients. In my cell-centred finite-volume code, I have to reconstruct those gradients and assemble their product for the thermal adjoint. For the two-dimensional cavity, I wanted to write these coupling terms directly as weak integrals.
-
 \section{2D cavity benchmark and coupled adjoint}
 
 \subsection{Cavity and physical coupling}
 
 \subsubsection*{Why I switched to FreeFEM}
 
-FreeFEM is an open-source finite-element environment with tools for meshing and solving sparse systems. For this work, its main advantage is that I can write the gradient product directly as a weak integral and let FreeFEM assemble it. In the cavity, I can then account for how the flow itself responds to a perturbation.
+The cavity adds momentum and incompressibility to the coupled model. FreeFEM lets me assemble the weak forms for neutronics, heat and flow in one environment, with finite-element spaces suited to each field. I also supply the weak forms of the adjoint equations and their coupling terms, so I can include how the flow responds to a perturbation.
 
 \subsubsection*{A benchmark in which the velocity is solved}
 
@@ -275,7 +276,7 @@ These are vertical cuts through the cavity. Look at the zooms on the temperature
 
 At the reference point I impose a lid speed of $0.5\,\mathrm{m\,s^{-1}}$ and a fission power of $1\,\mathrm{GW}$. The four maps show how the fields fit together. Fission supplies heat, the flow transports it, and temperature feeds back on the nuclear coefficients. The precursor activity shows where delayed neutrons are emitted after the precursors have been carried by the flow.
 
-The table shows how reactivity changes from the neutronics-only calculation to the fully coupled solution at four operating points. The rightmost column is the reference case. Across all thirty points in the benchmark grid, FreeFEM agrees with CEA's diffusion calculation to within $2.7\,\mathrm{pcm}$ for this change. I now take the reference state and check its derivatives independently.
+The table compares the reactivity effect of coupling the physics at four operating points. The rightmost column is the reference case. Across all thirty points in the benchmark grid, FreeFEM agrees with CEA's diffusion calculation to within $2.7\,\mathrm{pcm}$ for this effect. I now take the reference state and check its derivatives independently.
 
 \subsection{Sensitivity problem and split solve}
 
@@ -287,7 +288,7 @@ I use the same Lagrangian construction as for the loop, with reactivity as the r
 
 Recall the difficulty from the loop. At the direct multiplication factor, the combined flux and precursor adjoint operator has a null mode. In the loop I used a shift. Here I keep the two parts of the operator separate.
 
-Start with one iterate of the adjoint fields. Solve the thermal hydraulics adjoint and update the power multiplier. Now freeze the precursor adjoint at its current value. The flux equation then has an invertible prompt operator and the delayed coupling is a known right-hand-side term.
+Start with one iterate of the adjoint fields. Solve the thermal hydraulics adjoint and update the power multiplier. Now freeze the precursor adjoint at its current value. The delayed-neutron contribution moves out of the implicit flux operator and into a known source. The prompt-only system has less multiplication. At the full-system eigenvalue, the prompt block is therefore invertible. The backup slide gives the spectral argument.
 
 Next, use the new flux adjoint as the source for the precursor adjoint solve. This updates the eight precursor groups. The two steps therefore exchange information through their sources. Finally rescale the flux and precursor adjoints together using the scalar normalisation condition and feed the updated fields into the next iteration.
 
@@ -323,13 +324,15 @@ The main contribution is a continuous adjoint for coupled neutronics and thermal
 
 The one-dimensional loop gave me a first verification, including a derivative with respect to the position of the core outlet. All sixteen comparisons with centred finite differences agreed within $0.01\%$. In the CNRS cavity I benchmarked the direct FreeFEM solver, then included momentum and incompressibility in the adjoint. Flow changes therefore contribute through both heat and precursor transport. One coupled adjoint gave 103 reactivity derivatives. The comparison with finite differences supports the formulation and identifies where the numerical agreement needs more work.
 
+The diffusion feedback illustrates a broader numerical lesson. Differentiating its weak form gives a product of direct and adjoint flux gradients. The way those gradients are represented in the numerical model matters for the derivative, so I check the sensitivities against finite differences.
+
 \subsubsection*{Where to take the method next}
 
-The thesis points to three extensions. First, adapt and verify the coupled adjoint in reactor-analysis tools such as APOLLO3--TRUST/TrioCFD or TRUST-NK. The partitioned solve is a starting point when neutronics and thermal hydraulics run in separate codes.
+First, extend the range of responses to power peaking and maximum fuel temperature. A smooth approximation to a spatial maximum can give a regular adjoint source. Shape derivatives could guide changes to the core and loop geometry, and input covariances could show which uncertainties matter most for the predicted margins.
 
 Second, use the FreeFEM model to include the core and external fuel circuit in the same calculation. More detailed configurations would bring further requirements, including parallelisation for resolved three-dimensional models and differentiated turbulence closures where needed.
 
-Third, calculate derivatives for responses such as power peaking and maximum fuel temperature. A smooth approximation to a spatial maximum can give a regular adjoint source, and we would check its effect on the calculated derivatives. This brings us back to the opening examples. Shape derivatives could guide changes to the core and loop geometry, and sensitivities combined with input covariances could show which uncertain data matter most for the predicted margins.
+Third, adapt and verify the coupled adjoint in reactor-analysis tools such as APOLLO3--TRUST/TrioCFD or TRUST-NK. The partitioned solve is a starting point when neutronics and thermal hydraulics run in separate codes.
 
 Thank you.
 

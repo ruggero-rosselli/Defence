@@ -13,18 +13,23 @@
     \begin{block}{2D cavity}
       Benchmarked the FreeFEM direct solver. Included the flow response and obtained 103 reactivity derivatives from one coupled adjoint.
     \end{block}
+    \begin{exampleblock}{Differentiate and discretise with care}
+      Temperature feedback in neutron diffusion gives a weak gradient product,
+      \(\sum_g \frac{\partial D^g}{\partial T}\nabla\phi_g\cdot\nabla\phi_g^*\).
+      Check how the numerical model represents it.
+    \end{exampleblock}
   \end{frame}
 
   \begin{frame}[c]{Perspectives}
-    \begin{block}{Transfer to reactor-analysis tools}
-      Adapt and verify the adjoint in APOLLO3--TRUST/TrioCFD or TRUST-NK.
-    \end{block}
-    \begin{block}{Extend the physical model}
-      Model the core and external fuel circuit together. Extend to 3D and include turbulence where needed.
-    \end{block}
     \begin{exampleblock}{Use derivatives in design and uncertainty studies}
       Target power peaking and maximum fuel temperature. Use shape derivatives for design and input covariances for uncertainty propagation.
     \end{exampleblock}
+    \begin{block}{Extend the physical model}
+      Model the core and external fuel circuit together. Extend to 3D and include turbulence where needed.
+    \end{block}
+    \begin{block}{Transfer to reactor-analysis tools}
+      Adapt and verify the adjoint in APOLLO3--TRUST/TrioCFD or TRUST-NK.
+    \end{block}
   \end{frame}
 \end{openingstyle}
 

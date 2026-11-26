@@ -7,16 +7,11 @@
     \framesubtitle{An open-source finite-element environment}
     \begin{columns}[c,onlytextwidth]
       \begin{column}{0.60\textwidth}
-        \begin{itemize}
-          \item Mesh generation, finite-element spaces and sparse solvers
-          \item Assembly directly from weak integrals
-        \end{itemize}
-        \begin{exampleblock}{The same diffusion term in two dimensions}
-          \[
-            \sum_g\int_\Omega
-            \frac{\partial D^g}{\partial T}\,
-            \nabla\phi_g\cdot\nabla\phi_g^*\,T'\,\mathrm dx
-          \]
+        \begin{block}{Coupled multiphysics}
+          Choose finite-element spaces for each field and assemble the weak balances for neutronics, heat and flow.
+        \end{block}
+        \begin{exampleblock}{Coupled adjoint}
+          Supply the weak adjoint equations and their coupling terms in the same environment.
         \end{exampleblock}
       \end{column}
       \begin{column}{0.36\textwidth}
@@ -24,7 +19,7 @@
         \conceptdescription{FreeFEM magnetostatic calculation}
       \end{column}
     \end{columns}
-    \note{FreeFEM is an open-source finite-element environment. We derive the weak adjoint terms and supply them to FreeFEM for assembly.}
+    \note{FreeFEM provides meshing and sparse solvers. We supply the coupled weak forms for both the direct and continuous adjoint calculations.}
   \end{frame}
 
   \begin{frame}[c]{A cavity with solved flow}
@@ -69,9 +64,9 @@
   \end{frame}
 
   \begin{frame}[c]
-    \frametitle{\alt<1>{The fully coupled reference state}{Reactivity changes across the benchmark}}
+    \frametitle{\alt<1>{The fully coupled reference state}{Reactivity effect across the benchmark}}
     \framesubtitle{\alt<1>{Lid speed $0.5\,\mathrm{m\,s^{-1}}$ and fission power $1\,\mathrm{GW}$}%
-        {$\Delta\varrho$ from Step 0.2 to Step 1.4 (pcm)}}
+        {Coupling the physics (pcm)}}
     \only<1>{%
         \begin{columns}[T,onlytextwidth]
           \begin{column}{0.24\textwidth}
@@ -104,7 +99,7 @@
             \bottomrule
           \end{tabular}
         \end{center}
-        \begin{exampleblock}{Reactivity across 30 benchmark points}
+        \begin{exampleblock}{Comparison across 30 benchmark points}
           FreeFEM and CEA-diff agree within $2.7\,\mathrm{pcm}$ across the full grid.
         \end{exampleblock}
       }
