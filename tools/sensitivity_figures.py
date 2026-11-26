@@ -103,10 +103,10 @@ def generate():
     # Qualitative data and output shapes: no isotope, energy scale, cross-section
     # magnitude, covariance evaluation or numerical reactor result is implied.
     for step, name in enumerate(NUCLEAR_NAMES):
-        fig = plt.figure(figsize=(14.3/2.54, 4.6/2.54))
-        fig.text(.14,.97,'Many uncertain inputs',ha='center',va='top',fontsize=10)
-        fig.text(.51,.97,'Coupled reactor',ha='center',va='top',fontsize=10)
-        fig.text(.86,.97,'One response',ha='center',va='top',fontsize=10)
+        fig = plt.figure(figsize=(14.3/2.54, 5.9/2.54))
+        fig.text(.14,.96,'Many uncertain inputs',ha='center',va='top',fontsize=11)
+        fig.text(.51,.96,'Coupled reactor',ha='center',va='top',fontsize=11)
+        fig.text(.86,.96,'One response',ha='center',va='top',fontsize=11)
         data = fig.add_axes([.015,.12,.27,.73])
         data.set(xlim=(0,8),ylim=(0,10)); data.axis('off')
         # One marginal-distribution glyph per effective coefficient. Shapes and
@@ -137,7 +137,7 @@ def generate():
         mid.annotate('',xy=(.43,.47),xytext=(.43,.74),arrowprops=dict(arrowstyle='->',color=INK))
         mid.annotate('',xy=(.57,.74),xytext=(.57,.47),arrowprops=dict(arrowstyle='->',color=INK))
         mid.text(.5,.08,'Prescribed fission power',ha='center',fontsize=8)
-        right=fig.add_axes([.76,.28,.21,.49])
+        right=fig.add_axes([.76,.23,.21,.55])
         right.set(xlim=(-3.2,3.2),ylim=(0,.44),xticks=[0],xticklabels=[r'$\varrho_0$'],yticks=[])
         right.tick_params(length=2,pad=2,labelsize=8)
         right.set_xlabel(r'Reactivity $\varrho$',fontsize=9,labelpad=2)

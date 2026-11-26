@@ -133,10 +133,6 @@ Write the linearised equation as $Lu'_k=-b_k$, with $L=F'_u$, $b_k=F'_{\alpha_k}
 
 Once we have $v_i$, only $b_k$ changes across inputs. We trade a linearised solve per input for one adjoint solve per response, followed by pairings.
 
-\subsubsection*{Two routes to the adjoint}
-
-Linearising the model gives the operator that we take the adjoint of. In the continuous route, I linearise the governing equations, derive the adjoint and its boundary conditions, then discretise. In the discrete route, I discretise the model and response first, then take the transpose of the resulting Jacobian. This gives derivatives of the numerical response to within solver accuracy. I use the continuous route in both applications and check the computed sensitivities against finite differences.
-
 \subsubsection*{From neutron importance to coupled adjoints}
 \textit{Target: about one minute.}
 
@@ -159,14 +155,14 @@ Jeong and colleagues brought the coupled adjoint to circulating liquid fuel. The
 
 My goal in this PhD was to develop and verify an adjoint method for circulating-fuel reactors that accounts for how the physical fields respond together.
 
-First I'll set out the governing balances and show how they lead to a stationary model. Then I'll apply that model to a one-dimensional fuel loop. I prescribe the circulation so I can focus on how neutronics, precursor transport and temperature feedback enter the adjoint. I'll show how I derived it and checked the resulting sensitivities against finite differences.
+First I'll set out the coupled balances and explain how I obtain the adjoint and evaluate sensitivities. Then I'll apply the method to a one-dimensional fuel loop. I prescribe the circulation so I can focus on neutronics, precursor transport and temperature feedback. I'll show how I solve the loop adjoint and check the sensitivities against finite differences.
 
 Then I'll move to a two-dimensional cavity, where the flow is part of the solution. I'll first show how I checked the FreeFEM model against independent calculations for the CNRS benchmark. I'll then include the flow equations in the adjoint, so the sensitivities also account for changes in how the fuel carries heat and precursors. I'll show how well these sensitivities agree with finite differences.
 
 
 \clearpage
-\section{Building the coupled model}
-\subsection{From time-dependent balances to steady state}
+\section{Methodological choices}
+\subsection{Coupled model equations}
 \textit{Target: about five minutes, to be checked aloud. The seven stages follow the model slide; stage 1 has two source reveals and stage 7 has six transition reveals.}
 
 \subsubsection*{1a. Neutronics: prompt source}
@@ -214,6 +210,27 @@ The delayed-neutron decay source is already included through the precursor conce
 Finally, the eigenvector has an arbitrary amplitude at fixed temperature and velocity. We fix it by prescribing total fission power, $P_{\mathrm{fis}}$. The stationary flow, temperature and decay-heat balances complete the coupled calculation, so the power level also determines the feedback on the neutron problem.
 
 \clearpage
+\subsection{The Lagrangian framework}
+
+The adjoint principle we saw earlier tells us how to avoid calculating the change in the state for every input. To apply it to the coupled model, I collect the equations and operating constraints into a residual $R(\alpha,y)$, where $y$ denotes the full state. I start with the response $J(y)$ and add the residual paired with multipliers $y^*$. This gives the Lagrangian
+\[
+  \mathcal L(\alpha;y,y^*)=J(y)+\langle R(\alpha,y),y^*\rangle.
+\]
+Each balance or constraint gets a multiplier. For instance, prescribing total fission power adds a scalar residual and a scalar multiplier.
+
+Vary the multipliers first. Stationarity with respect to them gives $R(\alpha,y)=0$, so at the direct solution the Lagrangian equals the response. Then vary the state. We choose the multipliers so that the coefficient of every state variation vanishes. Those conditions are the adjoint equations, including any boundary and scalar conditions.
+
+Now take the total derivative with respect to an input $\alpha_k$. The terms involving derivatives of the state and the multipliers vanish by stationarity. We evaluate just the partial derivative $\partial_{\alpha_k}\mathcal L$ at the solved direct and adjoint states. For another input, we reuse those two solutions.
+
+\subsection{Continuous and discrete adjoints}
+
+The distinction is when we discretise. In the continuous route, I linearise the governing equations and use integration by parts to derive the adjoint equations and their boundary conditions. The coupling terms appear explicitly and I can choose how to discretise the resulting equations. This requires analytical work, especially at boundaries. After discretisation the sensitivity can differ from the derivative of the numerical response.
+
+In the discrete route, I discretise the equations and response first. I linearise the algebraic residual and transpose its Jacobian. With consistent differentiation and converged solves, this gives the derivative of the numerical response on that mesh. The adjoint is tied to the discretisation, and I need derivatives through the numerical coupling between the physics solvers.
+
+I wanted to expose the coupling terms explicitly and use the numerical methods available in each application. That is why I derive the adjoint before discretising. I then check the resulting sensitivities against finite differences.
+
+\clearpage
 \section{1D circulating-fuel model}
 \subsection{Model and physical balances}
 
@@ -227,14 +244,9 @@ I implemented the balances in Python with periodic, cell-centred finite volumes 
 
 \subsection{Coupled adjoint formulation}
 
-For this test I ask how reactivity changes around that operating point. The inputs can include material properties, operating conditions or geometry. The question is how the coupled state and multiplication factor adjust to a small input change.
-
-The Lagrangian is a scalar built from the response and the equations that constrain the state. I start with reactivity and add the residuals of the three balances, each paired with a multiplier. The prescribed-power constraint gets its own scalar multiplier because the neutron eigenproblem leaves the flux amplitude free.
-
-First vary the multipliers. Setting these derivatives to zero makes the residuals vanish, so we recover the direct problem and the Lagrangian equals the response. Next vary the state. Setting these derivatives to zero gives the adjoint equations for the fields and the adjoint normalisation from the multiplication factor. That is the cancellation we saw earlier. The sensitivity is then the partial derivative with respect to the input, with the direct state and multipliers held at their solved values.
-
-\clearpage
 \subsubsection*{Why the adjoint neutronics needs special treatment}
+
+For the loop I take reactivity as the response. The residuals in the Lagrangian are the three coupled balances and the prescribed fission power. The power constraint has the scalar multiplier $P^*$. To see what that multiplier does, start with the neutron and delayed-neutron precursor block.
 
 At the direct eigenvalue, $M\varphi=0$ with $\varphi\ne0$, so the kernel of $M$ is nontrivial. The adjoint $M^*$ cannot be onto: its image is orthogonal to that kernel. To solve $M^*\varphi^*=s^*$, the source must belong to the image of $M^*$.
 

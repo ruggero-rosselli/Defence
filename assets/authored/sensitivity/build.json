@@ -1,5 +1,5 @@
 {
-  "source_sha256": "48f84d8b215c6245a9b76052de870de56114732a9811acd9065a81cb76d1f1c1",
+  "source_sha256": "c5b746d8d7529b4143fb6635799508750f7255af012590e8b83c3094d5af88ad",
   "matplotlib": "3.11.2",
   "tex_engine": "pdflatex",
   "nuclear_data_illustration": "Six-group coefficient vectors and scattering matrix; schematic marginal distributions and output density; no numerical UQ result",
@@ -14,7 +14,7 @@
   "outputs": {
     "uncertainty-input.pdf": "137b5cddc35794671a004cb2f5973ee93f63b2371a23a540aca403f8d3e2dbbc",
     "uncertainty-propagation.pdf": "d69790b4c5ceb03ce3e8ab6a95031210b51669a959a87a9b5b96eb3934a544bc",
-    "nuclear-data-input.pdf": "219332970337f49e0f4495037ebfe3d3237544865e3622813e6981e57cea75fd",
-    "nuclear-data-propagation.pdf": "bc02d782b679af810dd838a88568c2b74a5c1bba34eb53d1a8c77f90419f1fce"
+    "nuclear-data-input.pdf": "25b25214240b332f1a3417839177e63a1c7fbb63147c2457c7617a74b9901988",
+    "nuclear-data-propagation.pdf": "cad5a12c03384ab162412b48f9b9b00a12bee9e6e3e53c3c98b9fb2a29e37fe8"
   }
 }

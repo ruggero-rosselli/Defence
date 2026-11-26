@@ -1,5 +1,5 @@
-\section{Building the coupled model}
-\subsection{From time-dependent balances to steady state}
+\section{Methodological choices}
+\subsection{Coupled model equations}
 
 \begin{openingstyle}
   \begin{frame}{Building the coupled model}
@@ -133,5 +133,72 @@
       \end{overlayarea}
     \end{modelequations}
     \note{Follow the seven stages (thirteen reveals) of script.tex. Begin with multigroup diffusion and all fission neutrons prompt, then split the neutron source, introduce DNP transport, flow, temperature, and DHP energy inventories. Equations assume no imposed external neutron source, incompressible Newtonian flow, constant fluid coefficients and a common precursor diffusivity. Nuclear coefficients depend on temperature. D is a species diffusivity, distinct from neutron diffusion coefficients Dg. The constant-viscosity momentum equation uses Boussinesq buoyancy. Gamma is the thesis background volumetric cooling coefficient. V inverse is the diagonal inverse neutron-speed matrix. Theta groups advection, conduction and gamma T; the 1D chapter writes the cooling coefficient as H. In the physical time-dependent balances production is unscaled. Stationary transition: first cross out all time derivatives, then retain their space while grouping the first two balances and fading the remaining physics. Move the delayed source to the left, form the block matrices, abbreviate them as A and F, and only then introduce the multiplication factor. The unscaled source-free stationary neutron block has a nonzero solution only at criticality. Only at the eigenproblem stage divide prompt-neutron and DNP production by keff. DHP production remains tied to unscaled recoverable fission power. The eigenmode at keff different from one diagnoses criticality, rather than an unmodified source-free physical steady operation. The full model is a common reference picture: the loop prescribes flow; the cavity solves flow and deposits all fission energy locally without separate DHP inventories.}
+  \end{frame}
+\end{openingstyle}
+
+\subsection{The Lagrangian framework}
+\begin{openingstyle}
+  \begin{frame}[c]{The Lagrangian framework}
+    \[
+      \Lagr\p{\alpha;y,y^*}
+      = \underbrace{J(y)}_{\text{response}}
+      + \underbrace{\sprod{R(\alpha,y)}{y^*}}_{\text{residuals paired with multipliers}}
+    \]
+    \uncover<2->{%
+        \begin{block}{Vary the multipliers to recover the direct problem}
+          \(\partial_{y^*}\Lagr=0\) enforces the governing balances and operating constraints.
+        \end{block}}
+    \uncover<3->{%
+        \begin{block}{Vary the state to obtain the adjoint problem}
+          \(\partial_y\Lagr=0\) gives the adjoint equations and their boundary and scalar conditions.
+        \end{block}}
+    \uncover<4->{%
+        \begin{exampleblock}{Vary an input to evaluate the sensitivity}
+          \(\displaystyle\frac{\mathrm d\mathcal J}{\mathrm d\alpha_k}
+          =\left.\frac{\partial\Lagr}{\partial\alpha_k}\right|_{(y,y^*)=(y_\alpha,y^*_\alpha)}\)
+        \end{exampleblock}}
+    \note{The state is y and the operating constraints are part of R. The prescribed-power residual is an example of a scalar constraint with its own multiplier. Stationarity with respect to the multipliers recovers the direct problem. Stationarity with respect to the state removes the state-variation terms. Evaluate the explicit input derivative with both solutions held fixed. The same direct and adjoint solutions serve all input directions for this response.}
+  \end{frame}
+\end{openingstyle}
+
+\subsection{Continuous and discrete adjoints}
+% Thesis background chapter, Continuous and Discrete Adjoint Formulations.
+\begin{openingstyle}
+  \begin{frame}[c]{Two routes to the adjoint}
+    \begin{columns}[T,onlytextwidth]
+      \begin{column}{.47\linewidth}
+        \begin{exampleblock}{Continuous adjoint}
+          \centering
+          Linearise the governing equations\\
+          \(\Downarrow\)\\
+          Derive adjoint and boundary conditions\\
+          \(\Downarrow\)\\
+          Discretise the adjoint equations
+        \end{exampleblock}
+        \smallskip
+        \textbf{Advantage}\par
+        Explicit physical couplings and a choice of discretisation.
+        \smallskip\par
+        \textbf{Limitations}\par
+        Analytical derivation of boundary conditions. May differ from the derivative of the numerical response.
+      \end{column}
+      \begin{column}{.47\linewidth}
+        \begin{block}{Discrete adjoint}
+          \centering
+          Discretise the model and response\\
+          \(\Downarrow\)\\
+          Linearise the algebraic equations\\
+          \(\Downarrow\)\\
+          Transpose the discrete Jacobian
+        \end{block}
+        \smallskip
+        \textbf{Advantage}\par
+        Derivative of the numerical response, up to solver error.
+        \smallskip\par
+        \textbf{Limitations}\par
+        Tied to the discretisation. Requires derivatives through the numerical coupling between solvers.
+      \end{column}
+    \end{columns}
+    \note{Compare when the two routes discretise. In the continuous route, integration by parts gives the adjoint equations and boundary conditions. In the discrete route, exact differentiation of the algebraic residual gives the derivative on the chosen mesh, subject to solve accuracy. I chose the continuous route to expose the coupling terms and use the numerical methods available in each application. I check the computed sensitivities against finite differences.}
   \end{frame}
 \end{openingstyle}

@@ -192,10 +192,10 @@
     \note{Begin with the design question. Identify fissile and fertile regions, plenum and reflector. The figure shows one optimisation step, not a final design. Explain that moving an interface changes neutron production, absorption and leakage. The study also adjusts the plutonium distribution. Distinguish the sodium-density perturbation defining the response from the interface displacements used to optimise it.}
   \end{frame}
 
-  \begin{frame}{Use sensitivities to propagate uncertainty}
+  \begin{frame}[c]{Use sensitivities to propagate uncertainty}
     \alt<1>{\uncertaintyfigure{nuclear-data-input}}{\uncertaintyfigure{nuclear-data-propagation}}
     \exampleresult<2->{s_k=\frac{\mathrm{d}\varrho}{\mathrm{d}\alpha_k}
-        \qquad \operatorname{Var}(\varrho)\simeq s^{\mathsf T}C_\alpha s}
+      }{\operatorname{Var}(\varrho)\simeq s^{\mathsf T}C_\alpha s}
     % \examplecredit{Coefficient families from the six-group model; input marginals and output density are schematic. First-order propagation.}
     \note{One response, many input directions. Show six-entry vectors for diffusion, total and fission coefficients, then the six-by-six scattering matrix. The small bell curves schematically represent marginal input uncertainties. Their widths do not encode measured uncertainties, Gaussianity is illustrative, and independence is not assumed. These are the effective coefficient families differentiated in the thesis. Hold total fission power fixed while the full coupled state changes. Reveal the response spread and variance formula. Leave adjoint methods for the following methods discussion. A compatible covariance matrix for the effective coefficients would be an additional input to uncertainty propagation. The thesis calculates the sensitivities; it does not perform the full uncertainty study. The bell curve is conceptual and is not implied by the variance formula alone.}
   \end{frame}
@@ -231,40 +231,6 @@
           \end{aligned}}}
     \only<15>{\analysisremarks{All selected input sensitivities.\\Avoids explicit state-variation solves.}{Intrusive: adjoint implementation.\\$n$ adjoint solves: $\mathcal{O}(n)$, plus evaluations.}}
     \note{The perturbation vector \(\delta\boldsymbol{\alpha}_k\) has only component \(k\) nonzero, of size \(\delta\alpha_k>0\). Each response uses the state solved at its own inputs. The forward and backward differences each compare with the reference, and the centred formula compares both perturbed responses directly. All three use the existing solver and are sensitive to the step size. Compare additional solves after the reference solution. The direct state derivative is \(u'_{\alpha_k}=\partial u_\alpha/\partial\alpha_k\), which the thesis also writes as \(u_\alpha^{\prime}\p{e_k}\). The response is \(J_i\p{u_\alpha}\), and \(J'_i\) is its derivative with respect to the state. Abbreviate the state derivative as \(u'_k\) and write \(Lu'_k=-b_k\). Pair with an arbitrary \(v\), move \(L\) across the pairing, then solve \(L^*v_i=J'_i\). The sensitivity is \(-\sprod{b_k}{v_i}\).}
-  \end{frame}
-\end{openingstyle}
-
-% Thesis background chapter, Continuous and Discrete Adjoint Formulations.
-\begin{openingstyle}
-  \begin{frame}[c]{Two routes to the adjoint}
-    \begin{center}
-      \textbf{Continuous model and response}
-    \end{center}
-    \begin{columns}[T,onlytextwidth]
-      \begin{column}{.47\linewidth}
-        \begin{exampleblock}{Continuous adjoint}
-          \centering
-          Linearise the governing equations\par
-          \(\Downarrow\)\par
-          Derive its adjoint and boundary conditions\par
-          \(\Downarrow\)\par
-          Discretise the adjoint equations\par
-        \end{exampleblock}
-      \end{column}
-      \begin{column}{.47\linewidth}
-        \begin{block}{Discrete adjoint}
-          \centering
-          Discretise the model and response\par
-          \(\Downarrow\)\par
-          Linearise the algebraic equations\par
-          \(\Downarrow\)\par
-          Transpose the discrete Jacobian\par
-        \end{block}
-      \end{column}
-    \end{columns}
-    \medskip
-    \centering This work derives the continuous adjoint for both applications.\par
-    \note{The order of discretisation and adjoint derivation changes where the linearisation is taken. A discrete adjoint differentiates the numerical response up to solver error. This work derives the continuous adjoint, discretises it and checks the numerical sensitivities against finite differences.}
   \end{frame}
 \end{openingstyle}
 
@@ -325,6 +291,6 @@
         \end{block}
       \end{column}
     \end{columns}
-    \note{State the general objective of developing and verifying a coupled adjoint. Start with the loop, which prescribes circulation and lets us develop the adjoint for neutronics, precursor transport and thermal feedback. Explain how the cavity adds solved flow. Separate the comparison of direct fields with independent benchmark calculations from verification of the adjoint sensitivities against finite differences.}
+    \note{State the general objective of developing and verifying a coupled adjoint. Preview the coupled equations, the Lagrangian and the choice of adjoint route. Then introduce the loop, which prescribes circulation and lets us isolate the adjoint couplings between neutronics, precursor transport and thermal feedback. Explain how the cavity adds solved flow. Separate the comparison of direct fields with independent benchmark calculations from verification of the adjoint sensitivities against finite differences.}
   \end{frame}
 \end{openingstyle}

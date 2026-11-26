@@ -119,8 +119,10 @@
     \end{visibleenv}
   \end{column}
   \end{columns}}
-\newcommand<>{\exampleresult}[1]{%
-    \par\smallskip\noindent\makebox[\linewidth][c]{\uncover#2{$\displaystyle #1$}}\par}
+\newcommand<>{\exampleresult}[2]{%
+    \par\smallskip\noindent\uncover#3{%
+      \makebox[.5\linewidth]{$\displaystyle #1$}%
+      \makebox[.5\linewidth]{$\displaystyle #2$}}\par}
 \newcommand<>{\modelstep}[3]{%
     \begingroup
     \alt#4{\setbeamercolor{model step}{fg=black,bg=#3}\bfseries}%

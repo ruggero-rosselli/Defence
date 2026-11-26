@@ -32,33 +32,8 @@
 \subsection{Coupled adjoint formulation}
 
 \begin{openingstyle}
-  \begin{frame}[c]{The Lagrangian for the loop}
-    Start with the response and add each constraint residual weighted by a multiplier.
-    \[
-      \Lagr\p{\alpha;y,y^*}
-      = \underbrace{j\p{\keff}}_{\text{reactivity}}
-      + \underbrace{\sprod{R_{\mathrm n}}{\varphi^*}
-        + \sprod{R_{\mathrm d}}{d^*}
-        + \sprod{R_T}{T^*}}_{\text{three weak balances}}
-      + \underbrace{P^*\p{\int_\Omega p_{\mathrm{fis}}\,\mathrm dx-P_{\mathrm{fis}}}}_{\text{prescribed power}}
-    \]
-    \(y=(\keff,\varphi,d,T)\) is the state and \(y^*=(\varphi^*,d^*,T^*,P^*)\) collects the multipliers.
-    \uncover<2->{%
-        \begin{block}{Vary the multipliers \(y^*\) to recover the direct problem}
-          \(\partial_{y^*}\Lagr=0\) enforces the three balances and the prescribed power.
-        \end{block}}
-    \uncover<3->{%
-        \begin{block}{Vary the state \(y\) to obtain the adjoint problem}
-          \(\partial_y\Lagr=0\) gives the adjoint equations and the normalisation from \(\keff\).
-        \end{block}}
-    \uncover<4->{%
-        \begin{exampleblock}{Vary the input \(\alpha\) to evaluate the sensitivity}
-          \(\displaystyle\frac{\mathrm d\mathcal J}{\mathrm d\alpha}
-          =\left.\frac{\partial\Lagr}{\partial\alpha}\right|_{(y,y^*)=(y_\alpha,y^*_\alpha)}\)
-        \end{exampleblock}}
-  \end{frame}
-
   \begin{frame}[c]{Why the adjoint neutronics operator is singular}
+    \textbf{Response}\enspace reactivity \(J(y)=j(\keff)\).
     \begin{block}{At the direct eigenvalue}
       \[
         M=A-\frac{F}{\keff},\qquad
@@ -74,7 +49,7 @@
             s^*\in\operatorname{Im}(M^*)=\bigl(\ker M\bigr)^\perp
             \quad\Longleftrightarrow\quad \sprod{\varphi}{s^*}=0
           \]
-          The range is closed here. Choose \(P^*\) to enforce compatibility.
+          Choose the power-constraint multiplier \(P^*\) to enforce compatibility.
         \end{block}}
     \uncover<3->{%
         \begin{exampleblock}{Normalise the whole coupled adjoint}
