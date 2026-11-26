@@ -95,6 +95,9 @@ def generate():
     positions = [1.48, 5.13, 8.91, 12.48]
     widths = [2.58, 3.7, 2.3, 3.22]
     upper_y, lower_y = 4.12, 2.49
+    def response_vector(state):
+        return rf'$J\pqty{{{state}}}\in\mathbb{{R}}^n$'
+
     for name, stage in STAGES.items():
         introductory = stage in ('model', 'sensitivity')
         finite_difference = stage in ('forward', 'backward', 'centred')
@@ -127,9 +130,9 @@ def generate():
             state = rf'u_{{{inputs}}}'
             forms = [
                 f'${inputs}$', rf'$F\pqty{{{inputs},{state}}}=0$',
-                f'${state}$', rf'$J_i\pqty{{{state}}}$',
+                f'${state}$', response_vector(state),
             ]
-            titles = ['Perturbed inputs', 'Solve at perturbed inputs', 'Perturbed state', 'Perturbed response']
+            titles = ['Perturbed inputs', 'Solve at perturbed inputs', 'Perturbed state', 'Perturbed responses']
             for i, (title, formula) in enumerate(zip(titles, forms)):
                 box(i, y, title, formula, math_size=9)
             for i in range(3):
@@ -149,7 +152,7 @@ def generate():
         else:
             titles = [r'Inputs ($m$)', 'Coupled model', 'State', r'Responses ($n$)']
             forms = [r'$\alpha\in\mathbb{R}^m$', r'$F\pqty{\alpha,u_\alpha}=0$',
-                     r'$u_\alpha$', r'$J\pqty{u_\alpha}\in\mathbb{R}^n$' if stage in ('model', 'sensitivity') else r'$J_i\pqty{u_\alpha}$']
+                     r'$u_\alpha$', response_vector(r'u_\alpha')]
             is_forward = stage in ('model', 'sensitivity')
             for i in range(4):
                 box(i, upper_y, titles[i], forms[i],
@@ -184,11 +187,11 @@ def generate():
                 vertical_arrow(0, '-|>', r'$-\delta\alpha_k$')
             else:
                 vertical_arrow(0, '<->', r'$2\,\delta\alpha_k$')
-            vertical_arrow(3, '<->', r'$\Delta\mathcal{J}_i$')
-            high = r'\mathcal{J}_i\pqty{\alpha}' if stage == 'backward' else r'\mathcal{J}_i\pqty{\alpha+\delta\boldsymbol{\alpha}_k}'
-            low = r'\mathcal{J}_i\pqty{\alpha}' if stage == 'forward' else r'\mathcal{J}_i\pqty{\alpha-\delta\boldsymbol{\alpha}_k}'
+            vertical_arrow(3, '<->', r'$\Delta J$')
+            high = r'\mathcal{J}\pqty{\alpha}' if stage == 'backward' else r'\mathcal{J}\pqty{\alpha+\delta\boldsymbol{\alpha}_k}'
+            low = r'\mathcal{J}\pqty{\alpha}' if stage == 'forward' else r'\mathcal{J}\pqty{\alpha-\delta\boldsymbol{\alpha}_k}'
             denominator = r'2\,\delta\alpha_k' if stage == 'centred' else r'\delta\alpha_k'
-            label(7.15,1.27,r'$\displaystyle\frac{\mathrm{d}\mathcal{J}_i}{\mathrm{d}\alpha_k}'
+            label(7.15,1.27,r'$\displaystyle\frac{\mathrm{d}\mathcal{J}}{\mathrm{d}\alpha_k}'
                 rf'\simeq\frac{{{high}-{low}}}{{{denominator}}}$',fontsize=10)
         elif direct:
             vertical_arrow(1, '-|>', r'Differentiate with respect to $\alpha_k$', left_label=True)
@@ -202,21 +205,21 @@ def generate():
                  if stage != 'direct'
                  else r'$F^{\prime}_u\,u^{\prime}_{\alpha_k}=-F^{\prime}_{\alpha_k}$'),
                 ('State derivative', f'${state_derivative}$'),
-                ('Response sensitivity', r'$\mathrm{d}\mathcal{J}_i/\mathrm{d}\alpha_k$'),
+                ('Response sensitivities', r'$\mathrm{d}\mathcal{J}/\mathrm{d}\alpha_k\in\mathbb{R}^n$'),
             ]
             for i, (title, formula) in enumerate(lower, 1):
                 box(i, lower_y, title, formula)
             for i in (1, 2):
                 arrow(i, i+1, lower_y)
-            label(7.15, 1.27, r'$\displaystyle\frac{\mathrm{d}\mathcal{J}_i}{\mathrm{d}\alpha_k}'
-                  rf'=\left\langle {state_derivative},J_i^{{\prime}}\right\rangle$', fontsize=10)
+            label(7.15, 1.27, r'$\displaystyle\frac{\mathrm{d}\mathcal{J}}{\mathrm{d}\alpha_k}'
+                  rf'=J^\prime\,{state_derivative}$', fontsize=10)
         else:
             lower=[r'$\mathrm{d}\mathcal{J}_i/\mathrm{d}\alpha_k$',r'$L^*v_i=J_i^{\prime}$',r'$J_i^{\prime}$',r'$J_i$']
             for i in range(4): box(i,2.32,['All inputs','Adjoint solve','Response data','One response'][i],lower[i])
             for i in (3,2,1): arrow(i,i-1,2.32,RED)
             label(7.15,1.25,r'$\displaystyle\frac{\mathrm{d}\mathcal{J}_i}{\mathrm{d}\alpha_k}'
                 r'=\left\langle u^{\prime}_k,J_i^{\prime}\right\rangle'
-                r'=-\left\langle b_k,v_i\right\rangle$',fontsize=10)
+                r'=-\left\langle b_k,v_i\right\rangle,\quad k=1,\ldots,m$',fontsize=10)
         fig.savefig(OUT/name,backend='pgf'); plt.close(fig)
     plot_fd_step(plt)
     (OUT/'build.json').write_text(json.dumps({

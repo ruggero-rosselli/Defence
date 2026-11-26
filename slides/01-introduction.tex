@@ -215,9 +215,9 @@
     \only<9>{\analysisbridgefigure{assets/authored/methods/method-4-cost.pdf}}
     \only<10-14>{\analysisbridgefigure{assets/authored/methods/method-4-operators.pdf}}
     \only<15>{\analysisfigure{assets/authored/methods/method-5.pdf}}
-    \only<3-5>{\analysisremarks{Non-intrusive: existing solver.\\All responses from each state.}{First order; step size affects accuracy.\\$m$ perturbed solves: $\mathcal{O}(m)$.}}
-    \only<6>{\analysisremarks{Non-intrusive: existing solver.\\Second order for a smooth response.}{Both perturbations must be admissible.\\$2m$ perturbed solves: $\mathcal{O}(m)$.}}
-    \only<7-8>{\analysisremarks{Full state derivatives.\\Reusable for many responses.}{Intrusive: differentiated model.\\$m$ linearised solves: $\mathcal{O}(m)$.}}
+    \only<3-5>{\analysisremarks{Non-intrusive: existing solver.\\All responses \(i=1,\ldots,n\) from each state.}{First order; step size affects accuracy.\\$m$ perturbed solves: $\mathcal{O}(m)$.}}
+    \only<6>{\analysisremarks{All responses \(i=1,\ldots,n\) from each state.\\Second order for a smooth response.}{Both perturbations must be admissible.\\$2m$ perturbed solves: $\mathcal{O}(m)$.}}
+    \only<7-8>{\analysisremarks{Full state derivatives.\\All responses \(i=1,\ldots,n\) per input.}{Intrusive: differentiated model.\\$m$ linearised solves: $\mathcal{O}(m)$.}}
     \only<9-14>{\analysisderivation{
           \begin{aligned}
             \frac{\mathrm{d}\mathcal{J}_i}{\mathrm{d}\alpha_k} & = \sprod{\alert<9>{u'_k}}{\alert<12>{J'_i}}                                   \\[3pt]
@@ -230,7 +230,7 @@
             \uncover<13->{\alert<13>{L^*v_i}}     & \uncover<13->{=\alert<13>{J'_i}}
           \end{aligned}}}
     \only<15>{\analysisremarks{All selected input sensitivities.\\Avoids explicit state-variation solves.}{Intrusive: adjoint implementation.\\$n$ adjoint solves: $\mathcal{O}(n)$, plus evaluations.}}
-    \note{The perturbation vector \(\delta\boldsymbol{\alpha}_k\) has only component \(k\) nonzero, of size \(\delta\alpha_k>0\). Each response uses the state solved at its own inputs. The forward and backward differences each compare with the reference, and the centred formula compares both perturbed responses directly. All three use the existing solver and are sensitive to the step size. Compare additional solves after the reference solution. The direct state derivative is \(u'_{\alpha_k}=\partial u_\alpha/\partial\alpha_k\), which the thesis also writes as \(u_\alpha^{\prime}\p{e_k}\). The response is \(J_i\p{u_\alpha}\), and \(J'_i\) is its derivative with respect to the state. Abbreviate the state derivative as \(u'_k\) and write \(Lu'_k=-b_k\). Pair with an arbitrary \(v\), move \(L\) across the pairing, then solve \(L^*v_i=J'_i\). The sensitivity is \(-\sprod{b_k}{v_i}\).}
+    \note{The perturbation vector \(\delta\boldsymbol{\alpha}_k\) has only component \(k\) nonzero, of size \(\delta\alpha_k>0\). Each state gives the full response vector. The forward and backward differences each compare with the reference, and the centred formula compares both perturbed vectors directly. All three use the existing solver and are sensitive to the step size. Compare additional solves after the reference solution. The direct state derivative is \(u'_{\alpha_k}=\partial u_\alpha/\partial\alpha_k\), which the thesis also writes as \(u_\alpha^{\prime}\p{e_k}\). Apply the response Jacobian \(J'\) to obtain all response derivatives. For the adjoint derivation pick component \(J_i\), whose state derivative is \(J'_i\). Abbreviate the state derivative as \(u'_k\) and write \(Lu'_k=-b_k\). Pair with an arbitrary \(v\), move \(L\) across the pairing, then solve \(L^*v_i=J'_i\). The sensitivity is \(-\sprod{b_k}{v_i}\).}
   \end{frame}
 \end{openingstyle}
 
