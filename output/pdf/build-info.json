@@ -9,7 +9,7 @@
     "defense.tex"
   ],
   "latexmk": "Initial Win CP for (console input, console output, system): (CP850, CP65001, CP1252)\nI changed them all to CP1252\nLatexmk, John Collins, 9 March 2026. Version 4.88",
-  "sha256": "42cb8afcd594542f61476b7a70784cd2f85b9afe6c3020e6f416135007781546",
+  "sha256": "72e30f2fcc0647396f646de84d41917249bc7700591eddc5334311b6ed8bf077",
   "source_files": {
     "defense.tex": "742fee7a1ec480b1812179436de252e5dc92878f02d03bc0a175f2d934375266",
     "latexmkrc": "d2f7da33fbad67ff399b40977981a7a8b58c8a158f5645e2ec251acacff5f371",
@@ -82,9 +82,12 @@
     "assets/external/aramis-a.jpeg": "490abf601ca82ebc50e9d87214fd36f214a3159dcd8e5d23d5977fa93d55a096",
     "assets/external/gandini-1975-title.png": "db102358d729cfb24a4e2dba40cb4913a78a4dd0d7233cb91a2094e6025fb6e1",
     "assets/external/gandini-1987-title.png": "b76cb79fb99effa96df09e90578c141f8bdff1cb79b437faa1d0bc18b6da53f8",
+    "assets/external/hermes-kairos.png": "b05340486442c97ea4c8d70b319ca6c5f668cfa75b344905d42f6593f9099d22",
     "assets/external/jeong-2019-title.png": "273b5a75d87b7f7240f9322a9c17688e3942ae6e4338f50eab4c19fcb8f0ee90",
+    "assets/external/msbr-iaea.png": "f45216b39a2fc3754c9386edac5f0401d678ed89cc14d080a731f7c3b3c7ac23",
     "assets/external/perko-2013-title.png": "6d5e2ac0199f7cee5799a874b663ae7e06fb478a1e7e1ef0ca09b45d934c7150",
-    "assets/external/provenance.json": "ac93f1234acea4d255103bf9dfdddc4f3e8b1e557d6723718ffd9567d15d2b3c",
+    "assets/external/provenance.json": "4819a2f469699ac32dcabf4db88be3b4355dbd3d58dac7b9691e1344b5526d0b",
+    "assets/external/ssrw-moltex.png": "248133c52804f99811d5f75ac6e0ba612aac4ea29317775a8ed0902da9f8104e",
     "assets/external/stellarium.jpeg": "7b98b9ac9978858cefb2733145b36bae50c3928e508d14a7ecc1e1db353b197f",
     "assets/external/thesis-cavity-coupling.pdf": "8e01e813944243a64c74fa13a243f5d5594d9b35bd23307bb8e0cebaabf38305",
     "assets/external/thesis-cavity-dnp-activity.pdf": "de53970ea66f24f217a96e3128b9583e383d711d1214398d19532a52d9a8f772",
@@ -93,9 +96,10 @@
     "assets/external/thesis-cavity-streamlines.pdf": "6585d1b8b271de8f7a7df03415a5d76a0b12bb2712503552929e91143550199b",
     "assets/external/thesis-cavity-temperature.pdf": "d6be0e348279752aa8f713818811d31f6a3f23c5d1b92f13f3f362c79b7af156",
     "assets/external/thesis-coupled-physics.pdf": "81a7fa218bf7fa9dd551c0b1efb85c890139a1127e0452feccab4d7ce8611f83",
+    "assets/external/thorizon-cartridges.png": "533f2bf7e003f9dc491a7fb8c24a3f250561ae8c4b52d1b5babe9eeafc3cdcde",
     "assets/external/wigner-1945-title.png": "8ca0ff3d8be316c2b33a1af79b2b9c8da9155034a97ea314e7a7e695f2233696",
     "assets/external/williams-1978-title.png": "e05e3c69492650193909de64a17e2e6e10bbee7b22f301e6e01d0866cd03fe83",
-    "slides/01-introduction.tex": "ffd07c62eeebace94213327a9d4bae706ea05bb30e26d51bef85d2201a237f5d",
+    "slides/01-introduction.tex": "dd418fe18ecdc98882c35e8e0ee04da6100fac351258fd92220a716dcef97045",
     "slides/02-loop.tex": "33b548f871e38d9bebebfcf0a38153e8037516b172a3ecfe4ca1d92fdfad5d03",
     "slides/03-cavity.tex": "b6490bd30eac2efd149787b73e8b95bf42f4cd5bfab1ef75964fc7da8c3af902",
     "slides/04-adjoint.tex": "2d9c69919575c00dd05e7ee1cb316379a0341e385c06a2d0eaf1c9c0beddf06f",
@@ -103,6 +107,6 @@
     "slides/backup.tex": "623cfd3f240d939976436c485b67583181293091eb2e00801a22ba9dbcea57fc",
     "slides/coupled-model.tex": "d02e6049745229fd0d1350add2f5950a593429d5875b6633640d36aa7b3f7f77",
     "slides/intro-circuit.tex": "ff5c975692190d088c638f56c5ae0977a547717e4dae2408b388a05e0dbf8165",
-    "slides/titlepage.tex": "b5af617db5faeb040a8ba23aa9e12a44e80d4e5020477bd4ef4d7be808c74ac2"
+    "slides/titlepage.tex": "9def1e0dd337cde0de4308dff2907ff41f4e6e1ed8d04fe52ccb8b3af3fde4f9"
   }
 }

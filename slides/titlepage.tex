@@ -1,30 +1,31 @@
-% Cover test: original CEA logo/title positions and title size, jury below.
+% Cover content uses a common vertical offset above the jury margin.
 % Jury names: thesis frontmatter/covers/metadata.tex.
 % Presentation role labels follow Ruggero's requested simplification.
 \begingroup
+\newcommand{\coverlift}{3.5mm}
 \newcommand{\coverlistheading}[1]{%
   \multicolumn{2}{@{}l@{}}{{\color{CEAred}\fontsize{9pt}{11pt}\selectfont\textbf{#1}}}}
 \begin{frame}[plain,noframenumbering]
-  \begin{textblock*}{\widthof{\inserttitlepagelogo}}[0,2.2](\textleftmargin,\paperheight)
+  \begin{textblock*}{\widthof{\inserttitlepagelogo}}[0,2.2](\textleftmargin,\dimexpr \paperheight-\coverlift\relax)
     \vfill \inserttitlepagelogo \vspace*{12.5mm}
   \end{textblock*}
-  \begin{textblock*}{2.4cm}(7.4cm,0.97cm)
+  \begin{textblock*}{2.4cm}(7.4cm,\dimexpr 0.97cm-\coverlift\relax)
     \includegraphics[height=2.4cm]{graphics/branding/ipp-emblem.pdf}
   \end{textblock*}
-  \begin{textblock*}{14.2cm}(0.9cm,4.00cm)
+  \begin{textblock*}{14.2cm}(0.9cm,\dimexpr 4.00cm-\coverlift\relax)
     \color{black}\fontsize{14pt}{16pt}\selectfont\bfseries\inserttitle
   \end{textblock*}
-  \begin{textblock*}{14.2cm}(0.9cm,5.15cm)
+  \begin{textblock*}{14.2cm}(0.9cm,\dimexpr 5.15cm-\coverlift\relax)
     \color{black}\fontsize{9.5pt}{11.5pt}\selectfont\insertsubtitle
   \end{textblock*}
-  \begin{textblock*}{5cm}(0.9cm,5.70cm)
+  \begin{textblock*}{5cm}(0.9cm,\dimexpr 5.70cm-\coverlift\relax)
     \color{black}\fontsize{11pt}{13pt}\selectfont\insertauthor
   \end{textblock*}
-  \begin{textblock*}{14.2cm}(0.9cm,6.15cm)
+  \begin{textblock*}{14.2cm}(0.9cm,\dimexpr 6.15cm-\coverlift\relax)
     \color{black}\fontsize{8pt}{10pt}\selectfont
     PhD defence, \insertdate\enspace---\enspace\defenseplace
   \end{textblock*}
-  \begin{textblock*}{14.2cm}(0.9cm,6.75cm)
+  \begin{textblock*}{14.2cm}(0.9cm,\dimexpr 6.75cm-\coverlift\relax)
     \color{black}\fontsize{7pt}{8.5pt}\selectfont
     \setlength{\tabcolsep}{2pt}
     \begin{columns}[T,onlytextwidth,totalwidth=14.2cm]

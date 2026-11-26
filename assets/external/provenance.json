@@ -86,6 +86,54 @@
       "font_policy": "defensefonts.sty",
       "font_policy_sha256": "55c6778b3d95bf510b6aba9c1af390f9c7f6f95f69563c4c0c8f66858591f810",
       "sha256": "81a7fa218bf7fa9dd551c0b1efb85c890139a1127e0452feccab4d7ce8611f83"
+    },
+    {
+      "asset": "assets/external/msbr-iaea.png",
+      "credit": "J. K\u0159epel / PSI",
+      "source_title": "IAEA TRS 489, Status of Molten Salt Reactor Technology (2023)",
+      "source_path": "../adjoint-msr-thesis/figures/background/msbr_iaea.png",
+      "source_url": "https://www-pub.iaea.org/MTCD/Publications/PDF/STI-DOC-010-489_web.pdf",
+      "source_sha256": "d87f6a4d98b27fdcba6d6cd219998d917e55e9076d9089938151e299f4184b2d",
+      "physical_page": 58,
+      "extraction": "Copied the thesis asset as-is.",
+      "sha256": "f45216b39a2fc3754c9386edac5f0401d678ed89cc14d080a731f7c3b3c7ac23",
+      "figure": 6,
+      "printed_page": 48
+    },
+    {
+      "asset": "assets/external/ssrw-moltex.png",
+      "credit": "Moltex Energy",
+      "source_title": "O\u2019Sullivan, Waste Burning Performance of the Moltex Stable Salt Reactor Wasteburner (SSR-W), G4SR (2024)",
+      "source_path": "../adjoint-msr-thesis/figures/background/ssrw_moltex.png",
+      "source_url": "https://www.moltexenergy.com/wp-content/uploads/Moltex-G4SR-Wasteburning-performance-of-the-Moltex-SSR-W%E2%80%8B.pdf",
+      "source_sha256": "ee2e19f7a8cb49719b56e5fe3d73a9be8887352d7d30d3703df5886507594868",
+      "physical_page": 5,
+      "extraction": "Copied the thesis asset as-is.",
+      "sha256": "248133c52804f99811d5f75ac6e0ba612aac4ea29317775a8ed0902da9f8104e"
+    },
+    {
+      "asset": "assets/external/hermes-kairos.png",
+      "credit": "Kairos Power",
+      "source_title": "Hermes Reactor Description, TRTR (2024)",
+      "source_url": "https://www.trtr.org/wp-content/uploads/2024/10/2A-6_TRTR_2024_Kairos.pdf",
+      "source_sha256": "0acd63a565c56763561d9ba2022e4733e0d7fe7d7dc3500addf80428be5bf62b",
+      "physical_page": 6,
+      "image_xref": 28,
+      "extraction": "Embedded image, saved as PNG at native dimensions.",
+      "sha256": "b05340486442c97ea4c8d70b319ca6c5f668cfa75b344905d42f6593f9099d22"
+    },
+    {
+      "asset": "assets/external/thorizon-cartridges.png",
+      "credit": "Thorizon / ENDURANCE",
+      "source_title": "ENDURANCE D1.1, Review of the EU MSR designs, v2.1 (2025)",
+      "source_url": "https://www.endurance-msr-project.eu/wp-content/uploads/2025/05/ENDURANCE_101164896_D1.1_Review-of-the-EU-MSR-designs_v2.1.pdf",
+      "source_sha256": "c511fcd1cebb6a0dc44f027e9b50fd67f263e6e8b86db2caf50e5373ed063c07",
+      "physical_page": 42,
+      "image_xref": 363,
+      "extraction": "Embedded image, saved as PNG at native dimensions.",
+      "sha256": "533f2bf7e003f9dc491a7fb8c24a3f250561ae8c4b52d1b5babe9eeafc3cdcde",
+      "figure": 28,
+      "printed_page": 41
     }
   ]
 }
