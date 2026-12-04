@@ -211,6 +211,18 @@ def generate():
                 ('State derivative', f'${state_derivative}$'),
                 ('Response sensitivities', r'$\mathrm{d}\mathcal{J}/\mathrm{d}\alpha_k\in\mathbb{R}^n$'),
             ]
+            if stage in ('direct_operators', 'direct_cost'):
+                ax.add_patch(FancyBboxPatch((.12, 1.94), 2.72, 1.10,
+                    boxstyle='round,pad=0.04,rounding_size=0.06',
+                    facecolor=METHOD_PALETTE['inactive_fill'],
+                    edgecolor=METHOD_PALETTE['inactive_arrow'], lw=.6))
+                for y, formula in [
+                    (2.82, r'$L=F^\prime_u$'),
+                    (2.49, r'$b_k=F^\prime_{\alpha_k}$'),
+                    (2.16, r'$u^\prime_k=u^\prime_{\alpha_k}$'),
+                ]:
+                    label(1.48, y, formula, fontsize=8,
+                          color=METHOD_PALETTE['muted'])
             for i, (title, formula) in enumerate(lower, 1):
                 box(i, lower_y, title, formula)
             for i in (1, 2):
