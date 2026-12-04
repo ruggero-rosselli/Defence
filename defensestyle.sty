@@ -4,6 +4,38 @@
 \usefonttheme{serif}
 \setbeamerfont{footline}{size=\fontsize{7}{8}\selectfont}
 
+% Number conceptual slides; list overlays that start a new page of content.
+\newcommand{\slidebreaks}{1}
+\newcommand{\slidesplit}[1]{\gdef\slidebreaks{#1}}
+\BeforeBeginEnvironment{frame}{\gdef\slidebreaks{1}}
+\newcounter{defensemain}
+\newcounter{defensebackup}
+\newcommand{\defensemaintotal}{\ref*{defense-total-main}}
+\newcommand{\defensebackuptotal}{\ref*{defense-total-backup}}
+\makeatletter
+\newcount\defenselastpage
+\defenselastpage=-1
+\newcommand{\defenseadvance}{%
+  \ifnum\defenselastpage=\c@page\else
+    \global\defenselastpage=\c@page
+    \ifbeamer@noframenumbering\else
+      \@for\defensebreak:=\slidebreaks\do{%
+        \ifnum\defensebreak=\beamer@slideinframe
+          \ifbeamer@inappendix\stepcounter{defensebackup}%
+          \else\stepcounter{defensemain}\fi
+        \fi}%
+    \fi
+  \fi
+}
+\addtobeamertemplate{frametitle}{\defenseadvance}{}
+\newcommand{\defensepagenumber}{%
+  \ifbeamer@inappendix B\arabic{defensebackup} / \defensebackuptotal
+  \else\arabic{defensemain} / \defensemaintotal\fi}
+\AtEndDocument{%
+  \immediate\write\@auxout{\string\newlabel{defense-total-main}{{\arabic{defensemain}}{}}}%
+  \immediate\write\@auxout{\string\newlabel{defense-total-backup}{{\arabic{defensebackup}}{}}}}
+\makeatother
+
 % Typography follows the thesis; opening layouts and physics colours stay local.
 \colorlet{defenseInactive}{black!18}
 \colorlet{defenseMuted}{black!65}

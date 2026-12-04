@@ -9,19 +9,19 @@
     "defense.tex"
   ],
   "latexmk": "Initial Win CP for (console input, console output, system): (CP850, CP65001, CP1252)\nI changed them all to CP1252\nLatexmk, John Collins, 9 March 2026. Version 4.88",
-  "sha256": "8949210fbd054626e39e72cfb2adcc5a0bfe9b1f586419786f321b9f29db15a0",
+  "sha256": "da29f622c7cd0f8ba6a086f7d1fad0282c628854cc86eea962298060e9bf82ee",
   "source_files": {
     "defense.tex": "742fee7a1ec480b1812179436de252e5dc92878f02d03bc0a175f2d934375266",
     "latexmkrc": "d2f7da33fbad67ff399b40977981a7a8b58c8a158f5645e2ec251acacff5f371",
     "tools/build.py": "ab9acf22085f8bba641859a9e6ee07f1174a008a8a18831429ba8dedf644e8a7",
     "tools/format_tex.py": "c9ab3636a7ef85dc090eaad0198bd5917cde5fbc2bb00c385cc27c375284c9ac",
     ".latexindent.yaml": "00ac7be92523b8824570baa19721bc82ce3f217e0a34249f9c470a87bebcbf06",
-    "AGENTS.md": "b548f7a92e4baeb362aeb37da573f0e9ea407677ab1fbede4f713ecdd4cc2b93",
+    "AGENTS.md": "267e4d77b9bd14632d62435193b086f45c03067b173345a59d542a2dd0ba9150",
     ".vscode/settings.json": "d05929546e6f824cd224eff5ca4ee663460f175c46334195a5317476527cfb7c",
     "preamble.tex": "37897412bea257281dbbac4fdea70204e49e03bdd0cfa69f3fa021953b85320f",
     "references.bib": "60002557f5f117f74f344592db7b3b0314ab34b122ffd96d8654a473bca4e6f8",
-    "beamerthemeCEA23.sty": "16e1c0826c7f77480ae84bfecbf81cc80e11292ec678ae8173b1f359e477617b",
-    "defensestyle.sty": "4c7f8200d0fd22aa1328373d8099f01736b6607465723133c475b5c429d9c85e",
+    "beamerthemeCEA23.sty": "7fc3a19f0f8758f125238ca31c52e7de1e0d4ae43b08fa4e744b2394434dcec6",
+    "defensestyle.sty": "9d0f686c25a0d9d4726332de441001c8a454dbe30e09adb6de603e504f7ef6fe",
     "defensefonts.sty": "55c6778b3d95bf510b6aba9c1af390f9c7f6f95f69563c4c0c8f66858591f810",
     "tools/opening_figures.py": "fa840e1540a879ff4f50b81e7b250e7368753d4d1947f1f9c3c66e1570b223d1",
     "tools/import_thesis_couplings.py": "09a4c5ddc9cb86b91e02e675bf15a2d60854b545c57c64686902f7cdf5418f5f",
@@ -102,14 +102,14 @@
     "assets/external/thorizon-cartridges.png": "533f2bf7e003f9dc491a7fb8c24a3f250561ae8c4b52d1b5babe9eeafc3cdcde",
     "assets/external/wigner-1945-title.png": "8ca0ff3d8be316c2b33a1af79b2b9c8da9155034a97ea314e7a7e695f2233696",
     "assets/external/williams-1978-title.png": "e05e3c69492650193909de64a17e2e6e10bbee7b22f301e6e01d0866cd03fe83",
-    "slides/01-introduction.tex": "602dfa6a2205d52a19a63d665417341a21eac938362b1c33794305d794d05b88",
+    "slides/01-introduction.tex": "652d6eb7d948b6a2c045904f10049a0979884268ef3b3ef6a9873e6467dfc57b",
     "slides/02-loop.tex": "855436045cafba718c14d623ef56231ab251d4e7cf5c7e2be3a328fdc52c8dc9",
-    "slides/03-cavity.tex": "9a1725bad0877d8f341562366ac0c67af8fe4286ebcc2bb0f2b188c70a19d545",
-    "slides/04-adjoint.tex": "8ddc42da04e3b840ab46551f23e0becc8830972929e49b456473496846fc6003",
+    "slides/03-cavity.tex": "bd93a0f3d6dd3874edcb573fd14f82a962488a77dac7ea70dca6e665b6ec5101",
+    "slides/04-adjoint.tex": "f01ebd9b91c42446413e0949f9aa442472d97ab4e5e5923a3dd50f6c21cc6ca6",
     "slides/05-conclusions.tex": "7587091e120e6079feec260139c51a67a8a733cdd6c529c4bac8cad96a85ddc4",
     "slides/backup.tex": "b3163d18cb726cc3ad908d7a3be13f9c659be767e295714c00b2fd06bbc72988",
-    "slides/coupled-model.tex": "23abadde79ff621a55d79c5dbc16ac88e4beb6a21f9b817c4aabc9d2cb669692",
+    "slides/coupled-model.tex": "72e5091b7efe9c3eb4ec9e15bc92656d0fe4c67c6c8668407e383e0d1971119c",
     "slides/intro-circuit.tex": "ff5c975692190d088c638f56c5ae0977a547717e4dae2408b388a05e0dbf8165",
-    "slides/titlepage.tex": "9def1e0dd337cde0de4308dff2907ff41f4e6e1ed8d04fe52ccb8b3af3fde4f9"
+    "slides/titlepage.tex": "d9a329ecf8deec87a81ce5d11d7f41cc16a0c960755b9f1b33ff40da0032ea6f"
   }
 }

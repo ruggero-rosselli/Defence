@@ -11,3 +11,5 @@
 - For new plots and schematics, prefer editable Python/Matplotlib generators with LaTeX-rendered labels and vector PDF output. Reuse the style and build pattern in `tools/opening_figures.py`. Keep existing figures elsewhere unchanged unless that part of the presentation is explicitly in scope.
 - Develop the spoken argument in `script.tex` before adapting slides. Compile the authored rehearsal script to `output/pdf/script.pdf` with `python tools/build.py script`. Keep preparation notes in that source, rather than creating parallel Markdown scripts or draft reports.
 - Automatically use the git-checkpoint skill and a lighter agent to commit and push substantial, coherent changes after validation. Batch minor visual experiments rather than checkpointing every tweak. Honour explicit requests to keep a particular experiment local.
+
+- Number overlays by content. Keep one number for cumulative reveals. Use `\slidesplit{1,...}` inside a frame to list overlays that introduce a new content stage. The sensitivity-method frame has one number per top navigation box. Replacement result plots and new cases get new numbers.
