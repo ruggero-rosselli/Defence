@@ -195,6 +195,7 @@ def generate():
             high = r'\mathcal{J}_i\pqty{\alpha}' if stage == 'backward' else r'\mathcal{J}_i\pqty{\alpha+\delta\alpha_k}'
             low = r'\mathcal{J}_i\pqty{\alpha}' if stage == 'forward' else r'\mathcal{J}_i\pqty{\alpha-\delta\alpha_k}'
             denominator = r'2\,\abs{\delta\alpha_k}' if stage == 'centred' else r'\abs{\delta\alpha_k}'
+            label(2.0, 1.27, r'$\forall i=1,\ldots,n$', fontsize=9)
             label(7.15,1.27,r'$\displaystyle\frac{\mathrm{d}\mathcal{J}_i}{\mathrm{d}\alpha_k}'
                 rf'\simeq\frac{{{high}-{low}}}{{{denominator}}}$',fontsize=10)
         elif direct:
@@ -212,14 +213,17 @@ def generate():
                 ('Response sensitivities', r'$\mathrm{d}\mathcal{J}/\mathrm{d}\alpha_k\in\mathbb{R}^n$'),
             ]
             if stage in ('direct_operators', 'direct_cost'):
-                ax.add_patch(FancyBboxPatch((.12, 1.94), 2.72, 1.10,
-                    boxstyle='round,pad=0.04,rounding_size=0.06',
-                    facecolor=METHOD_PALETTE['inactive_fill'],
-                    edgecolor=METHOD_PALETTE['inactive_arrow'], lw=.6))
+                ax.add_patch(FancyBboxPatch((.12, 1.80), 2.72, .92,
+                    boxstyle='square,pad=0.02', facecolor='white',
+                    edgecolor=METHOD_PALETTE['inactive_arrow'], lw=.6,
+                    linestyle='--'))
+                ax.plot([2.86, 3.20], [2.60, lower_y],
+                        color=METHOD_PALETTE['inactive_arrow'], lw=.6,
+                        linestyle='--')
                 for y, formula in [
-                    (2.82, r'$L=F^\prime_u$'),
-                    (2.49, r'$b_k=F^\prime_{\alpha_k}$'),
-                    (2.16, r'$u^\prime_k=u^\prime_{\alpha_k}$'),
+                    (2.58, r'$L=F^\prime_u$'),
+                    (2.29, r'$b_k=F^\prime_{\alpha_k}$'),
+                    (2.00, r'$u^\prime_k=u^\prime_{\alpha_k}$'),
                 ]:
                     label(1.48, y, formula, fontsize=8,
                           color=METHOD_PALETTE['muted'])
@@ -229,13 +233,14 @@ def generate():
                 arrow(i, i+1, lower_y)
             label(7.15, 1.27, r'$\displaystyle\frac{\mathrm{d}\mathcal{J}_i}{\mathrm{d}\alpha_k}'
                   rf'=\left\langle {state_derivative},J_i^\prime\right\rangle$', fontsize=10)
+            label(11.4, 1.27, r'$\forall i=1,\ldots,n$', fontsize=9)
         else:
             lower=[r'$\mathrm{d}\mathcal{J}_i/\mathrm{d}\alpha_k$',r'$L^*v_i=J_i^{\prime}$',r'$J_i^{\prime}$',r'$J_i$']
             for i in range(4): box(i,2.32,['All inputs','Adjoint solve','Response data','One response'][i],lower[i])
             for i in (3,2,1): arrow(i,i-1,2.32,RED)
             label(7.15,1.25,r'$\displaystyle\frac{\mathrm{d}\mathcal{J}_i}{\mathrm{d}\alpha_k}'
                 r'=\left\langle u^{\prime}_k,J_i^{\prime}\right\rangle'
-                r'=-\left\langle b_k,v_i\right\rangle,\quad k=1,\ldots,m$',fontsize=10)
+                r'=-\left\langle b_k,v_i\right\rangle,\quad\forall k=1,\ldots,m$',fontsize=10)
         fig.savefig(OUT/name,backend='pgf'); plt.close(fig)
     plot_fd_step(plt)
     (OUT/'build.json').write_text(json.dumps({
