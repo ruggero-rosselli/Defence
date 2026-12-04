@@ -152,9 +152,15 @@
   \end{column}
   \end{columns}}
 \newcommand<>{\exampleresult}[2]{%
-    \par\smallskip\noindent\uncover#3{%
-      \makebox[.5\linewidth]{$\displaystyle #1$}%
-      \makebox[.5\linewidth]{$\displaystyle #2$}}\par}
+    \par\smallskip\noindent
+    \makebox[.5\linewidth]{\phantom{$\displaystyle #1$}}%
+    \makebox[.5\linewidth]{\phantom{$\displaystyle #2$}}%
+    \begin{tikzpicture}[remember picture,overlay]
+      \node#3[anchor=south,draw=CEAblue,fill=defenseNeutronics,
+        rounded corners=2pt,inner sep=4pt]
+      at ([yshift=.8cm]current page.south)
+      {\small\(\displaystyle\begin{gathered}#1\\[2pt]#2\end{gathered}\)};
+    \end{tikzpicture}\par}
 \newcommand<>{\modelstep}[3]{%
     \begingroup
     \alt#4{\setbeamercolor{model step}{fg=black,bg=#3}\bfseries}%

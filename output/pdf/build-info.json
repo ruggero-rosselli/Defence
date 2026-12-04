@@ -9,7 +9,7 @@
     "defense.tex"
   ],
   "latexmk": "Initial Win CP for (console input, console output, system): (CP850, CP65001, CP1252)\nI changed them all to CP1252\nLatexmk, John Collins, 9 March 2026. Version 4.88",
-  "sha256": "58d595f5b1be3aa6ec2b492dc21784a47405746408705f30e26af84f62b8b4c2",
+  "sha256": "f46c915e45b6f264d6a3f33264aad4b8c6ece6e66736f5dec0744dd0180ace95",
   "source_files": {
     "defense.tex": "742fee7a1ec480b1812179436de252e5dc92878f02d03bc0a175f2d934375266",
     "latexmkrc": "d2f7da33fbad67ff399b40977981a7a8b58c8a158f5645e2ec251acacff5f371",
@@ -21,7 +21,7 @@
     "preamble.tex": "37897412bea257281dbbac4fdea70204e49e03bdd0cfa69f3fa021953b85320f",
     "references.bib": "60002557f5f117f74f344592db7b3b0314ab34b122ffd96d8654a473bca4e6f8",
     "beamerthemeCEA23.sty": "7fc3a19f0f8758f125238ca31c52e7de1e0d4ae43b08fa4e744b2394434dcec6",
-    "defensestyle.sty": "38647d705b28f4910853e00f5fb3ff1b93576541287a40c9a895ee352c48d067",
+    "defensestyle.sty": "3d97a27219c78de3f0e7ea98e11f8c30a80c578c5e45ecf43d8682fd6adfbd5e",
     "defensefonts.sty": "55c6778b3d95bf510b6aba9c1af390f9c7f6f95f69563c4c0c8f66858591f810",
     "tools/opening_figures.py": "c55bf9d1172628b198b9fd1d42fb45d2fa8902de79d113839da83fbd6732e73f",
     "tools/import_thesis_couplings.py": "09a4c5ddc9cb86b91e02e675bf15a2d60854b545c57c64686902f7cdf5418f5f",
