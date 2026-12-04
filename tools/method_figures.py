@@ -49,7 +49,7 @@ def plot_fd_step(plt):
     rows = sorted(sweep['rows'], key=lambda row: row['relative_step'])
     for compact, name in [(True, 'fd-step-small.pdf'), (False, 'fd-step-full.pdf')]:
         points = [r for r in rows if 9.9e-11 <= r['relative_step'] <= .2] if compact else rows
-        fig, ax = plt.subplots(figsize=(6.6/2.54, 1.85/2.54) if compact else (9.3/2.54, 5.25/2.54),
+        fig, ax = plt.subplots(figsize=(4.1/2.54, 1.85/2.54) if compact else (9.3/2.54, 5.25/2.54),
                               layout='constrained')
         ax.axvspan(1e-5, 1e-3, color=PALETTE['cool_tint'])
         ax.axhline(plateau if compact else 0, color=METHOD_PALETTE['muted'], lw=.65, ls='--')
@@ -58,14 +58,16 @@ def plot_fd_step(plt):
                 'o-', color=BLUE, lw=1, ms=2.4 if compact else 3.3)
         ax.set_xscale('log')
         ax.spines[['right','top']].set_visible(False)
-        ax.tick_params(labelsize=7 if compact else 8)
-        ax.set_xlabel(r'Relative step $h/u_0$', fontsize=8 if compact else 9, labelpad=1)
+        ax.tick_params(labelsize=8)
+        ax.set_xlabel(r'$\left|\delta\alpha_k/\alpha_k\right|$' if compact else r'Relative step $h/u_0$',
+                      fontsize=9, labelpad=1)
         if compact:
             ax.set_yticks([])
-            ax.set_xticks([1e-10, 1e-6, 1e-3, .1])
+            ax.set_ylabel(r'$\alpha_k\frac{\mathrm{d}\mathcal{J}}{\mathrm{d}\alpha_k}$', fontsize=9, labelpad=1)
+            ax.set_xticks([1e-10, 1e-6, 1e-2])
             ax.set_ylim(9.29, 11.4)
-            for x, label in [(1e-9, 'Noise'), (1e-4, 'Plateau'), (.012, 'Truncation')]:
-                ax.text(x, .92, label, transform=ax.get_xaxis_transform(), ha='center', va='top', fontsize=7)
+            for x, label in [(.08, 'Noise'), (.48, 'Plateau'), (.96, 'Truncation')]:
+                ax.text(x, 1.08, label, transform=ax.transAxes, ha='center', va='bottom', fontsize=7)
         else:
             ax.set_yscale('symlog', linthresh=1e-4)
             ax.set_ylim(-1e5, 1e4)
@@ -126,7 +128,7 @@ def generate():
             ax.add_patch(FancyArrowPatch(start,end,arrowstyle='-|>',
                 mutation_scale=8,color=colour,lw=1,shrinkA=0,shrinkB=0))
         def perturbed_row(y, sign):
-            inputs = rf'\alpha{sign}\delta\boldsymbol{{\alpha}}_k'
+            inputs = rf'\alpha{sign}\delta\alpha_k'
             state = rf'u_{{{inputs}}}'
             forms = [
                 f'${inputs}$', rf'$F\pqty{{{inputs},{state}}}=0$',
@@ -188,9 +190,9 @@ def generate():
             else:
                 vertical_arrow(0, '<->', r'$2\,\delta\alpha_k$')
             vertical_arrow(3, '<->', r'$\Delta J$')
-            high = r'\mathcal{J}\pqty{\alpha}' if stage == 'backward' else r'\mathcal{J}\pqty{\alpha+\delta\boldsymbol{\alpha}_k}'
-            low = r'\mathcal{J}\pqty{\alpha}' if stage == 'forward' else r'\mathcal{J}\pqty{\alpha-\delta\boldsymbol{\alpha}_k}'
-            denominator = r'2\,\delta\alpha_k' if stage == 'centred' else r'\delta\alpha_k'
+            high = r'\mathcal{J}\pqty{\alpha}' if stage == 'backward' else r'\mathcal{J}\pqty{\alpha+\delta\alpha_k}'
+            low = r'\mathcal{J}\pqty{\alpha}' if stage == 'forward' else r'\mathcal{J}\pqty{\alpha-\delta\alpha_k}'
+            denominator = r'2\,\abs{\delta\alpha_k}' if stage == 'centred' else r'\abs{\delta\alpha_k}'
             label(7.15,1.27,r'$\displaystyle\frac{\mathrm{d}\mathcal{J}}{\mathrm{d}\alpha_k}'
                 rf'\simeq\frac{{{high}-{low}}}{{{denominator}}}$',fontsize=10)
         elif direct:
