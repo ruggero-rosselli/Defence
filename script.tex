@@ -80,7 +80,7 @@ To model these reactors, we need to understand how the nuclear reaction interact
 \subsection{Coupled behaviour of circulating fuel}
 \subsubsection*{Follow the complete coupling diagram}
 
-Fission heats the salt. The moving salt carries heat and precursors around the circuit. Temperature in turn changes the neutron balance and drives flow through buoyancy. Decay heat can be released away from where fission happened.
+Start with neutronics. Fission produces radioactive fission products. Some emit delayed neutrons, feeding the neutron balance, and their decay releases heat into the energy balance. Fission also deposits prompt heat directly. Temperature feeds back on the nuclear coefficients and drives fluid motion through buoyancy. The flow carries heat through advection and transports the fission products, changing where their delayed neutrons and decay heat are released.
 
 \clearpage
 \subsection{Sensitivity analysis and thesis objectives}
@@ -404,8 +404,7 @@ $k_{\mathrm{eff}}\ne1$ diagnoses criticality rather than unmodified, source-free
 physical steady operation.
 
 The complete diagram is Chapter 2, Fig.~2.9, ``Neutronic - thermal hydraulic
-couplings in a circulating-fuel MSR model''. It includes the separate decay-heat
-block. The opening version retains the coupling paths and uses short verbal labels.
+couplings in a circulating-fuel MSR model''. The opening version groups the delayed-neutron and decay-heat inventories into fission products and uses short verbal labels.
 
 The applications retain different parts of this picture. The 1D loop prescribes
 the circulation and transports both delayed-neutron and decay-heat inventories.

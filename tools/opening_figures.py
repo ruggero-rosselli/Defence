@@ -14,7 +14,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets' / 'authored' / 'opening'
 NAMES = ('fission.pdf', 'npp-schematic.pdf', 'fuel-circuit.pdf', 'solid-fuel.pdf',
-         'solid-fuel-muted.pdf', 'liquid-fuel.pdf', 'liquid-fuel-muted.pdf')
+         'solid-fuel-muted.pdf', 'liquid-fuel.pdf', 'liquid-fuel-muted.pdf',
+         'coupled-physics.pdf')
 RED, BLUE, INK = '#e3001a', '#3d4a82', '#262626'
 PALETTE = {'fuel_tint': '#fff1f3', 'fuel_fragments': '#f9cdd2', 'cool_tint': '#f3f4f9', 'outline': '#777777', 'coolant': '#edf5fb', 'cladding': '#bfc5cc', 'pellet': '#676b73', 'pellet_outline': '#41464e'}
 
@@ -232,6 +233,40 @@ def generate():
         save(fig, name + '-muted.pdf', close=False)
         veil.remove()
     plt.close(fig)
+
+
+    # The opening groups delayed-neutron and decay-heat inventories together.
+    fig = plt.figure(figsize=(14.3 / 2.54, 6.1 / 2.54))
+    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, 14.3), ylim=(-1.1, 5))
+    ax.axis('off')
+    from matplotlib.patches import FancyBboxPatch
+    for x, y, label, tint in [
+        (2.7, 3.9, 'Neutronics', PALETTE['cool_tint']),
+        (11.4, 3.9, 'Fission products', '#f4ebda'),
+        (2.7, 0, 'Energy balance', PALETTE['fuel_tint']),
+        (11.4, 0, 'Fluid mechanics', '#e7f0e9'),
+    ]:
+        ax.add_patch(FancyBboxPatch((x - 1.65, y - .46), 3.3, .92,
+                                   boxstyle='round,pad=.02,rounding_size=.08',
+                                   facecolor=tint, edgecolor=BLUE, lw=1))
+        ax.text(x, y, label, ha='center', va='center', fontsize=12)
+
+    def coupling(start, end, label, position, rotation=0):
+        ax.add_patch(FancyArrowPatch(start, end, arrowstyle='-|>',
+                                   mutation_scale=10, color=INK, lw=1.1))
+        ax.text(*position, label, ha='center', va='center',
+                fontsize=10, rotation=rotation,
+                bbox=dict(facecolor='white', edgecolor='none', pad=2))
+
+    coupling((4.4, 4.12), (9.7, 4.12), 'Fission', (7.05, 4.40))
+    coupling((9.7, 3.67), (4.4, 3.67), 'Delayed neutrons', (7.05, 3.38))
+    coupling((2.1, 3.4), (2.1, .49), 'Prompt heat', (1.05, 1.95), 90)
+    coupling((3.3, .49), (3.3, 3.4), 'Thermal feedback', (4.05, 1.95), 90)
+    coupling((10.5, 3.4), (4.4, .49), 'Decay heat', (7.25, 2.1))
+    coupling((4.4, .22), (9.7, .22), 'Buoyancy', (7.05, .52))
+    coupling((9.7, -.22), (4.4, -.22), 'Heat advection', (7.05, -.56))
+    coupling((11.4, .49), (11.4, 3.4), 'Transport', (12.2, 1.95), 90)
+    save(fig, 'coupled-physics.pdf')
 
     record = {'source_sha256': source_hash(), 'matplotlib': mpl.__version__,
               'tex_engine': 'pdflatex', 'font': 'Latin Modern Roman; 10 pt text design below 11 pt',
