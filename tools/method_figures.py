@@ -192,10 +192,10 @@ def generate():
             else:
                 vertical_arrow(0, '<->', r'$2\,\delta\alpha_k$')
             vertical_arrow(3, '<->', r'$\Delta J$')
-            high = r'\mathcal{J}\pqty{\alpha}' if stage == 'backward' else r'\mathcal{J}\pqty{\alpha+\delta\alpha_k}'
-            low = r'\mathcal{J}\pqty{\alpha}' if stage == 'forward' else r'\mathcal{J}\pqty{\alpha-\delta\alpha_k}'
+            high = r'\mathcal{J}_i\pqty{\alpha}' if stage == 'backward' else r'\mathcal{J}_i\pqty{\alpha+\delta\alpha_k}'
+            low = r'\mathcal{J}_i\pqty{\alpha}' if stage == 'forward' else r'\mathcal{J}_i\pqty{\alpha-\delta\alpha_k}'
             denominator = r'2\,\abs{\delta\alpha_k}' if stage == 'centred' else r'\abs{\delta\alpha_k}'
-            label(7.15,1.27,r'$\displaystyle\frac{\mathrm{d}\mathcal{J}}{\mathrm{d}\alpha_k}'
+            label(7.15,1.27,r'$\displaystyle\frac{\mathrm{d}\mathcal{J}_i}{\mathrm{d}\alpha_k}'
                 rf'\simeq\frac{{{high}-{low}}}{{{denominator}}}$',fontsize=10)
         elif direct:
             vertical_arrow(1, '-|>', r'Differentiate with respect to $\alpha_k$', left_label=True)
@@ -215,8 +215,8 @@ def generate():
                 box(i, lower_y, title, formula)
             for i in (1, 2):
                 arrow(i, i+1, lower_y)
-            label(7.15, 1.27, r'$\displaystyle\frac{\mathrm{d}\mathcal{J}}{\mathrm{d}\alpha_k}'
-                  rf'=J^\prime\,{state_derivative}$', fontsize=10)
+            label(7.15, 1.27, r'$\displaystyle\frac{\mathrm{d}\mathcal{J}_i}{\mathrm{d}\alpha_k}'
+                  rf'=\left\langle {state_derivative},J_i^\prime\right\rangle$', fontsize=10)
         else:
             lower=[r'$\mathrm{d}\mathcal{J}_i/\mathrm{d}\alpha_k$',r'$L^*v_i=J_i^{\prime}$',r'$J_i^{\prime}$',r'$J_i$']
             for i in range(4): box(i,2.32,['All inputs','Adjoint solve','Response data','One response'][i],lower[i])
