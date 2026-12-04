@@ -163,31 +163,29 @@ Then I'll move to a two-dimensional cavity, where the flow is part of the soluti
 \clearpage
 \section{Methodological choices}
 \subsection{Coupled model equations}
-\textit{Target: about five minutes, to be checked aloud. The seven stages follow the model slide; stage 1 has two source reveals and stage 7 has six transition reveals.}
+\textit{Target: about five minutes, to be checked aloud. Introduce the complete neutron balance, pair each precursor production term with the corresponding prompt fraction, then connect advection to the flow.}
 
-\subsubsection*{1a. Neutronics: prompt source}
+\subsubsection*{1. Neutron balance}
 
-Let us build the model one physical process at a time. The neutron flux $\phi_g(x,t)$ determines reaction rates for neutrons in energy group $g$. For now, assume that all fission neutrons appear immediately. Read the balance from left to right: time variation, leakage by diffusion and interactions with matter are balanced by scattering into the group and production by fission. The cross-sections $\Sigma$ describe the interaction rates, while $\nu$ gives the neutron yield per fission.
+The neutron flux $\phi_g(x,t)$ determines reaction rates in energy group $g$. Storage, leakage and interactions with matter are balanced by scattering and fission sources. Most fission neutrons are prompt. The remaining fraction appears through the decay of radioactive fission products, giving the delayed source $\chi_d^g\sum_i\lambda_i c_i$.
 
-\subsubsection*{1b. Neutronics: prompt and delayed sources}
+\subsubsection*{2. Delayed-neutron precursor balance}
 
-Most fission neutrons are prompt, but a fraction $\beta$ appears after radioactive products decay. We therefore multiply the prompt source by $1-\beta$ and add the delayed source. The concentrations $c_i$ count these delayed-neutron precursors, or DNPs, and $\lambda_i c_i$ gives their decay rate. The factors $\chi_p^g$ and $\chi_d^g$ distribute the emitted neutrons among energy groups.
+The concentrations $c_i$ count delayed-neutron precursors, or DNPs. Compare the highlighted production terms. The fraction $\beta_i$ feeds precursor group $i$, and the total fraction $\beta$ is removed from the prompt-neutron source. The precursor balance also includes decay, transport and diffusive mixing.
 
-\subsubsection*{2. Transport the delayed-neutron precursors}
+\subsubsection*{3. Energy balance}
 
-The precursor equation balances production by fission against decay, while accounting for storage, transport by the salt velocity $u$ and diffusive mixing. A precursor can therefore emit its neutron somewhere other than its production site, including outside the core. This couples the neutron source to fuel motion. The species diffusivity $D$ is distinct from the neutron diffusion coefficients $D^g$.
+The energy balance determines the salt temperature $T$. Heat is stored, transported and removed by cooling. Fission supplies prompt heat, while radioactive fission products supply decay heat. The fission-power density $p_{\mathrm{fis}}$ follows from the flux and the recoverable energy per fission.
 
-\subsubsection*{3. Calculate the flow}
+\subsubsection*{4. Decay-heat precursor balance}
 
-The first line imposes incompressibility. The momentum balance then determines the velocity $u$ and pressure $p$ through acceleration, viscosity, pressure forces and buoyancy. Hotter salt is less dense, so temperature differences can drive the flow. We represent this effect through the temperature-dependent body force $f(T)$.
+The same bookkeeping applies to energy. The fraction $\beta_i^h$ feeds the decay-energy inventory $d_i$, and the sum of those fractions is removed from prompt heat. Decay releases the stored energy at a rate $\lambda_i^h d_i$.
 
-\subsubsection*{4. Calculate the temperature}
+\subsubsection*{5. Advection and fluid motion}
 
-The energy balance gives the salt temperature $T$. Heat is stored, carried by the flow and redistributed by conduction. Fission supplies energy, while cooling removes it. The fission power density $p_{\mathrm{fis}}$ follows from the flux and the recoverable energy per fission. Initially, we deposit all that energy where fission occurs.
+Now follow the highlighted velocity terms. The same salt velocity $u$ transports neutron precursors, decay-energy inventories and heat. A precursor can release its neutron or heat away from its production site. The species diffusivity $D$ is distinct from the neutron diffusion coefficients $D^g$.
 
-\subsubsection*{5. Transport delayed heat}
-
-Some energy is released later by radioactive decay. We introduce the decay-heat inventories $d_i$: energy stored per unit volume in products that move with the salt. Their equation has the same transport-and-decay structure as the neutron-precursor equation. The heat source now combines prompt heating with $\sum_i\lambda_i^h d_i$, released where these inventories decay.
+To determine that velocity, impose incompressibility and solve the momentum balance. Pressure, viscosity and buoyancy govern the flow. Temperature differences drive buoyancy through $f(T)$, closing the coupling between energy and momentum.
 
 \subsubsection*{6. Collect the operators}
 

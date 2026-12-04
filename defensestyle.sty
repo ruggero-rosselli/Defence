@@ -179,28 +179,28 @@
     \begingroup
     \alt#4{\setbeamercolor{model step}{fg=black,bg=#3}\bfseries}%
     {\setbeamercolor{model step}{fg=defenseMuted,bg=black!5}}%
-    \begin{beamercolorbox}[wd=.134\linewidth,ht=.65cm,dp=.12cm,center]{model step}%
+    \begin{beamercolorbox}[wd=.118\linewidth,ht=.65cm,dp=.12cm,center]{model step}%
       \scriptsize\strut #1\\#2
     \end{beamercolorbox}\endgroup}
 \newcommand{\modelprogress}{%
   \noindent\hbox to\linewidth{%
-    \modelstep<1-2>{1}{Neutronics}{defenseNeutronics}\hfill
-    \modelstep<3>{2}{DNP}{defenseNeutronics}\hfill
-    \modelstep<4>{3}{Flow}{defenseFlow}\hfill
-    \modelstep<5>{4}{Temperature}{defenseEnergy}\hfill
-    \modelstep<6>{5}{DHP}{defenseDecayHeat}\hfill
-    \modelstep<7>{6}{Operators}{black!15}\hfill
-    \modelstep<8->{7}{Stationary}{black!15}}\par\smallskip}
+    \modelstep<1>{1}{Neutronics}{defenseNeutronics}\hfill
+    \modelstep<2>{2}{DNP}{defenseNeutronics}\hfill
+    \modelstep<3>{3}{Temperature}{defenseEnergy}\hfill
+    \modelstep<4>{4}{DHP}{defenseDecayHeat}\hfill
+    \modelstep<5>{5}{Advection}{defenseFlow}\hfill
+    \modelstep<6>{6}{Flow}{defenseFlow}\hfill
+    \modelstep<7>{7}{Operators}{black!15}\hfill
+    \modelstep<8->{8}{Stationary}{black!15}}\par\smallskip}
 \newenvironment{modelequations}{%
   \begingroup\fontsize{10}{12}\selectfont
 }{\endgroup}
 \newcommand{\modelheading}[2]{%
   \par\smallskip\begingroup
   \setbeamercolor{model heading}{fg=black,bg=black!5}%
-  \only<1-3>{\setbeamercolor{model heading}{bg=defenseNeutronics}}%
-  \only<4>{\setbeamercolor{model heading}{bg=defenseFlow}}%
-  \only<5>{\setbeamercolor{model heading}{bg=defenseEnergy}}%
-  \only<6>{\setbeamercolor{model heading}{bg=defenseDecayHeat}}%
+  \only<1-2>{\setbeamercolor{model heading}{bg=defenseNeutronics}}%
+  \only<5-6>{\setbeamercolor{model heading}{bg=defenseFlow}}%
+  \only<3-4>{\setbeamercolor{model heading}{bg=defenseEnergy}}%
   \only<9->{\setbeamercolor{model heading}{bg=defenseNeutronics}}%
   \begin{beamercolorbox}[wd=\linewidth,sep=4pt]{model heading}%
     #1\hfill #2
