@@ -57,7 +57,7 @@
     \analysisstep<3-6>{3}{Finite differences}\hfill
     \analysisstep<7-8>{4}{Direct}\hfill
     \analysisstep<9-14>{5}{Direct \(\to\) Adjoint}\hfill
-    \analysisstep<15>{6}{Adjoint}}\par\smallskip}
+    \analysisstep<15>{6}{Adjoint}\analysisnotation}\par\smallskip}
 \newcommand{\analysisremarks}[2]{%
   \par\vspace{-8pt}%
   \begin{columns}[T,onlytextwidth]
@@ -73,6 +73,20 @@
     \analysisfigure{#1}%
     \only#2{\makebox[0pt][r]{\raisebox{-.74cm}[0pt][0pt]{%
           \includegraphics[width=4.1cm]{assets/authored/methods/fd-step-small.pdf}}}}}
+\newcommand{\analysisnotation}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node<8-14>[draw=defenseMuted,dashed,fill=white,inner sep=5pt,
+        text=defenseMuted] (notationkey)
+      at ([xshift=2.37cm,yshift=-5.15cm]current page.north west)
+      {\scriptsize\(\displaystyle\begin{gathered}
+          L=F'_u\\[6pt]
+          b_k=F'_{\alpha_k}\\[6pt]
+          u'_k=u'_{\alpha_k}
+        \end{gathered}\)};
+    \draw<8-14>[dashed,defenseMuted,line width=.6pt]
+      (notationkey.east) --
+      ([xshift=4.10cm,yshift=-4.40cm]current page.north west);
+  \end{tikzpicture}\ignorespaces}
 \newcommand{\analysisbridgefigure}[1]{%
   \noindent\includegraphics[trim=0 1.02cm 0 0,clip,width=\linewidth]{#1}}
 \newcommand{\analysisv}{v_{\alt<13->{\alert<13>{i}}{\phantom{i}}}}

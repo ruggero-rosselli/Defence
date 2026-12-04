@@ -1,5 +1,5 @@
 {
-  "source_sha256": "8ca07514731159c7619e32f995d5311d5714756e7f96281e19eb8bb04f658d37",
+  "source_sha256": "17d7115753e632c4fb0f1c3930fa59aae46ba245debb192f3957ebf639324cf0",
   "matplotlib": "3.11.2",
   "tex_engine": "pdflatex",
   "outputs": {
@@ -9,8 +9,8 @@
     "method-3-backward.pdf": "65a3bbbca33f4d5cc7b1ecfb504fd34b1a50f655cf36721833b40ebfc4bfd222",
     "method-3-centred.pdf": "45f8c289a5756a294ff81ac88cff46bcccac85a2a615542d811f6eb87dc74de2",
     "method-4.pdf": "f68f23c3497fde81cdf0ac15e3fc3dfae604eef5baf0304cc1cfd4fa0d223982",
-    "method-4-operators.pdf": "15ffca8fca0d597e6a99065285f93c665db5a87823fdacd362e125fc60e794a2",
-    "method-4-cost.pdf": "ef4165b2666562df4c038b0eed352b4a62f73c4f32e49c807b06efc1b59e01ef",
+    "method-4-operators.pdf": "33e65c04da83f2b0de9cc993a87374b96fd02186c7c3c3b6a700984001ca3a24",
+    "method-4-cost.pdf": "c16618c254890e9ce380000cd8076f81ca34030b155996246b430b67788bf640",
     "method-5.pdf": "80fc1227a68d381edac3b7fcc8f30fa706ee62e46ac030c842f86bcf8aeea2b3",
     "fd-step-small.pdf": "44186aff6e9a27ace288310c6fc199a91999481889f02505736ba75f5170ba3c",
     "fd-step-full.pdf": "dba6d3efd3bc84317e040d97bad9885a187c7607105a7372e5862fa4a903e3c0"
