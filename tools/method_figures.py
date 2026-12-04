@@ -44,6 +44,7 @@ def ensure_figures(force=False):
 
 
 def plot_fd_step(plt):
+    from matplotlib.ticker import LogLocator
     sweep = json.loads(STEP_DATA.read_text(encoding='utf-8'))
     plateau = sweep['metadata']['plateau_pcm']
     rows = sorted(sweep['rows'], key=lambda row: row['relative_step'])
@@ -58,16 +59,17 @@ def plot_fd_step(plt):
                 'o-', color=BLUE, lw=1, ms=2.4 if compact else 3.3)
         ax.set_xscale('log')
         ax.spines[['right','top']].set_visible(False)
-        ax.tick_params(labelsize=8)
+        ax.tick_params(labelsize=7 if compact else 8)
         ax.set_xlabel(r'$\left|\delta\alpha_k/\alpha_k\right|$' if compact else r'Relative step $h/u_0$',
-                      fontsize=9, labelpad=1)
+                      fontsize=8 if compact else 9, labelpad=1)
         if compact:
             ax.set_yticks([])
-            ax.set_ylabel(r'$\alpha_k\frac{\mathrm{d}\mathcal{J}}{\mathrm{d}\alpha_k}$', fontsize=9, labelpad=1)
             ax.set_xticks([1e-10, 1e-6, 1e-2])
+            ax.xaxis.set_minor_locator(LogLocator(base=10, subs=range(2, 10), numticks=100))
+            ax.tick_params(axis='x', which='minor', length=1.5, width=.45)
             ax.set_ylim(9.29, 11.4)
             for x, label in [(.08, 'Noise'), (.48, 'Plateau'), (.96, 'Truncation')]:
-                ax.text(x, 1.08, label, transform=ax.transAxes, ha='center', va='bottom', fontsize=7)
+                ax.text(x, 1.08, label, transform=ax.transAxes, ha='center', va='bottom', fontsize=6.5)
         else:
             ax.set_yscale('symlog', linthresh=1e-4)
             ax.set_ylim(-1e5, 1e4)
@@ -178,7 +180,7 @@ def generate():
                 mutation_scale=10,color=RED,lw=1.2,joinstyle='round'))
             label(7.15, 2.45, 'Change an input: how does the response change?', fontsize=12, color=RED)
             label(7.15, 1.05, r'$\mathcal{J}(\alpha)=J(u_\alpha)$', fontsize=11)
-            label(7.15, .11, r'$\displaystyle\frac{\mathrm{d}\mathcal{J}_i}{\mathrm{d}\alpha_k}$', fontsize=13)
+            label(7.15, .11, r'$\displaystyle\frac{\mathrm{d}\mathcal{J}_i}{\mathrm{d}\alpha_k}=?$', fontsize=13)
         elif finite_difference:
             label(7.15, 4.97, rf'\textbf{{{stage.capitalize()} difference}}',
                   color=BLUE, fontsize=9)
