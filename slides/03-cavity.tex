@@ -10,26 +10,16 @@
         \textbf{C++-like \texttt{.edp} scripts}
         \lstinputlisting[style=freefemcode]{examples/poisson.edp}
         \begin{freefemfeatures}
-          \item \textbf{Physics modules:} incompressible Navier--Stokes;
-          Lam\'e, Neo-Hookean and Mooney--Rivlin elasticity;
-          thermal diffusion/convection/radiation;
-          magnetostatics, electrostatics; FSI
-          \item \textbf{Elements:} e.g.\ P1/P2, mixed and discontinuous
-          \item \textbf{Solvers:} sparse direct/iterative; PETSc/SLEPc
-          \item \textbf{Python interfaces:} e.g.\ PyFreeFEM
+          \item Physics modules: flow, heat, elasticity, electromagnetism
+          \item Elements: e.g.\ P1/P2, mixed and discontinuous
+          \item Solvers: sparse direct/iterative; PETSc/SLEPc
+          \item Python interfaces: e.g.\ PyFreeFEM
+          \item \textbf{Practical for coupled problems}
+          \item \textbf{Practical for adjoints}
         \end{freefemfeatures}
       \end{column}
       \begin{column}{.32\textwidth}
         \freefemvelocity
-      \end{column}
-    \end{columns}
-    \smallskip
-    \begin{columns}[c,onlytextwidth]
-      \begin{column}{.48\textwidth}
-        \freefemstrength{coupled problems}
-      \end{column}
-      \begin{column}{.48\textwidth}
-        \freefemstrength{adjoints}
       \end{column}
     \end{columns}
     \note{FreeFEM is a C++-like finite-element language, not a C++ source wrapper. The standalone example solves minus Laplacian u equals one on the unit square with zero Dirichlet conditions. FreeFEM supplies assembly, spaces and solvers; we supply the coupled direct and continuous adjoint weak forms. PyFreeFEM is an available Python interface, not a dependency of the calculations presented here. Sources: https://freefem.org/ (Pre-built physics); https://doc.freefem.org/introduction/; https://doc.freefem.org/tutorials/poisson.html; https://doc.freefem.org/documentation/finite-element.html; https://doc.freefem.org/documentation/petsc/index.html; https://pyfreefem.readthedocs.io/en/latest/language.html. The velocity image is the same fully coupled reference field shown later.}
