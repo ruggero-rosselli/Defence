@@ -213,6 +213,9 @@
   \begin{beamercolorbox}[wd=\linewidth,sep=4pt]{model heading}%
     #1\hfill #2
   \end{beamercolorbox}\endgroup\medskip}
+% A centred stack of native blocks for short derivations.
+\newenvironment{centredblocks}{%
+  \par\centering\begin{minipage}{.9\linewidth}}{\end{minipage}\par}
 % Consistent equation padding inside native CEA blocks, without display skips.
 \newcommand{\blockequation}[1]{%
   \par\smallskip\noindent\makebox[\linewidth][c]{$\displaystyle #1$}\par\smallskip}
