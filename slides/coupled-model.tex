@@ -36,14 +36,14 @@
             \medskip\modeloneline[c]{
               q_{\mathrm{heat}}=
               \left(1\alert<5>{-\sum_i\beta_i^h}\right)p_{\mathrm{fis}}
-              +\sum_i\lambda_i^h d_i
+              +\alert<5>{\sum_i\lambda_i^h d_i}
             }
           }
         \only<5>{
             \modelheading{Decay-heat precursor balance}{Energy inventories $d_i(x,t)$}
             \modeloneline[c]{
               \frac{\partial d_i}{\partial t}
-              +\underbrace{u\!\cdot\nabla d_i-\nabla\!\cdot(D\nabla d_i)+\lambda_i^h d_i}_{(B_h(u)d)_i\;\text{transport and decay}}
+              +\underbrace{u\!\cdot\nabla d_i-\nabla\!\cdot(D\nabla d_i)+\alert<5>{\lambda_i^h d_i}}_{(B_h(u)d)_i\;\text{transport and decay}}
               =\underbrace{\alert{\beta_i^h p_{\mathrm{fis}}}}_{(F_h\phi)_i\;\text{production}}
             }
           }
@@ -100,6 +100,16 @@
                   \displaystyle\modelother{\modeltime{\rho}{\partial_t u}\rho(u\!\cdot\nabla)u-\mu\Delta u+\nabla p}
                   \& \displaystyle\modelother{=f(T)}                                     \\
                 };
+                \foreach \row/\balance in {1/Neutrons,2/DNPs}{
+                    \node[modelbalancelabel]
+                    at ([xshift=-8pt]balances.west |- balances-\row-1.base)
+                    {\balance};
+                  }
+                \foreach \row/\balance in {3/Decay heat,4/Energy,5/Continuity,6/Momentum}{
+                    \node[modelbalancelabel]
+                    at ([xshift=-8pt]balances.west |- balances-\row-1.base)
+                    {\(\modelother{\text{\balance}}\)};
+                  }
                 \node<11>[modeloutline,fit=(balances-1-1)(balances-1-2)(balances-2-1)(balances-2-2)] {};
               \end{tikzpicture}
             \end{center}
@@ -160,11 +170,11 @@
     \]
     \uncover<2->{%
         \begin{block}{Vary the multipliers to recover the direct problem}
-          \(\partial_{y^*}\Lagr=0\) enforces the governing balances and operating constraints.
+          \(\partial_{y^*}\Lagr=0\quad\Longrightarrow\quad \alert<2>{y=y_\alpha}\)
         \end{block}}
     \uncover<3->{%
         \begin{block}{Vary the state to obtain the adjoint problem}
-          \(\partial_y\Lagr=0\) gives the adjoint equations and their boundary and scalar conditions.
+          \(\partial_y\Lagr=0\quad\Longrightarrow\quad \alert<3>{y^*=y^*_\alpha}\)
         \end{block}}
     \uncover<4->{%
         \begin{exampleblock}{Vary an input to evaluate the sensitivity}

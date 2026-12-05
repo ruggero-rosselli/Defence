@@ -218,7 +218,7 @@ The adjoint principle we saw earlier tells us how to avoid calculating the chang
 \]
 Each balance or constraint gets a multiplier. For instance, prescribing total fission power adds a scalar residual and a scalar multiplier.
 
-Vary the multipliers first. Stationarity with respect to them gives $R(\alpha,y)=0$, so at the direct solution the Lagrangian equals the response. Then vary the state. We choose the multipliers so that the coefficient of every state variation vanishes. Those conditions are the adjoint equations, including any boundary and scalar conditions.
+Vary the multipliers first. Stationarity with respect to them gives $R(\alpha,y)=0$, giving the direct state $y_\alpha$. At that solution the Lagrangian equals the response. Then vary the state. We choose the multipliers so that the coefficient of every state variation vanishes. Those conditions are the adjoint equations, including any boundary and scalar conditions. Solving them gives $y^*_\alpha$.
 
 Now take the total derivative with respect to an input $\alpha_k$. The terms involving derivatives of the state and the multipliers vanish by stationarity. We evaluate just the partial derivative $\partial_{\alpha_k}\mathcal L$ at the solved direct and adjoint states. For another input, we reuse those two solutions.
 
