@@ -13,7 +13,7 @@
   "source_files": {
     "script.tex": "ce641512a4ffdea5fad93bcbfb5e7304339aa85a174d3e732e57818aca333a0a",
     "latexmkrc": "d2f7da33fbad67ff399b40977981a7a8b58c8a158f5645e2ec251acacff5f371",
-    "tools/build.py": "e1526dd1d94106f3ee595150a36ac8fd5b5f877385f6dff60787cee4c0d24ee9",
+    "tools/build.py": "6abfd6c7d8a6d977c9b719c9a456ed883c398fffa80b5946df20a3fb63ddde79",
     "tools/format_tex.py": "c9ab3636a7ef85dc090eaad0198bd5917cde5fbc2bb00c385cc27c375284c9ac",
     ".latexindent.yaml": "00ac7be92523b8824570baa19721bc82ce3f217e0a34249f9c470a87bebcbf06",
     "AGENTS.md": "c51d1693772beaf2a8f151769d49ff72aef151130785a81085a790f8354d3999",

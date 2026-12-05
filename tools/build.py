@@ -9,7 +9,7 @@ from opening_figures import ensure_figures
 from sensitivity_figures import ensure_figures as ensure_sensitivity_figures
 from method_figures import ensure_figures as ensure_method_figures
 from cavity_figures import ensure_figures as ensure_cavity_figures
-from loop_figures import ensure_adjoint_sweep
+from loop_figures import ensure_adjoint_sweep, ensure_loop_verification
 
 ROOT = Path(__file__).resolve().parents[1]
 name = Path(sys.argv[1]).stem if len(sys.argv) == 2 else 'defense'
@@ -28,6 +28,7 @@ if name == 'defense':
     ensure_method_figures()
     ensure_cavity_figures()
     ensure_adjoint_sweep()
+    ensure_loop_verification()
 command = ['latexmk', '-norc', '-r', 'latexmkrc', f'{name}.tex']
 result = subprocess.run(command, cwd=ROOT)
 if result.returncode:

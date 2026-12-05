@@ -12,15 +12,24 @@ from opening_figures import BLUE, INK, PALETTE, RED
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets/authored/loop'
 SWEEP_NAMES = ('adjoint-sweep.pdf', 'adjoint-sweep-neutronics.pdf')
+VERIFICATION_SOURCE = ROOT.parent/'adjoint-msr-thesis/figures/msr1D/data/sensitivity_comparison_20261006.json'
 LOOP_PALETTE = {**PALETTE, 'inactive': '#8a8a8a', 'inactive_fill': '#f1f1f1',
                 'energy': '#f6e9e7', 'decay_heat': '#f4ebda'}
 
 
 def source_hash():
-    inputs = [Path(__file__), ROOT / 'requirements-figures.txt',
+    # Sweep figures depend only on shared setup and their own drawing code.
+    source = Path(__file__).read_text(encoding='utf-8').split('    def log_grid(axis):', 1)[0]
+    inputs = [ROOT / 'requirements-figures.txt',
               ROOT / 'defensefonts.sty', ROOT / 'tools/opening_figures.py']
-    content = ''.join(path.read_text(encoding='utf-8') for path in inputs)
+    content = source + ''.join(path.read_text(encoding='utf-8') for path in inputs)
     return hashlib.sha256(content.encode('utf-8')).hexdigest()
+
+
+def verification_source_hash():
+    paths = [Path(__file__), ROOT / 'requirements-figures.txt', ROOT / 'defensefonts.sty',
+             ROOT / 'tools/opening_figures.py', VERIFICATION_SOURCE]
+    return hashlib.sha256(''.join(p.read_text(encoding='utf-8') for p in paths).encode('utf-8')).hexdigest()
 
 
 def ensure_adjoint_sweep(force=False):
@@ -38,7 +47,22 @@ def ensure_adjoint_sweep(force=False):
                     str(Path(__file__).resolve()), '--adjoint-sweep-only'], cwd=ROOT, check=True)
 
 
-def generate(only_adjoint_sweep=False):
+def ensure_loop_verification(force=False):
+    manifest = OUT / 'verification-build.json'
+    target = OUT / 'verification.pdf'
+    if not force and manifest.exists():
+        record = json.loads(manifest.read_text(encoding='utf-8'))
+        if (record.get('source_sha256') == verification_source_hash() and target.exists()
+                and hashlib.sha256(target.read_bytes()).hexdigest()
+                == record.get('output_sha256')):
+            print('Loop verification figure: up to date', flush=True)
+            return
+    python = ROOT / '.venv' / ('Scripts/python.exe' if sys.platform == 'win32' else 'bin/python')
+    subprocess.run([str(python) if python.exists() else sys.executable,
+                    str(Path(__file__).resolve()), '--verification-only'], cwd=ROOT, check=True)
+
+
+def generate(only_adjoint_sweep=False, only_verification=False):
     os.environ['TEXINPUTS'] = ROOT.as_posix() + os.pathsep + os.environ.get('TEXINPUTS', '')
     import matplotlib as mpl
     mpl.use('pgf')
@@ -117,6 +141,42 @@ def generate(only_adjoint_sweep=False):
         axis.tick_params(axis='y', which='minor', length=2, width=.45)
         axis.grid(axis='y', which='major', linewidth=.65, alpha=.28)
         axis.grid(axis='y', which='minor', linewidth=.30, alpha=.14)
+
+    def draw_verification():
+        rows = json.loads(VERIFICATION_SOURCE.read_text(encoding='utf-8'))['rows']
+        figure, axis = plt.subplots(figsize=(14/2.54, 5.0/2.54), layout='constrained')
+        families = [('Global inputs', [row for row in rows if not row['parameter'].startswith('beta_')]),
+                    ('Delayed-neutron fractions', [row for row in rows if row['parameter'].startswith('beta_') and not row['parameter'].startswith('beta_heat_')]),
+                    ('Decay-heat fractions', [row for row in rows if row['parameter'].startswith('beta_heat_')])]
+        maximum = max(rows, key=lambda row: row['relative_gap_percent'])
+        for i, (_, group) in enumerate(families):
+            offsets = [(j-(len(group)-1)/2)*.058 for j in range(len(group))]
+            for offset, row in zip(offsets, group):
+                core = row['parameter'] == 'core_length'
+                highlighted = core or row is maximum
+                axis.scatter(i + offset, row['relative_gap_percent'], s=23, color=RED if highlighted else BLUE)
+                if highlighted:
+                    name = {'core_length': 'Core length', 'precursor_diffusion': 'Precursor diffusivity'}
+                    label_text = name.get(row['parameter'], row['parameter'].replace('_', ' ').capitalize())
+                    axis.annotate(label_text, (i+offset, row['relative_gap_percent']),
+                                  xytext=(11, 0 if core else -6), textcoords='offset points',
+                                  va='center', color=RED, fontsize=8)
+        axis.axhline(.01, color=INK, lw=.7, ls='--')
+        axis.set(yscale='log', ylim=(3e-6, .027), xlim=(-.45, 2.45),
+                 ylabel=r'Rel. difference (\%)', xticks=range(len(families)),
+                 xticklabels=[label for label, _ in families])
+        axis.grid(axis='y', alpha=.18)
+        axis.spines[['top', 'right']].set_visible(False)
+        figure.savefig(OUT / 'verification.pdf')
+        plt.close(figure)
+        record = {'source_sha256': verification_source_hash(),
+                  'output_sha256': hashlib.sha256((OUT/'verification.pdf').read_bytes()).hexdigest()}
+        (OUT/'verification-build.json').write_text(json.dumps(record, indent=2)+'\n', encoding='utf-8')
+
+    if only_verification:
+        draw_verification()
+        print('Loop verification figure: generated vector PDF', flush=True)
+        return
 
     draw_adjoint_sweep()
     record = {'source_sha256': source_hash(), 'outputs': {
@@ -236,36 +296,13 @@ def generate(only_adjoint_sweep=False):
     label(axis, 6.83, 1.6, r'$\delta\ell_{\mathrm{core}}$', color=RED)
     save(figure, 'outlet')
 
-    source = data_dir/'sensitivity_comparison_20261006.json'
-    rows = json.loads(source.read_text(encoding='utf-8'))['rows']
-    figure, axis = plt.subplots(figsize=(14/2.54, 3.95/2.54), layout='constrained')
-    families = [('Global inputs', [row for row in rows if not row['parameter'].startswith('beta_')]),
-                ('Delayed-neutron fractions', [row for row in rows if row['parameter'].startswith('beta_') and not row['parameter'].startswith('beta_heat_')]),
-                ('Decay-heat fractions', [row for row in rows if row['parameter'].startswith('beta_heat_')])]
-    maximum = max(rows, key=lambda row: row['relative_gap_percent'])
-    for i, (_, group) in enumerate(families):
-        offsets = [(j-(len(group)-1)/2)*.058 for j in range(len(group))]
-        for offset, row in zip(offsets, group):
-            core = row['parameter'] == 'core_length'
-            highlighted = core or row is maximum
-            axis.scatter(i + offset, row['relative_gap_percent'], s=23, color=RED if highlighted else BLUE)
-            if highlighted:
-                name = {'core_length': 'Core length', 'precursor_diffusion': 'Precursor diffusivity'}
-                label_text = name.get(row['parameter'], row['parameter'].replace('_', ' ').capitalize())
-                axis.annotate(label_text, (i+offset, row['relative_gap_percent']),
-                              xytext=(11, 0 if core else -6), textcoords='offset points',
-                              va='center', color=RED, fontsize=8)
-    axis.axhline(.01, color=INK, lw=.7, ls='--')
-    axis.set(yscale='log', ylim=(3e-6, .027), xlim=(-.45, 2.45),
-             ylabel=r'Rel. difference (\%)', xticks=range(len(families)),
-             xticklabels=[label for label, _ in families])
-    axis.grid(axis='y', alpha=.18)
-    axis.spines[['top', 'right']].set_visible(False)
-    save(figure, 'verification')
+    draw_verification()
 
 
 if __name__ == '__main__':
     if '--adjoint-sweep-only' in sys.argv:
         generate(only_adjoint_sweep=True)
+    elif '--verification-only' in sys.argv:
+        generate(only_verification=True)
     else:
         generate()
