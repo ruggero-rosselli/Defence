@@ -56,6 +56,7 @@ if name == 'defense':
                 *sorted((ROOT/'assets/authored/loop').glob('*')),
                 *sorted((ROOT/'assets/optimisation').glob('*')),
                 *sorted((ROOT/'assets/external').glob('*')),
+                *sorted((ROOT/'examples').glob('*.edp')),
                 *sorted((ROOT/'slides').glob('*.tex'))]
 metadata = {
     'engine': subprocess.check_output(['pdflatex', '--version'], text=True).splitlines()[0],

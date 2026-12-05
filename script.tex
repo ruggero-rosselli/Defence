@@ -279,7 +279,11 @@ The core length has the largest scaled sensitivity in this test. The exchanger t
 
 \subsubsection*{Why I switched to FreeFEM}
 
-The cavity adds momentum and incompressibility to the coupled model. FreeFEM lets me assemble the weak forms for neutronics, heat and flow in one environment, with finite-element spaces suited to each field. I also supply the weak forms of the adjoint equations and their coupling terms, so I can include how the flow responds to a perturbation.
+The cavity adds momentum and incompressibility to the coupled model. I use FreeFEM, an open-source finite-element environment with a C++-like language in .edp scripts. The small Poisson example defines a mesh, a linear finite-element space and the weak equation, including its boundary conditions.
+
+FreeFEM provides models and examples for flow, heat transfer, elasticity and electromagnetism. It offers different finite elements, including mixed and discontinuous spaces, and sparse direct and iterative solvers with interfaces such as PETSc and SLEPc. The PyFreeFEM package also provides a Python interface to .edp scripts.
+
+Two capabilities matter for this work. I can assemble the coupled weak forms for neutronics, heat and flow with spaces suited to each field. I can also supply the continuous adjoint weak forms and their coupling terms in the same environment, including how the flow responds to a perturbation. The velocity field illustrates the coupled cavity solution; I will introduce the benchmark next.
 
 \subsubsection*{A benchmark in which the velocity is solved}
 

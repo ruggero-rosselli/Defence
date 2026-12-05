@@ -1,6 +1,7 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{defensestyle}[2026/11/16 Defence presentation refinements]
 \RequirePackage{defensefonts}
+\RequirePackage{listings}
 \usefonttheme{serif}
 \setbeamerfont{footline}{size=\fontsize{7}{8}\selectfont}
 
@@ -304,3 +305,22 @@
   split branch label/.style={font=\small,text=CEAblue,fill=white,inner sep=2pt,
       above=8pt,pos=.86}}
 \newcommand{\splitlimitcase}[2]{\textbf{#1}\\[4pt]\(\displaystyle #2\)}
+
+% Compact, editable FreeFEM examples, with all syntax styling shared here.
+\lstdefinelanguage{FreeFEM}{language=C++,
+  morekeywords={mesh,fespace,solve,int2d,on,dx,dy,square},
+  morekeywords=[2]{P1,P2},sensitive=true}
+\lstdefinestyle{freefemcode}{language=FreeFEM,
+  basicstyle=\ttfamily\fontsize{8.5}{10}\selectfont,
+  keywordstyle=\color{CEAblue}\bfseries,
+  keywordstyle=[2]\color{CEAred},commentstyle=\color{defenseMuted}\itshape,
+  backgroundcolor=\color{CEAblue!3},rulecolor=\color{CEAblue!25},
+  frame=single,framerule=.3pt,framesep=3pt,
+  aboveskip=4pt,belowskip=5pt,columns=fullflexible,
+  keepspaces=true,showstringspaces=false,numbers=none}
+\newenvironment{freefemfeatures}{%
+  \small\begin{itemize}\setlength{\itemsep}{1pt}}{\end{itemize}}
+\newcommand{\freefemvelocity}{%
+  \par\centering\includegraphics[height=4.2cm,keepaspectratio,
+    trim=4bp 19bp 41bp 20bp,clip]{assets/external/thesis-cavity-streamlines.pdf}\par
+  \smallskip{\small Coupled cavity velocity\par}}
