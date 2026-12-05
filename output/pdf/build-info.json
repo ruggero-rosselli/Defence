@@ -9,7 +9,7 @@
     "defense.tex"
   ],
   "latexmk": "Initial Win CP for (console input, console output, system): (CP850, CP65001, CP1252)\nI changed them all to CP1252\nLatexmk, John Collins, 9 March 2026. Version 4.88",
-  "sha256": "659f849f39097c72b429cb94c2a86fd7b4e908e0603d4c32db84b59eadffc1ed",
+  "sha256": "c2b96e2a9f8b83f9a89aac483e2d751b7068f3725739157f9c9bd09c9a465bb2",
   "source_files": {
     "defense.tex": "742fee7a1ec480b1812179436de252e5dc92878f02d03bc0a175f2d934375266",
     "latexmkrc": "d2f7da33fbad67ff399b40977981a7a8b58c8a158f5645e2ec251acacff5f371",
@@ -21,7 +21,7 @@
     "preamble.tex": "37897412bea257281dbbac4fdea70204e49e03bdd0cfa69f3fa021953b85320f",
     "references.bib": "60002557f5f117f74f344592db7b3b0314ab34b122ffd96d8654a473bca4e6f8",
     "beamerthemeCEA23.sty": "7fc3a19f0f8758f125238ca31c52e7de1e0d4ae43b08fa4e744b2394434dcec6",
-    "defensestyle.sty": "b22e0ae44d6a7e9b524be8f91281231a5a68aa8bcede66bf85ea243de8be7693",
+    "defensestyle.sty": "6c80f618cc1f3d692da36830b5c4cc2622d2d69bcdc4dc736856a468aab15517",
     "defensefonts.sty": "55c6778b3d95bf510b6aba9c1af390f9c7f6f95f69563c4c0c8f66858591f810",
     "tools/opening_figures.py": "cb7807a87580fcff8fb6217c7f795dd95d83e7dc8d6d29728a1f348675666784",
     "tools/import_thesis_couplings.py": "09a4c5ddc9cb86b91e02e675bf15a2d60854b545c57c64686902f7cdf5418f5f",
@@ -107,7 +107,7 @@
     "assets/external/wigner-1945-title.png": "8ca0ff3d8be316c2b33a1af79b2b9c8da9155034a97ea314e7a7e695f2233696",
     "assets/external/williams-1978-title.png": "e05e3c69492650193909de64a17e2e6e10bbee7b22f301e6e01d0866cd03fe83",
     "examples/poisson.edp": "c83cca4debd23749c93995634390f6ed8cc319c2d58b3a2a29df720f44b6f93b",
-    "slides/01-introduction.tex": "9cb5a895f0d402f1fff1a756a6d857c4202ba4bba70b6726150a489be6b2f386",
+    "slides/01-introduction.tex": "003869fc6d1558fa472706757c313d8e99bb6cc2742fae6239cd89e5b3483284",
     "slides/02-loop.tex": "0f948132802b43a72c10efb6abb26a08351bbd57fd66b7f06569e28851393a7d",
     "slides/03-cavity.tex": "fa735ce715bb47c525980f6fd4ace3b6ef687cddb08e328974765ae4ee6058f3",
     "slides/04-adjoint.tex": "f01ebd9b91c42446413e0949f9aa442472d97ab4e5e5923a3dd50f6c21cc6ca6",

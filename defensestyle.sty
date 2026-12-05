@@ -262,6 +262,12 @@
   \end{minipage}\par}
 \newcommand{\concepttitle}[2]{%
   \par\centering\textbf{#1}\par{\small #2\par}}
+\newcommand{\conceptfamily}[2]{%
+  \par\centering\openingheading{\strut #1}%
+  \parbox[c][.8cm][c]{\linewidth}{\centering\small #2}\par\smallskip
+  \begin{tikzpicture}[x=.995\linewidth,y=1cm]
+    \draw[draw=defenseMuted,line width=.6pt] (0,-.12) -- (0,0) -- (1,0) -- (1,-.12);
+  \end{tikzpicture}\par\smallskip}
 \newcommand{\conceptdescription}[1]{%
   \par\noindent\parbox[t][0.65cm]{\linewidth}{\centering\small #1}\par}
 \newcommand{\openingmessage}[1]{%
