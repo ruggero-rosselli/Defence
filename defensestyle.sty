@@ -271,3 +271,14 @@
   \cavitypanel[5.8cm]{#1}{assets/adjoint/sensitivities/#2.pdf}}
 \newcommand{\cavityequation}[1]{%
   \par\smallskip\noindent\makebox[\linewidth][c]{$\displaystyle #1$}\par\smallskip}
+
+% Restyled version of the thesis adjoint-route diagram.
+\tikzset{
+  adjoint route node/.style={draw=CEAgrey!55,fill=CEAgrey!5,
+      rounded corners=2pt,align=center,text width=4cm,
+      minimum height=.85cm,inner sep=4pt,font=\small},
+  adjoint continuous/.style={adjoint route node,draw=CEAblue!65,fill=CEAblue!8},
+  adjoint route arrow/.style={-{Latex},draw=CEAgrey,line width=.7pt},
+  adjoint route label/.style={font=\small,text=defenseMuted,inner sep=3pt}}
+\newcommand{\routeadvantage}{\item[\textcolor{CEAblue}{\(+\)}]}
+\newcommand{\routedrawback}{\item[\textcolor{CEAred}{\(-\)}]}
