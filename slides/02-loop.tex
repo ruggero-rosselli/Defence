@@ -76,26 +76,22 @@
     \loopfigure[3.35cm]{adjoint-sweep}
     \begin{block}{Split fission production between the two iterates}
       \centering
-      \(\displaystyle
-      \p{A^*-\alert{(1-\varepsilon)\frac{F^*}{\keff}}}\varphi^*_{n+1}
-      =s_n^*+\alert{\varepsilon\frac{F^*}{\keff}}\varphi^*_n
-      \)
+      \begin{tikzpicture}[x=1cm,y=1cm]
+        \path[use as bounding box] (-7,.45) rectangle (7,-2.05);
+        \node[inner sep=0pt] (split) at (0,0) {\(\displaystyle
+          \p{A^*-\alert{(1-\varepsilon)\frac{F^*}{\keff}}}\varphi^*_{n+1}
+          =s_n^*+\alert{\varepsilon\frac{F^*}{\keff}}\varphi^*_n\)};
+        \node<2->[split limit] (zero) at (-3.55,-1.55)
+          {\splitlimitcase{Singular operator}{\p{A^*-\frac{F^*}{\keff}}\varphi^*_{n+1}=s_n^*}};
+        \node<3->[split limit] (one) at (3.55,-1.55)
+          {\splitlimitcase{Full split}{A^*\varphi^*_{n+1}=s_n^*+\frac{F^*}{\keff}\varphi^*_n}};
+        \draw<2->[split branch] (split.south) --
+          node[split branch label,above] {\(\varepsilon=0\)} (zero.north);
+        \draw<3->[split branch] (split.south) --
+          node[split branch label,above] {\(\varepsilon=1\)} (one.north);
+      \end{tikzpicture}
     \end{block}
-    \begin{columns}[T,onlytextwidth]
-      \begin{column}{0.48\textwidth}
-        \begin{alertblock}<2->{\(\varepsilon=0\)\quad Singular operator}
-          \centering
-          \(\displaystyle\p{A^*-\frac{F^*}{\keff}}\varphi^*_{n+1}=s_n^*\)
-        \end{alertblock}
-      \end{column}
-      \begin{column}{0.48\textwidth}
-        \begin{exampleblock}<3->{\(\varepsilon=1\)\quad Full split}
-          \centering
-          \(\displaystyle A^*\varphi^*_{n+1}=s_n^*+\frac{F^*}{\keff}\varphi^*_n\)
-        \end{exampleblock}
-      \end{column}
-    \end{columns}
-    \note{Point to the fission operator on the left at zero shift, then to its action on the previous iterate on the right at full shift. At convergence the two iterates coincide and the original equation is recovered.}
+    \note{Follow the labelled epsilon=0 branch to the singular operator, then the epsilon=1 branch to the full split and the fission action on the previous iterate. At convergence the two iterates coincide and the original equation is recovered.}
   \end{frame}
 
   \begin{frame}[c]{Effect of the shift on adjoint convergence}
