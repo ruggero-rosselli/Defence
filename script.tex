@@ -236,11 +236,13 @@ I wanted to expose the coupling terms explicitly and use the numerical methods a
 
 \subsubsection*{A periodic fuel loop}
 
-I start with a closed loop. Fuel passes through the core, carries heat to the exchanger, and comes back through the cold leg. We follow the salt along a single coordinate and prescribe a uniform circulation velocity. That isolates the effect of the other couplings before we let the flow respond in two dimensions. For the reference calculation I use data representative of the Molten Salt Fast Reactor.
+I start with a closed loop. Fuel passes through the core, carries heat to the exchanger, and comes back through the cold leg. We follow the salt along a single coordinate, with periodic boundary conditions at the two ends. The cross-sectional area is constant and the circulation velocity is uniform and prescribed. Fission is restricted to the core. The exchanger is represented by volumetric heat transfer to a prescribed temperature. Thermal conductivity, density and heat capacity are constant. This gives a controlled setting for the coupled adjoint before we let the flow respond in two dimensions.
+
+For the reference calculation I use data representative of the Molten Salt Fast Reactor: three gigawatts of fission power, eighteen cubic metres of salt, half of it in the core, and a four-second circulation time. The model uses six neutron energy groups, six delayed-neutron precursor groups and three decay-heat precursor groups. The nuclear data are calculated with OpenMC at a reference temperature of 700 degrees Celsius, then varied with temperature using an averaged linear law.
 
 The diagram shows the three blocks I actually solve. Neutronics includes the delayed-neutron precursors. Fission also produces decay-heat precursors and supplies heat immediately. The salt carries the decay-heat precursors downstream, so they supply heat even outside the core. The energy balance gives the temperature, which updates the nuclear coefficients. That closes the feedback loop.
 
-I implemented the balances in Python with periodic, cell-centred finite volumes and prescribed fission power. The temperature sets the reference nuclear data. The short-lived group emits mainly in the core, while the long-lived group keeps emitting around the loop. On the right, the upper plot measures how much the solution changes between iterations. The lower plot measures how well it satisfies the coupled equations.
+I implemented the balances in Python using SciPy sparse solvers, cell-centred finite volumes on a uniform mesh, and upwind advection. A fixed-point iteration couples the balances, with prescribed total fission power. The temperature sets the reference nuclear data. The short-lived group emits mainly in the core, while the long-lived group keeps emitting around the loop. On the right, the upper plot measures how much the solution changes between iterations. The lower plot measures how well it satisfies the coupled equations.
 
 \subsection{Coupled adjoint formulation}
 
