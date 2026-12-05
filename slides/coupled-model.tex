@@ -222,12 +222,10 @@
           \routeadvantage Numerical response gradient
           \routedrawback Tied to the numerical scheme
           \routedrawback Differentiate numerical couplings
-          \item[\(\rightarrow\)] Automatic differentiation (AD) advisable
+          \item[\(\rightarrow\)] Automatic differentiation (AD) recommended
         \end{itemize}
       \end{column}
     \end{columns}
-    \sourcecredit{\href{https://doi.org/10.1023/A:1011430410075}{Giles and Pierce (2000), Sect.~4};
-      \href{https://www.dolfin-adjoint.org/en/stable/about/}{dolfin-adjoint}.}
-    \note{Compare when the two routes discretise. In the continuous route, integration by parts gives the adjoint equations and boundary conditions. In the discrete route, exact differentiation of the algebraic residual gives the derivative on the chosen mesh, subject to solve accuracy. Automatic differentiation is advisable for complex codes but not mathematically required; the discrete adjoint may also be derived by hand. I chose the continuous route to expose the coupling terms and use the numerical methods available in each application. I check the computed sensitivities against finite differences.}
+    \note{Sources: Giles and Pierce (2000), Sect. 4, https://doi.org/10.1023/A:1011430410075; dolfin-adjoint, https://www.dolfin-adjoint.org/en/stable/about/. Compare when the two routes discretise. In the continuous route, integration by parts gives the adjoint equations and boundary conditions. In the discrete route, exact differentiation of the algebraic residual gives the derivative on the chosen mesh, subject to solve accuracy. Automatic differentiation is recommended for complex codes but not mathematically required; the discrete adjoint may also be derived by hand. I chose the continuous route to expose the coupling terms and use the numerical methods available in each application. I check the computed sensitivities against finite differences.}
   \end{frame}
 \end{openingstyle}
