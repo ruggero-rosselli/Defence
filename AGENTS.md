@@ -2,6 +2,8 @@
 
 - Match the thesis notation: use `\varrho` for reactivity and `\rho` for mass density throughout authored slides, figures and speaking notes.
 
+- Distinguish the response functional from the reduced functional: use ordinary `J(u)` (and `J(u_\alpha)` at the solved state), and `\mathcal{J}(\alpha)=J(u_\alpha)` for the reduced functional. Use `J_i'` for the state derivative and `\mathrm{d}\mathcal{J}_i/\mathrm{d}\alpha_k` for input sensitivities. Apply the same convention when the state is named `y`.
+
 - Use British English throughout the presentation and speaking notes: modelling, behaviour, analyse, normalise, stabilise, and dates such as 7 December 2026. Preserve official names and exact publication titles.
 - Use the shared latexindent configuration in `.latexindent.yaml`. `python tools/build.py` formats changed authored TeX files before compiling. VS Code also formats LaTeX on save.
 - Keep slide sources lean: put reusable colours, typography, figure sizing and overlay styling in `defensestyle.sty` or the preamble, rather than repeating settings inline. Keep Python figure colours in the generator's shared palette.
