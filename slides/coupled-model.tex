@@ -15,15 +15,15 @@
               =\underbrace{\sum_{g'}\Sigma_{s,0}^{g'\to g}\phi_{g'}}_{(H\phi)_g\;\text{scattering}}
               +\underbrace{(1\alert<2>{-\beta})\chi_p^g
                 \sum_{g'}(\nu\Sigma_f)^{g'}\phi_{g'}}_{(F_p\phi)_g\;\text{prompt}}
-              +\underbrace{\chi_d^g\sum_i\lambda_i c_i}_{(S_dc)_g\;\text{delayed}}
+              +\underbrace{\chi_d^g\sum_i\alert<2>{\lambda_i c_i}}_{(S_dc)_g\;\text{delayed}}
             }
           }
         \only<2>{
             \modelheading{Delayed-neutron precursors (DNPs)}{Concentrations $c_i(x,t)$}
             \modeloneline[c]{
               \underbrace{\frac{\partial c_i}{\partial t}}_{\text{storage}}
-              +\underbrace{u\!\cdot\nabla c_i-\nabla\!\cdot(D\nabla c_i)+\lambda_i c_i}_{(B(u)c)_i\;\text{transport and decay}}
-              =\underbrace{\alert{\beta_i\sum_g(\nu\Sigma_f)^g\phi_g}}_{(F_d\phi)_i\;\text{production}}
+              +\underbrace{u\!\cdot\nabla c_i-\nabla\!\cdot(D\nabla c_i)+\alert<2>{\lambda_i c_i}}_{(B(u)c)_i\;\text{transport and decay}}
+              =\underbrace{\alert{\beta_i}\sum_g(\nu\Sigma_f)^g\phi_g}_{(F_d\phi)_i\;\text{production}}
             }
           }
         \only<3-5>{
@@ -156,7 +156,7 @@
           }
       \end{overlayarea}
     \end{modelequations}
-    \note{Follow the fifteen reveals in script.tex. Start with the complete neutron balance without emphasis. Reveal the DNP balance and highlight the matching prompt deficit and precursor production. Repeat for energy and decay heat. Then highlight advection in all three transported fields before introducing momentum and buoyancy. Equations assume no imposed external neutron source, incompressible Newtonian flow, constant fluid coefficients and a common precursor diffusivity. Nuclear coefficients depend on temperature. D is a species diffusivity, distinct from neutron diffusion coefficients Dg. The constant-viscosity momentum equation uses Boussinesq buoyancy. Gamma is the thesis background volumetric cooling coefficient. V inverse is the diagonal inverse neutron-speed matrix. Theta groups advection, conduction and gamma T; the 1D chapter writes the cooling coefficient as H. In the physical time-dependent balances production is unscaled. Stationary transition: first cross out all time derivatives, then retain their space while grouping the first two balances and fading the remaining physics. Move the delayed source to the left, form the block matrices, abbreviate them as A and F, and only then introduce the multiplication factor. The unscaled source-free stationary neutron block has a nonzero solution only at criticality. Only at the eigenproblem stage divide prompt-neutron and DNP production by keff. DHP production remains tied to unscaled recoverable fission power. The eigenmode at keff different from one diagnoses criticality, rather than an unmodified source-free physical steady operation. The full model is a common reference picture: the loop prescribes flow; the cavity solves flow and deposits all fission energy locally without separate DHP inventories.}
+    \note{Follow the fifteen reveals in script.tex. Start with the complete neutron balance without emphasis. Reveal the DNP balance and highlight only the matching prompt deficit and precursor production fractions, plus the paired precursor decay and delayed-neutron source terms. Repeat for energy and decay heat. Then highlight advection in all three transported fields before introducing momentum and buoyancy. Equations assume no imposed external neutron source, incompressible Newtonian flow, constant fluid coefficients and a common precursor diffusivity. Nuclear coefficients depend on temperature. D is a species diffusivity, distinct from neutron diffusion coefficients Dg. The constant-viscosity momentum equation uses Boussinesq buoyancy. Gamma is the thesis background volumetric cooling coefficient. V inverse is the diagonal inverse neutron-speed matrix. Theta groups advection, conduction and gamma T; the 1D chapter writes the cooling coefficient as H. In the physical time-dependent balances production is unscaled. Stationary transition: first cross out all time derivatives, then retain their space while grouping the first two balances and fading the remaining physics. Move the delayed source to the left, form the block matrices, abbreviate them as A and F, and only then introduce the multiplication factor. The unscaled source-free stationary neutron block has a nonzero solution only at criticality. Only at the eigenproblem stage divide prompt-neutron and DNP production by keff. DHP production remains tied to unscaled recoverable fission power. The eigenmode at keff different from one diagnoses criticality, rather than an unmodified source-free physical steady operation. The full model is a common reference picture: the loop prescribes flow; the cavity solves flow and deposits all fission energy locally without separate DHP inventories.}
   \end{frame}
 \end{openingstyle}
 

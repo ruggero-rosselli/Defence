@@ -226,10 +226,10 @@
                                                                & =\alt<14>{\alert{-\sprod{b_k}{v_i}}}{\mathrlap{?}\phantom{-\sprod{b_k}{v_i}}}
           \end{aligned}}{
           \begin{aligned}
-            \sprod{Lu'_k}{\alert<10>{\analysisv}}                                   & =-\sprod{b_k}{\alert<10>{\analysisv}}                \\[3pt]
+            \sprod{Lu'_k}{\alert<10>{\analysisv}}                                        & =-\sprod{b_k}{\alert<10>{\analysisv}}                \\[3pt]
             \uncover<11->{\sprod{u'_k}{\alert<11-12>{L^*\analysisv}}}
-                                                                                    & \uncover<11->{=\alert<14>{-\sprod{b_k}{\analysisv}}} \\[3pt]
-            \uncover<13->{\underbrace{\alert<13>{L^*v_i=J'_i}}_{\text{adjoint pb}}} & {}
+                                                                                         & \uncover<11->{=\alert<14>{-\sprod{b_k}{\analysisv}}} \\[3pt]
+            \uncover<13->{\underbrace{\alert<13>{L^*v_i=J'_i}}_{\text{adjoint problem}}} & {}
           \end{aligned}}}
     \only<15>{\analysisremarks{Efficient when \(m\gg n\).\\All input sensitivities per adjoint.}{Intrusive: adjoint implementation.\\$n$ adjoint solves: $\mathcal{O}(n)$, plus evaluations.}}
     \note{The perturbation \(\delta\alpha_k\) changes only component \(k\) nonzero, of size \(\delta\alpha_k>0\). Each state gives the full response vector. The forward and backward differences each compare with the reference, and the centred formula compares both perturbed vectors directly. All three use the existing solver and are sensitive to the step size. Compare additional solves after the reference solution. The direct state derivative is \(u'_{\alpha_k}=\partial u_\alpha/\partial\alpha_k\), which the thesis also writes as \(u_\alpha^{\prime}\p{e_k}\). For each response \(J_i\), pair the state derivative with \(J'_i\) to obtain the scalar sensitivity. This applies to every response using the same state derivative. Abbreviate the state derivative as \(u'_k\) and write \(Lu'_k=-b_k\). Pair with an arbitrary \(v\), move \(L\) across the pairing, then solve \(L^*v_i=J'_i\). The sensitivity is \(-\sprod{b_k}{v_i}\).}
