@@ -209,7 +209,7 @@ def generate(only_adjoint_sweep=False, only_verification=False):
     parameters = json.loads((data_dir/'direct_updates_20261005.json').read_text(encoding='utf-8'))['parameters']
     direct = json.loads((OUT/'direct-convergence.json').read_text(encoding='utf-8-sig'))
     assert direct['direct_id'] == study[0]['direct_id']
-    figure = plt.figure(figsize=(14/2.54, 6.55/2.54), layout='constrained')
+    figure = plt.figure(figsize=(14/2.54, 7.1/2.54), layout='constrained')
     layout = figure.add_gridspec(2, 2, width_ratios=(1.23, 1))
     temperature = figure.add_subplot(layout[0, 0])
     precursors = figure.add_subplot(layout[1, 0], sharex=temperature)
