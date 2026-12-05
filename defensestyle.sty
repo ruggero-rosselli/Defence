@@ -315,12 +315,17 @@
   keywordstyle=\color{CEAblue}\bfseries,
   keywordstyle=[2]\color{CEAred},commentstyle=\color{defenseMuted}\itshape,
   backgroundcolor=\color{CEAblue!3},rulecolor=\color{CEAblue!25},
-  frame=single,framerule=.3pt,framesep=3pt,
+  frame=single,framerule=.3pt,framesep=3pt,linewidth=.9\linewidth,
   aboveskip=4pt,belowskip=5pt,columns=fullflexible,
   keepspaces=true,showstringspaces=false,numbers=none}
 \newenvironment{freefemfeatures}{%
   \small\begin{itemize}\setlength{\itemsep}{1pt}}{\end{itemize}}
 \newcommand{\freefemvelocity}{%
-  \par\centering\includegraphics[height=4.2cm,keepaspectratio,
+  \par\centering\includegraphics[height=5cm,keepaspectratio,
     trim=4bp 19bp 41bp 20bp,clip]{assets/external/thesis-cavity-streamlines.pdf}\par
   \smallskip{\small Coupled cavity velocity\par}}
+
+\newcommand{\freefemstrength}[1]{%
+  \begin{beamercolorbox}[wd=\linewidth,sep=3pt,center]{block title example}
+    \usebeamerfont{block title}Practical for #1
+  \end{beamercolorbox}}
