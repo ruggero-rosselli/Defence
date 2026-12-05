@@ -189,7 +189,7 @@
     \note{Begin with the design question. Identify fissile and fertile regions, plenum and reflector. The figure shows one optimisation step, not a final design. Explain that moving an interface changes neutron production, absorption and leakage. The study also adjusts the plutonium distribution. Distinguish the sodium-density perturbation defining the response from the interface displacements used to optimise it.}
   \end{frame}
 
-  \begin{frame}[c]{Use sensitivities to propagate uncertainty}
+  \begin{frame}[c]{Example of uncertainty propagation}
     \alt<1>{\uncertaintyfigure{nuclear-data-input}}{\uncertaintyfigure{nuclear-data-propagation}}
     \exampleresult<2->{s_k=\frac{\mathrm{d}\varrho}{\mathrm{d}\alpha_k}
       }{\operatorname{Var}(\varrho)\simeq s^{\mathsf T}C_\alpha s}
@@ -200,7 +200,7 @@
 
 % Reuses the GT input--state--response argument; methods share its visual chain.
 \begin{openingstyle}
-  \begin{frame}{Sensitivity analysis}
+  \begin{frame}{Sensitivity analysis methods}
     \slidesplit{1,2,3,7,9,15}
     \analysisprogress
     \only<1>{\analysisfigure{assets/authored/methods/method-1.pdf}}
@@ -235,7 +235,7 @@
 
 % Thesis background chapter, Applications to Reactor Physics.
 \begin{openingstyle}
-  \begin{frame}[c]{In Neutronics}
+  \begin{frame}[c]{Adjoints In Neutronics}
     % Title crops from the first pages of the Springer previews and the OSTI scan.
     \historyrow{1}{block}{Classical perturbation theory (CPT)}
     {The adjoint neutron flux weights changes that affect reactivity.}

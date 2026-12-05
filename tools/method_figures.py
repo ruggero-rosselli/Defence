@@ -199,9 +199,8 @@ def generate():
             label(7.15,1.27,r'$\displaystyle\frac{\mathrm{d}\mathcal{J}_i}{\mathrm{d}\alpha_k}'
                 rf'\simeq\frac{{{high}-{low}}}{{{denominator}}}$',fontsize=10)
         elif direct:
-            vertical_arrow(1, '-|>', r'Differentiate with respect to $\alpha_k$', left_label=True)
-            for i in (2, 3):
-                vertical_arrow(i, '-|>')
+            for i in (1, 2, 3):
+                vertical_arrow(i, '-|>', r'$\mathrm{d}/\mathrm{d}\alpha_k$', left_label=True)
             state_derivative = r'u^{\prime}_{\alpha_k}' if stage == 'direct' else r'u^{\prime}_k'
             if stage == 'direct_cost':
                 state_derivative = rf'\textcolor[HTML]{{{RED[1:]}}}{{{state_derivative}}}'
