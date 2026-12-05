@@ -43,6 +43,13 @@
 \definecolor{defenseFlow}{RGB}{231,240,233}
 \definecolor{defenseEnergy}{RGB}{246,233,231}
 \definecolor{defenseDecayHeat}{RGB}{244,235,218}
+% Match the two directions of precursor coupling across DNP and DHP reveals.
+\colorlet{defenseProduction}{CEAred}
+\colorlet{defenseDecay}{CEAblue}
+\newcommand<>{\modelproduction}[1]{%
+    \begingroup\alt#2{\color{defenseProduction}}{}#1\endgroup}
+\newcommand<>{\modeldecay}[1]{%
+    \begingroup\alt#2{\color{defenseDecay}}{}#1\endgroup}
 \newcommand<>{\analysisstep}[2]{%
     \begingroup
     \alt#3{\setbeamercolor{analysis step}{fg=black,bg=defenseNeutronics}\bfseries}%
