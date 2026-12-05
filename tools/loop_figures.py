@@ -1,16 +1,44 @@
 ﻿"""Build the loop schematics and verification plot with the defence fonts."""
 import json
+import hashlib
 from math import log10
 import os
 from pathlib import Path
+import subprocess
+import sys
 
 from opening_figures import BLUE, INK, PALETTE, RED
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets/authored/loop'
+SWEEP_NAMES = ('adjoint-sweep.pdf', 'adjoint-sweep-neutronics.pdf')
+LOOP_PALETTE = {**PALETTE, 'inactive': '#8a8a8a', 'inactive_fill': '#f1f1f1',
+                'energy': '#f6e9e7', 'decay_heat': '#f4ebda'}
 
 
-def generate():
+def source_hash():
+    inputs = [Path(__file__), ROOT / 'requirements-figures.txt',
+              ROOT / 'defensefonts.sty', ROOT / 'tools/opening_figures.py']
+    content = ''.join(path.read_text(encoding='utf-8') for path in inputs)
+    return hashlib.sha256(content.encode('utf-8')).hexdigest()
+
+
+def ensure_adjoint_sweep(force=False):
+    manifest = OUT / 'adjoint-sweep-build.json'
+    if not force and manifest.exists():
+        record = json.loads(manifest.read_text(encoding='utf-8'))
+        if record.get('source_sha256') == source_hash() and all(
+            (OUT / name).exists() and hashlib.sha256((OUT / name).read_bytes()).hexdigest()
+            == record.get('outputs', {}).get(name) for name in SWEEP_NAMES
+        ):
+            print('Adjoint sweep figures: up to date', flush=True)
+            return
+    python = ROOT / '.venv' / ('Scripts/python.exe' if sys.platform == 'win32' else 'bin/python')
+    subprocess.run([str(python) if python.exists() else sys.executable,
+                    str(Path(__file__).resolve()), '--adjoint-sweep-only'], cwd=ROOT, check=True)
+
+
+def generate(only_adjoint_sweep=False):
     os.environ['TEXINPUTS'] = ROOT.as_posix() + os.pathsep + os.environ.get('TEXINPUTS', '')
     import matplotlib as mpl
     mpl.use('pgf')
@@ -24,6 +52,8 @@ def generate():
         'font.family': 'serif', 'font.size': 10, 'text.color': INK,
     })
     OUT.mkdir(parents=True, exist_ok=True)
+    heat = LOOP_PALETTE['decay_heat']
+    energy = LOOP_PALETTE['energy']
 
     def canvas(height=3.9):
         figure = plt.figure(figsize=(14/2.54, height/2.54))
@@ -34,12 +64,12 @@ def generate():
     def label(axis, x, y, value, **kwargs):
         axis.text(x, y, value, ha='center', va='center', **kwargs)
 
-    def box(axis, x, y, title, detail, colour, fill, width=3):
+    def box(axis, x, y, title, detail, colour, fill, width=3, text_colour=INK):
         axis.add_patch(FancyBboxPatch((x-width/2, y-.41), width, .82,
                        boxstyle='round,pad=.03,rounding_size=.08',
                        ec=colour, fc=fill, lw=.8))
-        label(axis, x, y+.15, title)
-        label(axis, x, y-.19, detail, fontsize=9)
+        label(axis, x, y+.15, title, color=text_colour)
+        label(axis, x, y-.19, detail, fontsize=9, color=text_colour)
 
     def arrow(axis, start, end, colour=INK, connection='arc3'):
         axis.add_patch(FancyArrowPatch(start, end, arrowstyle='-|>',
@@ -49,6 +79,30 @@ def generate():
     def save(figure, name):
         figure.savefig(OUT / f'{name}.pdf')
         plt.close(figure)
+
+    def draw_adjoint_sweep():
+        for neutronics_only in (False, True):
+            figure, axis = canvas(2.2)
+            energy_colour = LOOP_PALETTE['inactive'] if neutronics_only else RED
+            energy_fill = LOOP_PALETTE['inactive_fill'] if neutronics_only else energy
+            decay_colour = LOOP_PALETTE['inactive'] if neutronics_only else INK
+            decay_fill = LOOP_PALETTE['inactive_fill'] if neutronics_only else heat
+            neutronics_colour = BLUE
+            neutronics_fill = PALETTE['cool_tint']
+            box(axis, 2, 1.5, 'Energy balance', r'Update $T^*$',
+                energy_colour, energy_fill, text_colour=energy_colour)
+            box(axis, 7, 1.5, 'Decay heat', r'Find $d^*$ and $P^*$',
+                decay_colour, decay_fill, text_colour=decay_colour)
+            box(axis, 12, 1.5, 'Neutronics', r'Find $\varphi^*$',
+                neutronics_colour, neutronics_fill, text_colour=INK)
+            arrow_colour = LOOP_PALETTE['inactive'] if neutronics_only else INK
+            arrow(axis, (3.57, 1.5), (5.43, 1.5), arrow_colour)
+            arrow(axis, (8.57, 1.5), (10.43, 1.5), arrow_colour)
+            cycle_colour = LOOP_PALETTE['inactive'] if neutronics_only else BLUE
+            axis.plot([12, 12, 2], [1.05, .25, .25], color=cycle_colour, lw=.85)
+            arrow(axis, (2, .25), (2, 1.04), cycle_colour)
+            label(axis, 7, .55, 'Normalise and repeat', color=cycle_colour)
+            save(figure, 'adjoint-sweep-neutronics' if neutronics_only else 'adjoint-sweep')
 
     def log_grid(axis):
         def label_alternate_decades(value, _):
@@ -64,9 +118,17 @@ def generate():
         axis.grid(axis='y', which='major', linewidth=.65, alpha=.28)
         axis.grid(axis='y', which='minor', linewidth=.30, alpha=.14)
 
+    draw_adjoint_sweep()
+    record = {'source_sha256': source_hash(), 'outputs': {
+        name: hashlib.sha256((OUT / name).read_bytes()).hexdigest()
+        for name in SWEEP_NAMES}}
+    (OUT / 'adjoint-sweep-build.json').write_text(
+        json.dumps(record, indent=2) + '\n', encoding='utf-8')
+    if only_adjoint_sweep:
+        print('Adjoint sweep figures: generated 2 vector PDFs', flush=True)
+        return
+
     figure, axis = canvas(5.65)
-    heat = '#f4ebda'
-    energy = '#f6e9e7'
     box(axis, 6.05, 4.85, 'Neutronics', r'$\phi,\ c,\ k_{\mathrm{eff}}$', BLUE, PALETTE['cool_tint'], width=3.5)
     box(axis, 2.05, .83, 'Decay heat', r'$d_i$', INK, heat, width=3.5)
     box(axis, 11.95, .83, 'Energy balance', r'$T$', RED, energy, width=3.5)
@@ -80,17 +142,6 @@ def generate():
     label(axis, 10.97, 4.97, 'Temperature feedback\n'
           r'$\Sigma^g_r(T)=\Sigma^g_r(T_{\mathrm{ref}})\bigl[1-\alpha_V(T-T_{\mathrm{ref}})\bigr]$')
     save(figure, 'coupling')
-
-    figure, axis = canvas(2.9)
-    box(axis, 2, 1.95, 'Energy balance', r'Update $T^*$', RED, energy)
-    box(axis, 7, 1.95, 'Decay heat', r'Find $d^*$ and $P^*$', INK, heat)
-    box(axis, 12, 1.95, 'Neutronics', r'Shifted solve for $\varphi^*$', BLUE, PALETTE['cool_tint'])
-    arrow(axis, (3.57, 1.95), (5.43, 1.95))
-    arrow(axis, (8.57, 1.95), (10.43, 1.95))
-    axis.plot([12, 12, 2], [1.5, .38, .38], color=BLUE, lw=.85)
-    arrow(axis, (2, .38), (2, 1.48), BLUE)
-    label(axis, 7, .71, 'Normalise and repeat', color=BLUE)
-    save(figure, 'adjoint-sweep')
 
     study = [json.loads(line) for line in (OUT/'reference-probe.jsonl').read_text(encoding='utf-8-sig').splitlines()]
     profiles = study[-1]['direct_profiles']
@@ -214,4 +265,7 @@ def generate():
 
 
 if __name__ == '__main__':
-    generate()
+    if '--adjoint-sweep-only' in sys.argv:
+        generate(only_adjoint_sweep=True)
+    else:
+        generate()
