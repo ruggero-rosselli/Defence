@@ -175,9 +175,11 @@ The concentrations $c_i$ count delayed-neutron precursors, or DNPs. Compare the 
 
 \subsubsection*{3. Energy balance}
 
-The energy balance determines the salt temperature $T$. Heat is stored, transported and removed by cooling. Fission supplies prompt heat, while radioactive fission products supply decay heat. The fission-power density $p_{\mathrm{fis}}$ follows from the flux and the recoverable energy per fission.
+The energy balance determines the salt temperature $T$. Heat is stored, transported and removed by cooling.
 
 The highlighted terms describe volumetric heat exchange with a reservoir at $T_{\mathrm{HX}}$. Together they give $\gamma(T_{\mathrm{HX}}-T)$, so the salt loses heat where it is hotter than the reservoir. The coefficient $\gamma$ sets the exchange strength per unit volume.
+
+The same source $q_{\mathrm{heat}}$ appears on the right of the balance and on the left of its definition below. Fission supplies prompt heat, while radioactive fission products supply decay heat. The fission-power density $p_{\mathrm{fis}}$ follows from the flux and the recoverable energy per fission.
 
 \subsubsection*{4. Decay-heat precursor balance}
 
@@ -390,9 +392,8 @@ and why fuel motion matters before proceeding.
 
 \subsection*{Coupled physics: scope and emphasis}
 The equations follow Chapter 2's neutron balance, DNP transport, fluid conservation,
-heat balance and stationary-criticality descriptions. Follow the seven stages and thirteen reveals,
-introducing the operators under the terms they collect. The first neutronics reveal deliberately takes $\beta=0$; the next restores
-delayed production. Use incompressible advection and the constant-property,
+heat balance and stationary-criticality descriptions. Follow the eight stages and sixteen reveals,
+introducing the operators under the terms they collect. The first neutronics reveal includes the delayed source without emphasis. The next pairs precursor production with the prompt deficit and precursor decay with the delayed source. Use incompressible advection and the constant-property,
 Boussinesq assumptions of the thesis. Boundary and initial conditions are required
 for a complete calculation but need not be catalogued in this introduction.
 

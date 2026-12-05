@@ -194,12 +194,12 @@
   \noindent\hbox to\linewidth{%
     \modelstep<1>{1}{Neutronics}{defenseNeutronics}\hfill
     \modelstep<2>{2}{DNP}{defenseNeutronics}\hfill
-    \modelstep<3-4>{3}{Temperature}{defenseEnergy}\hfill
-    \modelstep<5>{4}{DHP}{defenseDecayHeat}\hfill
-    \modelstep<6>{5}{Advection}{defenseFlow}\hfill
-    \modelstep<7-8>{6}{Flow}{defenseFlow}\hfill
-    \modelstep<9>{7}{Operators}{black!15}\hfill
-    \modelstep<10->{8}{Stationary}{black!15}}\par\smallskip}
+    \modelstep<3-5>{3}{Temperature}{defenseEnergy}\hfill
+    \modelstep<6>{4}{DHP}{defenseDecayHeat}\hfill
+    \modelstep<7>{5}{Advection}{defenseFlow}\hfill
+    \modelstep<8-9>{6}{Flow}{defenseFlow}\hfill
+    \modelstep<10>{7}{Operators}{black!15}\hfill
+    \modelstep<11->{8}{Stationary}{black!15}}\par\smallskip}
 \newenvironment{modelequations}{%
   \begingroup\fontsize{10}{12}\selectfont
 }{\endgroup}
@@ -207,17 +207,17 @@
   \par\smallskip\begingroup
   \setbeamercolor{model heading}{fg=black,bg=black!5}%
   \only<1-2>{\setbeamercolor{model heading}{bg=defenseNeutronics}}%
-  \only<6-8>{\setbeamercolor{model heading}{bg=defenseFlow}}%
-  \only<3-5>{\setbeamercolor{model heading}{bg=defenseEnergy}}%
-  \only<11->{\setbeamercolor{model heading}{bg=defenseNeutronics}}%
+  \only<7-9>{\setbeamercolor{model heading}{bg=defenseFlow}}%
+  \only<3-6>{\setbeamercolor{model heading}{bg=defenseEnergy}}%
+  \only<12->{\setbeamercolor{model heading}{bg=defenseNeutronics}}%
   \begin{beamercolorbox}[wd=\linewidth,sep=4pt]{model heading}%
     #1\hfill #2
   \end{beamercolorbox}\endgroup\medskip}
 \newcommand{\modeloneline}[2][l]{%
   \par\noindent\makebox[\linewidth][#1]{$\displaystyle #2$}\par}
 \newcommand{\modeltime}[2]{%
-  \alt<9>{#1#2+}{\alt<10>{#1\cancel{#2}+}{\phantom{#1#2+}}}}
-\newcommand{\modelother}[1]{\alt<11>{{\color{defenseInactive}#1}}{#1}}
+  \alt<10>{#1#2+}{\alt<11>{#1\cancel{#2}+}{\phantom{#1#2+}}}}
+\newcommand{\modelother}[1]{\alt<12>{{\color{defenseInactive}#1}}{#1}}
 \newcommand{\modelphysicsbox}[1]{%
   \begingroup\setlength{\fboxsep}{4pt}\setlength{\fboxrule}{.7pt}%
   \fcolorbox{CEAblue}{defenseNeutronics}{$\displaystyle #1$}\endgroup}
