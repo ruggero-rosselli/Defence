@@ -1,5 +1,5 @@
 {
-  "source_sha256": "0e9533e081f971c75067850fed2dc2a61de1bd271daf84a5cd7e43fb8d2a022b",
+  "source_sha256": "8dc96f8c81b81e91ebd99068bb07443204c13367c7cb71443d9bbbf4799e8e74",
   "matplotlib": "3.11.2",
   "tex_engine": "pdflatex",
   "nuclear_data_illustration": "Six-group coefficient vectors and scattering matrix; schematic marginal distributions and output density; no numerical UQ result",

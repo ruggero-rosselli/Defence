@@ -236,7 +236,7 @@
   \coordinate (modelconstraint) at (0,-3.12);}
 \newcommand{\fuelgraphic}[1]{%
   \par\centering
-  \includegraphics[width=\linewidth,height=3.45cm,keepaspectratio]{assets/authored/opening/#1.pdf}\par}
+  \includegraphics[width=\linewidth,height=3.9cm,keepaspectratio]{assets/authored/opening/#1.pdf}\par}
 \newcommand<>{\focusfigure}[1]{%
     \alt#2{\fuelgraphic{#1}}{\fuelgraphic{#1-muted}}}
 \newcommand<>{\conceptlist}[1]{%
@@ -255,7 +255,7 @@
 \newcommand{\openingcaption}[1]{%
   \par\smallskip{\small #1\par}}
 \newcommand{\historyphoto}[1]{%
-  \includegraphics[width=\linewidth]{#1}}
+  \par\noindent\includegraphics[width=\linewidth]{#1}\par\nobreak\nointerlineskip}
 \newcommand{\conceptimage}[1]{%
   \par\noindent\begin{minipage}[c][3.4cm][c]{\linewidth}
     \centering\includegraphics[width=\linewidth,height=3.35cm,keepaspectratio]{#1}

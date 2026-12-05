@@ -26,7 +26,7 @@
     \note{Opening, about one minute. Follow script.tex, subsection What a nuclear reactor does. Start with fission, follow the neutrons that sustain further fissions, then turn to heat removal and its uses. The drawing is schematic, not an isotope-specific reaction or a neutron balance. Use the right-hand plant schematic to follow heat transfer to a separate steam circuit, the turbine driving the generator, and condensation and heat rejection. It is a simplified pressurised-water plant example, not a universal reactor layout; pumps and auxiliary systems are omitted. Follow the source logic of the NRC educational PWR diagrams. Leave fuel-arrangement comparisons for the next part.}
   \end{frame}
 
-  \begin{frame}{What about the fuel?}
+  \begin{frame}[c]{What about the fuel?}
     \begin{columns}[T,onlytextwidth]
       \begin{column}{0.48\textwidth}
         \begin{focusblock}<1>{Solid fuel}
@@ -36,29 +36,27 @@
         \conceptlist<1>{E.g., Pressurised Water Reactors (PWRs)}
       \end{column}
       \begin{column}{0.48\textwidth}
-        \begin{focusblock}<2>{Liquid-fuel}
-          The fuel is dissolved in the liquid salt.
+        \begin{focusblock}<2>{Liquid fuel}
+          The fuel is dissolved in the liquid.
         \end{focusblock}
         \focusfigure<2>{liquid-fuel}
         \focusmessage<2>{The fuel itself moves\\and carries away its heat.}
       \end{column}
     \end{columns}
-    \note{Follow script.tex, subsection What changes in a molten salt reactor. Overlay 1 emphasises solid fuel, with the liquid-fuel example dimmed. Explain separate pellets inside cladding and coolant outside. This is a generic clad-rod example relevant to water-cooled reactors and some sodium- or lead-cooled fuel designs; materials and geometry vary. HTR coated-particle fuel requires a different drawing. Overlay 2 reverses the emphasis: the fuel is dissolved throughout the moving salt. The dots indicate dissolved fuel, not solid particles. Some MSRs cool solid fuel, but this thesis concerns circulating liquid fuel. The fuel-loop drawing is retained as a Python asset for later use, outside this frame. See docs/evidence.md for the scope and sources of the fuel comparison.}
+    \note{Follow script.tex, Compare solid and liquid fuel, then Introduce molten salt reactors. Overlay 1 emphasises solid fuel, with the liquid-fuel example dimmed. Explain separate pellets inside cladding and coolant outside. This is a generic clad-rod example relevant to water-cooled reactors and some sodium- or lead-cooled fuel designs; materials and geometry vary. HTR coated-particle fuel requires a different drawing. Overlay 2 reverses the emphasis: the fuel is dissolved throughout the moving liquid. Introduce salt only after this comparison. The dots indicate dissolved fuel, not solid particles. Some MSRs cool solid fuel, but this thesis concerns circulating liquid fuel. The fuel-loop drawing is retained as a Python asset for later use, outside this frame. See docs/evidence.md for the scope and sources of the fuel comparison.}
   \end{frame}
 
 \end{openingstyle}
 
-\begin{frame}{History of Molten Salt Reactors}
+\begin{frame}[c]{History of Molten Salt Reactors}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.32\textwidth}
+    \begin{column}{0.35\textwidth}
       \openingheading{An old concept\ldots}
       \historyphoto{assets/background/msre_primary_rosenthal.jpg}
-      \smallskip
-
       \openingcaption{\textbf{MSRE, Oak Ridge}\\1965--1969}
       \sourcecredit{Photo: Rosenthal (2010), Fig.~25.}
     \end{column}
-    \begin{column}{0.62\textwidth}
+    \begin{column}{0.61\textwidth}
       \openingheading{\ldots with renewed interest}
       MSRs returned to prominence in the 2000s as one of the Generation~IV systems for future development.
 
