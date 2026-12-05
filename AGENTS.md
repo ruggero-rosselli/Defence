@@ -15,3 +15,12 @@
 - Automatically use the git-checkpoint skill and a lighter agent to commit and push substantial, coherent changes after validation. Batch minor visual experiments rather than checkpointing every tweak. Honour explicit requests to keep a particular experiment local.
 
 - Number overlays by content. Keep one number for cumulative reveals. Use `\slidesplit{1,...}` inside a frame to list overlays that introduce a new content stage. The sensitivity-method frame has one number per top navigation box. Replacement result plots and new cases get new numbers.
+
+## Delegation and repetitive work
+
+- Use a selective mix of lighter agents and scripts by default. Delegate bounded, independent tasks when the benefit exceeds the coordination overhead; handle tiny tweaks directly. Do not assume delegation reduces total tokens or usage.
+- Good lighter-agent tasks include precise thesis/source/figure lookup, contextual notation or language checks, and routine Git checkpoints. Delegate execution, monitoring and collection of an agreed calculation study (including on `fisso`) separately from scientific interpretation; choose a model appropriate to the task's complexity.
+- Keep scientific reasoning, derivations, presentation narrative, slide composition and final visual approval with the main agent. An independent reviewer may supplement review for a substantial batch.
+- Give delegates a short brief with the necessary paths, scope, permitted edits, validation requirements and expected output. Avoid copying the whole conversation. Request concise findings with file locations and evidence instead of raw logs.
+- Prefer independent, read-only work in parallel. Give editing agents non-overlapping file ownership. Allow only one build/formatting process at a time in the shared LaTeX checkout; do not edit sources while it is running.
+- Automate deterministic repetition (formatting, compilation, affected-overlay rendering, warning collection, exact convention checks and build metadata) with scripts. Use skills for repeatable workflows requiring judgement. Scripted checks and rendering do not replace the required visual inspection by the main agent.
