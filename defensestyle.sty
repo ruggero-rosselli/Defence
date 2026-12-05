@@ -213,6 +213,9 @@
   \begin{beamercolorbox}[wd=\linewidth,sep=4pt]{model heading}%
     #1\hfill #2
   \end{beamercolorbox}\endgroup\medskip}
+% Consistent equation padding inside native CEA blocks, without display skips.
+\newcommand{\blockequation}[1]{%
+  \par\smallskip\noindent\makebox[\linewidth][c]{$\displaystyle #1$}\par\smallskip}
 \newcommand{\modeloneline}[2][l]{%
   \par\noindent\makebox[\linewidth][#1]{$\displaystyle #2$}\par}
 \newcommand{\modeltime}[2]{%
