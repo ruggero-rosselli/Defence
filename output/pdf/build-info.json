@@ -9,7 +9,7 @@
     "defense.tex"
   ],
   "latexmk": "Initial Win CP for (console input, console output, system): (CP850, CP65001, CP1252)\nI changed them all to CP1252\nLatexmk, John Collins, 9 March 2026. Version 4.88",
-  "sha256": "8a6c8071a42da26de2d26c61764c40b3c19db65b00b606ab840c4352d009aa61",
+  "sha256": "a1846a754da49218e58db43b5fc8f533f50a4f362e6a957694678abd6bdc8b06",
   "source_files": {
     "defense.tex": "742fee7a1ec480b1812179436de252e5dc92878f02d03bc0a175f2d934375266",
     "latexmkrc": "d2f7da33fbad67ff399b40977981a7a8b58c8a158f5645e2ec251acacff5f371",
@@ -104,7 +104,7 @@
     "assets/external/wigner-1945-title.png": "8ca0ff3d8be316c2b33a1af79b2b9c8da9155034a97ea314e7a7e695f2233696",
     "assets/external/williams-1978-title.png": "e05e3c69492650193909de64a17e2e6e10bbee7b22f301e6e01d0866cd03fe83",
     "slides/01-introduction.tex": "0f7d04dd8eda006c0fdfacc67bf436052973fd64c4fca70d5bcea0326edc4307",
-    "slides/02-loop.tex": "433c5301fa0c1b85278778e5e6319ee6a11d6fa6a2c5d21295263db0def94612",
+    "slides/02-loop.tex": "900b54775597dff139c8581689cc82f3bc5e1e1d81da05bbaa7593a9287cf6df",
     "slides/03-cavity.tex": "bd93a0f3d6dd3874edcb573fd14f82a962488a77dac7ea70dca6e665b6ec5101",
     "slides/04-adjoint.tex": "f01ebd9b91c42446413e0949f9aa442472d97ab4e5e5923a3dd50f6c21cc6ca6",
     "slides/05-conclusions.tex": "7587091e120e6079feec260139c51a67a8a733cdd6c529c4bac8cad96a85ddc4",

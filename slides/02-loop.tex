@@ -16,7 +16,7 @@
         \small
         \begin{block}{Geometry and circulation}
           Periodic 1D domain; constant cross-section.\\
-          Uniform prescribed velocity.\\
+          Incompressible \(\Rightarrow\) uniform \(u\) (prescribed).\\
           Core fission; volumetric HX cooling.
         \end{block}
         \begin{block}{Physical model}
@@ -30,7 +30,7 @@
         \end{block}
       \end{column}
     \end{columns}
-    \note{The reference parameters come from the 1D chapter's MSFR table. The periodic 1D circuit uses equivalent parameters chosen to reproduce the circulation time. Nuclear data use OpenMC at 700 degrees Celsius, followed by an averaged linear temperature law. The volumetric exchanger coefficient is zero outside the HX region. Velocity is prescribed, so the momentum equations are not solved.}
+    \note{The reference parameters come from the 1D chapter's MSFR table. The periodic 1D circuit uses equivalent parameters chosen to reproduce the circulation time. Nuclear data use OpenMC at 700 degrees Celsius, followed by an averaged linear temperature law. The volumetric exchanger coefficient is zero outside the HX region. With constant cross-section, incompressibility gives a uniform velocity. Its magnitude is prescribed, so the momentum equations are not solved.}
   \end{frame}
 
   \begin{frame}[c]{Three coupled balances}
