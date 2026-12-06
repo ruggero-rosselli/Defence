@@ -9,7 +9,7 @@
     "defense.tex"
   ],
   "latexmk": "Initial Win CP for (console input, console output, system): (CP850, CP65001, CP1252)\nI changed them all to CP1252\nLatexmk, John Collins, 9 March 2026. Version 4.88",
-  "sha256": "7cbc4357142189f3040467463dbe962e34e25a44f7f38da2a7f48aad8ea26d56",
+  "sha256": "50f4745d5d3b0b0896068549b247d4044b1b6f299e3ad9148441a5d99c7c307e",
   "source_files": {
     "defense.tex": "742fee7a1ec480b1812179436de252e5dc92878f02d03bc0a175f2d934375266",
     "latexmkrc": "d2f7da33fbad67ff399b40977981a7a8b58c8a158f5645e2ec251acacff5f371",
@@ -163,7 +163,7 @@
     "slides/loop/09-sixteen-reactivity-sensitivities-from-one-adjoint.tex": "94ece291927879509e7af6fa1fac640cb209a072760b7e751a92dfbad03bd1c7",
     "slides/methodology/01-building-the-coupled-model.tex": "cc2980b43846a65c312ec54d832d6006272346618e67e81935b44af7d999c36c",
     "slides/methodology/02-the-lagrangian-framework.tex": "94ef0e7e4ec10dd6c8a55c2bcb233e38fdaa7df96feb6623a8b2982e85b01003",
-    "slides/methodology/03-two-routes-to-the-adjoint.tex": "49c49785dc481d448e76a11105b44b0c6cfaa431a762f5a21509afd5563550ee",
+    "slides/methodology/03-two-routes-to-the-adjoint.tex": "01889dc965f7289ae7cb6d97e2864deb2a5be040151a55fa3c387cd4778c2881",
     "slides/titlepage.tex": "d9a329ecf8deec87a81ce5d11d7f41cc16a0c960755b9f1b33ff40da0032ea6f"
   }
 }
