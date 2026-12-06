@@ -9,7 +9,7 @@
     "defense.tex"
   ],
   "latexmk": "Initial Win CP for (console input, console output, system): (CP850, CP65001, CP1252)\nI changed them all to CP1252\nLatexmk, John Collins, 9 March 2026. Version 4.88",
-  "sha256": "4c7e07149a94a67527229f744d925ef8f10a4ae966d25b45834f58edeebcebb0",
+  "sha256": "4a3cbce625a2de4a763e55c621111ae9e4baf6adf7774b71db5fa9d7a2adc55d",
   "source_files": {
     "defense.tex": "422bfdaaa43db699c190f68287b2f619796ecd32709673963671c8bcc313cd52",
     "latexmkrc": "d2f7da33fbad67ff399b40977981a7a8b58c8a158f5645e2ec251acacff5f371",
@@ -170,7 +170,7 @@
     "slides/backup/05-why-the-prompt-adjoint-block-is-invertible.tex": "ab31c57405cb9e11ed3c5825557081a7aab89eea7d14c3542b81e04695b7b53b",
     "slides/backup/06-splitting-as-an-effective-shift.tex": "72e7cf194c9f9a1305a2bedac0b5fc77cf793c5ed8d29648688e8ac5f34e3e07",
     "slides/backup.tex": "f65408f224c8d35e22e5d1cc02faf118727f876747c94538ffe7b80dbd6e5329",
-    "slides/cavity/01-freefem-for-the-coupled-cavity.tex": "d44718bed94fa2b5df65ad50b3ffced32d860a81895ee20fc28060ea2e861b71",
+    "slides/cavity/01-freefem-for-the-coupled-cavity.tex": "a46f04716e3c501d479b434c8a7364b7e9f7e8d0822427c08a83d830794321a0",
     "slides/cavity/02-the-cnrs-cavity-benchmark.tex": "a44bf88ed641906a0004c0662b6d520b013768db1ee5a82dc6440915e52c8b8f",
     "slides/cavity/03-the-cavity-closes-the-flow-feedback-loop.tex": "39c40aaf4918ec35d5cabcd0915872376ed7a124b90c5a3694b571721986d9d8",
     "slides/cavity/04-stabilising-heat-and-precursor-transport.tex": "29ce328b6a7cb5a14c6ec17ffe23dbc8ae7745a915945b50aba98802b98c2b18",
