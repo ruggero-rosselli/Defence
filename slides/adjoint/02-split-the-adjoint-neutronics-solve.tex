@@ -12,11 +12,21 @@
       }
     \only<2-3>{%
         \begin{block}{\alt<2>{Solve the prompt flux block}{Update the precursor adjoint}}
-          \cavityequation{\begin{aligned}
-              \left((L-H)^*-\frac{F_p^*}{\keff}\right)\phi^{*,n+1}
-                                        & =s_\varphi+\frac{F_d^*}{\keff}\alert<2>{c^{*,n}} \\[2pt]
-              \visible<3>{B^*c^{*,n+1}} & \visible<3>{=S_d^*\alert<3>{\phi^{*,n+1}}}
-            \end{aligned}}
+          \begin{columns}[c,onlytextwidth]
+            \begin{column}{.74\linewidth}
+              \cavityequation{\begin{aligned}
+                  \left((L-H)^*-\frac{F_p^*}{\keff}\right)\phi^{*,n+1}
+                                            & =s_\varphi+\frac{F_d^*}{\keff}\alert<2>{c^{*,n}} \\[2pt]
+                  \visible<3>{B^*c^{*,n+1}} & \visible<3>{=S_d^*\alert<3>{\phi^{*,n+1}}}
+                \end{aligned}}
+            \end{column}
+            \begin{column}{.23\linewidth}
+              \centering
+              \begin{tikzpicture}
+                \node[adjoint shift hint] {\(\varepsilon_{\mathrm{equiv}}\simeq\beta_{\mathrm{eff}}\)};
+              \end{tikzpicture}
+            \end{column}
+          \end{columns}
           Moving delayed production to the source leaves the prompt system subcritical at the full-system eigenvalue. The prompt block is invertible.
         \end{block}}
     \only<4>{

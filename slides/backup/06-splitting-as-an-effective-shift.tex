@@ -1,0 +1,30 @@
+% !TeX root = ../../defense.tex
+\begin{frame}[c]{The split as an effective shift}
+  At fixed flow and temperature, eliminate the precursors:
+  \[
+    A_n=L-H,\quad D_{\mathrm{eff}}=S_dB^{-1}F_d,\quad
+    K=A_n^{-1}\p{F_p+D_{\mathrm{eff}}},\quad K_p=A_n^{-1}F_p
+  \]
+  \begin{block}{Compare the fundamental-mode gaps}
+    \[
+      \begin{aligned}
+        \text{Shifted total operator:}\quad
+        \p{I-(1-\varepsilon)K/\keff}\phi & =\varepsilon\phi       \\[5pt]
+        \text{Prompt-only operator:}\quad
+        \p{I-K_p/\keff}\phi_p            & =\p{1-k_p/\keff}\phi_p
+      \end{aligned}
+    \]
+  \end{block}
+  \[
+    \boxed{\varepsilon_{\mathrm{equiv}}=1-\frac{k_p}{\keff}
+      =\beta_{\mathrm{eff}}^{\mathrm{fin}}\simeq\beta_{\mathrm{eff}}^{\mathrm{loc}}}
+  \]
+  \begin{center}
+    \begin{tabular}{ccc}
+      \(k_{\mathrm{eff}}\) & \(k_p\)    & \(\beta_{\mathrm{eff}}^{\mathrm{fin}}\)\quad /\quad\(\beta_{\mathrm{eff}}^{\mathrm{loc}}\) \\[3pt]
+      0.99278539           & 0.98675539 & 0.00607382\quad /\quad0.00607614
+    \end{tabular}
+  \end{center}
+  A match of fundamental-mode spectral gaps, rather than identical iteration operators.
+  \note{Thesis Appendix, Prompt-block invertibility and effective delayed-neutron fraction. Values refer to the 100 by 100 P1 SUPG reference discretisation. Finite beta uses the total adjoint and prompt direct eigenmode in its production pairing; local beta uses the total direct eigenmode. The exact finite identity is beta_eff_fin = <phi*,D_eff phi_p>/<phi*,(Fp+D_eff)phi_p>. Direct and transpose-adjoint spectra agree; the thesis separately discusses the effect of formal SUPG adjoint assembly on the complete pencil. The comparison here describes the spectral gap, not an equality of the compound shifted and partitioned iteration matrices.}
+\end{frame}
