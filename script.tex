@@ -311,7 +311,7 @@ Here is the diagram for this particular model. The flow equation now closes the 
 
 I implemented the weak forms in FreeFEM on one structured $100\times100$ mesh. I used quadratic velocity and linear pressure, and linear finite elements for fluxes, precursor concentrations and temperature. I added streamline-upwind/Petrov--Galerkin stabilisation, or SUPG, to the transported scalar equations.
 
-These are vertical cuts through the cavity. Look at the zooms on the temperature and precursor activity. The earlier unstabilised quadratic calculation shows small downstream oscillations. Those oscillations disappear with the stabilised linear calculation, and the resulting cuts agree more closely with the comparison codes along BB$'$. This comparison changes both the polynomial order and the stabilisation.
+These are vertical cuts through the cavity. Look at the zooms on the temperature and precursor activity. The unstabilised quadratic calculation shows small downstream oscillations. The stabilised linear calculation gives a smoother profile, while the main cuts remain close to the comparison-code curves along BB$'$. This comparison changes both the polynomial order and the stabilisation.
 
 \subsubsection*{Reactivity effect across the benchmark}
 
