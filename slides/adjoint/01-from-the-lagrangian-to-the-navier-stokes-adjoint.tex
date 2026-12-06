@@ -1,6 +1,33 @@
 % !TeX root = ../../defense.tex
 \begin{frame}[c]{Include the flow response in the adjoint}
-  \only<1>{\cavityfigure[6.15cm]{assets/authored/cavity-bridge/flow-adjoint.pdf}}%
-  \only<2>{\cavityfigure[6.15cm]{assets/authored/cavity-bridge/flow-adjoint-split.pdf}}
+  \begin{block}{Same Lagrangian; additional fluid constraints}
+    \[
+      \Lagr\p{\alpha;y,y^*}=J(y)+\left\langle R\p{\alpha,y},y^*\right\rangle,
+      \qquad J(y)=1-\frac{1}{\keff}
+    \]
+    \[
+      \begin{aligned}
+        y   & =\p{\keff,\varphi,T,\alert{u,p}}
+            & \qquad
+        y^* & =\p{\varphi^*,T^*,P^*,\alert{u^*,p^*}}
+      \end{aligned}
+    \]
+  \end{block}
+  \smallskip
+  Differentiate momentum and incompressibility too: flow changes contribute
+  through heat and precursor transport.
+  \begin{overlayarea}{\linewidth}{2.35cm}
+    \uncover<2>{%
+        \medskip
+        \modelheading{Same singularity; a different solution strategy}{}
+        \[
+          \underbrace{\p{A^*-\frac{F^*}{\keff}}\varphi^*=s^*}_{\text{singular at the direct }\keff}
+          \quad\xrightarrow{\text{split }\varphi^*=\p{\phi^*,c^*}}\quad
+          \underset{\text{Flux solve}}{\phi^*}
+          \;\rightleftarrows\;
+          \underset{\text{DNP solve}}{c^*}
+        \]
+      }
+  \end{overlayarea}
   \note{Reuse the Lagrangian from the loop. A perturbation can change the flow, then heat and precursor transport, then reactivity. Differentiate momentum and incompressibility as well as the other balances, introducing velocity and pressure adjoints. On the next click recall the singular combined neutronics block. Separate flux and DNP solves rather than introducing an auxiliary shift. The following slide explains the iteration and why the prompt block is invertible.}
 \end{frame}
