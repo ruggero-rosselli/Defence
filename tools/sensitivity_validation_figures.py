@@ -9,13 +9,29 @@ import sys
 from opening_figures import ROOT, BLUE, RED
 
 OUT=ROOT/'assets/authored/sensitivity-validation'
-NAMES=('fd-uniform','fd-adapted','sharp','smooth')
+NAMES=('fd-uniform','fd-forward','fd-adapted','sharp','smooth')
 LABELS={'D':'Diffusion','SIGMA_T':'Total cross-sections','SIGMA_F':'Fission cross-sections',
  'SIGMA_S':'Scattering','E_FISS':'Fission energy','NU_neut':'Neutron yield',
  'CHI_P':'Prompt spectrum','CHI_D':'Delayed spectrum','BETA':'Delayed fractions',
  'LAMBDA':'Precursor decay','ulid':'Lid amplitude','Sc':'Schmidt number','Pr':'Prandtl number',
  'nuvisc':'Viscosity','g':'Gravity','cp':'Heat capacity','gamma':'Cooling',
  'Pfis':'Fission power','alpha':'Thermal expansion'}
+
+
+def sequential_fd_rows():
+    """Use the newer estimate as denominator for each successive-method change."""
+    records=list(csv.DictReader((OUT/'reactivity-sensitivities.csv').open()))
+    for r in records:
+        uniform,forward,reference=(float(r[k]) for k in ('uniform_forward','adapted_forward','sharp_fd'))
+        if forward==0 or reference==0:
+            raise ValueError('Relative FD changes require nonzero newer estimates.')
+        r['uniform_to_adapted']=100*abs(uniform-forward)/abs(forward)
+        r['adapted_to_centred']=100*abs(forward-reference)/abs(reference)
+    selected=[]
+    for family in dict.fromkeys(r['family'] for r in records):
+        candidates=[r for r in records if r['family']==family]
+        selected.append(max(candidates,key=lambda r:max(r['uniform_to_adapted'],r['adapted_to_centred'])))
+    return sorted(selected,key=lambda r:max(r['uniform_to_adapted'],r['adapted_to_centred']),reverse=True)
 
 
 def source_hash():
@@ -47,16 +63,44 @@ def generate():
     for name in NAMES:
         fd=name.startswith('fd-')
         filename='forward-fd-vs-centred-fd.csv' if fd else 'sharp-vs-smooth-lid-sensitivities.csv'
-        rows=list(csv.DictReader((OUT/filename).open()))
-        fig=plt.figure(figsize=(15.8/2.54,6.1/2.54))
-        series=[('forward_gap','Uniform forward',RED,'o')]
-        if name=='fd-adapted':series.append(('adapted_forward_gap','Adapted forward',BLUE,'D'))
+        rows=sequential_fd_rows() if fd else list(csv.DictReader((OUT/filename).open()))
+        if name=='fd-uniform':
+            raw=list(csv.DictReader((OUT/'reactivity-sensitivities.csv').open()))
+            fig=plt.figure(figsize=(15.8/2.54,7.1/2.54))
+            for left,family,indices,title,ylabel in (
+                (.14,'D',[0,2,5],'Diffusion coefficients',r'$\mathrm{d}\varrho/\mathrm{d}D^g$ ($\mathrm{pcm\,cm^{-1}}$)'),
+                (.64,'LAMBDA',[0,3,7],'Precursor decay constants',r'$\mathrm{d}\varrho/\mathrm{d}\lambda_i$ ($\mathrm{pcm\,s}$)')):
+                ax=fig.add_axes([left,.20,.30,.68])
+                values=[(1e3 if family=='D' else 1e5)*float(next(r for r in raw if r['family']==family and r['index_zero_based']==str(i))['uniform_forward']) for i in indices]
+                bars=ax.bar(range(len(indices)),values,width=.55,color='#555555')
+                labels=[]
+                for value in values:
+                    text=f'{value:.3g}'
+                    if 'e' in text:
+                        mantissa,exponent=text.split('e')
+                        text=rf'${mantissa}\times10^{{{int(exponent)}}}$'
+                    labels.append(text)
+                ax.bar_label(bars,labels=labels,padding=4,fontsize=8)
+                ax.set_xticks(range(len(indices)),[str(i+1) for i in indices])
+                ax.set(xlabel=r'Energy group $g$' if family=='D' else r'Precursor group $i$',ylabel=ylabel)
+                ax.set_title(title,fontsize=10)
+                ax.axhline(0,color='.35',lw=.6)
+                ax.spines[['top','right']].set_visible(False)
+                ax.margins(y=.15)
+            fig.savefig(OUT/f'{name}.pdf');plt.close(fig)
+            continue
+        fig=plt.figure(figsize=(15.8/2.54,(7.1 if fd else 6.1)/2.54))
+        series=[]
+        if name in ('fd-forward','fd-adapted'):
+            series.append(('uniform_to_adapted',r'Uniform $\to$ adapted forward',RED,'o'))
+        if name=='fd-adapted':
+            series.append(('adapted_to_centred',r'Adapted forward $\to$ centred',BLUE,'D'))
         if not fd:
             series=[('sharp_gap','Sharp lid',RED,'o')]
             if name=='smooth':series.append(('smooth_gap','Smooth lid',BLUE,'D'))
         for left,title,subset in ((.22,'Nuclear-data families',[r for r in rows if r['index_zero_based']]),
                                    (.73,'Scalar inputs',[r for r in rows if not r['index_zero_based']])):
-            ax=fig.add_axes([left,.28,.25,.61])
+            ax=fig.add_axes([left,.20 if fd else .28,.25,.73 if fd else .61])
             labels=[]
             for r in subset:
                 # Retain exact selected group indices from the thesis labels.
@@ -68,7 +112,7 @@ def generate():
             decades=[1e-6,1e-4,1e-2,1,1e2] if fd else [1e-8,1e-6,1e-4,1e-2,1]
             ax.xaxis.set_major_locator(FixedLocator(decades));ax.xaxis.set_major_formatter(LogFormatterMathtext())
             ax.xaxis.set_minor_locator(LogLocator(base=10,subs=(1,),numticks=20));ax.xaxis.set_minor_formatter(NullFormatter())
-            ax.tick_params(axis='y',length=0,labelsize=8);ax.tick_params(axis='x',labelsize=8)
+            ax.tick_params(axis='y',length=0,labelsize=8.5 if fd else 8);ax.tick_params(axis='x',labelsize=8)
             ax.grid(axis='x',color='.87',lw=.5);ax.set_axisbelow(True)
             for spine in ('left','right','top'):ax.spines[spine].set_visible(False)
             ax.set_title(title,fontsize=10)
@@ -77,9 +121,11 @@ def generate():
                 assert all(v>0 for v in values)
                 ax.plot(values,range(len(subset)),linestyle='none',marker=marker,ms=4,
                         color=colour,label=label)
-        fig.legend(*ax.get_legend_handles_labels(),loc='lower center',bbox_to_anchor=(.60,.07),
-                   ncol=2,frameon=False,fontsize=9)
-        fig.text(.60,.015,r'Relative discrepancy from adapted FD reference (\%)',ha='center',fontsize=9)
+        if series:
+            fig.legend(*ax.get_legend_handles_labels(),loc='lower center',bbox_to_anchor=(.55 if fd else .60,.035 if fd else .07),
+                       ncol=2,frameon=False,fontsize=8.5 if fd else 9)
+        xlabel=r'Relative change to the newer FD estimate (\%)' if fd else r'Relative discrepancy from adapted FD reference (\%)'
+        fig.text(.60,.01 if fd else .015,xlabel,ha='center',fontsize=9)
         fig.savefig(OUT/f'{name}.pdf');plt.close(fig)
     (OUT/'build.json').write_text(json.dumps({'source_sha256':source_hash(),
       'outputs':{n:hashlib.sha256((OUT/f'{n}.pdf').read_bytes()).hexdigest() for n in NAMES}},indent=2)+'\n')

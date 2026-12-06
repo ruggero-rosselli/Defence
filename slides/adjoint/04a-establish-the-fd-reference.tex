@@ -1,12 +1,12 @@
 % !TeX root = ../../defense.tex
 \begin{frame}[c]{Establish a reliable finite-difference reference}
+  \slidesplit{1,2}
   \centering
   \alert<1>{Uniform forward}\quad\(\longrightarrow\)\quad
   \alert<2>{Adapted forward}\quad\(\longrightarrow\)\quad
   \alert<3>{Adapted centred}
-  \alt<1>{\cavityfigure[5.0cm]{assets/authored/sensitivity-validation/fd-uniform.pdf}}%
-    {\cavityfigure[5.0cm]{assets/authored/sensitivity-validation/fd-adapted.pdf}}
-  \openingcaption{Reference: adapted centred differences; second-order forward at zero scattering coefficients.}
-  \uncover<3>{\openingmessage{Step-doubling discrepancy below \(0.004\%\) for all 103 inputs.}}
-  \note{Uniform relative forward step 1e-4; absolute 1e-4 per metre at zero scattering. Adapted forward uses the nominal and positive-side reference samples. Reference uses parameter-specific centred steps, with second-order forward stencils for 15 zero scattering entries. Pr and Sc perturbations are centred in reciprocal variables and mapped by the chain rule. Family representatives maximise across the two FD series. The fission-energy uniform point comes from an archived uniform-step rerun. Step doubling checks FD slope stability, not adjoint agreement.}
+  \only<1>{\cavityfigure[6.1cm]{assets/authored/sensitivity-validation/fd-uniform.pdf}}
+  \only<2>{\cavityfigure[6.1cm]{assets/authored/sensitivity-validation/fd-forward.pdf}}
+  \only<3>{\cavityfigure[6.1cm]{assets/authored/sensitivity-validation/fd-adapted.pdf}}
+  \note{Uniform relative forward step 1e-4; absolute 1e-4 per metre at zero scattering. Adapted forward uses the nominal and positive-side reference samples. Reference uses parameter-specific centred steps, with second-order forward stencils for 15 zero scattering entries. Pr and Sc perturbations are centred in reciprocal variables and mapped by the chain rule. First reveal samples uniform-forward sensitivities for diffusion groups 1,3,6 and precursor decay groups 1,4,8. Next, uniform to adapted-forward relative changes use adapted forward as denominator. Final reveal adds adapted-forward to centred changes using the centred reference as denominator. Family representatives maximise over both successive transitions and remain fixed across overlays. The fission-energy uniform point comes from an archived uniform-step rerun. Step doubling checks FD slope stability, not adjoint agreement.}
 \end{frame}
