@@ -45,6 +45,26 @@
 \subsection{Coupled adjoint formulation}
 
 \begin{openingstyle}
+  \begin{frame}[c]{The coupled adjoint of the fuel loop}
+    \textbf{Response: reactivity.}\enspace The converged direct state is known.
+    \alt<3->{\loopadjointfigure{neutronics}}{\loopadjointfigure{system}}
+    \uncover<2->{%
+        \begin{columns}[T,onlytextwidth]
+          \begin{column}{.48\textwidth}
+            \begin{block}{Prescribed fission power}
+              One scalar multiplier \(P^*\).
+            \end{block}
+          \end{column}
+          \begin{column}{.48\textwidth}
+            \begin{block}{Eigenvalue stationarity}
+              One common adjoint scale.
+            \end{block}
+          \end{column}
+        \end{columns}}
+    \uncover<3->{\openingmessage{Can we invert the neutronics operator?}}
+    \note{Follow script.tex, What the loop adjoint looks like. The compact sources denote the differentiated couplings in the thesis, not additional physical sources. The system is linear in the adjoint unknowns at the known direct state. The thermal source includes the temperature derivative of the coefficients, including the heating and power terms. P star belongs to the prescribed-power constraint; eigenvalue stationarity fixes the common scale for this reactivity response. On the final reveal focus the neutron and DNP block, keeping the other rows in place.}
+  \end{frame}
+
   \begin{frame}[c]{Why the adjoint neutronics operator is singular}
     \textbf{Response}\enspace reactivity \(J(y)=j(\keff)\).
     \begin{block}{At the direct eigenvalue}

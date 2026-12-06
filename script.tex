@@ -247,11 +247,21 @@ The diagram shows the three blocks I actually solve. Neutronics includes the del
 
 I implemented the balances in Python using SciPy sparse solvers, cell-centred finite volumes on a uniform mesh, and upwind advection. A fixed-point iteration couples the balances, with prescribed total fission power. The temperature sets the reference nuclear data. The short-lived group emits mainly in the core, while the long-lived group keeps emitting around the loop. On the right, the upper plot measures how much the solution changes between iterations. The lower plot measures how well it satisfies the coupled equations.
 
+\clearpage
 \subsection{Coupled adjoint formulation}
 
+\subsubsection*{What the loop adjoint looks like}
+
+For the loop I choose reactivity as the response. We already have the converged direct state: its fields and multiplication factor are known coefficients in the adjoint problem. Applying the Lagrangian framework gives a linear coupled problem for three sets of response-specific weights: the neutron and delayed-neutron precursor adjoints, the decay-heat precursor adjoints, and the temperature adjoint.
+
+The terms on the right collect the differentiated couplings. For example, the neutron adjoint receives contributions from temperature, decay heat and the power multiplier. These fields are weights for the selected response, rather than another physical temperature or precursor concentration.
+
+There are also two scalar conditions: prescribed fission power introduces $P^*$, and stationarity with respect to the multiplication factor fixes the common adjoint scale for this response. Focus now on the neutron and delayed-neutron precursor block. Its operator contains the known direct eigenvalue. Can we invert it?
+
+\clearpage
 \subsubsection*{Why the adjoint neutronics needs special treatment}
 
-For the loop I take reactivity as the response. The residuals in the Lagrangian are the three coupled balances and the prescribed fission power. The power constraint has the scalar multiplier $P^*$. To see what that multiplier does, start with the neutron and delayed-neutron precursor block.
+To understand the role of the power multiplier, start with the neutron and delayed-neutron precursor block.
 
 At the direct eigenvalue, $M\varphi=0$ with $\varphi\ne0$, so the kernel of $M$ is nontrivial. The adjoint $M^*$ cannot be onto: its image is orthogonal to that kernel. To solve $M^*\varphi^*=s^*$, the source must belong to the image of $M^*$.
 
