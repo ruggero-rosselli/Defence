@@ -9,7 +9,7 @@
     "defense.tex"
   ],
   "latexmk": "Initial Win CP for (console input, console output, system): (CP850, CP65001, CP1252)\nI changed them all to CP1252\nLatexmk, John Collins, 9 March 2026. Version 4.88",
-  "sha256": "f04a3fa3158316bb8d4715ca24403d9182713a56ec94cb9176d027c2a8468a8a",
+  "sha256": "12e45e9a429fca6af56dafddd39004fa2e3db0d5b42b75f010e316b9e1e0d975",
   "source_files": {
     "defense.tex": "742fee7a1ec480b1812179436de252e5dc92878f02d03bc0a175f2d934375266",
     "latexmkrc": "d2f7da33fbad67ff399b40977981a7a8b58c8a158f5645e2ec251acacff5f371",
@@ -119,7 +119,7 @@
     "examples/poisson.edp": "c83cca4debd23749c93995634390f6ed8cc319c2d58b3a2a29df720f44b6f93b",
     "slides/01-introduction.tex": "dd0c1722397d047e66c5f9a14efe12fd7b652bbbbab81a46231abea387256548",
     "slides/02-loop.tex": "c1c8550231f702d4a13bd754f5a7b3ff4a378d7ac7fd70c1a92c7558a02b3858",
-    "slides/03-cavity.tex": "e1e1f7d2772ba36095f3e43db8df1a433dfcf4c498b8bfe25175efb0afa7910d",
+    "slides/03-cavity.tex": "d1e89397daecf9e8893e9e96812926adf937e9178e086f7687ed4877fb75c877",
     "slides/04-adjoint.tex": "e0b3d55486b4f8bb1df6db1c56a318c40381387f51f361134d4326f143c7f717",
     "slides/05-conclusions.tex": "06069e981edd138bbc8e547aea76940ef322664825f4ed3053c9596c397b5e36",
     "slides/adjoint/01-from-the-lagrangian-to-the-navier-stokes-adjoint.tex": "b8a7d5226f9fa014a5b3b184094350a985604f637223591ab48768e878652439",
@@ -135,7 +135,7 @@
     "slides/backup/05-why-the-prompt-adjoint-block-is-invertible.tex": "ab31c57405cb9e11ed3c5825557081a7aab89eea7d14c3542b81e04695b7b53b",
     "slides/backup.tex": "4b8ecd9234f123ea9db7427d15b60979416c395b56f5f17fbfbce5ab21d11d15",
     "slides/cavity/01-freefem-for-the-coupled-cavity.tex": "22523448eb8bc021e61e8eb16ac7a7ae740bbe892d6bf6b217f11cd1e69966c1",
-    "slides/cavity/02-a-cavity-with-solved-flow.tex": "0102e0b00a477999f75de903c3201fd3ca6652c87a19e9926d950e8b7a3f307a",
+    "slides/cavity/02-the-cnrs-cavity-benchmark.tex": "a44bf88ed641906a0004c0662b6d520b013768db1ee5a82dc6440915e52c8b8f",
     "slides/cavity/03-the-cavity-closes-the-flow-feedback-loop.tex": "c15cfbe6104e830e45de96cd858943543f1f1e6b0bb5c2144aea7fd9fc0a92de",
     "slides/cavity/04-stabilising-heat-and-precursor-transport.tex": "0f741f9946de2fd10be68196b15a9a4aa71f96d8c4fa642e5f30b533b907118f",
     "slides/cavity/05-reference-state-and-reactivity-benchmark.tex": "91c994c77e43f25fb60a9f9fa114cf5660a3447fee5c27e63a615469e6a0e6da",
