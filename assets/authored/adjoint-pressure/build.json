@@ -1,0 +1,11 @@
+{
+  "source_sha256": "5484cd650033db9490ac9fe40027057c2c4f552ea8891aa676741f23ea6a8ce6",
+  "output_sha256": "298981670c8eb74f031aa58283fc9a1f83a5cb6d6b13f7f96a5fa119e4ec5422",
+  "colormap": "RdBu_r",
+  "limits": [
+    -0.01,
+    0.01
+  ],
+  "data_min": -0.009389037931234705,
+  "data_max": 0.008214727964694048
+}

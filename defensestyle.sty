@@ -49,6 +49,8 @@
 \definecolor{defenseFlow}{RGB}{231,240,233}
 \definecolor{defenseEnergy}{RGB}{246,233,231}
 \definecolor{defenseDecayHeat}{RGB}{244,235,218}
+\setbeamercolor{flow field heading}{fg=black,bg=defenseFlow}
+\setbeamercolor{energy field heading}{fg=black,bg=defenseEnergy}
 % Match the two directions of precursor coupling across DNP and DHP reveals.
 \colorlet{defenseProduction}{CEAred}
 \colorlet{defenseDecay}{CEAblue}
@@ -303,6 +305,12 @@
 \newcommand{\cavityfieldpanel}[3][19bp]{%
   \par\centering\textbf{#2}\par\smallskip
   \includegraphics[width=\linewidth,trim=4bp #1 41bp 20bp,clip]{assets/external/thesis-cavity-#3.pdf}\par}
+\newcommand{\physicsfieldpanel}[4][12bp]{%
+  \begin{beamercolorbox}[wd=\linewidth,sep=4pt,center]{#3}
+    #2
+  \end{beamercolorbox}%
+  \par\smallskip\centering
+  \includegraphics[width=\linewidth,trim=4bp #1 41bp 20bp,clip]{#4}\par}
 \newcommand{\backupsensitivity}[2]{%
   \cavitypanel[5.8cm]{#1}{assets/adjoint/sensitivities/#2.pdf}}
 \newcommand{\cavityequation}[1]{%

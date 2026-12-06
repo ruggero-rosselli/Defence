@@ -13,6 +13,7 @@ from cavity_coupling_figure import ensure_figure as ensure_cavity_coupling
 from loop_figures import ensure_adjoint_sweep, ensure_loop_verification, ensure_loop_coupling
 from loop_adjoint_figures import ensure_figures as ensure_loop_adjoint_figures
 from poisson_figure import ensure_figure as ensure_poisson_figure
+from adjoint_pressure_figure import ensure_figure as ensure_adjoint_pressure
 
 ROOT = Path(__file__).resolve().parents[1]
 name = Path(sys.argv[1]).stem if len(sys.argv) == 2 else 'defense'
@@ -36,6 +37,7 @@ if name == 'defense':
     ensure_loop_verification()
     ensure_loop_adjoint_figures()
     ensure_poisson_figure()
+    ensure_adjoint_pressure()
 command = ['latexmk', '-norc', '-r', 'latexmkrc', f'{name}.tex']
 result = subprocess.run(command, cwd=ROOT)
 if result.returncode:
@@ -63,6 +65,8 @@ if name == 'defense':
                 *sorted((ROOT/'assets/authored/cavity').glob('*')),
                 ROOT/'tools/loop_figures.py', ROOT/'tools/loop_adjoint_figures.py', ROOT/'tools/physics_palette.py',
                 ROOT/'tools/poisson_figure.py', ROOT/'tools/run_poisson_example.py',
+                ROOT/'tools/adjoint_pressure_figure.py',
+                *sorted((ROOT/'assets/authored/adjoint-pressure').glob('*')),
                 *sorted((ROOT/'assets/authored/poisson').glob('*')),
                 *sorted((ROOT/'assets/authored/loop-adjoint').glob('*')),
                 *sorted((ROOT/'assets/authored/loop').glob('*')),
