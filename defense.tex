@@ -19,17 +19,15 @@
 
 
 
-\newcommand{\defenseroadmap}{%
+\newcommand{\defenseroadmap}[1][currentsection,currentsubsection,sectionstyle=show/shaded,subsectionstyle=show/shaded/hide]{%
   \begin{frame}[plain,noframenumbering]{Table of contents}
     \begin{tikzpicture}[remember picture,overlay]
       \node[at=(current page.center)] {\includegraphics[width=\paperwidth]{graphics/background-toc}};
     \end{tikzpicture}
-    \tableofcontents[currentsection,currentsubsection,
-      sectionstyle=show/shaded,subsectionstyle=show/shaded/hide]
+    \tableofcontents[#1]
   \end{frame}
 }
-% The first subsection opens each section, avoiding duplicate roadmap pages.
-\AtBeginSection[]{}
+\AtBeginSection[]{\defenseroadmap[currentsection,sectionstyle=show/shaded,subsectionstyle=show/show/hide]}
 \AtBeginSubsection[]{\defenseroadmap}
 \setbeamertemplate{section in toc shaded}[default][60]
 \setbeamertemplate{subsection in toc shaded}[default][65]
@@ -55,6 +53,7 @@
 \addr{91\,191 Gif-sur-Yvette Cedex\\France}
 \CEAemail{}
 \input{slides/titlepage}
+\defenseroadmap[sectionstyle=show,subsectionstyle=hide]
 \input{slides/01-introduction}
 \input{slides/coupled-model}
 \input{slides/02-loop}

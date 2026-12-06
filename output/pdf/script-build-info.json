@@ -9,14 +9,14 @@
     "script.tex"
   ],
   "latexmk": "Initial Win CP for (console input, console output, system): (CP850, CP65001, CP1252)\nI changed them all to CP1252\nLatexmk, John Collins, 9 March 2026. Version 4.88",
-  "sha256": "caf542e952f3748fb3bae9d89a1872f15fca85a00b654030307be86e5220a9b7",
+  "sha256": "1fa4a5060649bf62fe8f6b452b73152b10cb065d672149f9cafc2040c943a7f0",
   "source_files": {
-    "script.tex": "327a7d740e38c8fb1a1b72bd86004847d095dc07e1df3efbfa541c8a80a2c221",
+    "script.tex": "a52bbec3ba5a460ea15ae0d320036724e1c89778fa7251d174ed3dfc1ad8a1e2",
     "latexmkrc": "d2f7da33fbad67ff399b40977981a7a8b58c8a158f5645e2ec251acacff5f371",
     "tools/build.py": "df5660230aa111ad096adf46f847aafaf053aec9c723522d5b184058d5561e61",
     "tools/format_tex.py": "a6af74bf0f8b92e263abbd588bc2efe8a79dcc2cc96725d78c485818695c0c69",
     ".latexindent.yaml": "00ac7be92523b8824570baa19721bc82ce3f217e0a34249f9c470a87bebcbf06",
-    "AGENTS.md": "e2220e318da94a330d535d460f74f78746ab73db42c5b6c4dc72697857602fe4",
+    "AGENTS.md": "0ef61fc3d5d8d6c06ea7c0ffc8896a7e3ff05aaff6d87899014b72e16d1b6538",
     ".vscode/settings.json": "d05929546e6f824cd224eff5ca4ee663460f175c46334195a5317476527cfb7c"
   }
 }

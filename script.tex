@@ -176,7 +176,7 @@ The concentrations $c_i$ count delayed-neutron precursors, or DNPs. Compare the 
 
 \subsubsection*{3. Energy balance}
 
-The energy balance determines the salt temperature $T$. Heat is stored, transported and removed by cooling.
+Before moving to temperature, I highlight the nuclear cross sections and neutron diffusion coefficients. They depend on the material state and provide the temperature feedback to neutronics. The energy balance determines the salt temperature $T$. Heat is stored, transported and removed by cooling.
 
 The highlighted terms describe volumetric heat exchange with a reservoir at $T_{\mathrm{HX}}$. Together they give $\gamma(T_{\mathrm{HX}}-T)$, so the salt loses heat where it is hotter than the reservoir. The coefficient $\gamma$ sets the exchange strength per unit volume.
 
@@ -208,7 +208,7 @@ A given configuration need not be critical. We introduce the unknown multiplicat
 \[
   A(T,u)\varphi=\frac{1}{k_{\mathrm{eff}}}F(T)\varphi.
 \]
-The delayed-neutron decay source is already included through the precursor concentrations; it is not divided by the multiplication factor again. At $k_{\mathrm{eff}}=1$, no production rescaling is needed and the configuration is critical.
+The delayed-neutron decay source is already included through the precursor concentrations; it is not divided by the multiplication factor again. At $k_{\mathrm{eff}}=1$, no production rescaling is needed and the configuration is critical. On the next click I highlight $k_{\mathrm{eff}}$ and $\varphi$ together: these are the eigenvalue and eigenvector we solve for.
 
 Finally, the eigenvector has an arbitrary amplitude at fixed temperature and velocity. We fix it by prescribing total fission power, $P_{\mathrm{fis}}$. The stationary flow, temperature and decay-heat balances complete the coupled calculation, so the power level also determines the feedback on the neutron problem.
 
@@ -291,7 +291,7 @@ The core length has the largest scaled sensitivity in this test. The exchanger t
 
 \subsubsection*{Why I switched to FreeFEM}
 
-I now turn to implementation. FreeFEM is an open-source finite-element environment with a C++-like language in .edp scripts. This small example solves the Poisson problem on a unit square. The script defines the mesh, a linear finite-element space and the weak equation, including zero boundary values. The heatmap shows the solution computed from this exact example: it vanishes at the edges and reaches its maximum at the centre.
+I now turn to implementation. FreeFEM is an open-source finite-element environment with a C++-like language in .edp scripts. It solves partial differential equations written as variational formulations. This small example solves the Poisson problem on a unit square. The script defines the mesh, a linear finite-element space and the weak equation, including zero boundary values. The heatmap shows the solution computed from this exact example: it vanishes at the edges and reaches its maximum at the centre.
 
 FreeFEM provides pre-built physics modules for flow, heat transfer, elasticity and electromagnetism. Its finite elements include, for example, P1/P2 and mixed or discontinuous spaces. It provides sparse direct and iterative solvers and interfaces such as PETSc and SLEPc. Python interfaces are also available, for example the third-party PyFreeFEM package.
 
