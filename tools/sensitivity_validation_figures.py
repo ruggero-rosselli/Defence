@@ -52,58 +52,57 @@ def ensure_figures():
 
 
 def plot_step_mechanism(plt, name):
-    """Qualitative mechanisms only: these are not fitted cavity sweep data."""
-    import numpy as np
-    from matplotlib.ticker import LogLocator, NullFormatter
-    from opening_figures import PALETTE
-    h=np.logspace(-8,-1,240)
+    """Archived cavity trials; no synthetic points or extrapolated curves."""
+    from matplotlib.ticker import LogLocator, NullFormatter, ScalarFormatter
+    rows=list(csv.DictReader((OUT/'fd-step-trials.csv').open()))
     fig=plt.figure(figsize=(15.8/2.54,7.1/2.54))
     if name=='fd-uniform-step':
-        cases=[(.09,'Parameter A',1e-7,1e-5),(.57,'Parameter B',8e-4,2e-2)]
-        for left,title,lo,hi in cases:
-            ax=fig.add_axes([left,.25,.36,.53])
-            slope=1+.55*np.tanh(.20*h/hi)+.22*np.tanh(lo/h)*np.sin(4*np.log(h))
-            ax.axvspan(lo,hi,color=PALETTE['cool_tint'])
-            ax.axhline(1,color='.6',lw=.7,ls='--')
-            ax.plot(h,slope,color=BLUE,lw=1.1)
-            ax.axvline(1e-4,color=RED,lw=1.2)
-            ax.text(1e-4,1.56,r'$h=10^{-4}$',ha='center',color=RED,fontsize=9)
-            ax.set_title(title,fontsize=11)
-            ax.text((lo*hi)**.5,.72,'Plateau',ha='center',fontsize=9)
-            ax.set_ylim(.65,1.65)
-            ax.set_yticks([])
-            ax.set_ylabel('Estimated sensitivity',fontsize=9)
-        fig.text(.5,.91,'One relative step can miss different plateaux',ha='center',fontsize=12)
-        fig.text(.27,.055,'Too large: truncation error',ha='center',fontsize=10)
-        fig.text(.75,.055,'Too small: numerical noise',ha='center',fontsize=10)
+        cases=[(.13,'BETA[7]',r'$\beta_8$',1,r'$\mathrm{d}\varrho/\mathrm{d}\beta_8$ (pcm/pcm)'),
+               (.64,'LAMBDA[7]',r'$\lambda_8$',1e5,r'$\mathrm{d}\varrho/\mathrm{d}\lambda_8$ (pcm s)')]
+        for left,parameter,title,scale,ylabel in cases:
+            ax=fig.add_axes([left,.27,.31,.52])
+            ax.set_xscale('log')
+            points=sorted((r for r in rows if r['parameter']==parameter and r['source']=='archive' and r['method']=='forward'),key=lambda r:float(r['relative_step']))
+            h=[float(r['relative_step']) for r in points]
+            slope=[scale*float(r['derivative']) for r in points]
+            ax.plot(h,slope,'o-',color=BLUE,lw=1,ms=3,label='Coupled fields respond')
+            frozen=[i for i,r in enumerate(points) if r['identical_thermal_state']=='True']
+            ax.plot([h[i] for i in frozen],[slope[i] for i in frozen],'o',color=RED,ms=4,label=r'$T$ and $\mathbf{u}$ unchanged')
+            ax.axvline(1e-4,color='.55',lw=.8,ls='--')
+            ax.text(1e-4,1.04,r'$h=10^{-4}$',transform=ax.get_xaxis_transform(),ha='center',fontsize=8)
+            ax.set_title(title,fontsize=12,pad=21)
+            ax.set_ylabel(ylabel,fontsize=9)
+            ax.yaxis.set_major_formatter(ScalarFormatter(useOffset=False))
+            ax.set_xlim(3e-5,1e-2)
+            ax.set_xticks([1e-4,1e-3,1e-2])
+            ax.margins(y=.16)
+        fig.legend(*ax.get_legend_handles_labels(),loc='lower center',bbox_to_anchor=(.53,.025),ncol=2,frameon=False,fontsize=9)
     else:
-        ax=fig.add_axes([.15,.25,.71,.53])
-        # A smooth scalar response plus illustrative solver noise.
-        noise=.06*np.tanh(1e-6/h)*np.sin(4*np.log(h))
-        forward=1+3*h+noise
-        centred=1+2*h*h+noise
-        ax.axvspan(2e-5,2e-3,color=PALETTE['cool_tint'])
-        ax.axhline(1,color='.6',lw=.7,ls='--',label='Exact derivative')
-        ax.plot(h,forward,color=RED,lw=1.2,label=r'Forward: $\mathcal{O}(h)$')
-        ax.plot(h,centred,color=BLUE,lw=1.2,label=r'Centred: $\mathcal{O}(h^2)$')
-        ax.set_ylim(.92,1.32)
-        ax.set_yticks([])
-        ax.set_ylabel('Estimated sensitivity',fontsize=9)
-        ax.legend(loc='upper left',frameon=False,fontsize=9)
-        ax.text(.95,.35,'Truncation error',transform=ax.transAxes,ha='right',fontsize=9)
-        fig.text(.5,.91,'Adapting the step does not remove forward truncation error',ha='center',fontsize=11)
-        fig.text(.5,.055,'Centred differences cancel the leading first-order error',ha='center',fontsize=10)
-    for ax in fig.axes:
+        ax=fig.add_axes([.18,.27,.66,.55])
         ax.set_xscale('log')
-        ax.set_xlim(1e-8,1e-1)
-        ax.set_xticks([1e-8,1e-6,1e-4,1e-2])
+        points=sorted((r for r in rows if r['parameter']=='LAMBDA[7]' and r['source']=='fresh_L1' and r['method']=='centred'),key=lambda r:float(r['relative_step']))
+        assert len(points)==2
+        ref=float(points[0]['derivative'])
+        h=[float(r['relative_step']) for r in points]
+        for key,label,colour,marker in [('forward','Forward',RED,'o'),('derivative','Centred',BLUE,'D')]:
+            ax.plot(h,[100*(float(r[key])-ref)/abs(ref) for r in points],marker=marker,color=colour,lw=1,ms=4,label=label)
+        ax.axhline(0,color='.65',lw=.7,ls='--')
+        ax.set_xlim(3.2e-4,1e-3)
+        ax.set_xticks(h)
+        ax.set_xticklabels([r'$h_0=4\times10^{-4}$',r'$2h_0=8\times10^{-4}$'])
+        ax.set_ylabel(r'Relative difference (\%)',fontsize=10)
+        ax.legend(loc='lower left',frameon=False,fontsize=10)
+        ax.grid(axis='y',color='.9',lw=.5)
+        fig.text(.5,.94,r'Doubling the step: $\lambda_8$',ha='center',fontsize=12)
+        fig.text(.5,.865,r'Reference: centred estimate at $h_0$',ha='center',fontsize=9)
+        fig.text(.5,.04,'Forward bias grows; the centred estimate remains stable',ha='center',fontsize=10)
+    for ax in fig.axes:
         ax.xaxis.set_minor_locator(LogLocator(base=10,subs=range(2,10),numticks=100))
         ax.xaxis.set_minor_formatter(NullFormatter())
         ax.tick_params(axis='x',labelsize=9,which='major')
         ax.tick_params(axis='x',length=2,which='minor')
         ax.spines[['top','right']].set_visible(False)
         ax.set_xlabel(r'$h=\left|\delta\alpha_k/\alpha_k\right|$',fontsize=10)
-    fig.text(.97,.005,'Schematic',ha='right',fontsize=8,color='.45')
     fig.savefig(OUT/f'{name}.pdf')
     plt.close(fig)
 

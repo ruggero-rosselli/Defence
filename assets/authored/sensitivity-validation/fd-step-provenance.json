@@ -1,0 +1,113 @@
+{
+  "remote_host": "fisso",
+  "trials_root": "/data/Cavity_FreeFEM/runs/reactivity-fd-convergence-20261126.li3UAl",
+  "archive_root": "/data/Cavity_FreeFEM/runs/archive/fd-reference-audit-20261126.A2AD5a/runs/adaptive-fd-production-20260907/study",
+  "source_sha256": {
+    "reactivity-fd-trials.csv": "85b98778ee0cc76634367e9a41987d9e77e37924e102366aa694f428bc73d4a0",
+    "reactivity-fd-provenance.json": "ce23ab197aa61102ad10f1d479709bc25ce8a801ce09d7c8b465e48e69ce72d7",
+    "adaptive-fd-calibration.json": "397aedbbe6459b2357f6552ab6c34c61577a4b3af68df41e20e080ebd9c7f2b0",
+    "adaptive-fd-manifest.json": "1e59f0318becac95feb851333e8f0c653b21e7677b27aed153bf71ad27d43460",
+    "nominal_L1.json": "f6710f3063df47b7220fce28017d5db5de07191e73e0017732a42c481d482113",
+    "lambda7_minus_0.0004_L1.json": "59d3fadee2ef8e5a409d9bc6e2b41cff1d70e59262c3e3ae99b3ccf02f1c4f55",
+    "lambda7_plus_0.0004_L1.json": "a6bd7702e2a39de488e45bc911c7fab284b729666393892c98656f83f337100d",
+    "lambda7_minus_0.0008_L1.json": "10bf59fa5caa106ad3e06a4c730ac79cc87faa983b0cb50b08a08d95f52c108e",
+    "lambda7_plus_0.0008_L1.json": "b47e2cc17fc614237b598d4a83254d1f7c335fe0bb26cd67652f4a941c175e23"
+  },
+  "campaign": {
+    "response": "reactivity = 1 - 1/k_eff",
+    "reference_model": "sharp lid, 100x100, P1 scalars, P2 velocity, SUPG enabled",
+    "fresh_source_commit": "6f90368",
+    "source_overrides": {
+      "navierstokesheat.edp": "0f2a10be46a9294962263511b869aea242c30d0e5974a9c3e9e6db14aa647577"
+    },
+    "fresh_reference_inputs": {
+      "mesh.meshb": "019de371f5e796de492cc6411cdcb574a43794a65d3b4388abfe3330a2836b9b",
+      "summary.json": "c11b19c5803c24af946eaa6fd94a5ab929c850199cb6a9c1b07580f82700d8a6",
+      "direct/T.npy": "bdc8bb5b64ee60eb00b8d916f1b5bb9751a41b8399648e8838c19df5ebb39bc3",
+      "direct/Ux.npy": "c89bd2a0f6e012f1813a88d9eb904e68416cfeb636f6e3bbc7d4757bbdabb9cc",
+      "direct/Uy.npy": "1058efa6b95d2ab72cc9b49587328889725fe0eefd0ffbbf67b85c0ae3a917ee",
+      "direct/eigenvector.npy": "f2690fa45cc4196a9a12b55fe071f184c8e138402cc51f7af4682aa1a14b4de0",
+      "direct/fisrate.npy": "1db99e5db47c36058878adfb24e192c108f5c8c2f2c5946adf17ae9dd5d0461f",
+      "direct/lambdaC.npy": "e24274fd9bdbb496d12c4b78b6d7e8ae1c1a44dcc01693fb66581299038e15ac",
+      "direct/p.npy": "dd6cf579d81e15813946fa85e4da018c29061c517aecf517833da844f2c21e0c",
+      "direct/power.npy": "39eaeac53ce3939a5006552327ff50cb3271de837ed2f4fcdcbb7af8b7613d1c",
+      "direct/react": "375c85ed407afa9ad45afb3ff6baf666e0cb7985699c021bde4052aac74b606f"
+    },
+    "archives": {
+      "snapshot": "https://github.com/ruggero-rosselli/Cavity_FreeFEM/releases/tag/results-20261008",
+      "adaptive_calibration_sha256": "397aedbbe6459b2357f6552ab6c34c61577a4b3af68df41e20e080ebd9c7f2b0",
+      "adaptive_manifest_sha256": "1e59f0318becac95feb851333e8f0c653b21e7677b27aed153bf71ad27d43460",
+      "historical_reference_sha256": "857194358d052fd4a7fdd77bcedd6f6ad778b3d7e22ae10a63b8cc0f0ec1bbc7",
+      "adjoint_comparison_sha256": "5c64e2d4d9d2d28c5b076d8e79215bf7d9f23ee5de791fe7c47597c3c5e80061"
+    },
+    "archived_selection": {
+      "minimum_snr": 1000,
+      "maximum_adjacent_relative_slope_change": 0.001,
+      "requires_response_in_saved_coupled_fields": true
+    },
+    "fresh_selection": {
+      "maximum_adjacent_relative_slope_change": 0.002,
+      "maximum_tolerance_relative_slope_change": 0.002
+    },
+    "absolute_and_relative_steps": "selected_h is in each parameter native units. selected_relative_step divides that magnitude by step_scale, which equals the nominal magnitude except for zero-nominal inputs.",
+    "group_indexing": "Zero-based indices in parameter names follow the input arrays."
+  },
+  "fresh_raw_samples": {
+    "nominal_L1.json": {
+      "parameter": "nominal",
+      "relative_step": 0.0,
+      "h": 0.0,
+      "level": 1,
+      "reactivity": -0.007267042003070046,
+      "outer_tolerance": 1e-11,
+      "inner_tolerance": 1e-11,
+      "mesh_sha256": "019de371f5e796de492cc6411cdcb574a43794a65d3b4388abfe3330a2836b9b",
+      "wall_s": 140.5360295040009
+    },
+    "lambda7_minus_0.0004_L1.json": {
+      "parameter": "LAMBDA[7]",
+      "relative_step": -0.0004,
+      "h": -0.0014218399999998965,
+      "level": 1,
+      "reactivity": -0.007267042177633964,
+      "outer_tolerance": 1e-11,
+      "inner_tolerance": 1e-11,
+      "mesh_sha256": "019de371f5e796de492cc6411cdcb574a43794a65d3b4388abfe3330a2836b9b",
+      "wall_s": 422.6838284670084
+    },
+    "lambda7_plus_0.0004_L1.json": {
+      "parameter": "LAMBDA[7]",
+      "relative_step": 0.0004,
+      "h": 0.0014218399999998965,
+      "level": 1,
+      "reactivity": -0.007267041828718845,
+      "outer_tolerance": 1e-11,
+      "inner_tolerance": 1e-11,
+      "mesh_sha256": "019de371f5e796de492cc6411cdcb574a43794a65d3b4388abfe3330a2836b9b",
+      "wall_s": 403.47000997999567
+    },
+    "lambda7_minus_0.0008_L1.json": {
+      "parameter": "LAMBDA[7]",
+      "relative_step": -0.0008,
+      "h": -0.002843679999999793,
+      "level": 1,
+      "reactivity": -0.007267042352408382,
+      "outer_tolerance": 1e-11,
+      "inner_tolerance": 1e-11,
+      "mesh_sha256": "019de371f5e796de492cc6411cdcb574a43794a65d3b4388abfe3330a2836b9b",
+      "wall_s": 383.38116373600496
+    },
+    "lambda7_plus_0.0008_L1.json": {
+      "parameter": "LAMBDA[7]",
+      "relative_step": 0.0008,
+      "h": 0.002843679999999793,
+      "level": 1,
+      "reactivity": -0.007267041654575479,
+      "outer_tolerance": 1e-11,
+      "inner_tolerance": 1e-11,
+      "mesh_sha256": "019de371f5e796de492cc6411cdcb574a43794a65d3b4388abfe3330a2836b9b",
+      "wall_s": 390.0306078650028
+    }
+  },
+  "selection": "Archived BETA[7] and LAMBDA[7] forward curves; fresh_L1 LAMBDA[7] forward and centred at 0.0004 and 0.0008. Zero-based source indices. Keep archived and fresh campaigns separate; do not combine solver tolerances. No fitted or synthetic points."
+}
