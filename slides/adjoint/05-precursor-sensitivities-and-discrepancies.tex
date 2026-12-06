@@ -1,21 +1,12 @@
 % !TeX root = ../../defense.tex
-\begin{frame}[c]
-
-  \slidesplit{1,2}
-  \frametitle{\alt<1>{Reactivity sensitivities to delayed-neutron data}{103 sensitivities from one coupled adjoint}}
-  \only<1>{%
-      \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.49\textwidth}
-          \cavitypanel[5.2cm]{Precursor decay constants}{assets/adjoint/sensitivities/delayed_neutron_decay_constants.pdf}
-        \end{column}
-        \begin{column}{0.49\textwidth}
-          \cavitypanel[5.2cm]{Delayed-neutron fractions}{assets/adjoint/sensitivities/delayed_neutron_fractions.pdf}
-        \end{column}
-      \end{columns}
-    }
-  \only<2>{%
-      \cavityfigure[5.0cm]{assets/authored/cavity/discrepancies.pdf}
-      \openingcaption{Maximum within each nuclear-data family. Individual comparisons for scalar inputs.}
-    }
-  \note{The reference was reused for 103 additional forward finite-difference solves. Gravity probes the path through momentum. Some weak sensitivities and delayed-neutron derivatives also have larger relative discrepancies. The continuous adjoint is stabilised after derivation and explicit SUPG derivatives are omitted in sensitivity post-processing.}
+\begin{frame}[c]{Reactivity sensitivities to delayed-neutron data}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \cavitypanel[5.2cm]{Precursor decay constants}{assets/adjoint/sensitivities/delayed_neutron_decay_constants.pdf}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \cavitypanel[5.2cm]{Delayed-neutron fractions}{assets/adjoint/sensitivities/delayed_neutron_fractions.pdf}
+    \end{column}
+  \end{columns}
+  \note{Current thesis sharp-lid adjoint and adapted finite-difference reference. Short-lived group discrepancies previously attributed to the adjoint become small with suitable FD steps.}
 \end{frame}

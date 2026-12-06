@@ -1,52 +1,28 @@
 % !TeX root = ../../defense.tex
 \begin{frame}[c]{Lid speed enters through the boundary}
-  \slidesplit{1,4}
+  \slidesplit{1,3}
   \begin{columns}[c,onlytextwidth]
-    \begin{column}{0.42\textwidth}
-      \alt<4>{\cavityfigure[5.4cm]{assets/authored/cavity/lid-profile.pdf}}%
-        {\cavityfigure[5.4cm]{assets/authored/cavity/lid.pdf}}
+    \begin{column}{.43\textwidth}
+      \alt<3>{\cavityfigure[5.1cm]{assets/authored/cavity/lid-profile.pdf}}%
+        {\cavityfigure[5.1cm]{assets/authored/cavity/lid.pdf}}
     \end{column}
-    \begin{column}{0.54\textwidth}
-      \begin{overlayarea}{\linewidth}{5.9cm}
-        \only<1-3>{%
-            \begin{block}{A tangential velocity perturbation}
-              \cavityequation{
-                \frac{\mathrm d\varrho}{\mathrm du_{\mathrm{lid}}}
-                =\mu\int_{\Gamma_{\mathrm{lid}}} e_1\cdot\nabla u^*\cdot n\,\mathrm ds
-              }
-            \end{block}
-            \uncover<2->{%
-                \begin{exampleblock}{Derivative in $\mathrm{pcm}/(\mathrm{m\,s^{-1}})$}
-                  Adjoint $28.441$\qquad Forward difference $27.075$\\
-                  Relative difference $5.05\%$
-                \end{exampleblock}
-              }
-            \uncover<3->{%
-                \begin{alertblock}{Velocity jumps at the upper corners}
-                  The discrepancy persists on refined meshes in uncoupled flow. Does a smooth lid profile improve agreement?
-                \end{alertblock}
-              }
-          }
-        \only<4>{%
-            \vspace*{0.6cm}
-            \begin{block}{Taper the lid speed to zero at both corners}
-              Perturb the peak speed at fixed profile shape. Use the same shape to weight the adjoint boundary integral.
-            \end{block}
-            \begin{exampleblock}{Reactivity derivative in $\mathrm{pcm}/(\mathrm{m\,s^{-1}})$}
-              \centering\small
-              \begin{tabular}{@{}lrrr@{}}
-                \toprule
-                Lid     & Adjoint & Forward FD & Rel.\ diff.         \\
-                \midrule
-                Sharp   & 28.441  & 27.075     & \(5.05\%\)          \\
-                Tapered & 26.446  & 26.350     & \textbf{\(0.36\%\)} \\
-                \bottomrule
-              \end{tabular}
-            \end{exampleblock}
-            \openingcaption{Both at \(1\,\mathrm{GW}\), on the \(100\times100\) mesh, with a forward step of \(5\times10^{-5}\,\mathrm{m\,s^{-1}}\).}
-          }
+    \begin{column}{.54\textwidth}
+      \begin{block}{Perturb the amplitude at fixed profile}
+        \cavityequation{u|_{\Gamma_{\mathrm{lid}}}=u_{\mathrm{lid}}f(x)e_1}
+        \cavityequation{\frac{\mathrm d\varrho}{\mathrm du_{\mathrm{lid}}}
+          =\mu\int_{\Gamma_{\mathrm{lid}}} f(x)e_1\cdot\nabla u^*\cdot n\,\mathrm ds}
+      \end{block}
+      \begin{overlayarea}{\linewidth}{2.55cm}
+        \only<1>{\openingcaption{Uniform lid: \(f=1\) along the top wall.}}
+        \only<2>{\begin{alertblock}{Velocity jumps at the upper corners}
+              Corner singularities make the boundary gradient difficult to resolve.
+            \end{alertblock}}
+        \only<3>{\begin{block}{Taper the profile to zero at both ends}
+              Quintic ramps make velocity, slope and curvature continuous. Use the same profile in FD and the adjoint integral.
+            \end{block}}
       \end{overlayarea}
     \end{column}
   \end{columns}
-  \note{For the tapered profile, weight the viscous boundary reaction by the unit-amplitude lid shape. The profile has a flat central 80 percent and quintic end ramps. Its mean speed is $0.45\,\mathrm{m\,s^{-1}}$, compared with $0.5\,\mathrm{m\,s^{-1}}$ for the sharp lid. The gap improves for the modified problem.}
+  \openingcaption{Same peak speed and power. Each lid profile has its own finite-difference reference.}
+  \note{The smooth profile tapers over the outer tenth at both ends. Its mean speed differs from the sharp lid, so this is a modified direct problem. Compare each adjoint with its own adapted FD reference. Numerical discrepancies are reserved for the following results slide.}
 \end{frame}

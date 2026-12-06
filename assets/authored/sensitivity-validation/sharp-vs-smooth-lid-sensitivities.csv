@@ -1,0 +1,20 @@
+family,index_zero_based,label,sharp_gap,smooth_gap
+LAMBDA,0,Precursor decay constant $\lambda_{1}$,4.535606639741993,0.03845099223901289
+E_FISS,2,Fission energy $\kappa^{3}$,0.23707595299644196,0.05143561423100635
+BETA,0,Delayed-neutron fraction $\beta_{1}$,0.151612446062907,0.001571036982120249
+SIGMA_S,"3,5","Scattering cross-section $\Sigma_{s,0}^{4\to 6}$",5.927987491503225e-05,0.00013883753655960393
+CHI_D,5,Delayed spectrum $\chi_d^{6}$,5.986779765604429e-05,5.264536634267693e-05
+D,5,Neutron diffusion coefficient $D^{6}$,2.9212086721608807e-05,4.131507608045807e-05
+CHI_P,5,Prompt spectrum $\chi_p^{6}$,3.998177753028508e-05,4.847808720803327e-06
+SIGMA_T,1,Total cross-section $\Sigma_t^{2}$,3.3599457989914854e-05,6.301360790471234e-07
+SIGMA_F,1,Fission cross-section $\Sigma_f^{2}$,5.08648923616816e-06,4.47685468786124e-06
+NU_neut,0,Neutron yield $\nu^{1}$,1.9256272414295523e-06,9.93342957162928e-08
+ulid,,Lid speed $u_{\mathrm{lid}}$,5.038838627983375,0.35407721212251075
+Sc,,Schmidt number $\mathrm{Sc}$,4.272602058267921,0.05383616567531815
+Pr,,Prandtl number $\mathrm{Pr}$,0.5574104283970662,0.3638520836857245
+nuvisc,,Kinematic viscosity $\nu$,0.2664380276322416,0.19968878682459898
+g,,Gravity $g$,0.12819540210971705,0.043675917977536984
+cp,,Volumetric heat capacity $\rho c_p$,0.0277377103003652,0.03818102875592012
+gamma,,Heat transfer coefficient $\gamma$,0.0018475060921796529,0.00010800087127682457
+Pfis,,Fission power $P_{\mathrm{fis}}$,0.0006722059700639999,0.0003553869789940756
+alpha,,Thermal expansion $\alpha_V$,0.000654608096348333,5.9435492582100085e-05

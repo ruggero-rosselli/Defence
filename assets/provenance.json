@@ -3,72 +3,72 @@
     {
       "asset": "assets/adjoint/sensitivities/delayed_neutron_decay_constants.pdf",
       "repository": "ruggero-rosselli/adjoint-msr-thesis",
-      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
+      "source_revision": "1515a1b1e00715f7d08adec9ba1b1bdb3a9a1ed6",
       "source_path": "figures/adjoint_freefem/sensitivities/delayed_neutron_decay_constants.pdf",
-      "sha256": "b85aeadaad4f9a8687bd49f6aec8e8b0ca49c15f2dc4ba39c01cf9904de603a5"
+      "sha256": "4c031341483d792fa6d021a9ab459965b1eed89591e950326e8acd8e293bf35f"
     },
     {
       "asset": "assets/adjoint/sensitivities/delayed_neutron_fractions.pdf",
       "repository": "ruggero-rosselli/adjoint-msr-thesis",
-      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
+      "source_revision": "1515a1b1e00715f7d08adec9ba1b1bdb3a9a1ed6",
       "source_path": "figures/adjoint_freefem/sensitivities/delayed_neutron_fractions.pdf",
-      "sha256": "6c987325735927c91ac059b17102a29a3cfeed1cad2844132daaff6384934cd4"
+      "sha256": "b2487421eb7e9543a45c7ebc4322dbcb01d53bb57277ec7678aa47485b297efa"
     },
     {
       "asset": "assets/adjoint/sensitivities/delayed_spectrum.pdf",
       "repository": "ruggero-rosselli/adjoint-msr-thesis",
-      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
+      "source_revision": "1515a1b1e00715f7d08adec9ba1b1bdb3a9a1ed6",
       "source_path": "figures/adjoint_freefem/sensitivities/delayed_spectrum.pdf",
-      "sha256": "f8fb67ac372723e729dcacbcbe5407597ccecce5dae8879249a1eb5bb4e25b11"
+      "sha256": "816a9f6cf5be5d971c597bb0e4c531697b3f263b799a53083f12b0398eeb5e0f"
     },
     {
       "asset": "assets/adjoint/sensitivities/diffusion_coefficients.pdf",
       "repository": "ruggero-rosselli/adjoint-msr-thesis",
-      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
+      "source_revision": "1515a1b1e00715f7d08adec9ba1b1bdb3a9a1ed6",
       "source_path": "figures/adjoint_freefem/sensitivities/diffusion_coefficients.pdf",
-      "sha256": "e505f5522a448b8a3e09429c2ac5da4fe530efb9751f4884818903c13a9e9872"
+      "sha256": "53faa59fe9d5a706b3589d3599441b347d362e40cce379c8859cea457db02475"
     },
     {
       "asset": "assets/adjoint/sensitivities/fission_cross_sections.pdf",
       "repository": "ruggero-rosselli/adjoint-msr-thesis",
-      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
+      "source_revision": "1515a1b1e00715f7d08adec9ba1b1bdb3a9a1ed6",
       "source_path": "figures/adjoint_freefem/sensitivities/fission_cross_sections.pdf",
-      "sha256": "d12edc69d98635e81e9e3338b07fc2c38214a54906a05ea0ad8571ca2b56da9e"
+      "sha256": "a79342743a3e460e09f9fa59f50a987751a65388506b788f8d3a00ea26814fb6"
     },
     {
       "asset": "assets/adjoint/sensitivities/fission_energy.pdf",
       "repository": "ruggero-rosselli/adjoint-msr-thesis",
-      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
+      "source_revision": "1515a1b1e00715f7d08adec9ba1b1bdb3a9a1ed6",
       "source_path": "figures/adjoint_freefem/sensitivities/fission_energy.pdf",
-      "sha256": "092359f6d5a85f73fb256cdbdc5403b74ec33f273548d2912cf2d470e5d5e4e8"
+      "sha256": "c0d9a957e1f9d38546cf24b82d03485d66b522dab50aa098d5a06b9f55bff4b5"
     },
     {
       "asset": "assets/adjoint/sensitivities/neutron_yield.pdf",
       "repository": "ruggero-rosselli/adjoint-msr-thesis",
-      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
+      "source_revision": "1515a1b1e00715f7d08adec9ba1b1bdb3a9a1ed6",
       "source_path": "figures/adjoint_freefem/sensitivities/neutron_yield.pdf",
-      "sha256": "596caf253a7f1bc2d9e283cf4e778b87e2475d62b02ebb9f93a3ac5145a4f64d"
+      "sha256": "f442f38d670fbbd8a3e216db2937a4d32cf4f9b1796a07636c9b649fd0d615b0"
     },
     {
       "asset": "assets/adjoint/sensitivities/prompt_spectrum.pdf",
       "repository": "ruggero-rosselli/adjoint-msr-thesis",
-      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
+      "source_revision": "1515a1b1e00715f7d08adec9ba1b1bdb3a9a1ed6",
       "source_path": "figures/adjoint_freefem/sensitivities/prompt_spectrum.pdf",
-      "sha256": "7d8396a81383904d6028a296183d894e6cb1276332e4b8b8095ddded2e549f4f"
+      "sha256": "7d66ce34bc25714329ccb13dcff7ca2e5665632648208e23581e2060053218ef"
     },
     {
       "asset": "assets/adjoint/sensitivities/sigma_s_matrix_3d.pdf",
       "repository": "ruggero-rosselli/adjoint-msr-thesis",
-      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
+      "source_revision": "1515a1b1e00715f7d08adec9ba1b1bdb3a9a1ed6",
       "source_path": "figures/adjoint_freefem/sensitivities/sigma_s_matrix_3d.pdf",
-      "sha256": "e2d243110b7625cadeff8afacf9dc7bee454d2130557c865d101358b233abcee"
+      "sha256": "6465ecc6d3500eeb4ff29ea391c9a0520a0565d3ff5b382e2890f48898902973"
     },
     {
       "asset": "assets/adjoint/sensitivities/total_cross_sections.pdf",
       "repository": "ruggero-rosselli/adjoint-msr-thesis",
-      "source_revision": "908ad274f0b8bc67385f776739121b214c4cdda9",
+      "source_revision": "1515a1b1e00715f7d08adec9ba1b1bdb3a9a1ed6",
       "source_path": "figures/adjoint_freefem/sensitivities/total_cross_sections.pdf",
-      "sha256": "216b638bf6bf68b959107895c6f2f8860507a2ab580601e5b5420b8a92adcab1"
+      "sha256": "c98df00dd2ed1e22fbc44e58f6a67b5790f976d1e441ee97800e1cd4a29ce1b3"
     },
     {
       "asset": "assets/background/msfr_iaea.png",

@@ -1,0 +1,12 @@
+% !TeX root = ../../defense.tex
+\begin{frame}[c]{Establish a reliable finite-difference reference}
+  \centering
+  \alert<1>{Uniform forward}\quad\(\longrightarrow\)\quad
+  \alert<2>{Adapted forward}\quad\(\longrightarrow\)\quad
+  \alert<3>{Adapted centred}
+  \alt<1>{\cavityfigure[5.0cm]{assets/authored/sensitivity-validation/fd-uniform.pdf}}%
+    {\cavityfigure[5.0cm]{assets/authored/sensitivity-validation/fd-adapted.pdf}}
+  \openingcaption{Reference: adapted centred differences; second-order forward at zero scattering coefficients.}
+  \uncover<3>{\openingmessage{Step-doubling discrepancy below \(0.004\%\) for all 103 inputs.}}
+  \note{Uniform relative forward step 1e-4; absolute 1e-4 per metre at zero scattering. Adapted forward uses the nominal and positive-side reference samples. Reference uses parameter-specific centred steps, with second-order forward stencils for 15 zero scattering entries. Pr and Sc perturbations are centred in reciprocal variables and mapped by the chain rule. Family representatives maximise across the two FD series. The fission-energy uniform point comes from an archived uniform-step rerun. Step doubling checks FD slope stability, not adjoint agreement.}
+\end{frame}

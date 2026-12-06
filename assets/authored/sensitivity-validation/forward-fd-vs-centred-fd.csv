@@ -1,0 +1,20 @@
+family,index_zero_based,label,forward_gap,adapted_forward_gap,uniform_forward_source
+E_FISS,3,Fission energy $\kappa^{4}$,99.87289269633575,0.008937668698515443,Archived uniform-step rerun
+LAMBDA,7,Precursor decay constant $\lambda_{8}$,10.051299491001341,0.06026616972868078,Original uniform-step run
+BETA,7,Delayed-neutron fraction $\beta_{8}$,2.207769013341408,8.655767900063617e-05,Original uniform-step run
+CHI_D,5,Delayed spectrum $\chi_d^{6}$,0.15852944627060114,2.703066126285998e-05,Original uniform-step run
+SIGMA_T,5,Total cross-section $\Sigma_t^{6}$,0.05818269112410942,0.029104063620930654,Original uniform-step run
+SIGMA_S,"5,5","Scattering cross-section $\Sigma_{s,0}^{6\to 6}$",0.05088461486044571,0.025432568618525914,Original uniform-step run
+CHI_P,1,Prompt spectrum $\chi_p^{2}$,0.0051691269664031194,0.0025847268963269674,Original uniform-step run
+SIGMA_F,4,Fission cross-section $\Sigma_f^{5}$,0.0030732978965629407,0.0015366213449776994,Original uniform-step run
+NU_neut,4,Neutron yield $\nu^{5}$,0.003073228287335026,0.0015366155698105168,Original uniform-step run
+D,0,Neutron diffusion coefficient $D^{1}$,0.0007693009669992984,0.00038259877882786716,Original uniform-step run
+Sc,,Schmidt number $\mathrm{Sc}$,230.48433048433083,0.05696225071228006,Original uniform-step run
+Pr,,Prandtl number $\mathrm{Pr}$,0.5781653078535341,0.005250464696585251,Original uniform-step run
+gamma,,Heat transfer coefficient $\gamma$,0.010424800404555873,0.00521634006060843,Original uniform-step run
+ulid,,Lid speed $u_{\mathrm{lid}}$,0.006068439864326049,0.003396673558703373,Original uniform-step run
+cp,,Volumetric heat capacity $\rho c_p$,0.005452988533960558,0.0027858178133782384,Original uniform-step run
+nuvisc,,Kinematic viscosity $\nu$,0.00466137638722991,0.0025562530449339716,Original uniform-step run
+g,,Gravity $g$,0.004559279230221882,0.0023651674095876325,Original uniform-step run
+alpha,,Thermal expansion $\alpha_V$,0.0006745688863559115,0.000335653641474992,Original uniform-step run
+Pfis,,Fission power $P_{\mathrm{fis}}$,0.0006745318777311137,0.00033561658119376315,Original uniform-step run

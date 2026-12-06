@@ -353,23 +353,27 @@ Here are three fields from the reactivity adjoint at the same cavity reference s
 
 The temperature adjoint weights the effect of a local heat source on reactivity. With my residual sign convention, its positive values mean that adding heat locally would lower reactivity at this reference state. I use this same coupled adjoint solution to evaluate the parameter derivatives on the next slides.
 
-\subsubsection*{Compare derivatives with finite differences}
+\subsubsection*{Establish the finite-difference reference}
 
-Here are four families of sensitivities for the six-group neutronics model. Increasing a diffusion coefficient or a total cross-section reduces reactivity at this reference point. Increasing a fission cross-section raises it. The scattering plot shows derivatives for transfers between pairs of energy groups. The adjoint and forward differences are nearly superposed across all four families.
+Before comparing the adjoint, I need a reliable finite-difference reference. A uniform relative forward step of $10^{-4}$ is not suitable for every parameter. Some perturbations leave the saved temperature and velocity unchanged, while others produce reactivity changes near the numerical noise level. The discrepancy for the Schmidt number reaches about $230\%$. This is an error in the numerical reference, rather than evidence against the adjoint.
 
-For delayed neutrons, I vary the precursor decay constants and the delayed-neutron fractions. Several of the shortest-lived groups contribute very small sensitivities. A small absolute difference there can give a large relative difference.
+On the next click I use forward differences at steps adapted to each parameter. The largest discrepancy against the final reference falls to about $0.060\%$. I then use centred differences to cancel the leading first-order error wherever both signs of perturbation are admissible. For the fifteen zero scattering coefficients I use a second-order forward stencil. Prandtl and Schmidt perturbations are centred in their reciprocals and converted by the chain rule. Comparing slopes at a step and twice that step gives differences below $0.004\%$ for all 103 inputs. This checks the reference independently of the adjoint.
 
-I used one coupled adjoint solution for 103 derivatives. The comparison required 103 additional direct solves with forward finite differences. For neutron diffusion coefficients, total and fission cross-sections and scattering transfers, the largest relative discrepancy was $0.0582\%$. Gravity is a useful different test. It enters through momentum, so its $0.124\%$ discrepancy checks the response transmitted through the flow.
+\subsubsection*{Compare derivatives with the adapted reference}
 
-The largest differences for precursor decay constants and delayed-neutron fractions are $9.13\%$ and $2.16\%$, respectively. A large percentage can correspond to a small absolute difference, as for the Schmidt number. The adjoint is derived continuously and stabilised afterwards, and the post-processing omits explicit derivatives of the SUPG terms. The comparisons alone cannot quantify how much this contributes. The lid speed stands out because it has a sizeable sensitivity and a discrepancy of about five per cent.
+Here are the signed sensitivities for the six-group model. Diffusion and total cross-sections reduce reactivity, whereas fission cross-sections increase it. Scattering transfers connect pairs of energy groups. The adjoint and adapted finite-difference values are nearly superposed. The precursor plots use the same adapted reference, including suitable steps for the short-lived groups.
 
-\subsubsection*{Why the lid speed is a boundary sensitivity}
+One coupled adjoint gives 103 sensitivities. The summary now compares the sharp-lid adjoint with the adapted reference. The largest discrepancies are about $5.04\%$ for the lid speed, $4.54\%$ for $\lambda_1$, and $4.27\%$ for the Schmidt number. The large discrepancies previously associated with $\beta_8$ and $\lambda_8$ fall below $0.002\%$ once the reference is calculated correctly. Some disagreement remains, so I now focus on the lid boundary.
 
-If I change the lid speed, the prescribed velocity changes along the top wall. That changes the circulation and hence the transport of both heat and precursors. In the Lagrangian the control enters through the velocity trace. Differentiating that trace condition gives a boundary reaction. Since the change in velocity is tangential, its contraction with the reaction reduces to the viscosity times the integral of the normal gradient of the tangential adjoint velocity along the lid.
+\subsubsection*{Regularise the lid boundary}
 
-The adjoint gives $28.441\,\mathrm{pcm}/(\mathrm{m\,s^{-1}})$ and the forward difference gives $27.075\,\mathrm{pcm}/(\mathrm{m\,s^{-1}})$. At both top corners the prescribed tangential speed jumps from the lid value to zero on the sidewalls. The sensitivity samples velocity gradients close to those corners. A discrepancy persists in the separate uncoupled flow test on $100\times100$, $200\times200$ and $300\times300$ meshes.
+Changing the imposed lid speed changes circulation and the transport of heat and precursors. The sensitivity is a boundary integral involving the normal gradient of the adjoint velocity. With a uniform lid, velocity jumps to zero at the two side walls. Those corners are singular, making the gradient difficult to resolve.
 
-To test whether smoothing helps, I keep the middle of the lid at $0.5\,\mathrm{m\,s^{-1}}$ and taper the speed to zero over the outer twenty centimetres at each end. I perturb the peak speed while holding the profile shape fixed. In the adjoint integral the boundary variation is now weighted by that same shape. Both runs use the same $100\times100$ mesh, $1\,\mathrm{GW}$ and forward step. With the taper, the derivatives are $26.446$ and $26.350\,\mathrm{pcm}/(\mathrm{m\,s^{-1}})$, so the difference falls from $5.05\%$ to $0.36\%$. The taper also changes the mean lid speed. This comparison shows that the regularised boundary data improve agreement in this test.
+I therefore taper the velocity to zero over the outer tenth at each end, using a quintic profile with continuous value and first two derivatives. I vary its amplitude while keeping the shape fixed. That same shape weights the adjoint boundary integral. The peak speed and imposed power remain fixed, but this is a modified direct problem, with its own finite-difference reference.
+
+\subsubsection*{Compare the smooth-lid results}
+
+I now add the smooth-lid results, each compared with its own adapted reference. The lid-amplitude discrepancy falls from $5.04\%$ to about $0.35\%$. The discrepancies for $\lambda_1$ and the Schmidt number fall to about $0.038\%$ and $0.054\%$. The largest remaining discrepancy is about $0.36\%$, for the Prandtl number. For each nuclear-data family the two markers refer to the same group, selected by the largest discrepancy across both profiles. Smoothing improves agreement in this test, after establishing the finite-difference reference independently.
 
 \section{Conclusions}
 

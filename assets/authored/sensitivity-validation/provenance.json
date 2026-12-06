@@ -1,0 +1,10 @@
+{
+  "thesis_commit": "1515a1b1e00715f7d08adec9ba1b1bdb3a9a1ed6",
+  "source_files": {
+    "figures\\adjoint_freefem\\data\\forward-fd-vs-centred-fd.csv": "870e746b5b2976452c03d2509014a816c2076ca709843344df031f519b972a22",
+    "figures\\adjoint_freefem\\data\\sharp-vs-smooth-lid-sensitivities.csv": "ea811db7db1a1e756b05916a1f7d4bb4739296c13c76c907f840951b86834ee7",
+    "figures\\adjoint_freefem\\data\\reactivity-sensitivities.csv": "45fd6d569de252e319a681ee56aba506fc3a15b5d32f43b3153d7852222c2ea1",
+    "figures\\adjoint_freefem\\data\\reactivity-provenance.json": "1d79834c2f405b06430f9051c0024bf480e494b71498a088e4715802f0cfa624"
+  },
+  "family_selection": "Same parameter for both series, maximising discrepancy across the pair; indices converted to one-based in labels."
+}

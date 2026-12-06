@@ -1,0 +1,9 @@
+{
+  "source_sha256": "f47a4dbbe4d9e67b18aa95c462a0cb5acca86891a971be9b332f828d674ae21e",
+  "outputs": {
+    "fd-uniform": "6f84aa4c450a8f2888827f986e5edb75a87f8fd73341d6559fb26e3778aafa12",
+    "fd-adapted": "be9d4dda7e76758f8a16777e8be23396af24a39e659c9e60aa31968cc3e5b206",
+    "sharp": "49010908f69ad079f5b2e934020117fff47be860391388c1cc43b91a774e8f8c",
+    "smooth": "19b62c543fee67e3171a0dcbc88fc5ff2d0858bfb8d2ad82c6bce3c7e4e0eb71"
+  }
+}
