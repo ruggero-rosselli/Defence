@@ -158,6 +158,22 @@
       "source_path": "../adjoint-msr-thesis/figures/adjoint_freefem/fields/Tstar.pdf",
       "source_sha256": "53076aedbb9642b2315bade38d9d9606aca78ce9dc14ea70441de38505d658be",
       "sha256": "53076aedbb9642b2315bade38d9d9606aca78ce9dc14ea70441de38505d658be"
+    },
+    {
+      "asset": "assets/external/thesis-cavity-adjoint-fluxes.pdf",
+      "credit": "Ruggero Rosselli",
+      "source_title": "PhD thesis: adjoint neutron fluxes",
+      "source_path": "../adjoint-msr-thesis/figures/adjoint_freefem/fields/neutron_fluxes.pdf",
+      "source_sha256": "0b75f6b7699c10157488558e500f1622388153128be6987ef0c5d9b0df4e2361",
+      "sha256": "0b75f6b7699c10157488558e500f1622388153128be6987ef0c5d9b0df4e2361"
+    },
+    {
+      "asset": "assets/external/thesis-cavity-adjoint-precursors.pdf",
+      "credit": "Ruggero Rosselli",
+      "source_title": "PhD thesis: adjoint precursor fields",
+      "source_path": "../adjoint-msr-thesis/figures/adjoint_freefem/fields/precursors.pdf",
+      "source_sha256": "9d38b47b4e94cce2e109186cbd75876cb08b3ce2a43633d72daa292f0cee27a3",
+      "sha256": "9d38b47b4e94cce2e109186cbd75876cb08b3ce2a43633d72daa292f0cee27a3"
     }
   ]
 }
