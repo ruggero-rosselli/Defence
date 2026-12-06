@@ -9,7 +9,7 @@
     "defense.tex"
   ],
   "latexmk": "Initial Win CP for (console input, console output, system): (CP850, CP65001, CP1252)\nI changed them all to CP1252\nLatexmk, John Collins, 9 March 2026. Version 4.88",
-  "sha256": "f32ec8ba73170a1f769b21f24e6933d14b53cfe912ee53bbc424c7ffa6c982f9",
+  "sha256": "a6bd29e05f745249969329ba3863fab3a5bf8e1b8eba1dface23188a1dec581f",
   "source_files": {
     "defense.tex": "422bfdaaa43db699c190f68287b2f619796ecd32709673963671c8bcc313cd52",
     "latexmkrc": "d2f7da33fbad67ff399b40977981a7a8b58c8a158f5645e2ec251acacff5f371",
@@ -154,7 +154,7 @@
     "slides/02-loop.tex": "c1c8550231f702d4a13bd754f5a7b3ff4a378d7ac7fd70c1a92c7558a02b3858",
     "slides/03-cavity.tex": "198f6af90ae13aebf625515a0905ea8341d3f7ecf3a619a17cc175577c5ea39f",
     "slides/04-adjoint.tex": "6671f4be8c7aac4ba1d790d3f8721d69409793cb770adedd68a32ee1eef2686f",
-    "slides/05-conclusions.tex": "06069e981edd138bbc8e547aea76940ef322664825f4ed3053c9596c397b5e36",
+    "slides/05-conclusions.tex": "c53088dd8528e0cf2b36d01a57d8b214ac4832f0ed3d15287f523a17dc5343e4",
     "slides/adjoint/01-from-the-lagrangian-to-the-navier-stokes-adjoint.tex": "4f567966288c5260fb9d189b6c951b16ed190f1d362c19df09069fc4d2cf63a1",
     "slides/adjoint/02-split-the-adjoint-neutronics-solve.tex": "822b812f5e98a629db67b908fda3c810ba05ad890c5717c49232762102494df0",
     "slides/adjoint/03-thermal-hydraulic-fields-of-the-reactivity-adjoint.tex": "8b13ef705efdf4c195337648edba56b66f2a9de4204c3b5a9e98f1185feab85e",
