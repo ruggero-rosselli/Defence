@@ -1,0 +1,15 @@
+% !TeX root = ../../defense.tex
+\begin{frame}[c]{Thermal-hydraulic fields of the reactivity adjoint}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.30\textwidth}
+      \cavityfieldpanel[12bp]{Velocity \(u^*\)}{adjoint-velocity}
+    \end{column}
+    \begin{column}{.30\textwidth}
+      \cavityfieldpanel[12bp]{Pressure \(p^*\)}{adjoint-pressure}
+    \end{column}
+    \begin{column}{.30\textwidth}
+      \cavityfieldpanel[12bp]{Temperature \(T^*\)}{adjoint-temperature}
+    \end{column}
+  \end{columns}
+  \note{Show the computed adjoint fields at the same Step 1.4 reference point, with a lid speed of 0.5 metres per second and 1 gigawatt fission power. The velocity adjoint weights the momentum balance, and the pressure adjoint is the multiplier for incompressibility. The velocity plot shows magnitude and adjoint streamlines. The wall-normal gradient of the velocity adjoint enters the lid-speed derivative. With the plus-residual Lagrangian convention, positive T star means a local positive heat source decreases reactivity to first order. These maps are fields from the coupled adjoint solve used in the parameter sensitivities that follow.}
+\end{frame}

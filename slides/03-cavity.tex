@@ -1,111 +1,20 @@
-﻿\section{2D cavity benchmark and coupled adjoint}
+% !TeX root = ../defense.tex
+\section{2D cavity benchmark and coupled adjoint}
 
 \subsection{Cavity and physical coupling}
 
 \begin{openingstyle}
-  \begin{frame}[c]{FreeFEM for the coupled cavity}
-    \framesubtitle{An open-source finite-element environment}
-    \begin{columns}[c,onlytextwidth]
-      \begin{column}{.64\textwidth}
-        \textbf{C++-like \texttt{.edp} scripts}
-        \lstinputlisting[style=freefemcode]{examples/poisson.edp}
-        \begin{freefemfeatures}
-          \item Physics modules: flow, heat, elasticity, electromagnetism
-          \item Elements: e.g.\ P1/P2, mixed and discontinuous
-          \item Solvers: sparse direct/iterative; PETSc/SLEPc
-          \item Python interfaces: e.g.\ PyFreeFEM
-          \item \textbf{Practical for coupled problems}
-          \item \textbf{Practical for adjoints}
-        \end{freefemfeatures}
-      \end{column}
-      \begin{column}{.32\textwidth}
-        \freefemvelocity
-      \end{column}
-    \end{columns}
-    \note{FreeFEM is a C++-like finite-element language, not a C++ source wrapper. The standalone example solves minus Laplacian u equals one on the unit square with zero Dirichlet conditions. FreeFEM supplies assembly, spaces and solvers; we supply the coupled direct and continuous adjoint weak forms. PyFreeFEM is an available Python interface, not a dependency of the calculations presented here. Sources: https://freefem.org/ (Pre-built physics); https://doc.freefem.org/introduction/; https://doc.freefem.org/tutorials/poisson.html; https://doc.freefem.org/documentation/finite-element.html; https://doc.freefem.org/documentation/petsc/index.html; https://pyfreefem.readthedocs.io/en/latest/language.html. The velocity image is the same fully coupled reference field shown later.}
-  \end{frame}
+  \input{slides/cavity/01-freefem-for-the-coupled-cavity}
 
-  \begin{frame}[c]{A cavity with solved flow}
-    \begin{columns}[c,onlytextwidth]
-      \begin{column}{0.52\textwidth}
-        \cavityfigure[5.65cm]{assets/external/thesis-cavity-geometry.pdf}
-      \end{column}
-      \begin{column}{0.43\textwidth}
-        \begin{block}{CNRS benchmark}
-          \begin{itemize}
-            \item Two-metre square cavity filled with fuel salt
-            \item Circulation driven by the lid and buoyancy
-            \item Independent calculations for each coupling step
-          \end{itemize}
-        \end{block}
-      \end{column}
-    \end{columns}
-    \note{The lid speed is prescribed. The interior velocity and pressure follow from the flow equations. The benchmark adds precursor circulation, temperature feedback and buoyancy in successive comparisons.}
-  \end{frame}
+  \input{slides/cavity/02-a-cavity-with-solved-flow}
 
-  \begin{frame}[c]{The cavity closes the flow feedback loop}
-    \cavityfigure[5.1cm]{assets/external/thesis-cavity-coupling.pdf}
-    \note{Use the coupling diagram from the benchmark chapter. Trace precursor transport, heat advection, buoyancy and the nuclear-data feedback. The line styles indicate relative influence for initialisation in this benchmark. Local deposition replaces explicit decay-heat transport.}
-  \end{frame}
+  \input{slides/cavity/03-the-cavity-closes-the-flow-feedback-loop}
 \end{openingstyle}
 
 \subsection{Direct comparison}
 
 \begin{openingstyle}
-  \begin{frame}[c]{Stabilising heat and precursor transport}
-    \begin{columns}[T,onlytextwidth]
-      \begin{column}{0.57\textwidth}
-        \cavitypanel{Temperature along BB$'$}{assets/gt/Cavity/Step_0.3/T_BB_SUPG_comparison.pdf}
-      \end{column}
-      \begin{column}{0.42\textwidth}
-        \cavitypanel{DNP activity along BB$'$}{assets/gt/Cavity/Step_1.1/lambdaC_BB_SUPG_comparison.pdf}
-      \end{column}
-    \end{columns}
-    \openingcaption{FreeFEM finite elements on a $100\times100$ mesh. P1 with streamline-upwind/Petrov--Galerkin (SUPG) suppresses the oscillations seen with unstabilised P2.}
-    \note{Both panels share the left legend. These are separate benchmark steps. The comparison changes the scalar element order and adds SUPG, so it does not isolate their individual effects. Velocity and pressure use P2 and P1 respectively.}
-  \end{frame}
+  \input{slides/cavity/04-stabilising-heat-and-precursor-transport}
 
-  \begin{frame}[c]
-
-    \slidesplit{1,2}
-    \frametitle{\alt<1>{The fully coupled reference state}{Reactivity effect across the benchmark}}
-    \framesubtitle{\alt<1>{Lid speed $0.5\,\mathrm{m\,s^{-1}}$ and fission power $1\,\mathrm{GW}$}%
-        {Coupling the physics (pcm)}}
-    \only<1>{%
-        \begin{columns}[T,onlytextwidth]
-          \begin{column}{0.245\textwidth}
-            \cavityfieldpanel{Velocity}{streamlines}
-          \end{column}
-          \begin{column}{0.245\textwidth}
-            \cavityfieldpanel{Temperature}{temperature}
-          \end{column}
-          \begin{column}{0.245\textwidth}
-            \cavityfieldpanel{Fission power}{power}
-          \end{column}
-          \begin{column}{0.245\textwidth}
-            \cavityfieldpanel{DNP activity}{dnp-activity}
-          \end{column}
-        \end{columns}
-      }
-    \only<2>{%
-        \begin{center}
-          \begin{tabular}{@{}l *{4}{S[table-format=-4.1]} @{}}
-            \toprule
-                     & \multicolumn{2}{c}{$u_{\mathrm{lid}}=0\,\mathrm{m\,s^{-1}}$}
-                     & \multicolumn{2}{c}{$u_{\mathrm{lid}}=0.5\,\mathrm{m\,s^{-1}}$}                                                               \\
-            \cmidrule(lr){2-3}\cmidrule(l){4-5}
-            Code     & {$0.2\,\mathrm{GW}$}                                           & {$1\,\mathrm{GW}$} & {$0.2\,\mathrm{GW}$} & {\textbf{1 GW}} \\
-            \midrule
-            FreeFEM  & -262.2                                                         & -1205.3            & -271.0               & -1190.6         \\
-            CEA-diff & -263.4                                                         & -1206.2            & -273.7               & -1191.4         \\
-            PoliMi   & -266.0                                                         & -1227.0            & -284.0               & -1214.0         \\
-            PSI      & -268.0                                                         & -1215.1            & -278.1               & -1199.8         \\
-            \bottomrule
-          \end{tabular}
-        \end{center}
-        \begin{exampleblock}{Comparison across 30 benchmark points}
-          FreeFEM and CEA-diff agree within $2.7\,\mathrm{pcm}$ across the full grid.
-        \end{exampleblock}
-      }
-  \end{frame}
+  \input{slides/cavity/05-reference-state-and-reactivity-benchmark}
 \end{openingstyle}

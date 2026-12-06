@@ -1,0 +1,27 @@
+% !TeX root = ../../defense.tex
+\begin{frame}[c]{Why the adjoint neutronics operator is singular}
+  \textbf{Response}\enspace reactivity \(J(y)=j(\keff)\).
+  \begin{block}{At the direct eigenvalue}
+    \blockequation{
+      M=A-\frac{F}{\keff},\qquad
+      M\varphi=0,\quad\varphi\ne0
+      \quad\Longrightarrow\quad \ker M\ne\{0\}
+      \quad\Longrightarrow\quad M^*\text{ is not invertible}
+    }
+  \end{block}
+  \uncover<2->{%
+      \begin{block}{The source must lie in the image of the adjoint operator}
+        \blockequation{
+          M^*\varphi^*=s^*\quad\Longrightarrow\quad
+          s^*\in\operatorname{Im}(M^*)=\bigl(\ker M\bigr)^\perp
+          \quad\Longleftrightarrow\quad \sprod{\varphi}{s^*}=0
+        }
+        Choose the power-constraint multiplier \(P^*\) to enforce compatibility.
+      \end{block}}
+  \uncover<3->{%
+      \begin{exampleblock}{Normalise the whole coupled adjoint}
+        For reactivity, rescale \((\varphi^*,d^*,T^*,P^*)\) together so that
+        \blockequation{\sprod{F\varphi}{\varphi^*}=-1}
+      \end{exampleblock}}
+  \note{The Fredholm assumption gives closed range, and the simple direct eigenmode spans the kernel. The orthogonal complement is required: the source is orthogonal to the direct null mode. The power multiplier enforces this condition in the neutronics equation. Stationarity with respect to the multiplication factor fixes the scale of the whole reactivity adjoint.}
+\end{frame}

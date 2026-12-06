@@ -1,0 +1,37 @@
+% !TeX root = ../../defense.tex
+\begin{frame}{Example of shape optimisation}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.62\linewidth}
+      \begin{block}{Move material interfaces}
+        \shapeexamplefigure
+        \examplecredit{Schmitt et al. (2014), DOI: \href{https://doi.org/10.1051/snamc/201402206}{10.1051/snamc/201402206}. Figure reused from the thesis.}
+      \end{block}
+    \end{column}
+    \begin{column}{.34\linewidth}
+      \begin{exampleblock}{Sodium-cooled fast reactor}
+        Reduce the reactivity increase caused by a \alert{1\% decrease in sodium density}.
+      \end{exampleblock}
+      \medskip
+      Respect constraints on:
+      \begin{itemize}
+        \item fuel volume,
+        \item nominal criticality,
+        \item power distribution.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \medskip
+  \begin{uncoverenv}<2->
+    \begin{alertblock}{Which interface displacement improves the response?}
+      \begin{columns}[c,onlytextwidth]
+        \begin{column}{.55\linewidth}
+          Sensitivities guide successive geometry updates.
+        \end{column}
+        \begin{column}{.4\linewidth}
+          \centering\(\displaystyle s=\frac{\mathrm{d}\left(\Delta\varrho_{\mathrm{Na}}\right)}{\mathrm{d}\,\text{shape}}\)
+        \end{column}
+      \end{columns}
+    \end{alertblock}
+  \end{uncoverenv}
+  \note{Begin with the design question. Identify fissile and fertile regions, plenum and reflector. The figure shows one optimisation step, not a final design. Explain that moving an interface changes neutron production, absorption and leakage. The study also adjusts the plutonium distribution. Distinguish the sodium-density perturbation defining the response from the interface displacements used to optimise it.}
+\end{frame}

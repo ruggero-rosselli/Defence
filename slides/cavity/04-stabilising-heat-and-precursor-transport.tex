@@ -1,0 +1,13 @@
+% !TeX root = ../../defense.tex
+\begin{frame}[c]{Stabilising heat and precursor transport}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.57\textwidth}
+      \cavitypanel{Temperature along BB$'$}{assets/gt/Cavity/Step_0.3/T_BB_SUPG_comparison.pdf}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \cavitypanel{DNP activity along BB$'$}{assets/gt/Cavity/Step_1.1/lambdaC_BB_SUPG_comparison.pdf}
+    \end{column}
+  \end{columns}
+  \openingcaption{FreeFEM finite elements on a $100\times100$ mesh. P1 with streamline-upwind/Petrov--Galerkin (SUPG) suppresses the oscillations seen with unstabilised P2.}
+  \note{Both panels share the left legend. These are separate benchmark steps. The comparison changes the scalar element order and adds SUPG, so it does not isolate their individual effects. Velocity and pressure use P2 and P1 respectively.}
+\end{frame}

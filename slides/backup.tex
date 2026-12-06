@@ -1,89 +1,13 @@
+% !TeX root = ../defense.tex
 % Sensitivity figures from GT_SELTICS_26, frames 24--33.
-\begin{frame}[c]{Sensitivity to diffusion and cross-sections}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{.245\textwidth}
-      \backupsensitivity{Diffusion}{diffusion_coefficients}
-    \end{column}
-    \begin{column}{.245\textwidth}
-      \backupsensitivity{Total}{total_cross_sections}
-    \end{column}
-    \begin{column}{.245\textwidth}
-      \backupsensitivity{Scattering}{sigma_s_matrix_3d}
-    \end{column}
-    \begin{column}{.245\textwidth}
-      \backupsensitivity{Fission}{fission_cross_sections}
-    \end{column}
-  \end{columns}
-\end{frame}
+\input{slides/backup/01-sensitivity-to-diffusion-and-cross-sections}
 
-\begin{frame}[c]{Sensitivity to neutron production and fission energy}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{.245\textwidth}
-      \backupsensitivity{Neutron yield}{neutron_yield}
-    \end{column}
-    \begin{column}{.245\textwidth}
-      \backupsensitivity{Fission energy}{fission_energy}
-    \end{column}
-    \begin{column}{.245\textwidth}
-      \backupsensitivity{Prompt spectrum}{prompt_spectrum}
-    \end{column}
-    \begin{column}{.245\textwidth}
-      \backupsensitivity{Delayed spectrum}{delayed_spectrum}
-    \end{column}
-  \end{columns}
-\end{frame}
+\input{slides/backup/02-sensitivity-to-neutron-production-and-fission-energy}
 
-\begin{frame}[c]{Sensitivity to delayed-neutron precursor data}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{.48\textwidth}
-      \backupsensitivity{Delayed-neutron fractions}{delayed_neutron_fractions}
-    \end{column}
-    \begin{column}{.48\textwidth}
-      \backupsensitivity{Decay constants}{delayed_neutron_decay_constants}
-    \end{column}
-  \end{columns}
-\end{frame}
+\input{slides/backup/03-sensitivity-to-delayed-neutron-precursor-data}
 
-\begin{frame}[c]{Finite-difference step selection in the fuel loop}
-  \begin{columns}[c,onlytextwidth]
-    \begin{column}{.60\linewidth}
-      \includegraphics[width=\linewidth]{assets/authored/methods/fd-step-full.pdf}
-    \end{column}
-    \begin{column}{.37\linewidth}
-      \begin{block}{Circulation velocity}
-        \(u_0=1.5\,\mathrm{m\,s^{-1}}\), 1,200 cells, upwind advection.
-        Two centred solves per step from the same nominal state.
-        Coupled residual tolerance \(10^{-10}\), at most 20 iterations.
-      \end{block}
-      \small
-      \[
-        S(h)=10^5u_0
-        \frac{\varrho(u_0+h)-\varrho(u_0-h)}{2h}
-      \]
-      \(S_{\mathrm{plateau}}=9.69724\,\mathrm{pcm}\), median over the sampled steps from \(h/u_0=10^{-5}\) to \(10^{-3}\).
-    \end{column}
-  \end{columns}
-  \note{Nineteen steps from \(h/u_0=10^{-14}\) to \(0.5\). Between \(0.1\) and \(0.01\) the deviation falls approximately quadratically. The signed deviation is relative to the median of four finite-difference samples on the plateau. Solver revision cf54c79. The archived data and reproduction settings are in assets/authored/methods/fd-step-velocity.json.}
-\end{frame}
+\input{slides/backup/04-finite-difference-step-selection-in-the-fuel-loop}
 
 \begin{openingstyle}
-  \begin{frame}[c]{Why the prompt adjoint block is invertible}
-    \begin{block}{Compare the prompt and total neutron production operators}
-      Eliminate the direct precursor field at fixed flow and temperature. With \(A_n=L-H\),
-      \[
-        K_p=A_n^{-1}F_p,\qquad
-        K=K_p+A_n^{-1}S_dB^{-1}F_d
-      \]
-    \end{block}
-    \begin{block}{Delayed neutrons increase the spectral radius}
-      The added term is nonnegative and nonzero. With the positivity and irreducibility assumptions of the neutronics problem,
-      \[
-        |k_{p,j}|\le r(K_p)<r(K)=\keff
-        \qquad \text{for every } k_{p,j}\in\operatorname{spec}(K_p).
-      \]
-    \end{block}
-    \begin{exampleblock}{The direct eigenvalue lies outside the prompt spectrum}
-      \(A_n-F_p/\keff\) is invertible, so its adjoint \(A_n^*-F_p^*/\keff\) is invertible as well.
-    \end{exampleblock}
-  \end{frame}
+  \input{slides/backup/05-why-the-prompt-adjoint-block-is-invertible}
 \end{openingstyle}

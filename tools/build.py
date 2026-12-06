@@ -60,7 +60,7 @@ if name == 'defense':
                 *sorted((ROOT/'assets/optimisation').glob('*')),
                 *sorted((ROOT/'assets/external').glob('*')),
                 *sorted((ROOT/'examples').glob('*.edp')),
-                *sorted((ROOT/'slides').glob('*.tex'))]
+                *sorted((ROOT/'slides').rglob('*.tex'))]
 metadata = {
     'engine': subprocess.check_output(['pdflatex', '--version'], text=True).splitlines()[0],
     'language': 'British English',

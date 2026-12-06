@@ -1,0 +1,24 @@
+% !TeX root = ../../defense.tex
+\begin{frame}{PhD objective and overview}
+  \textbf{Develop and verify a coupled adjoint for circulating-fuel reactors.}\par
+  \medskip
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.48\linewidth}
+      \begin{block}{1D periodic fuel loop}
+        \overviewfigure{assets/loop/loop.pdf}
+        \textbf{Prescribed circulation}\par
+        Derive the coupled adjoint.\par
+        Verify against finite differences.
+      \end{block}
+    \end{column}
+    \begin{column}{.48\linewidth}
+      \begin{block}{2D CNRS cavity}
+        \overviewfigure{assets/gt/Cavity/benchmark_cavity_big.pdf}
+        \textbf{Flow solved as part of the state}\par
+        Benchmark the direct model.\par
+        Verify the flow-coupled adjoint.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \note{State the general objective of developing and verifying a coupled adjoint. Preview the coupled equations, the Lagrangian and the choice of adjoint route. Then introduce the loop, which prescribes circulation and lets us isolate the adjoint couplings between neutronics, precursor transport and thermal feedback. Explain how the cavity adds solved flow. Separate the comparison of direct fields with independent benchmark calculations from verification of the adjoint sensitivities against finite differences.}
+\end{frame}

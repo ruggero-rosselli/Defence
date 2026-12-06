@@ -1,0 +1,15 @@
+% !TeX root = ../../defense.tex
+\begin{frame}[c]{Reactivity sensitivities to neutronics data}
+  \slidesplit{1,2}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \only<1>{\cavitypanel[5.2cm]{Diffusion coefficients}{assets/adjoint/sensitivities/diffusion_coefficients.pdf}}
+      \only<2>{\cavitypanel[5.2cm]{Fission cross-sections}{assets/adjoint/sensitivities/fission_cross_sections.pdf}}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \only<1>{\cavitypanel[5.2cm]{Total cross-sections}{assets/adjoint/sensitivities/total_cross_sections.pdf}}
+      \only<2>{\cavitypanel[5.2cm]{Scattering transfers}{assets/adjoint/sensitivities/sigma_s_matrix_3d.pdf}}
+    \end{column}
+  \end{columns}
+  \note{Point out the signs and the variation across energy groups. For scattering, each pair is one source--destination transfer. The adjoint and forward finite differences nearly overlap in all four families.}
+\end{frame}

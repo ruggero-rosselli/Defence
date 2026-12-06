@@ -1,0 +1,20 @@
+% !TeX root = ../../defense.tex
+\begin{frame}[c]{Why the prompt adjoint block is invertible}
+  \begin{block}{Compare the prompt and total neutron production operators}
+    Eliminate the direct precursor field at fixed flow and temperature. With \(A_n=L-H\),
+    \[
+      K_p=A_n^{-1}F_p,\qquad
+      K=K_p+A_n^{-1}S_dB^{-1}F_d
+    \]
+  \end{block}
+  \begin{block}{Delayed neutrons increase the spectral radius}
+    The added term is nonnegative and nonzero. With the positivity and irreducibility assumptions of the neutronics problem,
+    \[
+      |k_{p,j}|\le r(K_p)<r(K)=\keff
+      \qquad \text{for every } k_{p,j}\in\operatorname{spec}(K_p).
+    \]
+  \end{block}
+  \begin{exampleblock}{The direct eigenvalue lies outside the prompt spectrum}
+    \(A_n-F_p/\keff\) is invertible, so its adjoint \(A_n^*-F_p^*/\keff\) is invertible as well.
+  \end{exampleblock}
+\end{frame}

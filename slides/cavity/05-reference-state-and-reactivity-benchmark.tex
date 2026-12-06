@@ -1,0 +1,44 @@
+% !TeX root = ../../defense.tex
+\begin{frame}[c]
+
+  \slidesplit{1,2}
+  \frametitle{\alt<1>{The fully coupled reference state}{Reactivity effect across the benchmark}}
+  \framesubtitle{\alt<1>{Lid speed $0.5\,\mathrm{m\,s^{-1}}$ and fission power $1\,\mathrm{GW}$}%
+      {Coupling the physics (pcm)}}
+  \only<1>{%
+      \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.245\textwidth}
+          \cavityfieldpanel{Velocity}{streamlines}
+        \end{column}
+        \begin{column}{0.245\textwidth}
+          \cavityfieldpanel{Temperature}{temperature}
+        \end{column}
+        \begin{column}{0.245\textwidth}
+          \cavityfieldpanel{Fission power}{power}
+        \end{column}
+        \begin{column}{0.245\textwidth}
+          \cavityfieldpanel{DNP activity}{dnp-activity}
+        \end{column}
+      \end{columns}
+    }
+  \only<2>{%
+      \begin{center}
+        \begin{tabular}{@{}l *{4}{S[table-format=-4.1]} @{}}
+          \toprule
+                   & \multicolumn{2}{c}{$u_{\mathrm{lid}}=0\,\mathrm{m\,s^{-1}}$}
+                   & \multicolumn{2}{c}{$u_{\mathrm{lid}}=0.5\,\mathrm{m\,s^{-1}}$}                                                               \\
+          \cmidrule(lr){2-3}\cmidrule(l){4-5}
+          Code     & {$0.2\,\mathrm{GW}$}                                           & {$1\,\mathrm{GW}$} & {$0.2\,\mathrm{GW}$} & {\textbf{1 GW}} \\
+          \midrule
+          FreeFEM  & -262.2                                                         & -1205.3            & -271.0               & -1190.6         \\
+          CEA-diff & -263.4                                                         & -1206.2            & -273.7               & -1191.4         \\
+          PoliMi   & -266.0                                                         & -1227.0            & -284.0               & -1214.0         \\
+          PSI      & -268.0                                                         & -1215.1            & -278.1               & -1199.8         \\
+          \bottomrule
+        \end{tabular}
+      \end{center}
+      \begin{exampleblock}{Comparison across 30 benchmark points}
+        FreeFEM and CEA-diff agree within $2.7\,\mathrm{pcm}$ across the full grid.
+      \end{exampleblock}
+    }
+\end{frame}

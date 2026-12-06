@@ -1,0 +1,24 @@
+% !TeX root = ../../defense.tex
+\begin{frame}[c]{From the Lagrangian to the Navier--Stokes adjoint}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.32\textwidth}
+      \begin{block}{Response}
+        \[
+          J=\varrho=1-\frac{1}{\keff}
+        \]
+      \end{block}
+    \end{column}
+    \begin{column}{0.63\textwidth}
+      \begin{block}{Model constraints}
+        Neutronics and DNP transport, \alert{momentum and incompressibility}, energy balance and prescribed power.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \begin{exampleblock}{One adjoint at the reference state}
+    \[
+      \frac{\mathrm d\varrho}{\mathrm d\alpha}
+      =\left.\frac{\partial\Lagr}{\partial\alpha}\right|_{\text{direct and adjoint solutions}}
+    \]
+    The Navier--Stokes adjoint accounts for changes in velocity induced by the perturbation.
+  \end{exampleblock}
+\end{frame}

@@ -1,0 +1,41 @@
+% !TeX root = ../../defense.tex
+\begin{frame}[c]{Split the adjoint neutronics solve}
+  \slidesplit{1,2}
+  \begin{overlayarea}{\linewidth}{6.55cm}
+    \only<1>{
+        \vspace*{1.45cm}
+        \begin{alertblock}{Flux and precursor adjoints together}
+          \[
+            \left(A^*-\frac{1}{\keff}F^*\right)
+            \begin{pmatrix}\phi^*\\c^*\end{pmatrix}
+            =s^*
+          \]
+          At the direct $\keff$, the compound operator is singular.
+        \end{alertblock}
+      }
+    \only<2>{\cavityfigure[3.15cm]{assets/authored/cavity/split-thermal.pdf}}
+    \only<3>{\cavityfigure[3.15cm]{assets/authored/cavity/split-flux.pdf}}
+    \only<4>{\cavityfigure[3.15cm]{assets/authored/cavity/split-precursors.pdf}}
+    \only<5>{\cavityfigure[3.15cm]{assets/authored/cavity/split-normalise.pdf}}
+    \only<2>{
+        \begin{block}{Update the thermal adjoint and power multiplier}
+          Solve the flow and temperature adjoints together, then update $P^*$ by compatibility.
+        \end{block}
+      }
+    \only<3-4>{%
+        \begin{block}{\alt<3>{Solve the prompt flux block}{Update the precursor adjoint}}
+          \cavityequation{\begin{aligned}
+              \left((L-H)^*-\frac{F_p^*}{\keff}\right)\phi^{*,n+1}
+                                        & =s_\varphi+\frac{F_d^*}{\keff}\alert<3>{c^{*,n}} \\[2pt]
+              \visible<4>{B^*c^{*,n+1}} & \visible<4>{=S_d^*\alert<4>{\phi^{*,n+1}}}
+            \end{aligned}}
+          Moving delayed production to the source leaves the prompt system subcritical at the full-system eigenvalue. The prompt block is invertible.
+        \end{block}}
+    \only<5>{
+        \begin{block}{Rescale both fields together, then check convergence}
+          About ten coupled iterations at the reference state. The three block factorisations are reused.
+        \end{block}
+      }
+  \end{overlayarea}
+  \note{Start from the homogeneous flux--DNP adjoint mode. Removing the delayed contribution lowers the prompt-only multiplication factor. The prompt flux block is invertible at the full-system eigenvalue. See the spectral bound in backup. The delayed part is a source evaluated with the previous iterate. The DNP solve then uses the new flux adjoint. The scalar normalisation is imposed on the pair before the next iteration. The combined relative update tolerance is $10^{-8}$.}
+\end{frame}

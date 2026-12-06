@@ -1,304 +1,47 @@
+% !TeX root = ../defense.tex
 \section{Introduction}
 \subsection{But what is a molten salt reactor?}
 
 \begin{openingstyle}
-  \begin{frame}{What is a nuclear reactor?}
-    % \framesubtitle{A controlled chain reaction produces heat.}
+  \input{slides/introduction/01-what-is-a-nuclear-reactor}
 
-    \begin{columns}[T,onlytextwidth]
-      \begin{column}{0.47\textwidth}
-        \begin{block}{1. Sustain the nuclear reaction}
-          \begin{center}
-            \openingfigure{assets/authored/opening/fission.pdf}
-          \end{center}
-          \centering The reactor is \alert{critical} when\newline the chain reaction is stable.
-        \end{block}
-      \end{column}
-      \begin{column}{0.49\textwidth}
-        \begin{block}{2. Remove and use the heat}
-          \begin{center}
-            \plantfigure{assets/authored/opening/npp-schematic.pdf}
-          \end{center}
-          \sourcecredit{Illustrative pressurised-water plant.}
-        \end{block}
-      \end{column}
-    \end{columns}
-    \note{Opening, about one minute. Follow script.tex, subsection What a nuclear reactor does. Start with fission, follow the neutrons that sustain further fissions, then turn to heat removal and its uses. The drawing is schematic, not an isotope-specific reaction or a neutron balance. Use the right-hand plant schematic to follow heat transfer to a separate steam circuit, the turbine driving the generator, and condensation and heat rejection. It is a simplified pressurised-water plant example, not a universal reactor layout; pumps and auxiliary systems are omitted. Follow the source logic of the NRC educational PWR diagrams. Leave fuel-arrangement comparisons for the next part.}
-  \end{frame}
-
-  \begin{frame}[c]{What about the fuel?}
-    \begin{columns}[T,onlytextwidth]
-      \begin{column}{0.48\textwidth}
-        \begin{focusblock}<1>{Solid fuel}
-          Solid fuel, cooled by a separate fluid.
-        \end{focusblock}
-        \focusfigure<1>{solid-fuel}
-        \conceptlist<1>{E.g., Pressurised Water Reactors (PWRs)}
-      \end{column}
-      \begin{column}{0.48\textwidth}
-        \begin{focusblock}<2>{Liquid fuel}
-          The fuel is dissolved in the liquid.
-        \end{focusblock}
-        \focusfigure<2>{liquid-fuel}
-        \focusmessage<2>{The fuel itself moves\\and carries away its heat.}
-      \end{column}
-    \end{columns}
-    \note{Follow script.tex, Compare solid and liquid fuel, then Introduce molten salt reactors. Overlay 1 emphasises solid fuel, with the liquid-fuel example dimmed. Explain separate pellets inside cladding and coolant outside. This is a generic clad-rod example relevant to water-cooled reactors and some sodium- or lead-cooled fuel designs; materials and geometry vary. HTR coated-particle fuel requires a different drawing. Overlay 2 reverses the emphasis: the fuel is dissolved throughout the moving liquid. Introduce salt only after this comparison. The dots indicate dissolved fuel, not solid particles. Some MSRs cool solid fuel, but this thesis concerns circulating liquid fuel. The fuel-loop drawing is retained as a Python asset for later use, outside this frame. See docs/evidence.md for the scope and sources of the fuel comparison.}
-  \end{frame}
+  \input{slides/introduction/02-what-about-the-fuel}
 
 \end{openingstyle}
 
-\begin{frame}[c]{History of Molten Salt Reactors}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.35\textwidth}
-      \openingheading{An old concept\ldots}
-      \historyphoto{assets/background/msre_primary_rosenthal.jpg}
-      \openingcaption{\textbf{MSRE, Oak Ridge}\\1965--1969}
-      \sourcecredit{Photo: Rosenthal (2010), Fig.~25.}
-    \end{column}
-    \begin{column}{0.61\textwidth}
-      \openingheading{\ldots with renewed interest}
-      MSRs returned to prominence in the 2000s as one of the Generation~IV systems for future development.
+\input{slides/introduction/03-history-of-molten-salt-reactors}
 
-      \smallskip
-      \textbf{Motivations}
-      \begin{openingitems}
-        \item High-temperature heat at low primary pressure.
-        \item Fuel-cycle versatility, including actinide recycling.
-        \item Temperature feedback and fuel-drain options.
-      \end{openingitems}
+\input{slides/introduction/04-the-molten-salt-reactor-family}
 
-      \smallskip
-      \textbf{Major challenges}
-      \begin{openingitems}
-        \item Corrosion, composition control and irradiation.
-        \item Fuel-salt handling, maintenance and qualification.
-      \end{openingitems}
-      \sourcecredit{Benefits depend on design and fuel cycle.\\IAEA, TRS~489 (2023), pp.~14--23.}
-    \end{column}
-  \end{columns}
-  \note{About 90 seconds. Begin with the MSRE operating experience, then explain the renewed Generation IV research interest. Compared with water-cooled reactors, suitable salts offer high-temperature heat at low primary pressure. Other advanced reactors share some of these attractions. Liquid fuel offers fuel-cycle versatility, including actinide recycling in suitable designs. Salt composition evolves during operation and requires monitoring and control. Temperature feedback and drain systems are design-dependent safety features, not universal advantages over all reactors. Explain corrosion as hot salt attacking structural materials and connect chemistry, irradiation and radioactive-fuel handling to qualification. Source: thesis introduction and background advantages/challenges.}
-\end{frame}
-
-\begin{frame}[c]{The molten salt reactor family}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{.18\textwidth}
-      \conceptfamily{Solid fuel}{Salt cools\\solid pebbles.}
-    \end{column}
-    \begin{column}{.80\textwidth}
-      \conceptfamily{Liquid fuel}{Fuel is dissolved in salt.\\Salt carries fuel and heat.}
-    \end{column}
-  \end{columns}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{.18\textwidth}
-      \concepttitle{Hermes}{Kairos Power}
-      \conceptimage{assets/external/hermes-kairos.png}
-      \conceptdescription{Salt-cooled pebbles}
-    \end{column}
-    \begin{column}{.18\textwidth}
-      \concepttitle{MSBR}{ORNL}
-      \conceptimage{assets/external/msbr-iaea.png}
-      \conceptdescription{Graphite channels}
-    \end{column}
-    \begin{column}{.18\textwidth}
-      \concepttitle{SSR-W}{Moltex Energy}
-      \conceptimage{assets/external/ssrw-moltex.png}
-      \conceptdescription{Fuel-salt pins}
-    \end{column}
-    \begin{column}{.18\textwidth}
-      \concepttitle{Thorizon One}{Thorizon}
-      \conceptimage{assets/external/thorizon-cartridges.png}
-      \conceptdescription{Fuel-salt cartridges}
-    \end{column}
-    \begin{column}{.18\textwidth}
-      \concepttitle{MSFR}{CNRS}
-      \conceptimage{assets/background/msfr_iaea.png}
-      \conceptdescription{Common open cavity}
-    \end{column}
-  \end{columns}
-  \medskip
-  \sourcecredit{Illustrations: Kairos Power, K\v{r}epel and Merle (IAEA TRS~489), Moltex Energy, ENDURANCE D1.1.}
-  \note{Use the broad molten-salt definition that includes salt-cooled solid-fuel reactors. The liquid-fuel groups describe where the fuel is held or circulates. Moderation, salt chemistry, fuel cycle and natural or forced circulation are additional design choices. End on the open-cavity family as the subject of the next slide.}
-\end{frame}
-
-\begin{frame}{Open-cavity molten salt reactors}
-  \framesubtitle{Fast-spectrum concepts with an open fuel cavity.}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.31\textwidth}
-      \concepttitle{MSFR}{CNRS}
-      \conceptimage{assets/background/msfr_iaea.png}
-      \conceptdescription{Fluoride salt concept}
-      \sourcecredit{E.~Merle / LPSC; IAEA TRS~489 (2023), Fig.~107.}
-    \end{column}
-    \begin{column}{0.31\textwidth}
-      \concepttitle{ARAMIS-A}{CEA / ISAC}
-      \conceptimage{assets/external/aramis-a.jpeg}
-      \conceptdescription{Chloride salt concept\\Actinide burner}
-      \sourcecredit{Framatome; ENDURANCE D1.1 (2025), Fig.~2.}
-    \end{column}
-    \begin{column}{0.31\textwidth}
-      \concepttitle{Stellarium}{Stellaria}
-      \conceptimage{assets/external/stellarium.jpeg}
-      \conceptdescription{Chloride salt concept\\based on natural circulation}
-      \sourcecredit{Stellaria; IAEA SMR catalogue (2024), p.~289.}
-    \end{column}
-  \end{columns}
-  \openingmessage{Core physics requires coupled modelling.}
-  \note{Present the reactor class before selecting the MSFR as a reference. These fast-spectrum concepts use a common fuel cavity, rather than a graphite-moderator channel lattice. Internal structures and circulation differ: Stellarium has a chimney and natural circulation. Identify the MSFR, ARAMIS-A and Stellarium as concept illustrations, not operating reactors or equivalent geometries. No graphite moderator means no irradiated moderator to replace. The MSFR is extensively studied and its associated CNRS cavity benchmark supports coupled model comparisons. This motivates the methodological reference; our loop and 2D cavity are simplified models, not full-reactor calculations. Source: active thesis context, ENDURANCE D1.1 (2025) and the IAEA SMR catalogue (2024).}
-\end{frame}
+\input{slides/introduction/05-open-cavity-molten-salt-reactors}
 
 
 
 \begin{openingstyle}
-  \begin{frame}{Coupled physics of circulating fuel}
-    \begin{center}
-      \couplingfigure{assets/authored/opening/coupled-physics.pdf}
-    \end{center}
-    \note{Follow neutronics to fission products, then delayed neutrons and decay heat. Distinguish prompt heat deposited directly by fission. Trace thermal feedback and buoyancy, then heat advection and transport of fission products. These radioactive inventories include delayed-neutron and decay-heat precursors. The loop prescribes circulation, while the cavity solves fluid motion.}
-  \end{frame}
+  \input{slides/introduction/06-coupled-physics-of-circulating-fuel}
 \end{openingstyle}
 
 \subsection{Sensitivity analysis and thesis objectives}
 
 \begin{openingstyle}
-  \begin{frame}{Example of shape optimisation}
-    \begin{columns}[T,onlytextwidth]
-      \begin{column}{.62\linewidth}
-        \begin{block}{Move material interfaces}
-          \shapeexamplefigure
-          \examplecredit{Schmitt et al. (2014), DOI: \href{https://doi.org/10.1051/snamc/201402206}{10.1051/snamc/201402206}. Figure reused from the thesis.}
-        \end{block}
-      \end{column}
-      \begin{column}{.34\linewidth}
-        \begin{exampleblock}{Sodium-cooled fast reactor}
-          Reduce the reactivity increase caused by a \alert{1\% decrease in sodium density}.
-        \end{exampleblock}
-        \medskip
-        Respect constraints on:
-        \begin{itemize}
-          \item fuel volume,
-          \item nominal criticality,
-          \item power distribution.
-        \end{itemize}
-      \end{column}
-    \end{columns}
-    \medskip
-    \begin{uncoverenv}<2->
-      \begin{alertblock}{Which interface displacement improves the response?}
-        \begin{columns}[c,onlytextwidth]
-          \begin{column}{.55\linewidth}
-            Sensitivities guide successive geometry updates.
-          \end{column}
-          \begin{column}{.4\linewidth}
-            \centering\(\displaystyle s=\frac{\mathrm{d}\left(\Delta\varrho_{\mathrm{Na}}\right)}{\mathrm{d}\,\text{shape}}\)
-          \end{column}
-        \end{columns}
-      \end{alertblock}
-    \end{uncoverenv}
-    \note{Begin with the design question. Identify fissile and fertile regions, plenum and reflector. The figure shows one optimisation step, not a final design. Explain that moving an interface changes neutron production, absorption and leakage. The study also adjusts the plutonium distribution. Distinguish the sodium-density perturbation defining the response from the interface displacements used to optimise it.}
-  \end{frame}
+  \input{slides/introduction/07-example-of-shape-optimisation}
 
-  \begin{frame}[c]{Example of uncertainty propagation}
-    \alt<1>{\uncertaintyfigure{nuclear-data-input}}{\uncertaintyfigure{nuclear-data-propagation}}
-    \exampleresult<2->{s_k=\frac{\mathrm{d}\varrho}{\mathrm{d}\alpha_k}
-      }{\operatorname{Var}(\varrho)\simeq s^{\mathsf T}C_\alpha s}
-    % \examplecredit{Coefficient families from the six-group model; input marginals and output density are schematic. First-order propagation.}
-    \note{One response, many input directions. Show six-entry vectors for diffusion, total and fission coefficients, then the six-by-six scattering matrix. The small bell curves schematically represent marginal input uncertainties. Their widths do not encode measured uncertainties, Gaussianity is illustrative, and independence is not assumed. These are the effective coefficient families differentiated in the thesis. Hold total fission power fixed while the full coupled state changes. Reveal the response spread and variance formula. Leave adjoint methods for the following methods discussion. A compatible covariance matrix for the effective coefficients would be an additional input to uncertainty propagation. The thesis calculates the sensitivities; it does not perform the full uncertainty study. The bell curve is conceptual and is not implied by the variance formula alone.}
-  \end{frame}
+  \input{slides/introduction/08-example-of-uncertainty-propagation}
 \end{openingstyle}
 
 % Reuses the GT input--state--response argument; methods share its visual chain.
 \begin{openingstyle}
-  \begin{frame}{Sensitivity analysis methods}
-    \slidesplit{1,2,3,7,9,15}
-    \analysisprogress
-    \only<1>{\analysisfigure{assets/authored/methods/method-1.pdf}}
-    \only<2>{\analysisfigure{assets/authored/methods/method-2.pdf}}
-    \only<3-4>{\analysisfdfigure<4>{assets/authored/methods/method-3.pdf}}
-    \only<5>{\analysisfdfigure<5>{assets/authored/methods/method-3-backward.pdf}}
-    \only<6>{\analysisfdfigure<6>{assets/authored/methods/method-3-centred.pdf}}
-    \only<7>{\analysisfigure{assets/authored/methods/method-4.pdf}}
-    \only<8>{\analysisfigure{assets/authored/methods/method-4-operators.pdf}}
-    \only<9>{\analysisbridgefigure{assets/authored/methods/method-4-cost.pdf}}
-    \only<10-14>{\analysisbridgefigure{assets/authored/methods/method-4-operators.pdf}}
-    \only<15>{\analysisfigure{assets/authored/methods/method-5.pdf}}
-    \only<3-6>{\vspace{.15cm}}
-    \only<3-5>{\analysisremarks{Non-intrusive: existing solver.\\All responses \(i=1,\ldots,n\) from each state.}{First order; step size affects accuracy.\\$m$ perturbed solves: $\mathcal{O}(m)$.}}
-    \only<6>{\analysisremarks{All responses \(i=1,\ldots,n\) from each state.\\Second order for a smooth response.}{Both perturbations must be admissible.\\$2m$ perturbed solves: $\mathcal{O}(m)$.}}
-    \only<7-8>{\analysisremarks{Full state derivatives.\\All responses \(i=1,\ldots,n\) per input.}{Intrusive: differentiated model.\\$m$ linearised solves: $\mathcal{O}(m)$.}}
-    \only<9-14>{\analysisderivation{
-          \begin{aligned}
-            \frac{\mathrm{d}\mathcal{J}_i}{\mathrm{d}\alpha_k} & = \sprod{\alert<9>{u'_k}}{\alert<12>{J'_i}}                                   \\[3pt]
-                                                               & =\alt<14>{\alert{-\sprod{b_k}{v_i}}}{\mathrlap{?}\phantom{-\sprod{b_k}{v_i}}}
-          \end{aligned}}{
-          \begin{aligned}
-            \sprod{Lu'_k}{\alert<10>{\analysisv}}                                        & =-\sprod{b_k}{\alert<10>{\analysisv}}                \\[3pt]
-            \uncover<11->{\sprod{u'_k}{\alert<11-12>{L^*\analysisv}}}
-                                                                                         & \uncover<11->{=\alert<14>{-\sprod{b_k}{\analysisv}}} \\[3pt]
-            \uncover<13->{\underbrace{\alert<13>{L^*v_i=J'_i}}_{\text{adjoint problem}}} & {}
-          \end{aligned}}}
-    \only<15>{\analysisremarks{Efficient when \(m\gg n\).\\All input sensitivities per adjoint.}{Intrusive: adjoint implementation.\\$n$ adjoint solves: $\mathcal{O}(n)$, plus evaluations.}}
-    \note{The perturbation \(\delta\alpha_k\) changes only component \(k\) nonzero, of size \(\delta\alpha_k>0\). Each state gives the full response vector. The forward and backward differences each compare with the reference, and the centred formula compares both perturbed vectors directly. All three use the existing solver and are sensitive to the step size. Compare additional solves after the reference solution. The direct state derivative is \(u'_{\alpha_k}=\partial u_\alpha/\partial\alpha_k\), which the thesis also writes as \(u_\alpha^{\prime}\p{e_k}\). For each response \(J_i\), pair the state derivative with \(J'_i\) to obtain the scalar sensitivity. This applies to every response using the same state derivative. Abbreviate the state derivative as \(u'_k\) and write \(Lu'_k=-b_k\). Pair with an arbitrary \(v\), move \(L\) across the pairing, then solve \(L^*v_i=J'_i\). The sensitivity is \(-\sprod{b_k}{v_i}\).}
-  \end{frame}
+  \input{slides/introduction/09-sensitivity-analysis-methods}
 \end{openingstyle}
 
 % Thesis background chapter, Applications to Reactor Physics.
 \begin{openingstyle}
-  \begin{frame}[c]{Adjoint Methods In Neutronics}
-    % Title crops from the first pages of the Springer previews and the OSTI scan.
-    \historyrow{1}{block}{Classical perturbation theory (CPT)}
-    {The adjoint neutron flux weights changes that affect reactivity.}
-    {wigner-1945}{\href{https://doi.org/10.1007/978-3-642-77425-6_38}{Wigner (1945), reprinted in 1992}}
-    \medskip
-    \historyrow{2}{exampleblock}{Generalised perturbation theory (GPT)}
-    {A response-specific importance for quantities such as reaction-rate ratios.
-      \examplecredit{\href{https://doi.org/10.1016/0368-3230(64)90142-9}{Usachev (1964)}, \href{https://doi.org/10.1016/0022-3107(67)90086-X}{Gandini (1967)}}}
-    {gandini-1987}{\href{https://doi.org/10.1007/978-1-4684-5299-0_4}{Gandini (1987), retrospective chapter}}
-    \medskip
-    \historyrow{3}{block}{Depletion perturbation theory (DPT)}
-    {Differentiate the coupled evolution of neutrons and nuclides during irradiation.}
-    {williams-1978}{\href{https://www.osti.gov/servlets/purl/6610866}{Williams (1978), Oak Ridge report}}
-    \note{Reveal Wigner's 1945 report with CPT, then relate GPT's response-specific importance to the adjoint for \(J_i\) on the preceding slide. The 1987 chapter reviews the earlier developments by Usachev and Gandini. Finish with Williams's 1978 report on depletion. Williams's journal article followed in 1979.}
-  \end{frame}
+  \input{slides/introduction/10-adjoint-methods-in-neutronics}
 
-  \begin{frame}[c]{Recent examples from reactor physics}
-    % Title crops from the journal article and the UNIST thesis cover.
-    \historyrow{1}{block}{Coupled criticality}
-    {Neutronics coupled to other physics, with mutual feedback.\par\smallskip
-      The sensitivity depends on the operating constraint: fixed power, fixed criticality, or both with a control adjustment.}
-    {perko-2013}{\href{https://doi.org/10.13182/nse12-18}{Perk\'o et al. (2013)}}
-    \bigskip
-    \historyrow{2}{block}{Circulating liquid fuel}
-    {The loop model includes temperature feedback and precursor transport at a prescribed flow rate.\par\smallskip
-      The spatial model solves for the velocity and holds it fixed for sensitivities.}
-    {jeong-2019}{Jeong (2019), UNIST thesis \enspace\textbar\enspace \href{https://doi.org/10.1002/er.5195}{Jeong et al. (2020)}}
-    \note{Perk\'o et al. (2013) formulate a general coupled-criticality sensitivity framework; the slab with heat conduction and xenon poisoning is their demonstration case. The constraint determines which quantity is allowed to change. Jeong et al. (2020) prescribed mass flux in the 1D loop. In the spatial cases of Jeong (2019), the reference solution includes momentum and the sensitivity calculation holds the resulting velocity field fixed.}
-  \end{frame}
+  \input{slides/introduction/11-recent-examples-from-reactor-physics}
 \end{openingstyle}
 
 % Thesis Chapter 1, research objective and scope, and the two application chapters.
 \begin{openingstyle}
-  \begin{frame}{PhD objective and overview}
-    \textbf{Develop and verify a coupled adjoint for circulating-fuel reactors.}\par
-    \medskip
-    \begin{columns}[T,onlytextwidth]
-      \begin{column}{.48\linewidth}
-        \begin{block}{1D periodic fuel loop}
-          \overviewfigure{assets/loop/loop.pdf}
-          \textbf{Prescribed circulation}\par
-          Derive the coupled adjoint.\par
-          Verify against finite differences.
-        \end{block}
-      \end{column}
-      \begin{column}{.48\linewidth}
-        \begin{block}{2D CNRS cavity}
-          \overviewfigure{assets/gt/Cavity/benchmark_cavity_big.pdf}
-          \textbf{Flow solved as part of the state}\par
-          Benchmark the direct model.\par
-          Verify the flow-coupled adjoint.
-        \end{block}
-      \end{column}
-    \end{columns}
-    \note{State the general objective of developing and verifying a coupled adjoint. Preview the coupled equations, the Lagrangian and the choice of adjoint route. Then introduce the loop, which prescribes circulation and lets us isolate the adjoint couplings between neutronics, precursor transport and thermal feedback. Explain how the cavity adds solved flow. Separate the comparison of direct fields with independent benchmark calculations from verification of the adjoint sensitivities against finite differences.}
-  \end{frame}
+  \input{slides/introduction/12-phd-objective-and-overview}
 \end{openingstyle}

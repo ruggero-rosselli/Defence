@@ -1,0 +1,31 @@
+% !TeX root = ../../defense.tex
+\begin{frame}[c]{A periodic fuel loop}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.53\linewidth}
+      \loopopeningfigure
+      \begin{exampleblock}{MSFR reference case}
+        \small
+        \SI{3}{\giga\watt} fission power; \SI{4}{\second} circulation.\\
+        \SI{18}{\metre\cubed} of salt, half in the core.
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{.44\linewidth}
+      \small
+      \begin{block}{Geometry and circulation}
+        Periodic 1D domain; constant cross-section.\\
+        Incompressible \(\Rightarrow\) uniform \(u\) (prescribed).\\
+        Core fission; volumetric HX cooling.
+      \end{block}
+      \begin{block}{Physical model}
+        6 neutron energy groups, 6 DNP groups and 3 decay-heat precursor groups.\\
+        Temperature-dependent nuclear data.\\
+        Prescribed HX temperature.
+      \end{block}
+      \begin{block}{Python implementation}
+        SciPy sparse solvers. Cell-centred finite volumes and upwind advection.\\
+        Fixed-point coupling at fixed fission power.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \note{The reference parameters come from the 1D chapter's MSFR table. The periodic 1D circuit uses equivalent parameters chosen to reproduce the circulation time. Nuclear data use OpenMC at 700 degrees Celsius, followed by an averaged linear temperature law. The volumetric exchanger coefficient is zero outside the HX region. With constant cross-section, incompressibility gives a uniform velocity. Its magnitude is prescribed, so the momentum equations are not solved.}
+\end{frame}

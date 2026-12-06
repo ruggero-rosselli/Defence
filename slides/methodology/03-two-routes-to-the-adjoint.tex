@@ -1,0 +1,49 @@
+% !TeX root = ../../defense.tex
+\begin{frame}[c]{Two routes to the adjoint}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \alt<2->{\tikzset{adjoint chosen/.style={adjoint continuous,line width=1.2pt}}}{\tikzset{adjoint chosen/.style={adjoint route node}}}
+    \alt<2->{\tikzset{route alternative/.style={adjoint faded node},route alternative arrow/.style={adjoint faded arrow},route alternative label/.style={adjoint faded label}}}{\tikzset{route alternative/.style={adjoint route node},route alternative arrow/.style={adjoint route arrow},route alternative label/.style={adjoint route label}}}
+    \node[adjoint route node] (model) at (0,0) {Continuous model and response};
+    \node[adjoint chosen] (continuous) at (-3.55,-1.35) {Continuous adjoint};
+    \node[route alternative] (discrete) at (3.55,-1.35) {Discrete model and response};
+    \node[adjoint chosen] (continuousnum) at (-3.55,-2.7) {Discretised\\continuous adjoint};
+    \node[route alternative] (discreteadj) at (3.55,-2.7) {Discrete adjoint};
+    \draw[adjoint route arrow] (model.south west) --
+    node[adjoint route label,above left] {Differentiate} (continuous.north);
+    \draw[route alternative arrow] (model.south east) --
+    node[route alternative label,above right] {Discretise} (discrete.north);
+    \draw[adjoint route arrow] (continuous) --
+    node[adjoint route label,right] {Discretise} (continuousnum);
+    \draw[route alternative arrow] (discrete) --
+    node[route alternative label,right] {Differentiate} (discreteadj);
+    \draw<2->[adjoint chosen arrow] (model.south west) -- (continuous.north);
+    \draw<2->[adjoint chosen arrow] (continuous.south) -- (continuousnum.north);
+    \node<2->[adjoint chosen label] at (-1.25,-2.7) {Used in\\this thesis};
+  \end{tikzpicture}
+  \smallskip
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.47\linewidth}
+      \small
+      \begin{itemize}
+        \routeadvantage Explicit physical couplings
+        \routeadvantage Choice of adjoint discretisation
+        \routedrawback Derive boundary conditions
+        \routedrawback Possible numerical gradient mismatch
+      \end{itemize}
+    \end{column}
+    \begin{column}{.47\linewidth}
+      \small
+      \setbeamercovered{transparent=25}
+      \begin{uncoverenv}<1>
+        \begin{itemize}
+          \routeadvantage Numerical response gradient
+          \routedrawback Tied to the numerical scheme
+          \routedrawback Differentiate numerical couplings
+          \item[\(\rightarrow\)] Automatic differentiation (AD) recommended
+        \end{itemize}
+      \end{uncoverenv}
+    \end{column}
+  \end{columns}
+  \note{Sources: Giles and Pierce (2000), Sect. 4, https://doi.org/10.1023/A:1011430410075; dolfin-adjoint, https://www.dolfin-adjoint.org/en/stable/about/. Compare when the two routes discretise. In the continuous route, integration by parts gives the adjoint equations and boundary conditions. In the discrete route, exact differentiation of the algebraic residual gives the derivative on the chosen mesh, subject to solve accuracy. Automatic differentiation is recommended for complex codes but not mathematically required; the discrete adjoint may also be derived by hand. I chose the continuous route to expose the coupling terms and use the numerical methods available in each application. I check the computed sensitivities against finite differences.}
+\end{frame}

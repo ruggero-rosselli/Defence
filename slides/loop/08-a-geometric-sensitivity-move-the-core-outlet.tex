@@ -1,0 +1,26 @@
+% !TeX root = ../../defense.tex
+\begin{frame}[c]{A geometric sensitivity: move the core outlet}
+  \loopfigure{outlet}
+  \begin{overlayarea}{\linewidth}{3.35cm}
+    \only<1>{%
+        \begin{block}{Move the outlet at fixed inlet}
+          \[
+            x_{\mathrm{out}}=x_{\mathrm{in}}+\ell_{\mathrm{core}},
+            \qquad \delta x_{\mathrm{out}}=\delta\ell_{\mathrm{core}}
+          \]
+          The exchanger, total loop length and prescribed fission power stay fixed.
+        \end{block}}
+    \only<2>{%
+        \begin{block}{Example of a moving integration limit}
+          \[
+            m(\ell_{\mathrm{core}};\phi,\phi^*)
+            =\int_{x_{\mathrm{in}}}^{x_{\mathrm{out}}}
+            \phi^*\widehat{\Sigma}_f\phi\,\mathrm dx,
+            \qquad
+            \frac{\partial m}{\partial\ell_{\mathrm{core}}}
+            =\eval{\phi^*\widehat{\Sigma}_f\phi}_{x=x_{\mathrm{out}}^-}
+          \]
+          The fields are held fixed. The fission cross-section vanishes on the loop side.
+        \end{block}}
+  \end{overlayarea}
+\end{frame}

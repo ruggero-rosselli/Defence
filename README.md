@@ -37,6 +37,10 @@ The CEA Beamer structure comes from `beamercea`. The English draft retains the o
 
 ## Build the slides
 
+Slide sources are modular: the top-level files in `slides/` list the presentation order and declare sections, subsections and shared style environments. Each frame lives in its own descriptive `.tex` file under `slides/introduction/`, `methodology/`, `loop/`, `cavity/`, `adjoint/`, `conclusions/` or `backup/`. Edit a slide in its child file; reorder it or insert a new slide through the corresponding top-level file. The title page stays in `slides/titlepage.tex`.
+
+Every child file declares `defense.tex` as its LaTeX root, so LaTeX Workshop builds the complete deck from an open slide file. Formatting, source hashes and asset-source lookup include nested slide files recursively. The rehearsal script remains in `script.tex`.
+
 The title, subtitle, author, date and venue (`\defenseplace`) are set in `defense.tex`. The cover layout and full jury list are in `slides/titlepage.tex`, following the English title and jury membership recorded in the thesis's `frontmatter/covers/metadata.tex`. The cover retains the CEA theme's background and original CEA/ISAS logo placement. The square IPP emblem sits beside CEA/ISAS at the top, at the same 24 mm height. It is a vector-preserving extraction from the official IP Paris print artwork; source and crop details are in `graphics/branding/provenance.json`. The title spans the available width, with the jury below in two compact columns and shortened affiliations. The presentation labels Grégoire Allaire as thesis director and Maria-Adela Puscas, Cyril Patricot and François Madiot as supervisors. The CEA theme itself has no dedicated venue field.
 
 The single current PDF is `output/pdf/defense.pdf`. Every build updates that file. Earlier draft PDFs remain in Git history.

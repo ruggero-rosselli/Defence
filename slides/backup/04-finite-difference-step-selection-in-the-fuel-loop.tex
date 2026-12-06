@@ -1,0 +1,22 @@
+% !TeX root = ../../defense.tex
+\begin{frame}[c]{Finite-difference step selection in the fuel loop}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.60\linewidth}
+      \includegraphics[width=\linewidth]{assets/authored/methods/fd-step-full.pdf}
+    \end{column}
+    \begin{column}{.37\linewidth}
+      \begin{block}{Circulation velocity}
+        \(u_0=1.5\,\mathrm{m\,s^{-1}}\), 1,200 cells, upwind advection.
+        Two centred solves per step from the same nominal state.
+        Coupled residual tolerance \(10^{-10}\), at most 20 iterations.
+      \end{block}
+      \small
+      \[
+        S(h)=10^5u_0
+        \frac{\varrho(u_0+h)-\varrho(u_0-h)}{2h}
+      \]
+      \(S_{\mathrm{plateau}}=9.69724\,\mathrm{pcm}\), median over the sampled steps from \(h/u_0=10^{-5}\) to \(10^{-3}\).
+    \end{column}
+  \end{columns}
+  \note{Nineteen steps from \(h/u_0=10^{-14}\) to \(0.5\). Between \(0.1\) and \(0.01\) the deviation falls approximately quadratically. The signed deviation is relative to the median of four finite-difference samples on the plateau. Solver revision cf54c79. The archived data and reproduction settings are in assets/authored/methods/fd-step-velocity.json.}
+\end{frame}

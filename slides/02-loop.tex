@@ -1,160 +1,32 @@
-﻿\section{1D circulating-fuel model}
+% !TeX root = ../defense.tex
+\section{1D circulating-fuel model}
 \subsection{Model and physical balances}
 
 \begin{openingstyle}
-  \begin{frame}[c]{A periodic fuel loop}
-    \begin{columns}[c,onlytextwidth]
-      \begin{column}{.53\linewidth}
-        \loopopeningfigure
-        \begin{exampleblock}{MSFR reference case}
-          \small
-          \SI{3}{\giga\watt} fission power; \SI{4}{\second} circulation.\\
-          \SI{18}{\metre\cubed} of salt, half in the core.
-        \end{exampleblock}
-      \end{column}
-      \begin{column}{.44\linewidth}
-        \small
-        \begin{block}{Geometry and circulation}
-          Periodic 1D domain; constant cross-section.\\
-          Incompressible \(\Rightarrow\) uniform \(u\) (prescribed).\\
-          Core fission; volumetric HX cooling.
-        \end{block}
-        \begin{block}{Physical model}
-          6 neutron energy groups, 6 DNP groups and 3 decay-heat precursor groups.\\
-          Temperature-dependent nuclear data.\\
-          Prescribed HX temperature.
-        \end{block}
-        \begin{block}{Python implementation}
-          SciPy sparse solvers. Cell-centred finite volumes and upwind advection.\\
-          Fixed-point coupling at fixed fission power.
-        \end{block}
-      \end{column}
-    \end{columns}
-    \note{The reference parameters come from the 1D chapter's MSFR table. The periodic 1D circuit uses equivalent parameters chosen to reproduce the circulation time. Nuclear data use OpenMC at 700 degrees Celsius, followed by an averaged linear temperature law. The volumetric exchanger coefficient is zero outside the HX region. With constant cross-section, incompressibility gives a uniform velocity. Its magnitude is prescribed, so the momentum equations are not solved.}
-  \end{frame}
+  \input{slides/loop/01-a-periodic-fuel-loop}
 
-  \begin{frame}[c]{Three coupled balances}
-    \loopfigure[5.85cm]{coupling}
-  \end{frame}
+  \input{slides/loop/02-three-coupled-balances}
 
-  \begin{frame}[c]{The direct solution in the fuel loop}
-    \loopfigure[7.1cm]{temperature}
-  \end{frame}
+  \input{slides/loop/03-the-direct-solution-in-the-fuel-loop}
 \end{openingstyle}
 
 \subsection{Coupled adjoint formulation}
 
 \begin{openingstyle}
-  \begin{frame}[c]{The coupled adjoint of the fuel loop}
-    \textbf{Response: reactivity.}\enspace The converged direct state is known.
-    \alt<3->{\loopadjointfigure{neutronics}}{\loopadjointfigure{system}}
-    \uncover<2->{%
-        \begin{columns}[T,onlytextwidth]
-          \begin{column}{.48\textwidth}
-            \begin{block}{Prescribed fission power}
-              One scalar multiplier \(P^*\).
-            \end{block}
-          \end{column}
-          \begin{column}{.48\textwidth}
-            \begin{block}{Eigenvalue stationarity}
-              One common adjoint scale.
-            \end{block}
-          \end{column}
-        \end{columns}}
-    \uncover<3->{\openingmessage{Can we invert the neutronics operator?}}
-    \note{Follow script.tex, What the loop adjoint looks like. The compact sources denote the differentiated couplings in the thesis, not additional physical sources. The system is linear in the adjoint unknowns at the known direct state. The thermal source includes the temperature derivative of the coefficients, including the heating and power terms. P star belongs to the prescribed-power constraint; eigenvalue stationarity fixes the common scale for this reactivity response. On the final reveal focus the neutron and DNP block, keeping the other rows in place.}
-  \end{frame}
+  \input{slides/loop/04-the-coupled-adjoint-of-the-fuel-loop}
 
-  \begin{frame}[c]{Why the adjoint neutronics operator is singular}
-    \textbf{Response}\enspace reactivity \(J(y)=j(\keff)\).
-    \begin{block}{At the direct eigenvalue}
-      \blockequation{
-        M=A-\frac{F}{\keff},\qquad
-        M\varphi=0,\quad\varphi\ne0
-        \quad\Longrightarrow\quad \ker M\ne\{0\}
-        \quad\Longrightarrow\quad M^*\text{ is not invertible}
-      }
-    \end{block}
-    \uncover<2->{%
-        \begin{block}{The source must lie in the image of the adjoint operator}
-          \blockequation{
-            M^*\varphi^*=s^*\quad\Longrightarrow\quad
-            s^*\in\operatorname{Im}(M^*)=\bigl(\ker M\bigr)^\perp
-            \quad\Longleftrightarrow\quad \sprod{\varphi}{s^*}=0
-          }
-          Choose the power-constraint multiplier \(P^*\) to enforce compatibility.
-        \end{block}}
-    \uncover<3->{%
-        \begin{exampleblock}{Normalise the whole coupled adjoint}
-          For reactivity, rescale \((\varphi^*,d^*,T^*,P^*)\) together so that
-          \blockequation{\sprod{F\varphi}{\varphi^*}=-1}
-        \end{exampleblock}}
-    \note{The Fredholm assumption gives closed range, and the simple direct eigenmode spans the kernel. The orthogonal complement is required: the source is orthogonal to the direct null mode. The power multiplier enforces this condition in the neutronics equation. Stationarity with respect to the multiplication factor fixes the scale of the whole reactivity adjoint.}
-  \end{frame}
+  \input{slides/loop/05-why-the-adjoint-neutronics-operator-is-singular}
 
-  \begin{frame}[c]{One iteration of the split adjoint}
-    \alt<1>{\loopfigure[2.35cm]{adjoint-sweep}}{\loopfigure[2.35cm]{adjoint-sweep-neutronics}}
-    \uncover<2->{%
-        \begin{block}{Split fission production between the two iterates}
-          \centering
-          \begin{tikzpicture}[x=1cm,y=1cm]
-            \path[use as bounding box] (-7,.45) rectangle (7,-2.8);
-            \node[inner sep=0pt] (split) at (0,0) {\(\displaystyle
-              \p{A^*-\alert{(1-\varepsilon)\frac{F^*}{\keff}}}\varphi^*_{n+1}
-              =s_n^*+\alert{\varepsilon\frac{F^*}{\keff}}\varphi^*_n\)};
-            \node<3->[split limit] (zero) at (-3.55,-2.15)
-              {\splitlimitcase{Singular operator}{\p{A^*-\frac{F^*}{\keff}}\varphi^*_{n+1}=s_n^*}};
-            \node<4->[split limit] (one) at (3.55,-2.15)
-              {\splitlimitcase{Full split}{A^*\varphi^*_{n+1}=s_n^*+\frac{F^*}{\keff}\varphi^*_n}};
-            \draw<3->[split branch] (split.south) --
-              node[split branch label] {\(\varepsilon=0\)} (zero.north);
-            \draw<4->[split branch] (split.south) --
-              node[split branch label] {\(\varepsilon=1\)} (one.north);
-          \end{tikzpicture}
-        \end{block}}
-    \note{Show the complete coupled iteration first. On the next click mute energy and decay heat, focus neutronics and reveal the general split equation. Then follow the labelled epsilon=0 branch to the singular operator, then the epsilon=1 branch to the full split and the fission action on the previous iterate. At convergence the two iterates coincide and the original equation is recovered.}
-  \end{frame}
+  \input{slides/loop/06-iterative-solution-scheme-for-the-coupled-adjoint}
 
-  \begin{frame}[c]{Effect of the shift on adjoint convergence}
-    \loopfigure[4.85cm]{shift-convergence}
-    \openingcaption{300 iterations per run. The residual floor shows the median and interquartile range over the final 50 iterations of three repeats.}
-  \end{frame}
+  \input{slides/loop/07-effect-of-the-shift-on-adjoint-convergence}
 \end{openingstyle}
 
 \subsection{Results and sensitivity checks}
 
 \begin{openingstyle}
-  \begin{frame}[c]{A geometric sensitivity: move the core outlet}
-    \loopfigure{outlet}
-    \begin{overlayarea}{\linewidth}{3.35cm}
-      \only<1>{%
-          \begin{block}{Move the outlet at fixed inlet}
-            \[
-              x_{\mathrm{out}}=x_{\mathrm{in}}+\ell_{\mathrm{core}},
-              \qquad \delta x_{\mathrm{out}}=\delta\ell_{\mathrm{core}}
-            \]
-            The exchanger, total loop length and prescribed fission power stay fixed.
-          \end{block}}
-      \only<2>{%
-          \begin{block}{Example of a moving integration limit}
-            \[
-              m(\ell_{\mathrm{core}};\phi,\phi^*)
-              =\int_{x_{\mathrm{in}}}^{x_{\mathrm{out}}}
-              \phi^*\widehat{\Sigma}_f\phi\,\mathrm dx,
-              \qquad
-              \frac{\partial m}{\partial\ell_{\mathrm{core}}}
-              =\eval{\phi^*\widehat{\Sigma}_f\phi}_{x=x_{\mathrm{out}}^-}
-            \]
-            The fields are held fixed. The fission cross-section vanishes on the loop side.
-          \end{block}}
-    \end{overlayarea}
-  \end{frame}
+  \input{slides/loop/08-a-geometric-sensitivity-move-the-core-outlet}
 
-  \begin{frame}[c]{Sixteen reactivity sensitivities from one adjoint}
-    \loopfigure[5cm]{verification}
-    \begin{exampleblock}{Comparison with centred finite differences}
-      All discrepancies below \(0.01\%\) on the reference mesh. Centred differences required 32 perturbed direct solves for the same 16 inputs.
-    \end{exampleblock}
-  \end{frame}
+  \input{slides/loop/09-sixteen-reactivity-sensitivities-from-one-adjoint}
 
 \end{openingstyle}

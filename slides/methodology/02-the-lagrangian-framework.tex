@@ -1,0 +1,24 @@
+% !TeX root = ../../defense.tex
+\begin{frame}[c]{The Lagrangian framework}
+  \begin{centredblocks}
+    \[
+      \Lagr\p{\alpha;y,y^*}
+      = \underbrace{J(y)}_{\text{response}}
+      + \underbrace{\sprod{R(\alpha,y)}{y^*}}_{\text{residuals paired with multipliers}}
+    \]
+    \uncover<2->{%
+        \begin{block}{Vary the multipliers to recover the direct problem}
+          \blockequation{\partial_{y^*}\Lagr=0\quad\Longrightarrow\quad \alert<2>{y=y_\alpha}}
+        \end{block}}
+    \uncover<3->{%
+        \begin{block}{Vary the state to obtain the adjoint problem}
+          \blockequation{\partial_y\Lagr=0\quad\Longrightarrow\quad \alert<3>{y^*=y^*_\alpha}}
+        \end{block}}
+    \uncover<4->{%
+        \begin{exampleblock}{Vary an input to evaluate the sensitivity}
+          \blockequation{\frac{\mathrm d\mathcal{J}}{\mathrm d\alpha_k}
+            =\left.\frac{\partial\Lagr}{\partial\alpha_k}\right|_{(y,y^*)=(y_\alpha,y^*_\alpha)}}
+        \end{exampleblock}}
+  \end{centredblocks}
+  \note{The state is y and the operating constraints are part of R. The prescribed-power residual is an example of a scalar constraint with its own multiplier. Stationarity with respect to the multipliers recovers the direct problem. Stationarity with respect to the state removes the state-variation terms. Evaluate the explicit input derivative with both solutions held fixed. The same direct and adjoint solutions serve all input directions for this response.}
+\end{frame}
