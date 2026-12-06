@@ -9,7 +9,7 @@ import sys
 from opening_figures import ROOT, BLUE, RED
 
 OUT=ROOT/'assets/authored/sensitivity-validation'
-NAMES=('fd-uniform','fd-forward','fd-adapted','sharp','smooth')
+NAMES=('fd-uniform','fd-uniform-step','fd-forward','fd-forward-step','fd-adapted','sharp','smooth')
 LABELS={'D':'Diffusion','SIGMA_T':'Total cross-sections','SIGMA_F':'Fission cross-sections',
  'SIGMA_S':'Scattering','E_FISS':'Fission energy','NU_neut':'Neutron yield',
  'CHI_P':'Prompt spectrum','CHI_D':'Delayed spectrum','BETA':'Delayed fractions',
@@ -51,6 +51,63 @@ def ensure_figures():
     subprocess.run([str(python),__file__,'--generate'],cwd=ROOT,check=True)
 
 
+def plot_step_mechanism(plt, name):
+    """Qualitative mechanisms only: these are not fitted cavity sweep data."""
+    import numpy as np
+    from matplotlib.ticker import LogLocator, NullFormatter
+    from opening_figures import PALETTE
+    h=np.logspace(-8,-1,240)
+    fig=plt.figure(figsize=(15.8/2.54,7.1/2.54))
+    if name=='fd-uniform-step':
+        cases=[(.09,'Parameter A',1e-7,1e-5),(.57,'Parameter B',8e-4,2e-2)]
+        for left,title,lo,hi in cases:
+            ax=fig.add_axes([left,.25,.36,.53])
+            slope=1+.55*np.tanh(.20*h/hi)+.22*np.tanh(lo/h)*np.sin(4*np.log(h))
+            ax.axvspan(lo,hi,color=PALETTE['cool_tint'])
+            ax.axhline(1,color='.6',lw=.7,ls='--')
+            ax.plot(h,slope,color=BLUE,lw=1.1)
+            ax.axvline(1e-4,color=RED,lw=1.2)
+            ax.text(1e-4,1.56,r'$h=10^{-4}$',ha='center',color=RED,fontsize=9)
+            ax.set_title(title,fontsize=11)
+            ax.text((lo*hi)**.5,.72,'Plateau',ha='center',fontsize=9)
+            ax.set_ylim(.65,1.65)
+            ax.set_yticks([])
+            ax.set_ylabel('Estimated sensitivity',fontsize=9)
+        fig.text(.5,.91,'One relative step can miss different plateaux',ha='center',fontsize=12)
+        fig.text(.27,.055,'Too large: truncation error',ha='center',fontsize=10)
+        fig.text(.75,.055,'Too small: numerical noise',ha='center',fontsize=10)
+    else:
+        ax=fig.add_axes([.15,.25,.71,.53])
+        # A smooth scalar response plus illustrative solver noise.
+        noise=.06*np.tanh(1e-6/h)*np.sin(4*np.log(h))
+        forward=1+3*h+noise
+        centred=1+2*h*h+noise
+        ax.axvspan(2e-5,2e-3,color=PALETTE['cool_tint'])
+        ax.axhline(1,color='.6',lw=.7,ls='--',label='Exact derivative')
+        ax.plot(h,forward,color=RED,lw=1.2,label=r'Forward: $\mathcal{O}(h)$')
+        ax.plot(h,centred,color=BLUE,lw=1.2,label=r'Centred: $\mathcal{O}(h^2)$')
+        ax.set_ylim(.92,1.32)
+        ax.set_yticks([])
+        ax.set_ylabel('Estimated sensitivity',fontsize=9)
+        ax.legend(loc='upper left',frameon=False,fontsize=9)
+        ax.text(.95,.35,'Truncation error',transform=ax.transAxes,ha='right',fontsize=9)
+        fig.text(.5,.91,'Adapting the step does not remove forward truncation error',ha='center',fontsize=11)
+        fig.text(.5,.055,'Centred differences cancel the leading first-order error',ha='center',fontsize=10)
+    for ax in fig.axes:
+        ax.set_xscale('log')
+        ax.set_xlim(1e-8,1e-1)
+        ax.set_xticks([1e-8,1e-6,1e-4,1e-2])
+        ax.xaxis.set_minor_locator(LogLocator(base=10,subs=range(2,10),numticks=100))
+        ax.xaxis.set_minor_formatter(NullFormatter())
+        ax.tick_params(axis='x',labelsize=9,which='major')
+        ax.tick_params(axis='x',length=2,which='minor')
+        ax.spines[['top','right']].set_visible(False)
+        ax.set_xlabel(r'$h=\left|\delta\alpha_k/\alpha_k\right|$',fontsize=10)
+    fig.text(.97,.005,'Schematic',ha='right',fontsize=8,color='.45')
+    fig.savefig(OUT/f'{name}.pdf')
+    plt.close(fig)
+
+
 def generate():
     os.environ['TEXINPUTS']=ROOT.as_posix()+os.pathsep+os.environ.get('TEXINPUTS','')
     import matplotlib as mpl
@@ -61,6 +118,9 @@ def generate():
       'pgf.preamble':r'\usepackage[T1]{fontenc}\usepackage{defensefonts}\usepackage{amsmath}',
       'font.family':'serif','font.size':9,'text.usetex':True,'savefig.transparent':True})
     for name in NAMES:
+        if name.endswith('-step'):
+            plot_step_mechanism(plt,name)
+            continue
         fd=name.startswith('fd-')
         filename='forward-fd-vs-centred-fd.csv' if fd else 'sharp-vs-smooth-lid-sensitivities.csv'
         rows=sequential_fd_rows() if fd else list(csv.DictReader((OUT/filename).open()))
