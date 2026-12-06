@@ -313,11 +313,15 @@ I implemented the weak forms in FreeFEM on one structured $100\times100$ mesh. I
 
 These are vertical cuts through the cavity. Look at the zooms on the temperature and precursor activity. The earlier unstabilised quadratic calculation shows small downstream oscillations. Those oscillations disappear with the stabilised linear calculation, and the resulting cuts agree more closely with the comparison codes along BB$'$. This comparison changes both the polynomial order and the stabilisation.
 
+\subsubsection*{Reactivity effect across the benchmark}
+
+The table compares the reactivity effect of coupling the physics at four operating points. Across all thirty points in the benchmark grid, FreeFEM agrees with CEA's diffusion calculation to within $2.7\,\mathrm{pcm}$ for this effect. The rightmost column is the operating point I will use for the adjoint.
+
 \subsubsection*{The fully coupled reference state}
 
 At the reference point I impose a lid speed of $0.5\,\mathrm{m\,s^{-1}}$ and a fission power of $1\,\mathrm{GW}$. The four maps show how the fields fit together. Fission supplies heat, the flow transports it, and temperature feeds back on the nuclear coefficients. The precursor activity shows where delayed neutrons are emitted after the precursors have been carried by the flow.
 
-The table compares the reactivity effect of coupling the physics at four operating points. The rightmost column is the reference case. Across all thirty points in the benchmark grid, FreeFEM agrees with CEA's diffusion calculation to within $2.7\,\mathrm{pcm}$ for this effect. I now take the reference state and check its derivatives independently.
+I now take this converged reference state as the starting point for the adjoint and check its derivatives independently.
 
 \subsection{Sensitivity problem and split solve}
 
