@@ -314,7 +314,10 @@
 \newcommand{\routedrawback}{\item[\textcolor{CEAred}{\(-\)}]}
 
 % Labelled limiting cases beneath the split-adjoint equation.
+\usetikzlibrary{shadows}
 \tikzset{
+  adjoint recall photo/.style={draw=CEAgrey!40,fill=white,inner sep=5pt,
+      rotate=2,drop shadow={opacity=.16,shadow xshift=1.5pt,shadow yshift=-1.5pt}},
   adjoint shift hint/.style={draw=CEAblue!65,dashed,rounded corners=3pt,
       fill=CEAblue!4,inner sep=6pt,font=\small,align=center},
   split limit/.style={align=center,text width=6.4cm,inner sep=0pt},

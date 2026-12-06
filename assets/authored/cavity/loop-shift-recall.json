@@ -1,0 +1,15 @@
+{
+  "source_pdf": "output/pdf/defense.pdf",
+  "source_pdf_sha256": "615ced79720f73278585b86ce6b8de659100ad6562fb0205767fe2061324f734",
+  "source_tex": "slides/loop/06-iterative-solution-scheme-for-the-coupled-adjoint.tex",
+  "source_tex_sha256": "b154929ed03b88142623670e8097a5ca6a39883842a84827e69ad2ccf1b5a6cd",
+  "physical_page": 78,
+  "crop_points": [
+    138.0,
+    124.0,
+    317.0,
+    158.0
+  ],
+  "command": "python tools/capture_loop_shift.py",
+  "output_sha256": "b0df73ff77fb2187d0f65b6f891601aac3f1451ef793c28a8836b192663dc17b"
+}

@@ -55,6 +55,7 @@ if name == 'defense':
                 *sorted((ROOT/'assets/authored/sensitivity').glob('*')),
                 *sorted((ROOT/'assets/authored/methods').glob('*')),
                 ROOT/'tools/cavity_figures.py',
+                ROOT/'tools/capture_loop_shift.py',
                 *sorted((ROOT/'assets/authored/cavity').glob('*')),
                 ROOT/'tools/loop_figures.py', ROOT/'tools/loop_adjoint_figures.py', ROOT/'tools/physics_palette.py',
                 ROOT/'tools/poisson_figure.py', ROOT/'tools/run_poisson_example.py',
