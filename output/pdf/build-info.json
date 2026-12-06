@@ -9,7 +9,7 @@
     "defense.tex"
   ],
   "latexmk": "Initial Win CP for (console input, console output, system): (CP850, CP65001, CP1252)\nI changed them all to CP1252\nLatexmk, John Collins, 9 March 2026. Version 4.88",
-  "sha256": "dc197f24675cca75bf4803bab4b15984fb287cd585f65e0353886dfc0e6a3024",
+  "sha256": "8f6c2239e1affb6c7bb166c37ddfcbef3364cba71d68b16b88d5690b7f5a40eb",
   "source_files": {
     "defense.tex": "742fee7a1ec480b1812179436de252e5dc92878f02d03bc0a175f2d934375266",
     "latexmkrc": "d2f7da33fbad67ff399b40977981a7a8b58c8a158f5645e2ec251acacff5f371",
@@ -21,7 +21,7 @@
     "preamble.tex": "37897412bea257281dbbac4fdea70204e49e03bdd0cfa69f3fa021953b85320f",
     "references.bib": "60002557f5f117f74f344592db7b3b0314ab34b122ffd96d8654a473bca4e6f8",
     "beamerthemeCEA23.sty": "7fc3a19f0f8758f125238ca31c52e7de1e0d4ae43b08fa4e744b2394434dcec6",
-    "defensestyle.sty": "370c06c596aa312e6956e70c027a3b151706581d5c9918c3fd0ada102ffb0211",
+    "defensestyle.sty": "c97ff9717d24b9807701600c863a5569f67411bd90ed0432923c16437153ff3a",
     "defensefonts.sty": "55c6778b3d95bf510b6aba9c1af390f9c7f6f95f69563c4c0c8f66858591f810",
     "tools/opening_figures.py": "cbcbfea959965bf4d7a2074abbaa9414f31981bfe4083802df6025ca3cf8eca2",
     "tools/import_thesis_couplings.py": "09a4c5ddc9cb86b91e02e675bf15a2d60854b545c57c64686902f7cdf5418f5f",
@@ -134,7 +134,7 @@
     "slides/backup/04-finite-difference-step-selection-in-the-fuel-loop.tex": "99ed5d8ed8c72506b9e4173336ea914d2bf1e8bfe3a03d6f89a5f025324668d5",
     "slides/backup/05-why-the-prompt-adjoint-block-is-invertible.tex": "ab31c57405cb9e11ed3c5825557081a7aab89eea7d14c3542b81e04695b7b53b",
     "slides/backup.tex": "4b8ecd9234f123ea9db7427d15b60979416c395b56f5f17fbfbce5ab21d11d15",
-    "slides/cavity/01-freefem-for-the-coupled-cavity.tex": "b1c3d2b880205b41405fbe7e2770c465f2afe3a356d8fa620907b785ffbe3061",
+    "slides/cavity/01-freefem-for-the-coupled-cavity.tex": "91adec5a7cc86d9cf13e8c95042a7e83b9fb87b33ae0a8dd08571cdcdaf59644",
     "slides/cavity/02-a-cavity-with-solved-flow.tex": "0102e0b00a477999f75de903c3201fd3ca6652c87a19e9926d950e8b7a3f307a",
     "slides/cavity/03-the-cavity-closes-the-flow-feedback-loop.tex": "c15cfbe6104e830e45de96cd858943543f1f1e6b0bb5c2144aea7fd9fc0a92de",
     "slides/cavity/04-stabilising-heat-and-precursor-transport.tex": "0f741f9946de2fd10be68196b15a9a4aa71f96d8c4fa642e5f30b533b907118f",

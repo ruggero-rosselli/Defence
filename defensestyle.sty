@@ -337,5 +337,9 @@
   \small\begin{itemize}\setlength{\itemsep}{1pt}}{\end{itemize}}
 \lstdefinestyle{freefemexample}{style=freefemcode,
   basicstyle=\ttfamily\fontsize{7.5}{9}\selectfont,linewidth=\linewidth}
+\newenvironment{freefemexamplebox}{%
+  \begingroup\setbeamercolor{block body example}{fg=black,bg=CEAblue!3}%
+  \begin{exampleblock}{Example: a Poisson problem}%
+}{\end{exampleblock}\endgroup}
 \newcommand{\freefempoisson}{%
   \par\centering\includegraphics[width=\linewidth,height=3.2cm,keepaspectratio]{assets/authored/poisson/solution.pdf}\par}

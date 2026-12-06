@@ -13,12 +13,12 @@
       \end{freefemfeatures}
     \end{column}
     \begin{column}{.54\textwidth}
-      \begin{exampleblock}{Example: a Poisson problem}
+      \begin{freefemexamplebox}
         \centering
         \(-\Delta u=1,\quad\Omega=[0,1]^2,\quad u|_{\partial\Omega}=0\)
         \lstinputlisting[style=freefemexample]{examples/poisson.edp}
         \freefempoisson
-      \end{exampleblock}
+      \end{freefemexamplebox}
     \end{column}
   \end{columns}
   \note{FreeFEM is a C++-like finite-element language, not a C++ source wrapper. The standalone example solves minus Laplacian u equals one on the unit square with zero Dirichlet conditions. The heatmap uses the actual solution of the displayed 20 by 20 P1 example, run with FreeFem++ 4.17 on fisso. FreeFEM supplies assembly, spaces and solvers; we supply the coupled direct and continuous adjoint weak forms. PyFreeFEM is an available Python interface, not a dependency of the calculations presented here. Sources: https://freefem.org/ (Pre-built physics); https://doc.freefem.org/introduction/; https://doc.freefem.org/tutorials/poisson.html; https://doc.freefem.org/documentation/finite-element.html; https://doc.freefem.org/documentation/petsc/index.html; https://pyfreefem.readthedocs.io/en/latest/language.html.}
