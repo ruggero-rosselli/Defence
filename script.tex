@@ -95,7 +95,7 @@ The first comes from Schmitt and colleagues, who considered a sodium-cooled fast
 
 The figure shows a step in the optimisation: material interfaces move, changing the arrangement of fissile material, fertile material, sodium plenum and reflector. Each small displacement changes neutron production, absorption and leakage, and therefore changes the response. Sensitivities tell the algorithm which interface displacements reduce that response. Successive steps seek an improved geometry while respecting constraints on fuel volume, nominal criticality and power distribution. The study also adjusts the plutonium distribution.
 
-The point here is the information needed to choose the next step. Before discretisation, the interface displacement is a field: there are infinitely many possible deformation directions. Describing the interface by many movable points gives a large set of design variables, and we need the response derivative for each direction. The figure illustrates an optimisation step, rather than a finished engineering design.
+The point here is the information needed to choose the next step. I call the sodium-density reactivity effect $\Delta\varrho_{\mathrm{Na}}$. The slide writes its shape sensitivity schematically as $s=\mathrm{d}(\Delta\varrho_{\mathrm{Na}})/\mathrm{d}\,\text{shape}$. Before discretisation, the interface displacement is a field: there are infinitely many possible deformation directions. Describing the interface by many movable points gives a large set of design variables, and we need the response derivative for each direction. The figure illustrates an optimisation step, rather than a finished engineering design.
 
 \subsubsection*{Propagate many uncertain nuclear data}
 

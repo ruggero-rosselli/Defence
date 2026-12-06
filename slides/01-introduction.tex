@@ -183,9 +183,18 @@
       \end{column}
     \end{columns}
     \medskip
-    \begin{alertblock}{Which interface displacement improves the response?}
-      Sensitivities guide successive geometry updates.
-    \end{alertblock}
+    \begin{uncoverenv}<2->
+      \begin{alertblock}{Which interface displacement improves the response?}
+        \begin{columns}[c,onlytextwidth]
+          \begin{column}{.55\linewidth}
+            Sensitivities guide successive geometry updates.
+          \end{column}
+          \begin{column}{.4\linewidth}
+            \centering\(\displaystyle s=\frac{\mathrm{d}\left(\Delta\varrho_{\mathrm{Na}}\right)}{\mathrm{d}\,\text{shape}}\)
+          \end{column}
+        \end{columns}
+      \end{alertblock}
+    \end{uncoverenv}
     \note{Begin with the design question. Identify fissile and fertile regions, plenum and reflector. The figure shows one optimisation step, not a final design. Explain that moving an interface changes neutron production, absorption and leakage. The study also adjusts the plutonium distribution. Distinguish the sodium-density perturbation defining the response from the interface displacements used to optimise it.}
   \end{frame}
 
@@ -235,7 +244,7 @@
 
 % Thesis background chapter, Applications to Reactor Physics.
 \begin{openingstyle}
-  \begin{frame}[c]{Adjoints In Neutronics}
+  \begin{frame}[c]{Adjoint Methods In Neutronics}
     % Title crops from the first pages of the Springer previews and the OSTI scan.
     \historyrow{1}{block}{Classical perturbation theory (CPT)}
     {The adjoint neutron flux weights changes that affect reactivity.}
