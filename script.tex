@@ -101,7 +101,7 @@ The point here is the information needed to choose the next step. I call the sod
 
 The second example keeps the design fixed and asks how uncertain few-group coefficients affect a prediction. These are the effective coefficients used in the neutron diffusion model: diffusion coefficients $D^g$, macroscopic total and fission cross-sections $\Sigma_t^g$ and $\Sigma_f^g$, and scattering transfers $\Sigma_{s,0}^{g'\to g}$ between energy groups.
 
-The figure arranges the coefficients as group vectors and a scattering matrix, as in the six-group model used in my thesis. Each small bell curve represents uncertainty in one coefficient. Even with only six energy groups, the scattering matrix has 36 entries, in addition to the group-wise diffusion, total and fission coefficients. Here, however, we want the uncertainty of one scalar prediction: reactor reactivity at prescribed fission power.
+The figure arranges the coefficients as group vectors and a scattering matrix, as in the six-group model used in my thesis. Each small bell curve represents uncertainty in one coefficient. Even with only six energy groups, the scattering matrix has 36 entries, in addition to the group-wise diffusion, total and fission coefficients. Here, however, we want the uncertainty of one scalar prediction: reactor reactivity.
 
 Changing any of these coefficients changes the neutron balance. In a coupled calculation, the resulting changes in heat deposition, temperature and flow also affect the reactivity. We therefore need its sensitivities to all the selected nuclear data, including those induced changes in the coupled state.
 

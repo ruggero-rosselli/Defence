@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 from opening_figures import BLUE, RED, INK, PALETTE
-from physics_palette import PHYSICS, split_fill
+from physics_palette import PHYSICS
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets/authored/loop-adjoint'
@@ -39,7 +39,8 @@ def generate():
     import matplotlib as mpl
     mpl.use('pgf')
     import matplotlib.pyplot as plt
-    from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+    from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Rectangle
+    from copy import copy
     mpl.rcParams.update({
         'pgf.texsystem': 'pdflatex', 'pgf.rcfonts': False, 'text.usetex': True,
         'pgf.preamble': r'\usepackage[T1]{fontenc}\usepackage{defensefonts}\usepackage{amsmath,amssymb}',
@@ -73,7 +74,14 @@ def generate():
                 boxstyle='round,pad=.03,rounding_size=.07', fc=fill, ec=colour, lw=.9)
             ax.add_patch(panel)
             if i == 0:
-                split_fill(ax, panel, PHYSICS['dnp'])
+                # Stack the identities: fluxes above, DNPs below.
+                lower = Rectangle((3.72, y-.49), 6.26, .49,
+                                  facecolor=PHYSICS['dnp'], edgecolor='none')
+                lower.set_clip_path(panel)
+                ax.add_patch(lower)
+                border = copy(panel)
+                border.set_facecolor('none')
+                ax.add_patch(border)
             ax.text(6.85, y, equation, ha='center', va='center', color=text_colour, fontsize=11)
             ax.add_patch(FancyArrowPatch((10.62, y), (10.02, y), arrowstyle='-|>',
                 color=colour, lw=1, mutation_scale=9))

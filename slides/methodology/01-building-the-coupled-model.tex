@@ -1,5 +1,5 @@
 % !TeX root = ../../defense.tex
-\begin{frame}{Building the coupled model}
+\begin{frame}{Building a coupled model}
   \slidesplit{1,4,8,9,11,14}
   \modelprogress
   \begin{modelequations}
@@ -80,7 +80,7 @@
       \only<11-13>{
           \only<11>{\modelheading{Operator form}{Time-dependent balances}}
           \only<12>{\modelheading{Take the stationary limit}{Time derivatives vanish}}
-          \only<13>{\modelpairheading{Isolate the neutron--precursor block}{At fixed $T$ and $u$}}
+          \only<13>{\modelpairheading[physics neutron stack]{Isolate the neutron--precursor block}{At fixed $T$ and $u$}}
           \begin{center}
             \begin{tikzpicture}
               \matrix (balances) [modelbalances] {
@@ -112,11 +112,11 @@
           \end{center}
         }
       \only<14>{
-          \modelpairheading{Collect the stationary neutron--precursor balance}{$\varphi=(\phi,c)$}
+          \modelpairheading[physics neutron stack]{Collect the stationary neutron--precursor balance}{$\varphi=(\phi,c)$}
           \noindent\makebox[\linewidth][c]{%
             \begin{tikzpicture}[modelwalk]
               \modelwalkpositions
-              \node at (modeltop) {\modelphysicsbox{\begin{aligned}
+              \node at (modeltop) {\modelphysicsbox[physics neutron stack]{\begin{aligned}
                     (L-H)\phi-S_dc & =F_p\phi \\ Bc&=F_d\phi
                   \end{aligned}}};
               \node[anchor=center] at (modelarrow) {$\Downarrow$};
@@ -130,10 +130,10 @@
             \end{tikzpicture}}
         }
       \only<15-18>{
-          \only<15>{\modelpairheading{Write the block balance compactly}{Physical critical balance}}
-          \only<16>{\modelpairheading{Introduce the multiplication factor}{Scale fission production}}
-          \only<17>{\modelpairheading{Solve for the eigenpair}{Multiplication factor and neutron--precursor shape}}
-          \only<18>{\modelpairheading{Normalise the coupled state}{Prescribed fission power}}
+          \only<15>{\modelpairheading[physics neutron stack]{Write the block balance compactly}{Physical critical balance}}
+          \only<16>{\modelpairheading[physics neutron stack]{Introduce the multiplication factor}{Scale fission production}}
+          \only<17>{\modelpairheading[physics neutron stack]{Solve for the eigenpair}{Multiplication factor and neutron--precursor shape}}
+          \only<18>{\modelpairheading[physics neutron stack]{Normalise the coupled state}{Prescribed fission power}}
           \noindent\makebox[\linewidth][c]{%
             \begin{tikzpicture}[modelwalk]
               \modelwalkpositions
@@ -145,7 +145,7 @@
                   \underbrace{\begin{pmatrix}\phi\\c\end{pmatrix}}_{\varphi}
                 $};
               \node[anchor=center] at (modelarrow) {$\Downarrow$};
-              \node at (modelresult) {\modelphysicsbox{A(T,u)\alert<17>{\varphi}=
+              \node at (modelresult) {\modelphysicsbox[physics neutron stack]{A(T,u)\alert<17>{\varphi}=
                   \only<16->{\alert<16-17>{\frac{1}{\keff}}}F(T)\alert<17>{\varphi}}};
               \node<18> at (modelconstraint) {$\displaystyle
                     \underbrace{\int_\Omega p_{\mathrm{fis}}(\phi)\,\mathrm{d}x=P_{\mathrm{fis}}}_{\text{prescribed total fission power}}

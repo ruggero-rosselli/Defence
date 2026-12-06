@@ -20,7 +20,7 @@ LOOP_PALETTE = {**PALETTE, 'inactive': '#8a8a8a', 'inactive_fill': '#f1f1f1',
 
 def source_hash():
     # Sweep figures depend only on shared setup and their own drawing code.
-    source = Path(__file__).read_text(encoding='utf-8').split('    def log_grid(axis):', 1)[0]
+    source = Path(__file__).read_text(encoding='utf-8').split('\n    def log_grid(axis):', 1)[0]
     inputs = [ROOT / 'tools/physics_palette.py', ROOT / 'requirements-figures.txt',
               ROOT / 'defensefonts.sty', ROOT / 'tools/opening_figures.py']
     content = source + ''.join(path.read_text(encoding='utf-8') for path in inputs) + json.dumps(PHYSICS, sort_keys=True)
@@ -140,11 +140,11 @@ def generate(only_adjoint_sweep=False, only_verification=False, only_coupling=Fa
                 energy_colour, energy_fill, text_colour=energy_colour)
             box(axis, 7, 1.5, 'Decay heat', r'Find $d^*$ and $P^*$',
                 decay_colour, decay_fill, text_colour=decay_colour)
-            box(axis, 12, 1.5, 'Neutronics', r'Find $\varphi^*$',
-                neutronics_colour, neutronics_fill, text_colour=INK, paired=True)
+            box(axis, 12, 1.5, 'Neutronics + DNPs', r'Find $\varphi^*$',
+                neutronics_colour, neutronics_fill, width=3.5, text_colour=INK, paired=True)
             arrow_colour = LOOP_PALETTE['inactive'] if neutronics_only else INK
             arrow(axis, (3.57, 1.5), (5.43, 1.5), arrow_colour)
-            arrow(axis, (8.57, 1.5), (10.43, 1.5), arrow_colour)
+            arrow(axis, (8.57, 1.5), (10.18, 1.5), arrow_colour)
             cycle_colour = LOOP_PALETTE['inactive'] if neutronics_only else BLUE
             axis.plot([12, 12, 2], [1.05, .25, .25], color=cycle_colour, lw=.85)
             arrow(axis, (2, .25), (2, 1.04), cycle_colour)
@@ -213,7 +213,7 @@ def generate(only_adjoint_sweep=False, only_verification=False, only_coupling=Fa
             return
 
     figure, axis = canvas(5.65)
-    box(axis, 6.05, 4.85, 'Neutronics', r'$k_{\mathrm{eff}},\ \phi,\ c$', BLUE, PHYSICS['neutronics'], width=3.5, paired=True)
+    box(axis, 6.05, 4.85, 'Neutronics + DNPs', r'$k_{\mathrm{eff}},\ \phi,\ c$', BLUE, PHYSICS['neutronics'], width=3.5, paired=True)
     box(axis, 2.05, .83, 'Decay heat', r'$d_i$', INK, heat, width=3.5)
     box(axis, 11.95, .83, 'Energy balance', r'$T$', RED, energy, width=3.5)
     arrow(axis, (5.12, 4.39), (2.28, 1.31))

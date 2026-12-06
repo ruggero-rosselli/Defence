@@ -1,6 +1,6 @@
 """Split the combined neutronics fill in the original vector cavity diagram.
 
-Preserve all original paths, text and arrows; change only the blue node's fill.
+Preserve the original geometry and arrows; adapt the combined node fill and labels.
 """
 import hashlib
 import json
@@ -62,38 +62,46 @@ def ensure_figure():
         raise ValueError('Original vector fill layout changed; inspect before adapting.')
     # Replace just the original tuple's text object with the agreed ordering.
     removed = 0
+    headings_removed = 0
     for xref in page.get_contents():
         stream = doc.xref_stream(xref).decode('latin1')
         def reorder(match):
-            nonlocal removed
+            nonlocal removed, headings_removed
+            if '(Neutronics) Tj' in match[0]:
+                headings_removed += 1
+                return ''
             if '(\x1e;)' in match[0] and '(k)' in match[0]:
                 removed += 1
                 return ''
             return match[0]
         stream = re.sub(r'BT\b.*?\bET', reorder, stream, flags=re.S)
         doc.update_stream(xref, stream.encode('latin1'))
-    if removed != 1:
+    if removed != 1 or headings_removed != 1:
         raise ValueError('Expected exactly one original flux/precursor/eigenvalue tuple.')
     work = ROOT / 'build/cavity-coupling-colours'
     work.mkdir(parents=True, exist_ok=True)
-    (work / 'tuple.tex').write_text(
-        r'\documentclass[12pt,border=0pt]{standalone}' '\n'
-        r'\usepackage[T1]{fontenc}\usepackage{defensefonts}' '\n'
-        r'\begin{document}\((k_{\mathrm{eff}},\phi,c)\)\end{document}' '\n')
-    result = subprocess.run(['pdflatex', '-interaction=nonstopmode', '-halt-on-error', 'tuple.tex'],
-        cwd=work, capture_output=True,
-        env={**os.environ, 'TEXINPUTS': ROOT.as_posix()+os.pathsep+os.environ.get('TEXINPUTS','')})
-    if result.returncode:
-        raise RuntimeError(result.stdout.decode(errors='replace')[-2000:])
-    label = pymupdf.open(work / 'tuple.pdf')
-    width, height = label[0].rect.width, label[0].rect.height
-    centre_x, centre_y = (147.30824+194.72971)/2, (66.05076+83.64477)/2
-    page.show_pdf_page(pymupdf.Rect(centre_x-width/2, centre_y-height/2,
-                                  centre_x+width/2, centre_y+height/2), label, 0)
+    labels = [
+        ('tuple', r'\((k_{\mathrm{eff}},\phi,c)\)', 170. + 1.018975, 74.847765),
+        ('heading', 'Neutronics + DNPs', (box.x0+box.x1)/2, (42.395424+59.216343)/2),
+    ]
+    for name, text, centre_x, centre_y in labels:
+        (work / f'{name}.tex').write_text(
+            r'\documentclass[12pt,border=0pt]{standalone}' '\n'
+            r'\usepackage[T1]{fontenc}\usepackage{defensefonts}' '\n'
+            r'\begin{document}' + text + r'\end{document}' '\n')
+        result = subprocess.run(['pdflatex', '-interaction=nonstopmode', '-halt-on-error', f'{name}.tex'],
+            cwd=work, capture_output=True,
+            env={**os.environ, 'TEXINPUTS': ROOT.as_posix()+os.pathsep+os.environ.get('TEXINPUTS','')})
+        if result.returncode:
+            raise RuntimeError(result.stdout.decode(errors='replace')[-2000:])
+        label = pymupdf.open(work / f'{name}.pdf')
+        width, height = label[0].rect.width, label[0].rect.height
+        page.show_pdf_page(pymupdf.Rect(centre_x-width/2, centre_y-height/2,
+                                      centre_x+width/2, centre_y+height/2), label, 0)
     doc.save(OUT, garbage=4, deflate=True)
     manifest.write_text(json.dumps({'source_sha256': key,
         'source_pdf': SOURCE.relative_to(ROOT).as_posix(),
-        'adaptation': 'Half flux-blue, half DNP-lilac fill; tuple reordered to (keff,phi,c); other paths and text preserved.',
+        'adaptation': 'Half flux-blue, half DNP-lilac fill; combined label names Neutronics + DNPs; tuple reordered to (keff,phi,c); other paths and text preserved.',
         'output_sha256': hashlib.sha256(OUT.read_bytes()).hexdigest()}, indent=2)+'\n')
     print('Cavity coupling colours: generated', flush=True)
 

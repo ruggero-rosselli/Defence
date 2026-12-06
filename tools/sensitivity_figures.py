@@ -26,7 +26,8 @@ SIGMA_T = abs(SLOPE) * SIGMA_G
 def source_hash():
     inputs = [Path(__file__), ROOT/'tools/opening_figures.py',
               ROOT/'requirements-figures.txt', ROOT/'defensefonts.sty']
-    return hashlib.sha256(''.join(p.read_text(encoding='utf-8') for p in inputs).encode()).hexdigest()
+    return hashlib.sha256(''.join(p.read_text(encoding='utf-8') for p in inputs).encode()
+                          + (ROOT/'assets/authored/opening/coupled-physics.pdf').read_bytes()).hexdigest()
 
 
 def ensure_figures(force=False):
@@ -49,10 +50,10 @@ def generate():
     import matplotlib as mpl
     mpl.use('pgf')
     import matplotlib.pyplot as plt
-    from matplotlib.patches import FancyArrowPatch
+    from matplotlib.patches import FancyArrowPatch, Rectangle
     mpl.rcParams.update({
         'pgf.texsystem': 'pdflatex', 'pgf.rcfonts': False,
-        'pgf.preamble': r'\usepackage[T1]{fontenc}\usepackage{defensefonts}',
+        'pgf.preamble': r'\usepackage[T1]{fontenc}\usepackage{defensefonts}\usepackage{graphicx}',
         'font.family': 'serif', 'font.serif': ['Latin Modern Roman'],
         'font.size': 9, 'text.color': INK, 'axes.labelcolor': INK,
         'xtick.color': INK, 'ytick.color': INK, 'text.usetex': True,
@@ -105,7 +106,7 @@ def generate():
     for step, name in enumerate(NUCLEAR_NAMES):
         fig = plt.figure(figsize=(14.3/2.54, 5.9/2.54))
         fig.text(.14,.96,'Many uncertain inputs',ha='center',va='top',fontsize=11)
-        fig.text(.51,.96,'Coupled reactor',ha='center',va='top',fontsize=11)
+        fig.text(.51,.96,'Coupled physics',ha='center',va='top',fontsize=11)
         fig.text(.86,.96,'One response',ha='center',va='top',fontsize=11)
         data = fig.add_axes([.015,.12,.27,.73])
         data.set(xlim=(0,8),ylim=(0,10)); data.axis('off')
@@ -129,14 +130,12 @@ def generate():
             for target in range(6):
                 marginal(2.25+source*.73,.6+target*.67,.64,.53)
         fig.text(.15,.055,r'$G=6$ energy groups',ha='center',fontsize=8)
-        mid=fig.add_axes([.365,.13,.29,.69]); mid.set(xlim=(0,1),ylim=(0,1)); mid.axis('off')
-        mid.text(.5,.87,'Neutronics',ha='center',va='center',fontsize=10,
-                 bbox=dict(boxstyle='round,pad=.4',fc=PALETTE['cool_tint'],ec=BLUE,lw=.8))
-        mid.text(.5,.34,'Temperature and flow',ha='center',va='center',fontsize=10,
-                 bbox=dict(boxstyle='round,pad=.4',fc=PALETTE['fuel_tint'],ec=RED,lw=.8))
-        mid.annotate('',xy=(.43,.47),xytext=(.43,.74),arrowprops=dict(arrowstyle='->',color=INK))
-        mid.annotate('',xy=(.57,.74),xytext=(.57,.47),arrowprops=dict(arrowstyle='->',color=INK))
-        mid.text(.5,.08,'Prescribed fission power',ha='center',fontsize=8)
+        # Reuse the exact vector diagram shown earlier, so its physics colours stay in sync.
+        fig.add_artist(Rectangle((.31,.28),.40,.48,transform=fig.transFigure,
+                                 facecolor='white',edgecolor='.78',lw=.6,zorder=1))
+        diagram=(ROOT/'assets/authored/opening/coupled-physics.pdf').as_posix()
+        fig.text(.51,.52,r'\includegraphics[width=5.05cm]{'+diagram+'}',
+                 ha='center',va='center',zorder=3)
         right=fig.add_axes([.76,.23,.21,.55])
         right.set(xlim=(-3.2,3.2),ylim=(0,.44),xticks=[0],xticklabels=[r'$\varrho_0$'],yticks=[])
         right.tick_params(length=2,pad=2,labelsize=8)
@@ -151,7 +150,7 @@ def generate():
             right.text(.5,.15,r'$\sigma_\varrho$',ha='center',fontsize=9)
         else:
             right.text(.5,.48,'How uncertain\nis reactivity?',ha='center',va='center',transform=right.transAxes,fontsize=10)
-        for start,end in [(.285,.35),(.67,.735)]:
+        for start,end in [(.272,.30),(.72,.745)]:
             fig.add_artist(FancyArrowPatch((start,.52),(end,.52),transform=fig.transFigure,
                            arrowstyle='-|>',mutation_scale=10,lw=1,color=INK))
         fig.savefig(OUT/name,backend='pgf'); plt.close(fig)

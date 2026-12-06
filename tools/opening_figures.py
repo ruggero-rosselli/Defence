@@ -10,7 +10,7 @@ import json
 import os
 import subprocess
 import sys
-from physics_palette import PHYSICS, split_fill
+from physics_palette import PHYSICS
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets' / 'authored' / 'opening'
@@ -44,6 +44,7 @@ def ensure_figures(force=False):
 
 
 def generate(only_fuel=False):
+    from copy import copy
     # Matplotlib runs LaTeX in a temporary directory; expose the shared font policy.
     os.environ['TEXINPUTS'] = ROOT.as_posix() + os.pathsep + os.environ.get('TEXINPUTS', '')
     import matplotlib as mpl
@@ -255,7 +256,13 @@ def generate(only_fuel=False):
             ax.add_patch(panel)
             if label == 'Fission products':
                 panel.set_facecolor(PHYSICS['dnp'])
-                split_fill(ax, panel, PHYSICS['decay_heat'])
+                lower = Rectangle((x-1.67, y-.48), 3.34, .48,
+                                  facecolor=PHYSICS['decay_heat'], edgecolor='none')
+                lower.set_clip_path(panel)
+                ax.add_patch(lower)
+                border = copy(panel)
+                border.set_facecolor('none')
+                ax.add_patch(border)
             ax.text(x, y, label, ha='center', va='center', fontsize=12)
 
         def coupling(start, end, label, position, rotation=0):

@@ -235,17 +235,20 @@
 \newcommand{\modeltime}[2]{%
   \alt<11>{#1#2+}{\alt<12>{#1\cancel{#2}+}{\phantom{#1#2+}}}}
 \newcommand{\modelother}[1]{\alt<13>{{\color{defenseInactive}#1}}{#1}}
-\newcommand{\modelphysicsbox}[1]{%
-  \tikz[baseline=(pair.base)]\node[physics neutron pair,draw=CEAblue,line width=.7pt,
-    inner sep=4pt] (pair) {$\displaystyle #1$};}
+\newcommand{\modelphysicsbox}[2][physics neutron pair]{%
+  \tikz[baseline=(pair.base)]\node[#1,draw=CEAblue,line width=.7pt,
+    inner sep=4pt] (pair) {$\displaystyle #2$};}
 % A compound neutronics block contains both fluxes (left) and DNPs (right).
 \tikzset{physics neutron pair/.style={fill=defenseNeutronics,path picture={%
           \fill[defenseDNP] (path picture bounding box.south)
           rectangle (path picture bounding box.north east);}}}
-\newcommand{\modelpairheading}[2]{%
+\tikzset{physics neutron stack/.style={fill=defenseNeutronics,path picture={%
+          \fill[defenseDNP] (path picture bounding box.south west)
+          rectangle (path picture bounding box.east);}}}
+\newcommand{\modelpairheading}[3][physics neutron pair]{%
   \par\smallskip\noindent
-  \tikz\node[physics neutron pair,inner sep=4pt,text width=\dimexpr\linewidth-8pt\relax]
-  {\strut #1\hfill #2};\par\medskip}
+  \tikz\node[#1,inner sep=4pt,text width=\dimexpr\linewidth-8pt\relax]
+  {\strut #2\hfill #3};\par\medskip}
 \tikzset{modelwalk/.style={x=1cm,y=1cm,nodes={anchor=north,inner sep=0pt}}}
 \newcommand{\modelwalkpositions}{%
   \coordinate (modeltop) at (0,0);

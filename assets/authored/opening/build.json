@@ -1,16 +1,16 @@
 {
-  "source_sha256": "778550637019ed12761ace1a9d6962060e2441ed20acb727bddbe6661834f66d",
+  "source_sha256": "4ed29b1771c2cc7bb00167b0b6d07b87bff3f61e7e650f4ac0d2454984960c48",
   "matplotlib": "3.11.2",
   "tex_engine": "pdflatex",
   "font": "Latin Modern Roman; 10 pt text design below 11 pt",
   "outputs": {
-    "fission.pdf": "49d39d99c7f66883539df4be2781362be02ab8f02edfb0535d1a9caba8a0d34c",
-    "npp-schematic.pdf": "3048bd5c812899c216aea2201be92cda1ce56aa62afbb5292884fce6b1e07556",
-    "fuel-circuit.pdf": "0a527f4cbbf0a27d0d127ee1296a63a904c154705adf321860c655da1f91938e",
-    "solid-fuel.pdf": "60b84d491d5df196caa3f9802149bdd4750c46824478d8ac2a1783b7efe0ea6f",
-    "solid-fuel-muted.pdf": "cc692ae44b6a8f311326e61097bb6f2d172e7da37f9f40c1817e880de470e0a0",
-    "liquid-fuel.pdf": "c1501a9347a66975ad24afd492f1fb331233959e29d50d4a4ede343dbc0ac2b2",
-    "liquid-fuel-muted.pdf": "db50b05819be2e1e1bc9e90235fa753463e7089d1d18c2f07e04f5712cbf836d",
-    "coupled-physics.pdf": "0ffcecacb117ffbfcbb2344d5ba94b4c2f80f01a5fc9ef3c9785f8215b39cc54"
+    "fission.pdf": "1735536b9a2aa7a137de1770c9020c6a4f4ac14a7f67a8c2d3269eadf0634a77",
+    "npp-schematic.pdf": "2481a2213416a8266cea2afbaf1fceb8d317e7204a715b98da4dfc767d8f19d9",
+    "fuel-circuit.pdf": "2d69e4c64f75dd8a1e2c658bce7fcab92fb90d59cc8ee78d05869aeb1a013f8a",
+    "solid-fuel.pdf": "4719a0928c9e57cc5efed641bb2ff891a7f9eea1867bbe7b34bac5220634a1f5",
+    "solid-fuel-muted.pdf": "795f3faa1c36923c18ef9611596aa5a26c5fc278cc152800ce1eb68625199f76",
+    "liquid-fuel.pdf": "ee2cb1c7a09defed0e4ad148e7b2f53cb9048d3cbcd4f84c688bd173a5548e13",
+    "liquid-fuel-muted.pdf": "2d6ca5de1bc9a1498a646636031829ac51d743d0f99db2953beaddd843163aaa",
+    "coupled-physics.pdf": "0260bbecc17864881cb4cb3ca26eaf56e665d21478ce7e50f234beac4d45a248"
   }
 }
