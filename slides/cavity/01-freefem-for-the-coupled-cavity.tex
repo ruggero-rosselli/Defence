@@ -1,10 +1,8 @@
 % !TeX root = ../../defense.tex
-\begin{frame}[c]{FreeFEM for the coupled cavity}
+\begin{frame}[c]{FreeFEM: a Poisson example}
   \framesubtitle{An open-source finite-element environment}
   \begin{columns}[c,onlytextwidth]
-    \begin{column}{.64\textwidth}
-      \textbf{C++-like \texttt{.edp} scripts}
-      \lstinputlisting[style=freefemcode]{examples/poisson.edp}
+    \begin{column}{.42\textwidth}
       \begin{freefemfeatures}
         \item Physics modules: flow, heat, elasticity, electromagnetism
         \item Elements: e.g.\ P1/P2, mixed and discontinuous
@@ -14,9 +12,14 @@
         \item \textbf{Practical for adjoints}
       \end{freefemfeatures}
     \end{column}
-    \begin{column}{.32\textwidth}
-      \freefemvelocity
+    \begin{column}{.54\textwidth}
+      \begin{exampleblock}{Example: a Poisson problem}
+        \centering
+        \(-\Delta u=1,\quad\Omega=[0,1]^2,\quad u|_{\partial\Omega}=0\)
+        \lstinputlisting[style=freefemexample]{examples/poisson.edp}
+        \freefempoisson
+      \end{exampleblock}
     \end{column}
   \end{columns}
-  \note{FreeFEM is a C++-like finite-element language, not a C++ source wrapper. The standalone example solves minus Laplacian u equals one on the unit square with zero Dirichlet conditions. FreeFEM supplies assembly, spaces and solvers; we supply the coupled direct and continuous adjoint weak forms. PyFreeFEM is an available Python interface, not a dependency of the calculations presented here. Sources: https://freefem.org/ (Pre-built physics); https://doc.freefem.org/introduction/; https://doc.freefem.org/tutorials/poisson.html; https://doc.freefem.org/documentation/finite-element.html; https://doc.freefem.org/documentation/petsc/index.html; https://pyfreefem.readthedocs.io/en/latest/language.html. The velocity image is the same fully coupled reference field shown later.}
+  \note{FreeFEM is a C++-like finite-element language, not a C++ source wrapper. The standalone example solves minus Laplacian u equals one on the unit square with zero Dirichlet conditions. The heatmap uses the actual solution of the displayed 20 by 20 P1 example, run with FreeFem++ 4.17 on fisso. FreeFEM supplies assembly, spaces and solvers; we supply the coupled direct and continuous adjoint weak forms. PyFreeFEM is an available Python interface, not a dependency of the calculations presented here. Sources: https://freefem.org/ (Pre-built physics); https://doc.freefem.org/introduction/; https://doc.freefem.org/tutorials/poisson.html; https://doc.freefem.org/documentation/finite-element.html; https://doc.freefem.org/documentation/petsc/index.html; https://pyfreefem.readthedocs.io/en/latest/language.html.}
 \end{frame}

@@ -291,11 +291,11 @@ The core length has the largest scaled sensitivity in this test. The exchanger t
 
 \subsubsection*{Why I switched to FreeFEM}
 
-The cavity adds momentum and incompressibility to the coupled model. I use FreeFEM, an open-source finite-element environment with a C++-like language in .edp scripts. The small Poisson example defines a mesh, a linear finite-element space and the weak equation, including its boundary conditions.
+I now turn to implementation. FreeFEM is an open-source finite-element environment with a C++-like language in .edp scripts. This small example solves the Poisson problem on a unit square. The script defines the mesh, a linear finite-element space and the weak equation, including zero boundary values. The heatmap shows the solution computed from this exact example: it vanishes at the edges and reaches its maximum at the centre.
 
 FreeFEM provides pre-built physics modules for flow, heat transfer, elasticity and electromagnetism. Its finite elements include, for example, P1/P2 and mixed or discontinuous spaces. It provides sparse direct and iterative solvers and interfaces such as PETSc and SLEPc. Python interfaces are also available, for example the third-party PyFreeFEM package.
 
-Two capabilities matter for this work: FreeFEM is practical for coupled problems and for adjoints. I can supply both sets of weak forms in the same environment. The velocity field illustrates the coupled cavity solution; I will introduce the benchmark next.
+Two capabilities matter for this work: FreeFEM is practical for coupled problems and for adjoints. I can supply both sets of weak forms in the same environment. I will use it next for the spatial coupled model.
 
 \subsubsection*{A benchmark in which the velocity is solved}
 

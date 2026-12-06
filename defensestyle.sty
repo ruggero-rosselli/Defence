@@ -335,7 +335,7 @@
   keepspaces=true,showstringspaces=false,numbers=none}
 \newenvironment{freefemfeatures}{%
   \small\begin{itemize}\setlength{\itemsep}{1pt}}{\end{itemize}}
-\newcommand{\freefemvelocity}{%
-  \par\centering\includegraphics[height=5.5cm,keepaspectratio,
-    trim=4bp 19bp 41bp 20bp,clip]{assets/external/thesis-cavity-streamlines.pdf}\par
-  \smallskip{\small Coupled cavity velocity\par}}
+\lstdefinestyle{freefemexample}{style=freefemcode,
+  basicstyle=\ttfamily\fontsize{7.5}{9}\selectfont,linewidth=\linewidth}
+\newcommand{\freefempoisson}{%
+  \par\centering\includegraphics[width=\linewidth,height=3.2cm,keepaspectratio]{assets/authored/poisson/solution.pdf}\par}
