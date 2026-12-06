@@ -9,7 +9,8 @@ from opening_figures import ensure_figures
 from sensitivity_figures import ensure_figures as ensure_sensitivity_figures
 from method_figures import ensure_figures as ensure_method_figures
 from cavity_figures import ensure_figures as ensure_cavity_figures
-from loop_figures import ensure_adjoint_sweep, ensure_loop_verification
+from cavity_coupling_figure import ensure_figure as ensure_cavity_coupling
+from loop_figures import ensure_adjoint_sweep, ensure_loop_verification, ensure_loop_coupling
 from loop_adjoint_figures import ensure_figures as ensure_loop_adjoint_figures
 from poisson_figure import ensure_figure as ensure_poisson_figure
 
@@ -29,7 +30,9 @@ if name == 'defense':
     ensure_sensitivity_figures()
     ensure_method_figures()
     ensure_cavity_figures()
+    ensure_cavity_coupling()
     ensure_adjoint_sweep()
+    ensure_loop_coupling()
     ensure_loop_verification()
     ensure_loop_adjoint_figures()
     ensure_poisson_figure()
@@ -55,6 +58,7 @@ if name == 'defense':
                 *sorted((ROOT/'assets/authored/sensitivity').glob('*')),
                 *sorted((ROOT/'assets/authored/methods').glob('*')),
                 ROOT/'tools/cavity_figures.py',
+                ROOT/'tools/cavity_coupling_figure.py',
                 ROOT/'tools/capture_loop_shift.py',
                 *sorted((ROOT/'assets/authored/cavity').glob('*')),
                 ROOT/'tools/loop_figures.py', ROOT/'tools/loop_adjoint_figures.py', ROOT/'tools/physics_palette.py',

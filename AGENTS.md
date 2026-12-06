@@ -7,6 +7,8 @@
 - Use British English throughout the presentation and speaking notes: modelling, behaviour, analyse, normalise, stabilise, and dates such as 7 December 2026. Preserve official names and exact publication titles.
 - Use the shared latexindent configuration in `.latexindent.yaml`. `python tools/build.py` formats changed authored TeX files before compiling. VS Code also formats LaTeX on save.
 - Keep slide sources lean: put reusable colours, typography, figure sizing and overlay styling in `defensestyle.sty` or the preamble, rather than repeating settings inline. Keep Python figure colours in the generator's shared palette.
+- Distinguish fluxes (pale blue, `defenseNeutronics`) from delayed-neutron precursors (pale lilac, `defenseDNP`). Use half-and-half fills for combined flux/DNP boxes, and likewise for other combined physics blocks. Keep these physics identities separate from plot-series colours and the production/decay emphasis colours.
+- When listing the neutronics unknowns together, use the order \((k_{\mathrm{eff}},\phi,c)\).
 - Keep one frame per file in the topic folders under `slides/`. The top-level section files hold the presentation order, section/subsection declarations and shared style environments. Add new slides through those ordering files; retain the LaTeX root hint in each child file.
 - Centre the main slide content vertically in the usable area between the title and footer. Keep its position stable across overlay reveals and check the balance in the rendered PDF.
 - Use available vertical space for readable figures and balanced spacing. Increase plot canvas height when needed, preserve image proportions, and keep captions close to their associated figures. Avoid crowding content at the top or against the footer.

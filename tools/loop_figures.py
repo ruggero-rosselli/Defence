@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 from opening_figures import BLUE, INK, PALETTE, RED
-from physics_palette import PHYSICS
+from physics_palette import PHYSICS, split_fill
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets/authored/loop'
@@ -21,14 +21,14 @@ LOOP_PALETTE = {**PALETTE, 'inactive': '#8a8a8a', 'inactive_fill': '#f1f1f1',
 def source_hash():
     # Sweep figures depend only on shared setup and their own drawing code.
     source = Path(__file__).read_text(encoding='utf-8').split('    def log_grid(axis):', 1)[0]
-    inputs = [ROOT / 'requirements-figures.txt',
+    inputs = [ROOT / 'tools/physics_palette.py', ROOT / 'requirements-figures.txt',
               ROOT / 'defensefonts.sty', ROOT / 'tools/opening_figures.py']
     content = source + ''.join(path.read_text(encoding='utf-8') for path in inputs) + json.dumps(PHYSICS, sort_keys=True)
     return hashlib.sha256(content.encode('utf-8')).hexdigest()
 
 
 def verification_source_hash():
-    paths = [Path(__file__), ROOT / 'requirements-figures.txt', ROOT / 'defensefonts.sty',
+    paths = [Path(__file__), ROOT / 'tools/physics_palette.py', ROOT / 'requirements-figures.txt', ROOT / 'defensefonts.sty',
              ROOT / 'tools/opening_figures.py', VERIFICATION_SOURCE]
     return hashlib.sha256(''.join(p.read_text(encoding='utf-8') for p in paths).encode('utf-8')).hexdigest()
 
@@ -63,7 +63,26 @@ def ensure_loop_verification(force=False):
                     str(Path(__file__).resolve()), '--verification-only'], cwd=ROOT, check=True)
 
 
-def generate(only_adjoint_sweep=False, only_verification=False):
+def coupling_source_hash():
+    return hashlib.sha256(Path(__file__).read_bytes() +
+                          (ROOT / 'tools/physics_palette.py').read_bytes() +
+                          json.dumps(PHYSICS, sort_keys=True).encode()).hexdigest()
+
+
+def ensure_loop_coupling():
+    manifest = OUT / 'coupling-build.json'
+    target = OUT / 'coupling.pdf'
+    if manifest.exists() and target.exists():
+        record = json.loads(manifest.read_text())
+        if (record['source_sha256'] == coupling_source_hash() and
+            record['output_sha256'] == hashlib.sha256(target.read_bytes()).hexdigest()):
+            print('Loop coupling colours: up to date', flush=True)
+            return
+    python = ROOT / '.venv' / ('Scripts/python.exe' if sys.platform == 'win32' else 'bin/python')
+    subprocess.run([str(python), __file__, '--coupling-only'], cwd=ROOT, check=True)
+
+
+def generate(only_adjoint_sweep=False, only_verification=False, only_coupling=False):
     os.environ['TEXINPUTS'] = ROOT.as_posix() + os.pathsep + os.environ.get('TEXINPUTS', '')
     import matplotlib as mpl
     mpl.use('pgf')
@@ -89,10 +108,13 @@ def generate(only_adjoint_sweep=False, only_verification=False):
     def label(axis, x, y, value, **kwargs):
         axis.text(x, y, value, ha='center', va='center', **kwargs)
 
-    def box(axis, x, y, title, detail, colour, fill, width=3, text_colour=INK):
-        axis.add_patch(FancyBboxPatch((x-width/2, y-.41), width, .82,
+    def box(axis, x, y, title, detail, colour, fill, width=3, text_colour=INK, paired=False):
+        panel = FancyBboxPatch((x-width/2, y-.41), width, .82,
                        boxstyle='round,pad=.03,rounding_size=.08',
-                       ec=colour, fc=fill, lw=.8))
+                       ec=colour, fc=fill, lw=.8)
+        axis.add_patch(panel)
+        if paired:
+            split_fill(axis, panel, PHYSICS['dnp'])
         label(axis, x, y+.15, title, color=text_colour)
         label(axis, x, y-.19, detail, fontsize=9, color=text_colour)
 
@@ -119,7 +141,7 @@ def generate(only_adjoint_sweep=False, only_verification=False):
             box(axis, 7, 1.5, 'Decay heat', r'Find $d^*$ and $P^*$',
                 decay_colour, decay_fill, text_colour=decay_colour)
             box(axis, 12, 1.5, 'Neutronics', r'Find $\varphi^*$',
-                neutronics_colour, neutronics_fill, text_colour=INK)
+                neutronics_colour, neutronics_fill, text_colour=INK, paired=True)
             arrow_colour = LOOP_PALETTE['inactive'] if neutronics_only else INK
             arrow(axis, (3.57, 1.5), (5.43, 1.5), arrow_colour)
             arrow(axis, (8.57, 1.5), (10.43, 1.5), arrow_colour)
@@ -179,18 +201,19 @@ def generate(only_adjoint_sweep=False, only_verification=False):
         print('Loop verification figure: generated vector PDF', flush=True)
         return
 
-    draw_adjoint_sweep()
-    record = {'source_sha256': source_hash(), 'outputs': {
-        name: hashlib.sha256((OUT / name).read_bytes()).hexdigest()
-        for name in SWEEP_NAMES}}
-    (OUT / 'adjoint-sweep-build.json').write_text(
-        json.dumps(record, indent=2) + '\n', encoding='utf-8')
-    if only_adjoint_sweep:
-        print('Adjoint sweep figures: generated 2 vector PDFs', flush=True)
-        return
+    if not only_coupling:
+        draw_adjoint_sweep()
+        record = {'source_sha256': source_hash(), 'outputs': {
+            name: hashlib.sha256((OUT / name).read_bytes()).hexdigest()
+            for name in SWEEP_NAMES}}
+        (OUT / 'adjoint-sweep-build.json').write_text(
+            json.dumps(record, indent=2) + '\n', encoding='utf-8')
+        if only_adjoint_sweep:
+            print('Adjoint sweep figures: generated 2 vector PDFs', flush=True)
+            return
 
     figure, axis = canvas(5.65)
-    box(axis, 6.05, 4.85, 'Neutronics', r'$\phi,\ c,\ k_{\mathrm{eff}}$', BLUE, PHYSICS['neutronics'], width=3.5)
+    box(axis, 6.05, 4.85, 'Neutronics', r'$k_{\mathrm{eff}},\ \phi,\ c$', BLUE, PHYSICS['neutronics'], width=3.5, paired=True)
     box(axis, 2.05, .83, 'Decay heat', r'$d_i$', INK, heat, width=3.5)
     box(axis, 11.95, .83, 'Energy balance', r'$T$', RED, energy, width=3.5)
     arrow(axis, (5.12, 4.39), (2.28, 1.31))
@@ -203,6 +226,13 @@ def generate(only_adjoint_sweep=False, only_verification=False):
     label(axis, 10.97, 4.97, 'Temperature feedback\n'
           r'$\Sigma^g_r(T)=\Sigma^g_r(T_{\mathrm{ref}})\bigl[1-\alpha_V(T-T_{\mathrm{ref}})\bigr]$')
     save(figure, 'coupling')
+    target = OUT / 'coupling.pdf'
+    (OUT / 'coupling-build.json').write_text(json.dumps({
+        'source_sha256': coupling_source_hash(),
+        'output_sha256': hashlib.sha256(target.read_bytes()).hexdigest()
+    }, indent=2)+'\n')
+    if only_coupling:
+        return
 
     study = [json.loads(line) for line in (OUT/'reference-probe.jsonl').read_text(encoding='utf-8-sig').splitlines()]
     profiles = study[-1]['direct_profiles']
@@ -303,6 +333,8 @@ def generate(only_adjoint_sweep=False, only_verification=False):
 if __name__ == '__main__':
     if '--adjoint-sweep-only' in sys.argv:
         generate(only_adjoint_sweep=True)
+    elif '--coupling-only' in sys.argv:
+        generate(only_coupling=True)
     elif '--verification-only' in sys.argv:
         generate(only_verification=True)
     else:

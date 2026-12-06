@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 from opening_figures import BLUE, RED, INK, PALETTE
-from physics_palette import PHYSICS
+from physics_palette import PHYSICS, split_fill
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets/authored/loop-adjoint'
@@ -16,7 +16,7 @@ NAMES = ('system.pdf', 'neutronics.pdf')
 
 def source_hash():
     paths = [Path(__file__), ROOT/'tools/opening_figures.py',
-             ROOT/'defensefonts.sty', ROOT/'requirements-figures.txt']
+             ROOT/'defensefonts.sty', ROOT/'tools/physics_palette.py', ROOT/'requirements-figures.txt']
     return hashlib.sha256((''.join(p.read_text(encoding='utf-8-sig') for p in paths)
                            + json.dumps(PHYSICS, sort_keys=True)).encode()).hexdigest()
 
@@ -69,8 +69,11 @@ def generate():
             text_colour = colour if muted else INK
             ax.text(1.65, y+.18, title, ha='center', va='center', color=text_colour, fontsize=9)
             ax.text(1.65, y-.21, variable, ha='center', va='center', color=text_colour, fontsize=11)
-            ax.add_patch(FancyBboxPatch((3.75, y-.46), 6.2, .92,
-                boxstyle='round,pad=.03,rounding_size=.07', fc=fill, ec=colour, lw=.9))
+            panel = FancyBboxPatch((3.75, y-.46), 6.2, .92,
+                boxstyle='round,pad=.03,rounding_size=.07', fc=fill, ec=colour, lw=.9)
+            ax.add_patch(panel)
+            if i == 0:
+                split_fill(ax, panel, PHYSICS['dnp'])
             ax.text(6.85, y, equation, ha='center', va='center', color=text_colour, fontsize=11)
             ax.add_patch(FancyArrowPatch((10.62, y), (10.02, y), arrowstyle='-|>',
                 color=colour, lw=1, mutation_scale=9))

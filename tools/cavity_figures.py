@@ -17,7 +17,7 @@ LID_STUDY = OUT / 'lid-study.json'
 
 def source_hash():
     sources = (Path(__file__), ROOT / 'tools/opening_figures.py',
-               ROOT / 'defensefonts.sty', ROOT / 'requirements-figures.txt', LID_STUDY)
+               ROOT / 'defensefonts.sty', ROOT / 'tools/physics_palette.py', ROOT / 'requirements-figures.txt', LID_STUDY)
     return hashlib.sha256(''.join(path.read_text(encoding='utf-8')
                                   for path in sources).encode() + json.dumps(PHYSICS, sort_keys=True).encode()).hexdigest()
 
@@ -77,7 +77,7 @@ def generate():
     blocks = (
         ('Flow and heat', r'$u^{*,n+1},\,p^{*,n+1},\,T^{*,n+1}$' + '\n' + r'update $P^*$', PHYSICS['flow']),
         ('Neutron fluxes', r'$\phi^{*,n+1}$', PHYSICS['neutronics']),
-        ('DNPs', r'$c^{*,n+1}$', PHYSICS['neutronics']),
+        ('DNPs', r'$c^{*,n+1}$', PHYSICS['dnp']),
         ('Normalise', r'$\phi^{*,n+1},\,c^{*,n+1}$', '#f1f1f1'),
     )
     for step, stage in enumerate(STAGES):

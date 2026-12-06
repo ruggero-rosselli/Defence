@@ -43,6 +43,7 @@
 \colorlet{defenseMuted}{black!65}
 % Authoritative physics fills; tools/physics_palette.py reads these definitions.
 \definecolor{defenseNeutronics}{RGB}{233,240,246}
+\definecolor{defenseDNP}{RGB}{232,220,244}
 \definecolor{defenseFlow}{RGB}{231,240,233}
 \definecolor{defenseEnergy}{RGB}{246,233,231}
 \definecolor{defenseDecayHeat}{RGB}{244,235,218}
@@ -198,7 +199,7 @@
 \newcommand{\modelprogress}{%
   \noindent\hbox to\linewidth{%
     \modelstep<1>{1}{Neutronics}{defenseNeutronics}\hfill
-    \modelstep<2-3>{2}{DNP}{defenseNeutronics}\hfill
+    \modelstep<2-3>{2}{DNP}{defenseDNP}\hfill
     \modelstep<4-6>{3}{Temperature}{defenseEnergy}\hfill
     \modelstep<7>{4}{DHP}{defenseDecayHeat}\hfill
     \modelstep<8>{5}{Advection}{defenseFlow}\hfill
@@ -231,8 +232,16 @@
   \alt<11>{#1#2+}{\alt<12>{#1\cancel{#2}+}{\phantom{#1#2+}}}}
 \newcommand{\modelother}[1]{\alt<13>{{\color{defenseInactive}#1}}{#1}}
 \newcommand{\modelphysicsbox}[1]{%
-  \begingroup\setlength{\fboxsep}{4pt}\setlength{\fboxrule}{.7pt}%
-  \fcolorbox{CEAblue}{defenseNeutronics}{$\displaystyle #1$}\endgroup}
+  \tikz[baseline=(pair.base)]\node[physics neutron pair,draw=CEAblue,line width=.7pt,
+    inner sep=4pt] (pair) {$\displaystyle #1$};}
+% A compound neutronics block contains both fluxes (left) and DNPs (right).
+\tikzset{physics neutron pair/.style={fill=defenseNeutronics,path picture={%
+          \fill[defenseDNP] (path picture bounding box.south)
+          rectangle (path picture bounding box.north east);}}}
+\newcommand{\modelpairheading}[2]{%
+  \par\smallskip\noindent
+  \tikz\node[physics neutron pair,inner sep=4pt,text width=\dimexpr\linewidth-8pt\relax]
+  {\strut #1\hfill #2};\par\medskip}
 \tikzset{modelwalk/.style={x=1cm,y=1cm,nodes={anchor=north,inner sep=0pt}}}
 \newcommand{\modelwalkpositions}{%
   \coordinate (modeltop) at (0,0);

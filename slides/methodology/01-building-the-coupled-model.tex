@@ -16,7 +16,7 @@
           }
         }
       \only<2-3>{
-          \modelheading{Delayed-neutron precursors (DNPs)}{Concentrations $c_i(x,t)$}
+          \modelheading[defenseDNP]{Delayed-neutron precursors (DNPs)}{Concentrations $c_i(x,t)$}
           \modeloneline[c]{
             \underbrace{\frac{\partial c_i}{\partial t}}_{\text{storage}}
             +\underbrace{u\!\cdot\nabla c_i-\nabla\!\cdot(D\nabla c_i)+\modeldecay<2>{\lambda_i c_i}}_{(B(u)c)_i\;\text{transport and decay}}
@@ -80,7 +80,7 @@
       \only<11-13>{
           \only<11>{\modelheading{Operator form}{Time-dependent balances}}
           \only<12>{\modelheading{Take the stationary limit}{Time derivatives vanish}}
-          \only<13>{\modelheading{Isolate the neutron--precursor block}{At fixed $T$ and $u$}}
+          \only<13>{\modelpairheading{Isolate the neutron--precursor block}{At fixed $T$ and $u$}}
           \begin{center}
             \begin{tikzpicture}
               \matrix (balances) [modelbalances] {
@@ -112,7 +112,7 @@
           \end{center}
         }
       \only<14>{
-          \modelheading{Collect the stationary neutron--precursor balance}{$\varphi=(\phi,c)$}
+          \modelpairheading{Collect the stationary neutron--precursor balance}{$\varphi=(\phi,c)$}
           \noindent\makebox[\linewidth][c]{%
             \begin{tikzpicture}[modelwalk]
               \modelwalkpositions
@@ -130,10 +130,10 @@
             \end{tikzpicture}}
         }
       \only<15-18>{
-          \only<15>{\modelheading{Write the block balance compactly}{Physical critical balance}}
-          \only<16>{\modelheading{Introduce the multiplication factor}{Scale fission production}}
-          \only<17>{\modelheading{Solve for the eigenpair}{Multiplication factor and neutron--precursor shape}}
-          \only<18>{\modelheading{Normalise the coupled state}{Prescribed fission power}}
+          \only<15>{\modelpairheading{Write the block balance compactly}{Physical critical balance}}
+          \only<16>{\modelpairheading{Introduce the multiplication factor}{Scale fission production}}
+          \only<17>{\modelpairheading{Solve for the eigenpair}{Multiplication factor and neutron--precursor shape}}
+          \only<18>{\modelpairheading{Normalise the coupled state}{Prescribed fission power}}
           \noindent\makebox[\linewidth][c]{%
             \begin{tikzpicture}[modelwalk]
               \modelwalkpositions

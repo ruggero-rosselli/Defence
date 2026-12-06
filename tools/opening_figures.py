@@ -10,7 +10,7 @@ import json
 import os
 import subprocess
 import sys
-from physics_palette import PHYSICS
+from physics_palette import PHYSICS, split_fill
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets' / 'authored' / 'opening'
@@ -23,7 +23,7 @@ PALETTE = {'fuel_tint': '#fff1f3', 'fuel_fragments': '#f9cdd2', 'cool_tint': '#f
 
 def source_hash():
     # Canonical newlines keep the committed figure cache portable across checkouts.
-    inputs = [Path(__file__), ROOT / 'requirements-figures.txt', ROOT / 'defensefonts.sty']
+    inputs = [Path(__file__), ROOT / 'tools/physics_palette.py', ROOT / 'requirements-figures.txt', ROOT / 'defensefonts.sty']
     content = ''.join(p.read_text(encoding='utf-8') for p in inputs)
     return hashlib.sha256((content + json.dumps(PHYSICS, sort_keys=True)).encode('utf-8')).hexdigest()
 
@@ -249,9 +249,13 @@ def generate(only_fuel=False):
             (2.7, 0, 'Energy balance', PHYSICS['energy']),
             (11.4, 0, 'Fluid mechanics', PHYSICS['flow']),
         ]:
-            ax.add_patch(FancyBboxPatch((x - 1.65, y - .46), 3.3, .92,
+            panel = FancyBboxPatch((x - 1.65, y - .46), 3.3, .92,
                                        boxstyle='round,pad=.02,rounding_size=.08',
-                                       facecolor=tint, edgecolor=BLUE, lw=1))
+                                       facecolor=tint, edgecolor=BLUE, lw=1)
+            ax.add_patch(panel)
+            if label == 'Fission products':
+                panel.set_facecolor(PHYSICS['dnp'])
+                split_fill(ax, panel, PHYSICS['decay_heat'])
             ax.text(x, y, label, ha='center', va='center', fontsize=12)
 
         def coupling(start, end, label, position, rotation=0):

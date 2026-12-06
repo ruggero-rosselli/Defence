@@ -1,0 +1,6 @@
+{
+  "source_sha256": "f3dce42204e8ce9d18960d575ed629601409db38e189f51aacb9b23045e5509f",
+  "source_pdf": "assets/external/thesis-cavity-coupling.pdf",
+  "adaptation": "Half flux-blue, half DNP-lilac fill; tuple reordered to (keff,phi,c); other paths and text preserved.",
+  "output_sha256": "4851e30e2c2b114d48cb9cedf4a8d3d3499c7d3e964b76dfc19d3171ea4bdbad"
+}
