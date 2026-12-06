@@ -1,24 +1,6 @@
 % !TeX root = ../../defense.tex
-\begin{frame}[c]{From the Lagrangian to the Navier--Stokes adjoint}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.32\textwidth}
-      \begin{block}{Response}
-        \[
-          J=\varrho=1-\frac{1}{\keff}
-        \]
-      \end{block}
-    \end{column}
-    \begin{column}{0.63\textwidth}
-      \begin{block}{Model constraints}
-        Neutronics and DNP transport, \alert{momentum and incompressibility}, energy balance and prescribed power.
-      \end{block}
-    \end{column}
-  \end{columns}
-  \begin{exampleblock}{One adjoint at the reference state}
-    \[
-      \frac{\mathrm d\varrho}{\mathrm d\alpha}
-      =\left.\frac{\partial\Lagr}{\partial\alpha}\right|_{\text{direct and adjoint solutions}}
-    \]
-    The Navier--Stokes adjoint accounts for changes in velocity induced by the perturbation.
-  \end{exampleblock}
+\begin{frame}[c]{Include the flow response in the adjoint}
+  \only<1>{\cavityfigure[6.15cm]{assets/authored/cavity-bridge/flow-adjoint.pdf}}%
+  \only<2>{\cavityfigure[6.15cm]{assets/authored/cavity-bridge/flow-adjoint-split.pdf}}
+  \note{Reuse the Lagrangian from the loop. A perturbation can change the flow, then heat and precursor transport, then reactivity. Differentiate momentum and incompressibility as well as the other balances, introducing velocity and pressure adjoints. On the next click recall the singular combined neutronics block. Separate flux and DNP solves rather than introducing an auxiliary shift. The following slide explains the iteration and why the prompt block is invertible.}
 \end{frame}

@@ -2,22 +2,24 @@
 \begin{frame}[c]{Iterative solution scheme for the coupled adjoint}
   \alt<1>{\loopfigure[2.35cm]{adjoint-sweep}}{\loopfigure[2.35cm]{adjoint-sweep-neutronics}}
   \uncover<2->{%
-      \begin{block}{Split fission production between the two iterates\quad\(\varepsilon\in(0,1]\)}
-        \centering
-        \begin{tikzpicture}[x=1cm,y=1cm]
-          \path[use as bounding box] (-7,.45) rectangle (7,-2.8);
-          \node[inner sep=0pt] (split) at (0,0) {\(\displaystyle
-            \p{A^*-\alert{(1-\varepsilon)\frac{F^*}{\keff}}}\varphi^*_{n+1}
-            =s_n^*+\alert{\varepsilon\frac{F^*}{\keff}}\varphi^*_n\)};
-          \node<3->[split limit] (zero) at (-3.55,-2.15)
-            {\splitlimitcase{Singular operator}{\p{A^*-\frac{F^*}{\keff}}\varphi^*_{n+1}=s_n^*}};
-          \node<4->[split limit] (one) at (3.55,-2.15)
-            {\splitlimitcase{Full split}{A^*\varphi^*_{n+1}=s_n^*+\frac{F^*}{\keff}\varphi^*_n}};
-          \draw<3->[split branch] (split.south) --
-            node[split branch label] {\(\varepsilon=0\)} (zero.north);
-          \draw<4->[split branch] (split.south) --
-            node[split branch label] {\(\varepsilon=1\)} (one.north);
-        \end{tikzpicture}
-      \end{block}}
+  \begin{block}{Split fission production between the two iterates}
+    \centering
+    \begin{tikzpicture}[x=1cm,y=1cm]
+      \path[use as bounding box] (-7,.45) rectangle (7,-2.8);
+      \node[inner sep=0pt] (split) at (0,0) {\(\displaystyle
+        \p{A^*-\alert{(1-\varepsilon)\frac{F^*}{\keff}}}\varphi^*_{n+1}
+        =s_n^*+\alert{\varepsilon\frac{F^*}{\keff}}\varphi^*_n\)};
+      \node[anchor=west,inner sep=0pt] at ([xshift=8mm]split.east)
+      {\(\varepsilon\in(0,1]\)};
+      \node<3->[split limit] (zero) at (-3.55,-2.15)
+        {\splitlimitcase{Singular operator}{\p{A^*-\frac{F^*}{\keff}}\varphi^*_{n+1}=s_n^*}};
+      \node<4->[split limit] (one) at (3.55,-2.15)
+        {\splitlimitcase{Full split}{A^*\varphi^*_{n+1}=s_n^*+\frac{F^*}{\keff}\varphi^*_n}};
+      \draw<3->[split branch] (split.south) --
+        node[split branch label] {\(\varepsilon=0\)} (zero.north);
+      \draw<4->[split branch] (split.south) --
+        node[split branch label] {\(\varepsilon=1\)} (one.north);
+    \end{tikzpicture}
+  \end{block}}
   \note{Show the complete coupled iteration first. On the next click mute energy and decay heat, focus neutronics and reveal the general split equation. Then follow the labelled epsilon=0 branch to the singular operator, then the epsilon=1 branch to the full split and the fission action on the previous iterate. At convergence the two iterates coincide and the original equation is recovered.}
 \end{frame}

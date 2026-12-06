@@ -327,11 +327,11 @@ I now take this converged reference state as the starting point for the adjoint 
 
 \subsubsection*{Reuse the Lagrangian}
 
-I use the same Lagrangian construction as for the loop, with reactivity as the response. The direct cavity model already solves for velocity and pressure. The contribution here is to differentiate the Navier--Stokes equations as part of the coupled adjoint. The derivative then accounts for changes in velocity and their effects on heat and precursor transport. I solve the adjoint at the reference state, then differentiate the explicit parameter dependence of the Lagrangian.
+I use the same Lagrangian construction as for the loop, with reactivity as the response. Here the flow is also an unknown. A parameter perturbation can change the velocity, which changes heat and precursor transport and therefore reactivity. To include this contribution in the sensitivity, I differentiate momentum and incompressibility along with the other balances. This introduces the velocity and pressure adjoints, alongside the temperature, flux and precursor adjoints.
+
+On the next click, recall the numerical obstacle from the loop: at the direct multiplication factor, the combined flux and precursor adjoint operator is singular. Instead of introducing an auxiliary shift, I separate the flux and precursor solves. This also gives smaller linear systems. The next slide shows how these solves exchange information.
 
 \subsubsection*{Split the singular neutronics block}
-
-Recall the difficulty from the loop. At the direct multiplication factor, the combined flux and precursor adjoint operator has a null mode. In the loop I used a shift. Here I keep the two parts of the operator separate.
 
 Start with one iterate of the adjoint fields. Solve the thermal hydraulics adjoint and update the power multiplier. Now freeze the precursor adjoint at its current value. The delayed-neutron contribution moves out of the implicit flux operator and into a known source. The prompt-only system has less multiplication. At the full-system eigenvalue, the prompt block is therefore invertible. The backup slide gives the spectral argument.
 

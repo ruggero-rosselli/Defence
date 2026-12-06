@@ -139,14 +139,14 @@
               \modelwalkpositions
               \node at (modeltop) {$\displaystyle
                   \underbrace{\begin{pmatrix}L-H&-S_d\\0&B\end{pmatrix}}_{A(T,u)}
-                  \underbrace{\begin{pmatrix}\phi\\c\end{pmatrix}}_{\alert<17>{\varphi}}
-                  =\only<16->{\alert{\frac{1}{\keff}}}
+                  \underbrace{\begin{pmatrix}\phi\\c\end{pmatrix}}_{\varphi}
+                  =\only<16->{\alert<16>{\frac{1}{\keff}}}
                   \underbrace{\begin{pmatrix}F_p&0\\F_d&0\end{pmatrix}}_{F(T)}
-                  \underbrace{\begin{pmatrix}\phi\\c\end{pmatrix}}_{\alert<17>{\varphi}}
+                  \underbrace{\begin{pmatrix}\phi\\c\end{pmatrix}}_{\varphi}
                 $};
               \node[anchor=center] at (modelarrow) {$\Downarrow$};
               \node at (modelresult) {\modelphysicsbox{A(T,u)\alert<17>{\varphi}=
-                  \only<16->{\alert{\frac{1}{\keff}}}F(T)\alert<17>{\varphi}}};
+                  \only<16->{\alert<16-17>{\frac{1}{\keff}}}F(T)\alert<17>{\varphi}}};
               \node<18> at (modelconstraint) {$\displaystyle
                     \underbrace{\int_\Omega p_{\mathrm{fis}}(\phi)\,\mathrm{d}x=P_{\mathrm{fis}}}_{\text{prescribed total fission power}}
                   $};
