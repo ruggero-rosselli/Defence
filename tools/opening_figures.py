@@ -10,6 +10,7 @@ import json
 import os
 import subprocess
 import sys
+from physics_palette import PHYSICS
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets' / 'authored' / 'opening'
@@ -24,7 +25,7 @@ def source_hash():
     # Canonical newlines keep the committed figure cache portable across checkouts.
     inputs = [Path(__file__), ROOT / 'requirements-figures.txt', ROOT / 'defensefonts.sty']
     content = ''.join(p.read_text(encoding='utf-8') for p in inputs)
-    return hashlib.sha256(content.encode('utf-8')).hexdigest()
+    return hashlib.sha256((content + json.dumps(PHYSICS, sort_keys=True)).encode('utf-8')).hexdigest()
 
 
 def ensure_figures(force=False):
@@ -243,10 +244,10 @@ def generate(only_fuel=False):
         ax.axis('off')
         from matplotlib.patches import FancyBboxPatch
         for x, y, label, tint in [
-            (2.7, 3.9, 'Neutronics', PALETTE['cool_tint']),
-            (11.4, 3.9, 'Fission products', '#f4ebda'),
-            (2.7, 0, 'Energy balance', PALETTE['fuel_tint']),
-            (11.4, 0, 'Fluid mechanics', '#e7f0e9'),
+            (2.7, 3.9, 'Neutronics', PHYSICS['neutronics']),
+            (11.4, 3.9, 'Fission products', PHYSICS['decay_heat']),
+            (2.7, 0, 'Energy balance', PHYSICS['energy']),
+            (11.4, 0, 'Fluid mechanics', PHYSICS['flow']),
         ]:
             ax.add_patch(FancyBboxPatch((x - 1.65, y - .46), 3.3, .92,
                                        boxstyle='round,pad=.02,rounding_size=.08',

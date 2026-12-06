@@ -40,6 +40,7 @@
 % Typography follows the thesis; opening layouts and physics colours stay local.
 \colorlet{defenseInactive}{black!18}
 \colorlet{defenseMuted}{black!65}
+% Authoritative physics fills; tools/physics_palette.py reads these definitions.
 \definecolor{defenseNeutronics}{RGB}{233,240,246}
 \definecolor{defenseFlow}{RGB}{231,240,233}
 \definecolor{defenseEnergy}{RGB}{246,233,231}
@@ -206,15 +207,16 @@
 \newenvironment{modelequations}{%
   \begingroup\fontsize{10}{12}\selectfont
 }{\endgroup}
-\newcommand{\modelheading}[2]{%
+\newcommand{\modelheading}[3][]{%
   \par\smallskip\begingroup
   \setbeamercolor{model heading}{fg=black,bg=black!5}%
   \only<1-2>{\setbeamercolor{model heading}{bg=defenseNeutronics}}%
   \only<7-9>{\setbeamercolor{model heading}{bg=defenseFlow}}%
   \only<3-6>{\setbeamercolor{model heading}{bg=defenseEnergy}}%
   \only<12->{\setbeamercolor{model heading}{bg=defenseNeutronics}}%
+  \ifstrempty{#1}{}{\setbeamercolor{model heading}{bg=#1}}%
   \begin{beamercolorbox}[wd=\linewidth,sep=4pt]{model heading}%
-    #1\hfill #2
+    #2\hfill #3
   \end{beamercolorbox}\endgroup\medskip}
 % A centred stack of native blocks for short derivations.
 \newenvironment{centredblocks}{%

@@ -8,13 +8,14 @@ import subprocess
 import sys
 
 from opening_figures import BLUE, INK, PALETTE, RED
+from physics_palette import PHYSICS
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets/authored/loop'
 SWEEP_NAMES = ('adjoint-sweep.pdf', 'adjoint-sweep-neutronics.pdf')
 VERIFICATION_SOURCE = ROOT.parent/'adjoint-msr-thesis/figures/msr1D/data/sensitivity_comparison_20261006.json'
 LOOP_PALETTE = {**PALETTE, 'inactive': '#8a8a8a', 'inactive_fill': '#f1f1f1',
-                'energy': '#f6e9e7', 'decay_heat': '#f4ebda'}
+                'energy': PHYSICS['energy'], 'decay_heat': PHYSICS['decay_heat']}
 
 
 def source_hash():
@@ -22,7 +23,7 @@ def source_hash():
     source = Path(__file__).read_text(encoding='utf-8').split('    def log_grid(axis):', 1)[0]
     inputs = [ROOT / 'requirements-figures.txt',
               ROOT / 'defensefonts.sty', ROOT / 'tools/opening_figures.py']
-    content = source + ''.join(path.read_text(encoding='utf-8') for path in inputs)
+    content = source + ''.join(path.read_text(encoding='utf-8') for path in inputs) + json.dumps(PHYSICS, sort_keys=True)
     return hashlib.sha256(content.encode('utf-8')).hexdigest()
 
 
@@ -112,7 +113,7 @@ def generate(only_adjoint_sweep=False, only_verification=False):
             decay_colour = LOOP_PALETTE['inactive'] if neutronics_only else INK
             decay_fill = LOOP_PALETTE['inactive_fill'] if neutronics_only else heat
             neutronics_colour = BLUE
-            neutronics_fill = PALETTE['cool_tint']
+            neutronics_fill = PHYSICS['neutronics']
             box(axis, 2, 1.5, 'Energy balance', r'Update $T^*$',
                 energy_colour, energy_fill, text_colour=energy_colour)
             box(axis, 7, 1.5, 'Decay heat', r'Find $d^*$ and $P^*$',
@@ -189,7 +190,7 @@ def generate(only_adjoint_sweep=False, only_verification=False):
         return
 
     figure, axis = canvas(5.65)
-    box(axis, 6.05, 4.85, 'Neutronics', r'$\phi,\ c,\ k_{\mathrm{eff}}$', BLUE, PALETTE['cool_tint'], width=3.5)
+    box(axis, 6.05, 4.85, 'Neutronics', r'$\phi,\ c,\ k_{\mathrm{eff}}$', BLUE, PHYSICS['neutronics'], width=3.5)
     box(axis, 2.05, .83, 'Decay heat', r'$d_i$', INK, heat, width=3.5)
     box(axis, 11.95, .83, 'Energy balance', r'$T$', RED, energy, width=3.5)
     arrow(axis, (5.12, 4.39), (2.28, 1.31))

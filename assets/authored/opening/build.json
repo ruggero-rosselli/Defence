@@ -1,5 +1,5 @@
 {
-  "source_sha256": "84bd5f7b970f42c3c5d5a4a178e02571533ce80d06f05061abaa534765d7d0fa",
+  "source_sha256": "60098bcb93dc02b65df52c71958fac99cbbc7b1ac73dea19b2a5d9ace834f70d",
   "matplotlib": "3.11.2",
   "tex_engine": "pdflatex",
   "font": "Latin Modern Roman; 10 pt text design below 11 pt",
@@ -11,6 +11,6 @@
     "solid-fuel-muted.pdf": "900e4442f9a269e36b36e3b0ce2e37f34640bd848d16414c73a5f1966dc742bb",
     "liquid-fuel.pdf": "f35923b6bd9b971637b71974c622f80a7e8d70124596147bad546ab4e27367d9",
     "liquid-fuel-muted.pdf": "0cfefa9f5da3f76f095c5299aeb2c0e568288f17e4b5d6c4efe7595cef662f6e",
-    "coupled-physics.pdf": "2ed3963ebf9df893f8c01a5fdf10dfda00043a02489e02692ab25742a801c044"
+    "coupled-physics.pdf": "1db848a102e3fdffe48b13621a4cf7d6f63ca77fb14c51294c7b498c024b54ec"
   }
 }

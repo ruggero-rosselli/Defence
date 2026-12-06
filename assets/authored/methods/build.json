@@ -1,5 +1,5 @@
 {
-  "source_sha256": "2063f8e45ef14f8f48fc49910feb5ba497e89086284fae885697b140642b3a1e",
+  "source_sha256": "31d6fbc3cb3c0bad441f48f00170cce2dd8d7852a8ad382ec115b31808b35942",
   "matplotlib": "3.11.2",
   "tex_engine": "pdflatex",
   "outputs": {

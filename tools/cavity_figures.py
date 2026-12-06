@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 from opening_figures import BLUE, INK, RED, ROOT
+from physics_palette import PHYSICS
 
 OUT = ROOT / 'assets/authored/cavity'
 STAGES = ('thermal', 'flux', 'precursors', 'normalise')
@@ -18,7 +19,7 @@ def source_hash():
     sources = (Path(__file__), ROOT / 'tools/opening_figures.py',
                ROOT / 'defensefonts.sty', ROOT / 'requirements-figures.txt', LID_STUDY)
     return hashlib.sha256(''.join(path.read_text(encoding='utf-8')
-                                  for path in sources).encode()).hexdigest()
+                                  for path in sources).encode() + json.dumps(PHYSICS, sort_keys=True).encode()).hexdigest()
 
 
 def ensure_figures():
@@ -74,10 +75,10 @@ def generate():
         plt.close(fig)
 
     blocks = (
-        ('Flow and heat', r'$u^{*,n+1},\,p^{*,n+1},\,T^{*,n+1}$' + '\n' + r'update $P^*$', pale_green),
-        ('Neutron fluxes', r'$\phi^{*,n+1}$', pale_blue),
-        ('DNPs', r'$c^{*,n+1}$', pale_blue),
-        ('Normalise', r'$\phi^{*,n+1},\,c^{*,n+1}$', pale_gold),
+        ('Flow and heat', r'$u^{*,n+1},\,p^{*,n+1},\,T^{*,n+1}$' + '\n' + r'update $P^*$', PHYSICS['flow']),
+        ('Neutron fluxes', r'$\phi^{*,n+1}$', PHYSICS['neutronics']),
+        ('DNPs', r'$c^{*,n+1}$', PHYSICS['neutronics']),
+        ('Normalise', r'$\phi^{*,n+1},\,c^{*,n+1}$', '#f1f1f1'),
     )
     for step, stage in enumerate(STAGES):
         fig, ax = canvas(15, 4.15)
@@ -85,10 +86,17 @@ def generate():
             x = .22 + index * 3.83
             active = index == step
             colour = BLUE if active else muted
-            ax.add_patch(FancyBboxPatch((x, 1.35), 3.04, 1.52,
+            block = FancyBboxPatch((x, 1.35), 3.04, 1.52,
                                         boxstyle='round,pad=0.07,rounding_size=0.09',
                                         edgecolor=colour, facecolor=tint if index <= step else '#fafafa',
-                                        linewidth=1.55 if active else .65))
+                                        linewidth=1.55 if active else .65)
+            ax.add_patch(block)
+            if index == 0:
+                # This solve contains both flow and energy; retain both identities.
+                energy_half = Rectangle((x+1.52, 1.28), 1.59, 1.66,
+                                        fc=PHYSICS['energy'], ec='none')
+                energy_half.set_clip_path(block)
+                ax.add_patch(energy_half)
             ax.text(x + 1.52, 2.48, title, ha='center', va='center',
                     fontweight='bold', color=INK if index <= step else muted)
             ax.text(x + 1.52, 1.89, fields, ha='center', va='center',

@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 from opening_figures import BLUE, RED, INK, PALETTE
+from physics_palette import PHYSICS
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets/authored/loop-adjoint'
@@ -16,7 +17,8 @@ NAMES = ('system.pdf', 'neutronics.pdf')
 def source_hash():
     paths = [Path(__file__), ROOT/'tools/opening_figures.py',
              ROOT/'defensefonts.sty', ROOT/'requirements-figures.txt']
-    return hashlib.sha256(''.join(p.read_text(encoding='utf-8-sig') for p in paths).encode()).hexdigest()
+    return hashlib.sha256((''.join(p.read_text(encoding='utf-8-sig') for p in paths)
+                           + json.dumps(PHYSICS, sort_keys=True)).encode()).hexdigest()
 
 
 def ensure_figures():
@@ -46,11 +48,11 @@ def generate():
     })
     OUT.mkdir(parents=True, exist_ok=True)
     rows = [
-        ('Neutrons + DNPs', r'$\varphi^*=(\phi^*,c^*)$', BLUE,
+        ('Neutrons + DNPs', r'$\varphi^*=(\phi^*,c^*)$', BLUE, 'neutronics',
          r'$\left(A^*-\frac{F^*}{k_{\mathrm{eff}}}\right)\varphi^*=s_\varphi^*$',
          r'$T^*,\ d^*,\ P^*$'),
-        ('Decay heat', r'$d^*$', INK, r'$B_h^*d^*=s_d^*$', r'$T^*$'),
-        ('Temperature', r'$T^*$', RED, r'$\Theta^*T^*=s_T^*$',
+        ('Decay heat', r'$d^*$', INK, 'decay_heat', r'$B_h^*d^*=s_d^*$', r'$T^*$'),
+        ('Temperature', r'$T^*$', RED, 'energy', r'$\Theta^*T^*=s_T^*$',
          r'$\varphi^*,\ d^*,\ T^*,\ P^*$'),
     ]
     for focused, name in zip((False, True), NAMES):
@@ -59,19 +61,20 @@ def generate():
         ax.axis('off')
         for x, title in ((1.65, 'Adjoint fields'), (6.85, 'Linear balances'), (12.1, 'Coupling sources')):
             ax.text(x, 3.9, title, ha='center', va='center', fontsize=9, color=PALETTE['outline'])
-        for i, (title, variable, colour, equation, sources) in enumerate(rows):
+        for i, (title, variable, colour, physics, equation, sources) in enumerate(rows):
             y = 3.15 - i*1.12
             muted = focused and i != 0
             colour = '#bdbdbd' if muted else colour
-            fill = '#fafafa' if muted else PALETTE['cool_tint']
-            ax.text(1.65, y+.18, title, ha='center', va='center', color=colour, fontsize=9)
-            ax.text(1.65, y-.21, variable, ha='center', va='center', color=colour, fontsize=11)
+            fill = '#fafafa' if muted else PHYSICS[physics]
+            text_colour = colour if muted else INK
+            ax.text(1.65, y+.18, title, ha='center', va='center', color=text_colour, fontsize=9)
+            ax.text(1.65, y-.21, variable, ha='center', va='center', color=text_colour, fontsize=11)
             ax.add_patch(FancyBboxPatch((3.75, y-.46), 6.2, .92,
                 boxstyle='round,pad=.03,rounding_size=.07', fc=fill, ec=colour, lw=.9))
-            ax.text(6.85, y, equation, ha='center', va='center', color=colour, fontsize=11)
+            ax.text(6.85, y, equation, ha='center', va='center', color=text_colour, fontsize=11)
             ax.add_patch(FancyArrowPatch((10.62, y), (10.02, y), arrowstyle='-|>',
                 color=colour, lw=1, mutation_scale=9))
-            ax.text(12.1, y, sources, ha='center', va='center', color=colour, fontsize=10)
+            ax.text(12.1, y, sources, ha='center', va='center', color=text_colour, fontsize=10)
         fig.savefig(OUT/name, backend='pgf')
         plt.close(fig)
     (OUT/'build.json').write_text(json.dumps({

@@ -54,7 +54,7 @@ if name == 'defense':
                 *sorted((ROOT/'assets/authored/methods').glob('*')),
                 ROOT/'tools/cavity_figures.py',
                 *sorted((ROOT/'assets/authored/cavity').glob('*')),
-                ROOT/'tools/loop_figures.py', ROOT/'tools/loop_adjoint_figures.py',
+                ROOT/'tools/loop_figures.py', ROOT/'tools/loop_adjoint_figures.py', ROOT/'tools/physics_palette.py',
                 *sorted((ROOT/'assets/authored/loop-adjoint').glob('*')),
                 *sorted((ROOT/'assets/authored/loop').glob('*')),
                 *sorted((ROOT/'assets/optimisation').glob('*')),
