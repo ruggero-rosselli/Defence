@@ -11,6 +11,7 @@ import os
 import subprocess
 import sys
 from opening_figures import RED, BLUE, INK, PALETTE
+from physics_palette import PHYSICS
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets/authored/sensitivity'
@@ -24,7 +25,7 @@ SIGMA_T = abs(SLOPE) * SIGMA_G
 
 
 def source_hash():
-    inputs = [Path(__file__), ROOT/'tools/opening_figures.py',
+    inputs = [Path(__file__), ROOT/'tools/opening_figures.py',ROOT/'tools/physics_palette.py',ROOT/'defensestyle.sty',
               ROOT/'requirements-figures.txt', ROOT/'defensefonts.sty']
     return hashlib.sha256(''.join(p.read_text(encoding='utf-8') for p in inputs).encode()
                           + (ROOT/'assets/authored/opening/coupled-physics.pdf').read_bytes()).hexdigest()
@@ -42,6 +43,41 @@ def ensure_figures(force=False):
     python = ROOT/'.venv'/('Scripts/python.exe' if sys.platform == 'win32' else 'bin/python')
     subprocess.run([str(python) if python.exists() else sys.executable,
                     str(Path(__file__).resolve()), '--generate'], cwd=ROOT, check=True)
+
+
+def inset_coupled_physics(fig):
+    """Reflow the opening diagram for the narrow UQ column; retain its topology."""
+    from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Rectangle
+    ax=fig.add_axes([.315,.17,.39,.69],xlim=(0,7.2),ylim=(0,5))
+    ax.set_zorder(2)
+    ax.axis('off')
+    for x,y,label,key in [(1.4,4.35,'Neutronics','neutronics'),
+                          (5.8,4.35,'Fission products','dnp'),
+                          (1.4,.70,'Energy balance','energy'),
+                          (5.8,.70,'Fluid mechanics','flow')]:
+        panel=FancyBboxPatch((x-1.18,y-.27),2.36,.54,
+                            boxstyle='round,pad=.02,rounding_size=.05',
+                            facecolor=PHYSICS[key],edgecolor=BLUE,lw=.6)
+        ax.add_patch(panel)
+        if key=='dnp':
+            lower=Rectangle((x-1.20,y-.29),2.40,.29,facecolor=PHYSICS['decay_heat'],edgecolor='none')
+            lower.set_clip_path(panel);ax.add_patch(lower)
+            from copy import copy
+            edge=copy(panel);edge.set_facecolor('none');ax.add_patch(edge)
+        ax.text(x,y,label,ha='center',va='center',fontsize=7)
+    def coupling(start,end,label,position,rotation=0):
+        ax.add_patch(FancyArrowPatch(start,end,arrowstyle='-|>',mutation_scale=6,
+                                    color=INK,lw=.65))
+        ax.text(*position,label,ha='center',va='center',fontsize=7.1,rotation=rotation,
+                bbox=dict(facecolor='white',edgecolor='none',pad=.7))
+    coupling((2.64,4.49),(4.56,4.49),'Fission',(3.60,4.73))
+    coupling((4.56,4.20),(2.64,4.20),'Delayed neutrons',(3.60,3.77))
+    coupling((.86,4.04),(.86,1.01),'Prompt heat',(.40,2.52),90)
+    coupling((1.94,1.01),(1.94,4.04),'Thermal feedback',(2.40,2.52),90)
+    coupling((5.15,4.04),(2.64,1.01),'Decay heat',(3.85,2.53))
+    coupling((2.64,.85),(4.56,.85),'Buoyancy',(3.60,1.10))
+    coupling((4.56,.55),(2.64,.55),'Heat advection',(3.60,.28))
+    coupling((5.80,1.01),(5.80,4.04),'Transport',(6.28,2.52),90)
 
 
 def generate():
@@ -130,12 +166,10 @@ def generate():
             for target in range(6):
                 marginal(2.25+source*.73,.6+target*.67,.64,.53)
         fig.text(.15,.055,r'$G=6$ energy groups',ha='center',fontsize=8)
-        # Reuse the exact vector diagram shown earlier, so its physics colours stay in sync.
-        fig.add_artist(Rectangle((.31,.28),.40,.48,transform=fig.transFigure,
+        # A taller rendition retains the opening diagram's topology and shared palette.
+        fig.add_artist(Rectangle((.31,.16),.40,.71,transform=fig.transFigure,
                                  facecolor='white',edgecolor='.78',lw=.6,zorder=1))
-        diagram=(ROOT/'assets/authored/opening/coupled-physics.pdf').as_posix()
-        fig.text(.51,.52,r'\includegraphics[width=5.05cm]{'+diagram+'}',
-                 ha='center',va='center',zorder=3)
+        inset_coupled_physics(fig)
         right=fig.add_axes([.76,.23,.21,.55])
         right.set(xlim=(-3.2,3.2),ylim=(0,.44),xticks=[0],xticklabels=[r'$\varrho_0$'],yticks=[])
         right.tick_params(length=2,pad=2,labelsize=8)

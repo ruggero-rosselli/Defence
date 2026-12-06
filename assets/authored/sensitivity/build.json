@@ -1,5 +1,5 @@
 {
-  "source_sha256": "6ae314a138c6a8aed8f6778f4d0dd8e6b23b972462fa3563230edf91c942c26b",
+  "source_sha256": "1719374c80a87a2085a0f97969dbc6ca4bbf87071e1239318d6f676ce63472b1",
   "matplotlib": "3.11.2",
   "tex_engine": "pdflatex",
   "nuclear_data_illustration": "Six-group coefficient vectors and scattering matrix; schematic marginal distributions and output density; no numerical UQ result",
@@ -12,9 +12,9 @@
     "linearised_temperature_sigma_K": 5.0
   },
   "outputs": {
-    "uncertainty-input.pdf": "88254ef11e0beea3985d2a50159c936c9ab217019a9d9f1c9d6c1424b01f6e13",
-    "uncertainty-propagation.pdf": "000cd58373ee739db9e6fad62d5bb913f2d21e129265a96d14f950454b164768",
-    "nuclear-data-input.pdf": "3d520984ca223b9e0a87a2ff8e9963929bf1d858a4d83d51102d06cea3e33eed",
-    "nuclear-data-propagation.pdf": "d1c1b7c760f940074e175763464ca8eb0ea316c7e7184ced6a8de4af9e98c316"
+    "uncertainty-input.pdf": "83e92176e6ca2d10c90554db2123c00b7a4a598f8afcffb2054e4b60159c6d97",
+    "uncertainty-propagation.pdf": "5516375a7b54357de85d10e81855767f3681772aafdf5948454745c680065c4d",
+    "nuclear-data-input.pdf": "ae609161c39d3995bd81ca842d0392f22d42268e33237e068f42687367f0750d",
+    "nuclear-data-propagation.pdf": "54a0f38a8eee4e624ad3755ff5213fdf5394252a14af4edb5b60b1951c779509"
   }
 }
