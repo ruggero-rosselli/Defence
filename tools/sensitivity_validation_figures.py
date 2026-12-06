@@ -148,7 +148,7 @@ def generate():
                 ax.margins(y=.15)
             fig.savefig(OUT/f'{name}.pdf');plt.close(fig)
             continue
-        fig=plt.figure(figsize=(15.8/2.54,(7.1 if fd else 6.1)/2.54))
+        fig=plt.figure(figsize=(15.8/2.54,7.1/2.54))
         series=[]
         if name in ('fd-forward','fd-adapted'):
             series.append(('uniform_to_adapted',r'Uniform $\to$ adapted forward',RED,'o'))
@@ -159,7 +159,7 @@ def generate():
             if name=='smooth':series.append(('smooth_gap','Smooth lid',BLUE,'D'))
         for left,title,subset in ((.22,'Nuclear-data families',[r for r in rows if r['index_zero_based']]),
                                    (.73,'Scalar inputs',[r for r in rows if not r['index_zero_based']])):
-            ax=fig.add_axes([left,.20 if fd else .28,.25,.73 if fd else .61])
+            ax=fig.add_axes([left,.20,.25,.73])
             labels=[]
             for r in subset:
                 # Retain exact selected group indices from the thesis labels.
@@ -171,7 +171,7 @@ def generate():
             decades=[1e-6,1e-4,1e-2,1,1e2] if fd else [1e-8,1e-6,1e-4,1e-2,1]
             ax.xaxis.set_major_locator(FixedLocator(decades));ax.xaxis.set_major_formatter(LogFormatterMathtext())
             ax.xaxis.set_minor_locator(LogLocator(base=10,subs=(1,),numticks=20));ax.xaxis.set_minor_formatter(NullFormatter())
-            ax.tick_params(axis='y',length=0,labelsize=8.5 if fd else 8);ax.tick_params(axis='x',labelsize=8)
+            ax.tick_params(axis='y',length=0,labelsize=8.5);ax.tick_params(axis='x',labelsize=8)
             ax.grid(axis='x',color='.87',lw=.5);ax.set_axisbelow(True)
             for spine in ('left','right','top'):ax.spines[spine].set_visible(False)
             ax.set_title(title,fontsize=10)
@@ -181,10 +181,10 @@ def generate():
                 ax.plot(values,range(len(subset)),linestyle='none',marker=marker,ms=4,
                         color=colour,label=label)
         if series:
-            fig.legend(*ax.get_legend_handles_labels(),loc='lower center',bbox_to_anchor=(.55 if fd else .60,.035 if fd else .07),
-                       ncol=2,frameon=False,fontsize=8.5 if fd else 9)
+            fig.legend(*ax.get_legend_handles_labels(),loc='lower center',bbox_to_anchor=(.55 if fd else .60,.035),
+                       ncol=2,frameon=False,fontsize=8.5)
         xlabel=r'Relative change to the newer FD estimate (\%)' if fd else r'Relative discrepancy from adapted FD reference (\%)'
-        fig.text(.60,.01 if fd else .015,xlabel,ha='center',fontsize=9)
+        fig.text(.60,.01,xlabel,ha='center',fontsize=9)
         fig.savefig(OUT/f'{name}.pdf');plt.close(fig)
     (OUT/'build.json').write_text(json.dumps({'source_sha256':source_hash(),
       'outputs':{n:hashlib.sha256((OUT/f'{n}.pdf').read_bytes()).hexdigest() for n in NAMES}},indent=2)+'\n')
