@@ -56,13 +56,13 @@ def generate():
          r'$\varphi^*,\ d^*,\ T^*,\ P^*$'),
     ]
     for focused, name in zip((False, True), NAMES):
-        fig = plt.figure(figsize=(14/2.54, 4.1/2.54))
-        ax = fig.add_axes([0, 0, 1, 1], xlim=(0, 14), ylim=(0, 4.1))
+        fig = plt.figure(figsize=(14/2.54, 4.65/2.54))
+        ax = fig.add_axes([0, 0, 1, 1], xlim=(0, 14), ylim=(0, 4.65))
         ax.axis('off')
         for x, title in ((1.65, 'Adjoint fields'), (6.85, 'Linear balances'), (12.1, 'Coupling sources')):
-            ax.text(x, 3.9, title, ha='center', va='center', fontsize=9, color=PALETTE['outline'])
+            ax.text(x, 4.43, title, ha='center', va='center', fontsize=9, color=PALETTE['outline'])
         for i, (title, variable, colour, physics, equation, sources) in enumerate(rows):
-            y = 3.15 - i*1.12
+            y = 3.65 - i*1.39
             muted = focused and i != 0
             colour = '#bdbdbd' if muted else colour
             fill = '#fafafa' if muted else PHYSICS[physics]
