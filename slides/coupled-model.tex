@@ -160,7 +160,7 @@
   \end{frame}
 \end{openingstyle}
 
-\subsection{The Lagrangian framework}
+\subsection{Adjoint formulation and discretisation}
 \begin{openingstyle}
   \begin{frame}[c]{The Lagrangian framework}
     \begin{centredblocks}
@@ -187,16 +187,16 @@
   \end{frame}
 \end{openingstyle}
 
-\subsection{Continuous and discrete adjoints}
 % Thesis background chapter, Continuous and Discrete Adjoint Formulations.
 \begin{openingstyle}
   \begin{frame}[c]{Two routes to the adjoint}
     \centering
     \begin{tikzpicture}[x=1cm,y=1cm]
+      \alt<2->{\tikzset{adjoint chosen/.style={adjoint continuous,line width=1.2pt}}}{\tikzset{adjoint chosen/.style={adjoint route node}}}
       \node[adjoint route node] (model) at (0,0) {Continuous model and response};
-      \node[adjoint continuous] (continuous) at (-3.55,-1.35) {Continuous adjoint};
+      \node[adjoint chosen] (continuous) at (-3.55,-1.35) {Continuous adjoint};
       \node[adjoint route node] (discrete) at (3.55,-1.35) {Discrete model and response};
-      \node[adjoint continuous] (continuousnum) at (-3.55,-2.7) {Discretised\\continuous adjoint};
+      \node[adjoint chosen] (continuousnum) at (-3.55,-2.7) {Discretised\\continuous adjoint};
       \node[adjoint route node] (discreteadj) at (3.55,-2.7) {Discrete adjoint};
       \draw[adjoint route arrow] (model.south west) --
       node[adjoint route label,above left] {Differentiate} (continuous.north);
@@ -206,6 +206,9 @@
       node[adjoint route label,right] {Discretise} (continuousnum);
       \draw[adjoint route arrow] (discrete) --
       node[adjoint route label,right] {Differentiate} (discreteadj);
+      \draw<2->[adjoint chosen arrow] (model.south west) -- (continuous.north);
+      \draw<2->[adjoint chosen arrow] (continuous.south) -- (continuousnum.north);
+      \node<2->[adjoint chosen label] at (-.4,-2.7) {Used in\\this thesis};
     \end{tikzpicture}
     \smallskip
     \begin{columns}[T,onlytextwidth]

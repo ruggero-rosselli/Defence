@@ -213,7 +213,8 @@ The delayed-neutron decay source is already included through the precursor conce
 Finally, the eigenvector has an arbitrary amplitude at fixed temperature and velocity. We fix it by prescribing total fission power, $P_{\mathrm{fis}}$. The stationary flow, temperature and decay-heat balances complete the coupled calculation, so the power level also determines the feedback on the neutron problem.
 
 \clearpage
-\subsection{The Lagrangian framework}
+\subsection{Adjoint formulation and discretisation}
+\subsubsection*{The Lagrangian framework}
 
 The adjoint principle we saw earlier tells us how to avoid calculating the change in the state for every input. To apply it to the coupled model, I collect the equations and operating constraints into a residual $R(\alpha,y)$, where $y$ denotes the full state. I start with the response $J(y)$ and add the residual paired with multipliers $y^*$. This gives the Lagrangian
 \[
@@ -225,7 +226,7 @@ Vary the multipliers first. Stationarity with respect to them gives $R(\alpha,y)
 
 Now take the total derivative with respect to an input $\alpha_k$. The terms involving derivatives of the state and the multipliers vanish by stationarity. We evaluate just the partial derivative $\partial_{\alpha_k}\mathcal L$ at the solved direct and adjoint states. For another input, we reuse those two solutions.
 
-\subsection{Continuous and discrete adjoints}
+\subsubsection*{Continuous and discrete adjoints}
 
 The diagram starts from the same continuous model and response. The distinction between the two routes is when we discretise. On the left, in the continuous route, I linearise the governing equations and use integration by parts to derive the adjoint equations and their boundary conditions. The coupling terms appear explicitly and I can choose how to discretise the resulting equations. This requires analytical work, especially at boundaries. After discretisation the sensitivity can differ from the derivative of the numerical response.
 
