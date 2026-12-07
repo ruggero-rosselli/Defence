@@ -1,0 +1,25 @@
+﻿{
+    "source_sha256":  "b1c9fa173746eb621cb18d324d912053498e5f7c03d3038188d57f405f05185f",
+    "comparison_sha256":  "57374d65fda985a6660abfc2086bbc5f45e7e7d3609c2f562fe4b9f7c482d046",
+    "selection_sha256":  "c857588f00bcbfafec5f126309cc2fd83b24a0b76b86b4933f474e5aa3bf97d9",
+    "reference_cells":  60000,
+    "core_length_rule":  "At 6000 cells, use the nearest nonzero symmetric admissible step (one cell, 0.1 cm), and a two-cell step for a separate stability check.",
+    "steps":  {
+                  "power":  3000000.0,
+                  "alpha":  2.0000000000000003E-06,
+                  "sink_temperature":  0.87315,
+                  "heat_transfer":  0.005,
+                  "velocity":  0.15,
+                  "precursor_diffusion":  1.0,
+                  "beta_1":  2.5096985047482928E-05,
+                  "beta_2":  6.7919067126242641E-06,
+                  "beta_3":  5.4548840363922815E-06,
+                  "beta_4":  1.1253177225768614E-05,
+                  "beta_5":  3.7351528599410922E-06,
+                  "beta_6":  1.4088547475548438E-05,
+                  "beta_heat_1":  0.00117,
+                  "beta_heat_2":  0.0012900000000000001,
+                  "beta_heat_3":  0.0018599999999999999,
+                  "core_length":  0.03
+              }
+}

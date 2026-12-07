@@ -16,6 +16,7 @@ from poisson_figure import ensure_figure as ensure_poisson_figure
 from adjoint_pressure_figure import ensure_figure as ensure_adjoint_pressure
 from supg_figures import ensure_figure as ensure_supg_figures
 from sensitivity_validation_figures import ensure_figures as ensure_sensitivity_validation
+from mesh_performance_figures import ensure_figures as ensure_mesh_performance
 
 ROOT = Path(__file__).resolve().parents[1]
 name = Path(sys.argv[1]).stem if len(sys.argv) == 2 else 'defense'
@@ -42,6 +43,7 @@ if name == 'defense':
     ensure_adjoint_pressure()
     ensure_supg_figures()
     ensure_sensitivity_validation()
+    ensure_mesh_performance()
 command = ['latexmk', '-norc', '-r', 'latexmkrc', f'{name}.tex']
 result = subprocess.run(command, cwd=ROOT)
 if result.returncode:
@@ -72,6 +74,8 @@ if name == 'defense':
                 ROOT/'tools/adjoint_pressure_figure.py',
                 ROOT/'tools/supg_figures.py', ROOT/'tools/import_supg_profiles.py',
                 ROOT/'tools/sensitivity_validation_figures.py',
+                ROOT/'tools/mesh_performance_figures.py', ROOT/'tools/run_loop_performance.py',
+                *sorted((ROOT/'assets/authored/loop-performance').glob('*')),
                 *sorted((ROOT/'assets/authored/sensitivity-validation').glob('*')),
                 *sorted((ROOT/'assets/authored/supg').glob('*')),
                 *sorted((ROOT/'assets/authored/adjoint-pressure').glob('*')),

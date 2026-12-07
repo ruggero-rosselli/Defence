@@ -1,0 +1,13 @@
+{
+  "kind": "quality_failure",
+  "n_cells": 60000,
+  "diagnostic": "Strict update gate",
+  "provenance_file": "quality-60000.jsonl",
+  "direct_target_update": 1e-12,
+  "direct_target_residual": 3e-8,
+  "direct_iterations": 12,
+  "last_reported_residual": 1.932e-8,
+  "last_reported_update": 5.059e-12,
+  "message": "Direct solve did not converge in 12 iterations; last residual=1.932e-08, field change=5.059e-12",
+  "followup": "Require at least eight direct and adjoint sweeps, with direct update below 1e-11 and adjoint acceptance tolerance 1e-11, preserving the original 3e-8 direct residual gate."
+}

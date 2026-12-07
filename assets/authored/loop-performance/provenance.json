@@ -1,0 +1,38 @@
+{
+    "host":  "fisso",
+    "remote_run_directory":  "/home/ruggero/studies/mesh-workprecision-20261207",
+    "source_repository":  "/home/ruggero/studies/MSR_1D",
+    "pinned_source_commit":  "cf54c794945dd5cc2bdd797c28062d2819364e99",
+    "pinned_source_sha256":  "b1c9fa173746eb621cb18d324d912053498e5f7c03d3038188d57f405f05185f",
+    "source_setup_reproduction":  "bash prepare-source.sh ~/studies/MSR_1D",
+    "run_command":  "cd ~/studies/mesh-workprecision-20261207 \u0026\u0026 bash run-study.sh ~/studies/MSR_1D/.venv/bin/python nominal \u0026\u0026 bash run-study.sh ~/studies/MSR_1D/.venv/bin/python fd \u0026\u0026 bash run-study.sh ~/studies/MSR_1D/.venv/bin/python quality",
+    "nominal_order":  "For repeat 1, 2 and 3, in order, run cells 600, 6000, 19200 and 60000 sequentially; fresh Python process and cold direct state for every point.",
+    "nominal_lu_scope":  "Direct factors heat and thermal blocks once each and neutron loss once per sweep. Adjoint factors four blocks including loss for its initial homogeneous eigenproblem. Counters wrap solver scipy.sparse.linalg.splu calls.",
+    "fd_start":  "Independent cold nominal 6000-cell direct solve timed once for the FD route. Each separate minus or plus Model starts from the same nominal converged state. The additional core-length two-cell check is excluded from batch timing.",
+    "fd_pairs_timing":  "Each pair includes construction of the two Models, both converged direct solves, and formation of the centred secant. Wall times exclude logging.",
+    "residual_scope":  "The direct solver uses the original scaled equation residual plus the separate field-update gate, patched in memory. The adjoint solver uses its original residual, maximum relative field update, normalisation and compatibility checks. The quality diagnostic mandates at least 8 sweeps for each and tightens the direct update and adjoint tolerance; at 6000 it also tightens the direct residual gate.",
+    "software":  {
+                     "python":  "3.14.7 (main, Sep  1 2026, 14:18:09) [Clang 22.1.3 ]",
+                     "numpy":  "2.5.5",
+                     "scipy":  "1.18.1",
+                     "thesis_numpy":  "2.5.3",
+                     "thesis_scipy":  "1.18.1"
+                 },
+    "thread_environment":  {
+                               "OPENBLAS_NUM_THREADS":  "1",
+                               "OMP_NUM_THREADS":  "1",
+                               "MKL_NUM_THREADS":  "1",
+                               "BLIS_NUM_THREADS":  "1",
+                               "NUMEXPR_NUM_THREADS":  "1",
+                               "VECLIB_MAXIMUM_THREADS":  "1"
+                           },
+    "timings":  "Wall-clock times on the specified host. Nominal medians and ranges use three independent repetitions; FD is one batch.",
+    "hash_run_script":  "69d6120bd6f19fef6f60564c721a2e1a36b8b4d34b2f905f09a34d934b3bbe75",
+    "hash_run_launcher":  "06589410ed258480bf728626257c87bf92e46bf5dbedcaa88667e05f89190d0e",
+    "hash_fd_steps":  "ca698cc1ee49602bfd21bcb396a1edfa690ab7848bbef778e089ae1ad1109e23",
+    "nominal_script_sha256":  "ad10e3381485482a609e854784c2de242d542bb23586739490e4217cd38a06f6",
+    "execution_note":  "Nominal runs were collected with the preserved run-nominal.py contents originally named run.py. The first FD launch stopped at pair logging due to a duplicate kind field. Only FD row labelling was corrected, then the whole FD route and quality runs were launched with the corrected run.py. Initial partial FD data are excluded.",
+    "quality_floor_launcher_sha256":  "23f0ab4b4db401059e4d99d8f90271c4a253d3c95f4bfab50640f480b8289a56",
+    "quality_floor_command":  "cd ~/studies/mesh-workprecision-20261207 \u0026\u0026 bash run-study.sh ~/studies/MSR_1D/.venv/bin/python quality-floor",
+    "quality_floor_note":  "At 60000 cells the strict update gate of 1e-12 was not met in 12 sweeps. The last direct residual was 1.932e-8 and field update 5.059e-12. The extra-sweep run uses a distinct direct update gate of 1e-11, 10 times tighter than nominal, and the same 3e-8 direct residual gate."
+}

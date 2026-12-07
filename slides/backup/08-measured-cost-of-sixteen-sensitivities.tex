@@ -1,0 +1,6 @@
+% !TeX root = ../../defense.tex
+\begin{frame}[c]{Measured cost of sixteen sensitivities}
+  \cavityfigure[5.8cm]{assets/authored/loop-performance/sensitivity-cost.pdf}
+  \openingcaption{6,000 cells. Both routes share one nominal state; the 32 FD perturbations start from that state.}
+  \note{The bars use the same nominal-direct cost in both routes. The adjoint stages are medians of three independent processes; the full finite-difference batch is one measurement. Timings include setup and factorisations, with one numerical thread. The FD steps are the independently selected thesis steps, except that the core-length step is one cell, 0.1 cm, to preserve interface alignment; a two-cell check tests its step dependence. This comparison concerns centred finite differences, not a separately implemented tangent-linear direct sensitivity solver.}
+\end{frame}
