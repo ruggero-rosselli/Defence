@@ -32,7 +32,7 @@ from utilities import load_direct, source_hash
 
 COMMIT = "cf54c794945dd5cc2bdd797c28062d2819364e99"
 SOURCE_HASH = "b1c9fa173746eb621cb18d324d912053498e5f7c03d3038188d57f405f05185f"
-MESHES = (600, 6000, 19200, 60000)
+MESHES = (120, 240, 480, 600, 1200, 2400, 4800, 6000, 9600, 19200, 38400, 60000)
 SHIFT = 1e-3
 NEUTRON_ITERATIONS = 1
 ORIGINAL_SOLVE = Model.solve
@@ -170,11 +170,10 @@ def nominal_run(parameters, scheme, cells, repeat, controls, solver):
          total_seconds=direct_result["seconds"] + adjoint_seconds + sensitivity_seconds)
 
 
-def fd_run(parameters, scheme, controls, selection_path):
+def fd_run(parameters, scheme, cells, controls, selection_path):
     fd_inputs = json.loads(selection_path.read_bytes())
     assert fd_inputs["source_sha256"] == SOURCE_HASH
     assert set(fd_inputs["steps"]) == set(DEFAULT_PARAMETERS)
-    cells = 6000
     model, direct, direct_result = nominal_direct(parameters, scheme, cells, controls)
     dx = float(model.fvm.dxs[0])
     emit("fd_nominal", n_cells=cells, dx_cm=dx, direct=direct_result,
@@ -199,12 +198,10 @@ def fd_run(parameters, scheme, controls, selection_path):
     paired_seconds = []
     total_factorisations = 0
     try:
-        for parameter, extra_check in (
-            *((parameter, False) for parameter in DEFAULT_PARAMETERS),
-            ("core_length", True),
-        ):
+        for parameter in DEFAULT_PARAMETERS:
             thesis_step = fd_inputs["steps"][parameter]
-            step = (2 * dx if extra_check else dx) if parameter == "core_length" else thesis_step
+            step_cells = max(1, round(thesis_step / dx)) if parameter == "core_length" else None
+            step = step_cells * dx if step_cells is not None else thesis_step
             endpoint_metrics.clear()
             with FactorisationCounter(model_module) as current_factorizations:
                 solve.__globals__["splu"] = model_module.splu
@@ -215,11 +212,10 @@ def fd_run(parameters, scheme, controls, selection_path):
                 seconds = perf_counter() - start
             fd_method = row.pop("kind")
             factorisation_count = len(current_factorizations)
-            if not extra_check:
-                paired_seconds.append(seconds)
-                total_factorisations += factorisation_count
-            emit("fd_step_check" if extra_check else "fd_pair",
-                 n_cells=cells, seconds=seconds, thesis_step=thesis_step, fd_method=fd_method,
+            paired_seconds.append(seconds)
+            total_factorisations += factorisation_count
+            emit("fd_pair", n_cells=cells, seconds=seconds, thesis_step=thesis_step,
+                 step_cells=step_cells, fd_method=fd_method,
                  minus=endpoint_metrics[0], plus=endpoint_metrics[1],
                  factorisation_count=factorisation_count,
                  factorisations=current_factorizations, **row)
@@ -274,8 +270,8 @@ def main():
     args = parser.parse_args()
     if args.mode == "fd" and args.fd_steps is None:
         parser.error("--fd-steps required in fd mode")
-    if args.mode != "fd" and args.cells is None:
-        parser.error("--cells is required in nominal and quality modes")
+    if args.cells is None:
+        parser.error("--cells is required")
 
     reference_model, _, reference = load_direct(Path("results/reference"))
     parameters, scheme = reference_model.parameters, reference["scheme"]
@@ -288,7 +284,7 @@ def main():
     provenance(args, reference, parameters, controls)
     solver = patch_stopping_conditions(controls)
     if args.mode == "fd":
-        fd_run(parameters, scheme, controls, args.fd_steps)
+        fd_run(parameters, scheme, args.cells, controls, args.fd_steps)
     else:
         nominal_run(parameters, scheme, args.cells, args.repeat, controls, solver)
 

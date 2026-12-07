@@ -1,0 +1,83 @@
+{
+  "host": "fisso",
+  "remote_run_directory": "/home/ruggero/studies/mesh-scaling-20261207",
+  "source_commit": "cf54c794945dd5cc2bdd797c28062d2819364e99",
+  "source_sha256": "b1c9fa173746eb621cb18d324d912053498e5f7c03d3038188d57f405f05185f",
+  "source_archive_command": "bash prepare-source.sh ~/studies/MSR_1D",
+  "run_command": "nohup bash run-scaling.sh /home/ruggero/studies/MSR_1D/.venv/bin/python all > study.log 2>&1 < /dev/null &",
+  "reused_from": "build/mesh-workprecision-20261207",
+  "reused_file_sha256": {
+    "nominal-600-r1.jsonl": "e7f1b533bcb3acff7650ea607df5e5231a8b69b8924537533e3766cb58217b27",
+    "nominal-600-r2.jsonl": "1d0f52dc6c51a99a598724ad8d883901f76934e21ed030a90e0a434c3c4b07ae",
+    "nominal-600-r3.jsonl": "978ff817da812f1d7281c5e428aee55e17f75117adeac98ea54820e5b9b88ebf",
+    "nominal-6000-r1.jsonl": "047ddcd3ff5dbe6415756f9018af1d61a82d495a42e9fca232a292d6bf98f973",
+    "nominal-6000-r2.jsonl": "fb38461cc8037987cb9dcb48b273e78b9f203b8fd05e450b98b85c83897d2ed6",
+    "nominal-6000-r3.jsonl": "ef6652e6ee7bee0795e4e0976546522abfc64d939a55250538efd9ee9c5480ef",
+    "nominal-19200-r1.jsonl": "62cedc34a59813ac5daaf14656390922a92536c84741efebd1f3ebe95ed8d95e",
+    "nominal-19200-r2.jsonl": "d65b5a35cf9498434b885bebd19c5efb3c7a154f209b8f05d42472d083f1f8eb",
+    "nominal-19200-r3.jsonl": "833c019fe63c99e620c04845a47d1b1cab6ff06cf2058a29a6b6806423244c79",
+    "nominal-60000-r1.jsonl": "140b24700cb7fd30467dd67cf7e10e1bb234bbb2b1a6091eac97a26072478fe4",
+    "nominal-60000-r2.jsonl": "7c0254b0ad479ef7fa3311fc12cddf49ad3e2d73382ca5cc151565906df6245c",
+    "nominal-60000-r3.jsonl": "a93a4bf3f2d3f343e49ef409ec7c30828f8dfb651b8b9345fc6193c9b67367d3",
+    "fd-6000.jsonl": "9f5fc9c726111203f525c739bf825fb16cbae9adb2d15149f1ff6e983c7b06a1",
+    "quality-6000.jsonl": "f596c00f11a9f01b7043bb951fbb9b393a3f16a491aa65a8c96920f914dc86a2",
+    "quality-60000.jsonl": "12fb3e6c8c23fe9df11729a3eca475759c28155e395cb6d1af7baca1dfe1b13a",
+    "quality-60000-failure.json": "98677254b1fc182193632d00b7d10f7d059331097aa12b3d0dc740080662ecbd",
+    "quality-60000-floor.jsonl": "39f003dc36abdecf286335d7d8e2ba8ba82d0ddeae2bd523cfaa1b3425e3c8e1"
+  },
+  "new_nominal_meshes": [
+    120,
+    240,
+    480,
+    1200,
+    2400,
+    4800,
+    9600,
+    38400
+  ],
+  "nominal_repeats": 3,
+  "new_fd_meshes": [
+    120,
+    600,
+    2400,
+    19200,
+    60000
+  ],
+  "fd_batches_per_mesh": 1,
+  "nearest_admissible_core_geometry": "Use max(1, round(0.03 cm / dx)) whole cells, where 0.03 cm is the calibrated physical thesis step. Keep all other 15 physical steps unchanged. Geometry FD bias can vary across the mesh sweep.",
+  "nominal_timing": "Fresh Python process and cold direct state for every repetition. Each run times direct construction+solve, adjoint solve, and evaluation of all 16 sensitivities. The reported nominal summary is the median and range of three repetitions.",
+  "fd_timing": "Fresh Python process per mesh. Time an independent cold nominal solve once, then 32 successful warm-started perturbed model construction and direct solve steps across 16 centred pairs. Summed elapsed times exclude output logging and optional previously measured doubling diagnostic.",
+  "timing_environment": {
+    "cpu": "Intel(R) Core(TM) i5-4590 CPU @ 3.30GHz",
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "threads": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "os_threads_after_imports": 1,
+    "python": "3.14.7 (main, Sep  1 2026, 14:18:09) [Clang 22.1.3 ]",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "os_release": "Ubuntu 26.04.1 LTS"
+  },
+  "script_and_config_sha256": {
+    "run.py": "cbc1782967fbbe55b8d8b9410361e8464d92fd655d7060a68fbb26f63b51c748",
+    "run-base.py": "69d6120bd6f19fef6f60564c721a2e1a36b8b4d34b2f905f09a34d934b3bbe75",
+    "run-nominal.py": "ad10e3381485482a609e854784c2de242d542bb23586739490e4217cd38a06f6",
+    "run-scaling.sh": "a0a0ce68982d551dcb63b9dc03d5540488b02b9585a9a8f25acb7c9dd1400d95",
+    "prepare-source.sh": "3bdaf7584c9ebd2c8cfc54f03eccba8d143029b0b96b092e0e33a51b27aa20ba",
+    "fd-steps.json": "984a9bcef443df9ded9df7716ee6c57e156f1cdfaa7712469c4b1daba42e1211",
+    "fd-steps-base.json": "ca698cc1ee49602bfd21bcb396a1edfa690ab7848bbef778e089ae1ad1109e23"
+  },
+  "source_changes": "The harness extends mesh choices and the FD mesh argument, sets the closest admissible core step, skips the optional step-doubling pair for the new meshes, and preserves the same model algorithms and convergence controls. Base harness files preserve the original measurement hashes."
+}

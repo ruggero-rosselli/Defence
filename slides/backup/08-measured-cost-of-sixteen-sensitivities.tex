@@ -1,6 +1,7 @@
 % !TeX root = ../../defense.tex
-\begin{frame}[c]{Measured cost of sixteen sensitivities}
-  \cavityfigure[5.8cm]{assets/authored/loop-performance/sensitivity-cost.pdf}
-  \openingcaption{6,000 cells. Both routes share one nominal state; the 32 FD perturbations start from that state.}
-  \note{The bars use the same nominal-direct cost in both routes. The adjoint stages are medians of three independent processes; the full finite-difference batch is one measurement. Timings include setup and factorisations, with one numerical thread. The FD steps are the independently selected thesis steps, except that the core-length step is one cell, 0.1 cm, to preserve interface alignment; a two-cell check tests its step dependence. This comparison concerns centred finite differences, not a separately implemented tangent-linear direct sensitivity solver.}
+\begin{frame}[c]{Execution times versus number of cells}
+  \cavityfigure[6.1cm]{assets/authored/loop-performance/timing-scaling.pdf}
+  \openingcaption{Stage times: medians of three runs. FD: one full batch per sampled mesh.
+    Both complete routes include one nominal solve.}
+  \note{The component curves contain twelve mesh sizes. Complete adjoint-route times are medians of three full pipelines. FD is measured at 120,600,2400,6000,19200,60000 cells, with one batch per mesh; no FD times are extrapolated. Each FD batch includes its own nominal direct solve plus 32 perturbed direct solves, warm-started from that nominal state. The dashed proportional-to-N line is a scaling guide, not fitted data. Timings include setup and factorisations, with one numerical thread. The FD scalar steps are the independently selected thesis steps. The core-length step is the whole-cell step nearest the calibrated 0.03 cm: 5,1,0.25,0.10,0.03125,0.03 cm across the six sampled meshes. Its finite-step error consequently varies with mesh. The 6000-cell step-doubling diagnostic is retained and excluded from batch timing. This comparison concerns centred finite differences, not a separately implemented tangent-linear direct sensitivity solver.}
 \end{frame}

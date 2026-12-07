@@ -9,7 +9,9 @@ from statistics import median
 from opening_figures import ROOT, BLUE, RED, INK
 
 OUT=ROOT/'assets/authored/loop-performance'
-NAMES=('accuracy-time','sensitivity-cost')
+NAMES=('mesh-convergence','timing-scaling')
+MESHES=(120,240,480,600,1200,2400,4800,6000,9600,19200,38400,60000)
+FD_MESHES=(120,600,2400,6000,19200,60000)
 SERIES=(('velocity',r'$u$',BLUE),
         ('precursor_diffusion',r'$D$','#bb7b16'),
         ('core_length',r'$\ell_{\mathrm{core}}$','#25806b'))
@@ -36,19 +38,22 @@ def results():
           'temperature_K':median(r['direct']['max_temperature_K'] for r in sample),
           'sensitivities':{p:median(r['sensitivities'][p]['scaled_pcm'] for r in sample)
                            for p in sample[0]['sensitivities']}}
-    assert set(meshes)=={600,6000,19200,60000}
-    fd=rows('fd.jsonl')
-    batch=next(r for r in fd if r['kind']=='fd_batch')
-    pairs=[r for r in fd if r['kind']=='fd_pair']
-    assert len(pairs)==batch['n_parameters']==16
-    assert batch['n_cells']==6000
-    gaps={r['parameter']:100*abs(meshes[6000]['sensitivities'][r['parameter']]-r['scaled_pcm_fd'])/abs(r['scaled_pcm_fd']) for r in pairs}
-    return meshes,batch,gaps
+    assert set(meshes)==set(MESHES)
+    fd=rows('fd.jsonl')+rows('fd-scaling.jsonl')
+    batches={r['n_cells']:r for r in fd if r['kind']=='fd_batch'}
+    assert set(batches)==set(FD_MESHES)
+    gaps={}
+    for n,batch in batches.items():
+        pairs=[r for r in fd if r['kind']=='fd_pair' and r['n_cells']==n]
+        assert len(pairs)==batch['n_parameters']==16
+        gaps[n]={r['parameter']:100*abs(meshes[n]['sensitivities'][r['parameter']]-r['scaled_pcm_fd'])/abs(r['scaled_pcm_fd']) for r in pairs}
+    return meshes,batches,gaps
 
 
 def source_hash():
     files=[Path(__file__),ROOT/'defensefonts.sty',ROOT/'requirements-figures.txt',
-           OUT/'nominal.jsonl',OUT/'fd.jsonl',OUT/'quality.jsonl',OUT/'provenance.json']
+           OUT/'nominal.jsonl',OUT/'fd.jsonl',OUT/'fd-scaling.jsonl',
+           OUT/'quality.jsonl',OUT/'provenance.json',OUT/'scaling-provenance.json']
     return hashlib.sha256(b''.join(p.read_bytes() for p in files)).hexdigest()
 
 
@@ -69,40 +74,18 @@ def generate():
     import matplotlib as mpl
     mpl.use('pgf')
     import matplotlib.pyplot as plt
-    from matplotlib.ticker import LogLocator,NullFormatter,MaxNLocator
+    from matplotlib.ticker import LogLocator,NullFormatter
     mpl.rcParams.update({'pgf.texsystem':'pdflatex','pgf.rcfonts':False,
       'pgf.preamble':r'\usepackage[T1]{fontenc}\usepackage{defensefonts}\usepackage{amsmath}',
       'font.family':'serif','font.size':10,'text.color':INK,'text.usetex':True,
       'savefig.transparent':True})
-    data,fd,gaps=results()
+    data,batches,gaps=results()
     reference=data[60000]
     ns=[n for n in data if n!=60000]
-    direct=np.array([data[n]['direct_seconds'] for n in ns])
-    total=np.array([data[n]['total_seconds'] for n in ns])
-    fig=plt.figure(figsize=(16/2.54,6.6/2.54))
-    top=fig.add_axes([.10,.59,.32,.30])
-    bottom=fig.add_axes([.10,.18,.32,.30])
-    right=fig.add_axes([.61,.18,.36,.71])
-    for ax,key,label in [(top,'reactivity_pcm',r'$|\Delta\varrho|$ (pcm)'),
-                         (bottom,'temperature_K',r'$|\Delta T_{\max}|$ (K)')]:
-        y=np.array([abs(data[n][key]-reference[key]) for n in ns])
-        assert all(y>0)
-        ax.plot(direct,y,'o-',color=BLUE,lw=1.1,ms=4)
-        if ax is top:
-            for n,x,v in zip(ns,direct,y):
-                ax.annotate(f'{n:,}'.replace(',',r'\,'),(x,v),xytext=(4,4),textcoords='offset points',fontsize=8)
-        ax.set_ylabel(label,fontsize=10)
-    for p,label,colour in SERIES:
-        y=np.array([100*abs(data[n]['sensitivities'][p]/reference['sensitivities'][p]-1) for n in ns])
-        assert all(y>0)
-        right.plot(total,y,'o-',label=label,color=colour,lw=1.1,ms=4)
-        right.annotate(label,(total[-1],y[-1]),xytext=(5,0),textcoords='offset points',
-                       va='center',color=colour,fontsize=9)
-    right.set_ylabel(r'Relative sensitivity difference (\%)',fontsize=10)
-    right.set_ylim(1e-4,15)
-    for ax in (top,bottom,right):
+    cells=np.array(ns)
+    def log_style(ax):
         ax.set_xscale('log');ax.set_yscale('log')
-        ax.set_xlim(.4,25)
+        ax.set_xlim(100,1e5)
         for axis in (ax.xaxis,ax.yaxis):
             axis.set_major_locator(LogLocator(base=10,numticks=6))
             axis.set_minor_locator(LogLocator(base=10,subs=range(2,10),numticks=100))
@@ -112,46 +95,71 @@ def generate():
         ax.grid(which='major',color='.75',lw=.45)
         ax.grid(which='minor',color='.88',lw=.25)
         ax.spines[['top','right']].set_visible(False)
+    fig=plt.figure(figsize=(16/2.54,6.6/2.54))
+    top=fig.add_axes([.10,.59,.32,.30])
+    bottom=fig.add_axes([.10,.18,.32,.30])
+    right=fig.add_axes([.61,.18,.36,.71])
+    for ax,key,label in [(top,'reactivity_pcm',r'$|\Delta\varrho|$ (pcm)'),
+                         (bottom,'temperature_K',r'$|\Delta T_{\max}|$ (K)')]:
+        y=np.array([abs(data[n][key]-reference[key]) for n in ns])
+        assert all(y>0)
+        ax.plot(cells,y,'o-',color=BLUE,lw=1.1,ms=3.5)
+        ax.set_ylabel(label,fontsize=10)
+    sensitivity_errors=[]
+    for p,label,colour in SERIES:
+        y=np.array([100*abs(data[n]['sensitivities'][p]/reference['sensitivities'][p]-1) for n in ns])
+        assert all(y>0)
+        sensitivity_errors.extend(y)
+        right.plot(cells,y,'o-',label=label,color=colour,lw=1.1,ms=3.5)
+        right.annotate(label,(cells[-1],y[-1]),xytext=(5,0),textcoords='offset points',
+                       va='center',color=colour,fontsize=9)
+    right.set_ylabel(r'Relative sensitivity difference (\%)',fontsize=10)
+    right.set_ylim(min(sensitivity_errors)*.45,max(sensitivity_errors)*2)
+    for ax in (top,bottom,right):
+        log_style(ax)
     top.tick_params(labelbottom=False)
-    bottom.set_xlabel('Direct-solve time (s)',fontsize=10)
-    right.set_xlabel('Direct + adjoint + 16 sensitivities (s)',fontsize=9)
+    bottom.set_xlabel('Number of cells $N$',fontsize=10)
+    right.set_xlabel('Number of cells $N$',fontsize=10)
     top.set_title('Responses',fontsize=11)
     right.set_title('Sensitivities',fontsize=11)
-    fig.savefig(OUT/'accuracy-time.pdf');plt.close(fig)
+    fig.savefig(OUT/'mesh-convergence.pdf');plt.close(fig)
 
-    sample=data[6000]
-    stages=[sample[k] for k in ('direct_seconds','adjoint_seconds','evaluation_seconds')]
-    adj_total=sum(stages)
-    fd_total=stages[0]+fd['perturbation_seconds']
-    # Compare route costs with the same measured nominal-state cost in both bars.
-    fig=plt.figure(figsize=(16/2.54,6.4/2.54))
-    ax=fig.add_axes([.25,.39,.66,.40])
-    ax.barh([1,0],[stages[0],stages[0]],height=.42,color=STAGE_COLOURS['direct'],label='Nominal direct')
-    ax.barh(1,stages[1],left=stages[0],height=.42,color=STAGE_COLOURS['adjoint'],label='Adjoint solve')
-    ax.barh(1,stages[2],left=sum(stages[:2]),height=.42,color=STAGE_COLOURS['evaluation'],label='16 evaluations')
-    ax.barh(0,fd['perturbation_seconds'],left=stages[0],height=.42,color=STAGE_COLOURS['fd'],label='32 perturbed solves')
-    ax.set_yticks([1,0],['Adjoint route','Centred FD'])
-    ax.set_xlabel('Wall-clock time (s)')
-    ax.set_xlim(0,fd_total*1.17)
-    ax.set_ylim(-.5,1.5)
-    ax.tick_params(axis='y',length=0)
-    ax.xaxis.set_major_locator(MaxNLocator(5))
-    ax.grid(axis='x',color='.86',lw=.5);ax.set_axisbelow(True)
-    ax.spines[['top','right','left']].set_visible(False)
-    for y,t in [(1,adj_total),(0,fd_total)]:
-        ax.text(t+fd_total*.025,y,f'{t:.2f} s',va='center',fontsize=10)
-    fig.legend(*ax.get_legend_handles_labels(),loc='upper center',bbox_to_anchor=(.56,.99),ncol=2,frameon=False,fontsize=9)
-    fig.text(.56,.15,rf'Including the shared nominal state: ${fd_total/adj_total:.1f}\times$ faster',ha='center',fontsize=11)
-    fig.text(.56,.085,rf'Maximum adjoint--FD difference: ${max(gaps.values()):.4f}\%$',ha='center',fontsize=9)
-    fig.text(.5,.025,'Adjoint: median stage times of three runs. FD: one warm-started batch.',ha='center',fontsize=8.5)
-    fig.savefig(OUT/'sensitivity-cost.pdf');plt.close(fig)
+    all_cells=np.array(sorted(data))
+    fd_cells=np.array(sorted(batches))
+    fd_totals=np.array([batches[n]['total_seconds'] for n in fd_cells])
+    fig=plt.figure(figsize=(16/2.54,6.6/2.54))
+    left=fig.add_axes([.10,.20,.35,.68])
+    right=fig.add_axes([.61,.20,.35,.68])
+    for key,label,colour,marker in [
+        ('direct_seconds','Direct solve',STAGE_COLOURS['direct'],'o'),
+        ('adjoint_seconds','Adjoint solve',STAGE_COLOURS['adjoint'],'s'),
+        ('evaluation_seconds','16 evaluations',STAGE_COLOURS['evaluation'],'^')]:
+        left.plot(all_cells,[data[n][key] for n in all_cells],marker=marker,color=colour,lw=1.1,ms=3.5,label=label)
+    right.plot(all_cells,[data[n]['total_seconds'] for n in all_cells],'o-',color=INK,lw=1.1,ms=3.5,label='Adjoint route')
+    right.plot(fd_cells,fd_totals,'s-',color=RED,lw=1.1,ms=3.8,label='Centred FD')
+    # A proportionality guide, not fitted or extrapolated run data.
+    guide=np.array([6000,60000])
+    guide_time=.45*data[60000]['total_seconds']*guide/60000
+    right.plot(guide,guide_time,ls='--',color='.55',lw=.8)
+    right.text(12000,.45*data[60000]['total_seconds']*12000/60000*.70,r'$\propto N$',color='.4',fontsize=9)
+    for ax in (left,right):
+        log_style(ax)
+        ax.set_xlabel('Number of cells $N$',fontsize=10)
+        ax.set_ylabel('Wall-clock time (s)',fontsize=10)
+        ax.legend(loc='upper left',frameon=False,fontsize=9)
+    left.set_ylim(.01,100)
+    right.set_ylim(.4,10**np.ceil(np.log10(max(fd_totals)*1.15)))
+    left.set_title('Stages of the adjoint route',fontsize=11)
+    right.set_title('Complete 16-sensitivity batches',fontsize=10.5)
+    fig.savefig(OUT/'timing-scaling.pdf');plt.close(fig)
     # Store every derived statistic used in the figures for inspection.
     summary={str(n):{k:v for k,v in row.items() if k!='samples'} for n,row in data.items()}
     (OUT/'build.json').write_text(json.dumps({'source_sha256':source_hash(),
       'outputs':{n:hashlib.sha256((OUT/f'{n}.pdf').read_bytes()).hexdigest() for n in NAMES},
-      'mesh_medians':summary,'fd_batch_seconds':fd['perturbation_seconds'],
-      'common_nominal_seconds':stages[0],'adjoint_route_seconds':adj_total,'fd_route_seconds':fd_total,
-      'total_route_speedup':fd_total/adj_total,'adjoint_fd_difference_percent':gaps},indent=2)+'\n')
+      'mesh_medians':summary,
+      'fd_route_seconds':{str(n):float(t) for n,t in zip(fd_cells,fd_totals)},
+      'total_route_speedup':{str(n):float(t/data[n]['total_seconds']) for n,t in zip(fd_cells,fd_totals)},
+      'adjoint_fd_difference_percent':gaps},indent=2)+'\n')
 
 
 if __name__=='__main__':
