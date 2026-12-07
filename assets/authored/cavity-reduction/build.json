@@ -1,0 +1,11 @@
+{
+  "source_sha256": "01cd79d154878c0cd0dc92aa1869c5c53d4157be243a696c47dafa4c7d457386",
+  "output_sha256": "cb00705b53201a1ded5081cc9e5c327f4477704da2e64b55764a35a01dd29519",
+  "plotted_inputs": 103,
+  "metric": "100*abs(reduced-full)/abs(full), native signed derivatives; retains zero nominal scattering coefficients",
+  "frozen_fields": [
+    "temperature",
+    "velocity"
+  ],
+  "zero_marker": "red cross"
+}

@@ -1,0 +1,32 @@
+{
+  "row_count": 103,
+  "matching_to_relative_1e-9": 103,
+  "worst_relative_gap_family_index": [
+    [
+      0.0,
+      "ulid",
+      ""
+    ],
+    [
+      0.0,
+      "nuvisc",
+      ""
+    ],
+    [
+      0.0,
+      "gamma",
+      ""
+    ],
+    [
+      0.0,
+      "g",
+      ""
+    ],
+    [
+      0.0,
+      "cp",
+      ""
+    ]
+  ],
+  "elapsed_seconds": 0.0005341969954315573
+}

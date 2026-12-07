@@ -1,0 +1,21 @@
+{
+  "direct_keff": 0.9927834907702286,
+  "direct_reactivity": -0.007268965788474802,
+  "adjoint_keff": 0.9927834944760484,
+  "adjoint_reactivity": -0.007268962028584181,
+  "adjoint_minus_direct_reactivity_pcm": 0.00037598906202016,
+  "eigenvalue_absolute_discrepancy": 3.7058197621675504e-09,
+  "pencil_relative_residual_at_adjoint_k": 1.632697422574674e-14,
+  "pencil_relative_residual_at_direct_k": 1.866378641442944e-09,
+  "eigenvalue_imaginary_part": 0.0,
+  "normalisation_before": -1.814050632844939e+19,
+  "normalisation_after": 0.9999999999999879,
+  "normalisation_absolute_residual": 1.210143096841421e-14,
+  "relative_difference_from_archived_initializer_after_scalar_alignment": 0.0,
+  "eigen_status": {
+    "converged": true,
+    "eigenvalues_converged": 1,
+    "eigenvalues_requested": 1
+  },
+  "elapsed_seconds": 49.66134963199147
+}

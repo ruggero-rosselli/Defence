@@ -1,0 +1,136 @@
+{
+  "rows": 103,
+  "n_zero_reduced": 12,
+  "n_same_sign_nonzero": 91,
+  "n_opposite_sign_nonzero": 0,
+  "n_within_0.1_percent": 62,
+  "n_within_1_percent": 79,
+  "n_within_10_percent": 90,
+  "n_zero_nominal_input": 15,
+  "largest_absolute_difference_pcm_per_1pct_input": [
+    {
+      "family": "Pfis",
+      "index_zero_based": "",
+      "full_minus_reduced_scaled_pcm_per_percent_input": -11.98143358852359
+    },
+    {
+      "family": "gamma",
+      "index_zero_based": "",
+      "full_minus_reduced_scaled_pcm_per_percent_input": 11.41436027664107
+    },
+    {
+      "family": "cp",
+      "index_zero_based": "",
+      "full_minus_reduced_scaled_pcm_per_percent_input": 0.5668266051405607
+    },
+    {
+      "family": "SIGMA_T",
+      "index_zero_based": "2",
+      "full_minus_reduced_scaled_pcm_per_percent_input": 0.15727205902488448
+    },
+    {
+      "family": "SIGMA_S",
+      "index_zero_based": "2,2",
+      "full_minus_reduced_scaled_pcm_per_percent_input": -0.147521466986033
+    },
+    {
+      "family": "alpha",
+      "index_zero_based": "",
+      "full_minus_reduced_scaled_pcm_per_percent_input": 0.14692161773345164
+    },
+    {
+      "family": "ulid",
+      "index_zero_based": "",
+      "full_minus_reduced_scaled_pcm_per_percent_input": 0.13222817508789037
+    },
+    {
+      "family": "g",
+      "index_zero_based": "",
+      "full_minus_reduced_scaled_pcm_per_percent_input": 0.1271276488782239
+    },
+    {
+      "family": "nuvisc",
+      "index_zero_based": "",
+      "full_minus_reduced_scaled_pcm_per_percent_input": -0.12288996233809381
+    },
+    {
+      "family": "SIGMA_T",
+      "index_zero_based": "4",
+      "full_minus_reduced_scaled_pcm_per_percent_input": 0.05289754213964346
+    }
+  ],
+  "largest_relative_difference_nonzero_reduced": [
+    {
+      "family": "nuvisc",
+      "index_zero_based": "",
+      "reduced_vs_full_relative_gap": 0.9999993542404488
+    },
+    {
+      "family": "LAMBDA",
+      "index_zero_based": "7",
+      "reduced_vs_full_relative_gap": 0.09851902958534037
+    },
+    {
+      "family": "LAMBDA",
+      "index_zero_based": "6",
+      "reduced_vs_full_relative_gap": 0.04578512531995324
+    },
+    {
+      "family": "LAMBDA",
+      "index_zero_based": "0",
+      "reduced_vs_full_relative_gap": 0.03698457678848911
+    },
+    {
+      "family": "BETA",
+      "index_zero_based": "6",
+      "reduced_vs_full_relative_gap": 0.034003385158945826
+    },
+    {
+      "family": "LAMBDA",
+      "index_zero_based": "1",
+      "reduced_vs_full_relative_gap": 0.03387784416476838
+    },
+    {
+      "family": "BETA",
+      "index_zero_based": "5",
+      "reduced_vs_full_relative_gap": 0.03006069609714574
+    },
+    {
+      "family": "LAMBDA",
+      "index_zero_based": "2",
+      "reduced_vs_full_relative_gap": 0.027134254991384298
+    },
+    {
+      "family": "BETA",
+      "index_zero_based": "7",
+      "reduced_vs_full_relative_gap": 0.0221592268745129
+    },
+    {
+      "family": "BETA",
+      "index_zero_based": "4",
+      "reduced_vs_full_relative_gap": 0.01814057974090427
+    }
+  ],
+  "largest_advection_form_scaled_difference": {
+    "family": "SIGMA_T",
+    "index_zero_based": "2",
+    "absolute_fraction_of_matched_reduced": 9.614392924438752e-10,
+    "current_minus_matched_pcm_per_1pct_input": -1.3795789891951625e-05
+  },
+  "largest_advection_form_relative_difference": {
+    "family": "nuvisc",
+    "index_zero_based": "",
+    "absolute_fraction_of_matched_reduced": 0.0005148929233808876,
+    "current_minus_matched_pcm_per_1pct_input": -4.086057302954203e-11
+  },
+  "outside_validation_cohort": {
+    "rho": {
+      "full": 1.785733625197057e-13,
+      "reduced": 0.0
+    },
+    "Tref": {
+      "full": 5.468444707473763e-17,
+      "reduced": 4.236905279512659e-05
+    }
+  }
+}

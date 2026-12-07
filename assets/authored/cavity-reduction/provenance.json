@@ -1,0 +1,244 @@
+{
+  "nominal_path": "/data/Cavity_FreeFEM/runs/smooth-lid-study/smooth-100",
+  "direct_adjoint_base": "6f90368",
+  "archived_source_commit": "573cf6ed7746678293bb9a3509a5cacb8c617b29",
+  "eigen_adjoint_form_commit": "6f90368",
+  "sensitivity_contraction_commit": "8e44ac754b245c420b17d9e7a9dd7f16aa4dd34e",
+  "subsequent_adjoint_precursor_advection_commit_for_robustness_check": "483e869",
+  "sha256": {
+    "source": {
+      "adjoint_eigen.edp": "7f1bf24891cd49d1f07f91b4b456e58060e21625fdf1931149ecc2284bd93fc6",
+      "adjoint.edp": "6edef2a0cbfca1ff10cc42f882df1b1696d9679c26a2f7d87229dfa88c2e2209",
+      "adjoint_sens.edp": "6c838670776f0a7286de2d9eae80cb436471a897387b26ef2f934d8df660bcf7",
+      "lid_profile.edp": "2212fff7b509afd378f3568b264f22e506b548c559a8cc105e879b2d39650624",
+      "utilities.edp": "c071f1298e820a2fe2da999bb958dd19aaa37b4dc2cf744531f4d0bcaf574cee",
+      "macros.edp": "319d84f69c0782c85a3fd289c43a7effa5a10cd5eeaef2b91b56b4e20e865da5"
+    },
+    "model_source": "b3eec2dfbf8a10ef7f21603ca4395baf831511836f7e656a183d737ef33c4efc",
+    "audited_eigen_source": "01962e41558d80489dbe9b15237bce38361f4c5de4c69a6a384f6747b035da8c",
+    "exact_matching_eigen_source": "671a308972decad491affb623dd156b7997ed5101e7375eec8e51a8fa99987a3",
+    "exact_matching_full_source": "093963bcc604387474fa81d800af7803dc70096930f03c8f06b8541349acdb8c",
+    "verified_full_raw_derivatives": "0523d2d9fcacb6acb7183821a23971c52e58d7e19995fbf1aea1cf3f3750f834",
+    "harness": "f32cd999eb6922bb0ba32c6b87f6159963018f44e2221541eefe164e55cee9f2",
+    "thesis_reference": "45fd6d569de252e319a681ee56aba506fc3a15b5d32f43b3153d7852222c2ea1",
+    "mesh": "019de371f5e796de492cc6411cdcb574a43794a65d3b4388abfe3330a2836b9b",
+    "nominal_direct": {
+      "Ux.npy": "fe6a6f8dc991fda45176271f7908031f37cc4d9a0d0dd3c5ba6d28aaacd737c1",
+      "Uy.npy": "8d26b28798d88149c40eea6cf2474f77bc3fb77a2462e2b61f350b50cee05281",
+      "p.npy": "5a8cd10f0fad709bdd70ac66ddb88002d2737ca42974075c0daf5266b098f046",
+      "T.npy": "624a00818219efceaecf2cd90ea236cecd4153f280ebe08e19545d92ca6f1787",
+      "power.npy": "1065d2857b6c567604c4f42ead46f44603637cc7130e39e7a4f75f3752347c07",
+      "react": "c54fe28346c707fec1f5e61b064554d44e76649efc3c168a5f95c24b9347753b",
+      "eigenvector.npy": "5a3111d7bda7b80453d56ce465beac98bc286ea67aa0e18f3ccf6ac16483eb70"
+    },
+    "nominal_direct_equation_residuals": "5ea88bfa66c0edb76c5d035656691f01bdd4618f1e22c0eb41a732e6258dc8cf",
+    "full_adjoint": {
+      "phistar.npy": "ddbac3d9ac0d61ab8518c388d4a33f64edd5314a4ac2a7cc5298c322989a36f4",
+      "cstar.npy": "3ac51c69e096b42e4c709f0b9068c87c0fd72caf9953eae44c9d07cbc99ed294",
+      "Ustarx.npy": "5f70d8a2f9049ce79a285425b8cc8810a96630011927d28632a978a6da28f898",
+      "Ustary.npy": "3bf313430ddbb719e69fe996e2c8b6aa755f99de1128de0c37f38a9158e309e1",
+      "pstar.npy": "8c2e659645694be41fee43aa9e25c2580c563251ab942a9828d9b1331327a36c",
+      "Tstar.npy": "0d58a03208b740df4f6c71a2805f663322b168b0147acbbb63b2ba43fe05f124",
+      "Pstar": "802cb59b2d81c2051a2f414ee7ac4910d51666ac1825417c83458ef05a628751",
+      "response_metadata.json": "211eae0228aacaa680166f2f2bb5cfff2303ed9d3ec5c9763136e666a0b33c55",
+      "eigenvector.npy": "60ced30c49fceb68df38750cb01ba1bd4b531abc41b10c0a7d7b14f5356b609c"
+    },
+    "reduced_adjoint": {
+      "phistar.npy": "77902a87f5b2423b98fcacbf717a0738868c9193296765e854bbadde4dc8669c",
+      "cstar.npy": "4ab3c9f28971aa3b434a6d36f2b549b22f2eafed5f56289b92865197ded597b3",
+      "Ustarx.npy": "8502794a083e28f6c5d9084cc9f0a12900b189689c4f4c7b438985e151313453",
+      "Ustary.npy": "8502794a083e28f6c5d9084cc9f0a12900b189689c4f4c7b438985e151313453",
+      "pstar.npy": "a53930384b5e511500194e1f04bda34f1e7855dbfd13f4848bc2a78a341fc3e1",
+      "Tstar.npy": "a53930384b5e511500194e1f04bda34f1e7855dbfd13f4848bc2a78a341fc3e1",
+      "Pstar": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "eigenvector.npy": "60ced30c49fceb68df38750cb01ba1bd4b531abc41b10c0a7d7b14f5356b609c"
+    }
+  },
+  "mesh_cells_per_side": [
+    100,
+    100
+  ],
+  "scalar_element": "P1",
+  "velocity_element": "P2",
+  "pressure_element": "P1",
+  "supg": true,
+  "saved_full_outer_tolerance": 1e-10,
+  "saved_full_outer_maximum_iterations": 25,
+  "saved_direct_actual_iterations": 11,
+  "saved_full_adjoint_actual_iterations": 10,
+  "eigen_solver_settings": {
+    "shift": 1.0,
+    "which": "LM",
+    "tolerance": 1e-12,
+    "nev": 1,
+    "sym": false,
+    "calculate_prompt_spectrum": false
+  },
+  "host": "ruggero-MS-7850",
+  "python": "3.14.7",
+  "packages": {
+    "numpy": "2.5.3",
+    "pymedit": "1.6",
+    "pyfreefem": "1.1.5",
+    "pandas": "3.0.5"
+  },
+  "freefem_wrapper": "/home/ruggero/.local/bin/FreeFem++",
+  "parameters": {
+    "L": 2.0,
+    "ulid": 0.5,
+    "rho": 2000.0,
+    "nuvisc": 0.025,
+    "cp": 6150000.0,
+    "alpha": 0.0002,
+    "Pr": 307500.0,
+    "Sc": 200000000.0,
+    "gamma": 1000000.0,
+    "Pfis": 1000000000.0,
+    "Tref": 900,
+    "g": 9.81,
+    "lidRamp": 0.1
+  },
+  "nuclear_data": {
+    "SIGMA_S": [
+      [
+        10.8476,
+        5.23316,
+        0.40180499999999997,
+        0.010986899999999999,
+        0.0025329000000000003,
+        0.000378334
+      ],
+      [
+        0.0,
+        18.3666,
+        3.1913799999999997,
+        0.00234218,
+        0.000225259,
+        2.00405e-05
+      ],
+      [
+        0.0,
+        0.0,
+        29.829299999999996,
+        1.6347,
+        0.00170575,
+        0.00012462499999999998
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        21.7472,
+        1.90243,
+        1.36858e-06
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        22.7173,
+        1.05885
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        23.782600000000002
+      ]
+    ],
+    "SIGMA_T": [
+      16.551199999999998,
+      21.7253,
+      31.8009,
+      24.2093,
+      25.0351,
+      27.215899999999998
+    ],
+    "SIGMA_F": [
+      0.11130899999999999,
+      0.108682,
+      0.152219,
+      0.25819,
+      0.536326,
+      1.4491699999999998
+    ],
+    "D": [
+      0.0280064,
+      0.0184021,
+      0.011311,
+      0.0144786,
+      0.013975,
+      0.012825200000000002
+    ],
+    "NU_neut": [
+      2.85517,
+      2.54532,
+      2.43328,
+      2.43127,
+      2.4333,
+      2.4333
+    ],
+    "CHI_P": [
+      0.353812,
+      0.523642,
+      0.121033,
+      0.00135457,
+      0.000151226,
+      7.37236e-06
+    ],
+    "CHI_D": [
+      0.00430325,
+      0.387734,
+      0.581848,
+      0.0227947,
+      0.0028913,
+      0.000428935
+    ],
+    "LAMBDA": [
+      0.0124667,
+      0.0282917,
+      0.0425244,
+      0.133042,
+      0.292467,
+      0.666488,
+      1.63478,
+      3.5546
+    ],
+    "BETA": [
+      0.000233102,
+      0.00103262,
+      0.000681878,
+      0.00137726,
+      0.00214493,
+      0.000640917,
+      0.000605805,
+      0.000166016
+    ],
+    "E_FISS": [
+      3.240722e-11,
+      3.240722e-11,
+      3.240722e-11,
+      3.240722e-11,
+      3.240722e-11,
+      3.240722e-11
+    ]
+  },
+  "elapsed_seconds": {
+    "full_contraction": 0.0005341969954315573,
+    "eigenadjoint": 49.66134963199147,
+    "reduced_contraction": 37.49313218900352
+  },
+  "excluded_density_and_reference_temperature": {
+    "rho": {
+      "full": 1.785733625197057e-13,
+      "reduced": 0.0
+    },
+    "Tref": {
+      "full": 5.468444707473763e-17,
+      "reduced": 4.236905279512659e-05
+    }
+  }
+}

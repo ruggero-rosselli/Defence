@@ -1,0 +1,7 @@
+% !TeX root = ../../defense.tex
+\begin{frame}[c]{Frozen temperature and flow: sensitivity changes}
+  \cavityfigure[6.1cm]{assets/authored/cavity-reduction/comparison.pdf}
+  \openingcaption{All 103 inputs; same smooth-lid direct state. Crosses: zero reduced sensitivity.
+    Explicit \(\alpha_V\) and \(\nu/\mathrm{Sc}\) dependencies remain.}
+  \note{Reduced means recomputing the neutronics--DNP eigenadjoint with nominal T and u fixed, not zeroing components of the coupled adjoint. The plotted change is 100 times absolute reduced minus full, divided by absolute full. Every native derivative is included, also the fifteen zero nominal scattering coefficients. This is a comparison of adjoint models, without FD. The neutron and precursor operator forms match the saved full adjoint. All 103 full contractions reproduce the thesis values exactly. There are 79 inputs within 1 percent, 90 within 10 percent, 12 exact reduced zeros; the other 91 retain their signs. The zeros are six fission-energy coefficients, lid speed, gravity, power, heat capacity, Prandtl number and cooling. Viscosity retains a very small explicit DNP-diffusion term; Schmidt number and thermal expansion also remain explicit. Relative changes do not indicate absolute importance: the largest missing changes per 1 percent input are about 12 pcm for power and 11.4 pcm for cooling. A strictly frozen-velocity model would retain the temperature adjoint and is a different reduction.}
+\end{frame}
