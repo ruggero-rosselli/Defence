@@ -1,0 +1,96 @@
+{
+  "source": {
+    "archive": "/data/Cavity_FreeFEM/runs/adjoint-precursor-advection-20261125.werUel/snapshot-index/results-20261008.tar.gz",
+    "source_snapshot": "results-20261008",
+    "source_repository_commit": "b681e29e8528857c68247e8642d0507b9835c6be",
+    "remote_run": "/data/Cavity_FreeFEM/runs/adjoint-precursor-advection-20261125.werUel/snapshot-index",
+    "mesh_source": "Results/neutro_100x100.meshb",
+    "mesh_sha256": "019de371f5e796de492cc6411cdcb574a43794a65d3b4388abfe3330a2836b9b",
+    "mesh_size_bytes": 528940
+  },
+  "mesh_topology": {
+    "vertices": 10201,
+    "triangles": 20000,
+    "domain_m": [
+      0,
+      2,
+      0,
+      2
+    ],
+    "Tstar_and_pstar_vertex_alignment": "P1 arrays have one DOF per mesh vertex and match vertices order in Defense/assets/authored/adjoint-pressure/pressure.json",
+    "Ustarx_Ustary": "P2 Taylor-Hood velocity fields; 40401 DOFs each; no pre-evaluated grid included"
+  },
+  "fields": {
+    "Ustarx.npy": {
+      "sha256": "b9a53b05ece43acff9b43443019197263a489f457e3a86a6f7384bac25a1055d",
+      "shape": [
+        40401
+      ],
+      "dof_count": 40401,
+      "space": "P2",
+      "units": "s kg^-1 m^-1",
+      "min": -5.606497030521303e-07,
+      "max": 6.760155682761781e-07
+    },
+    "Ustary.npy": {
+      "sha256": "13556c5a3cdd261e547a4b5f8c181ffbb6324251692dad3314da41eebaffcc2f",
+      "shape": [
+        40401
+      ],
+      "dof_count": 40401,
+      "space": "P2",
+      "units": "s kg^-1 m^-1",
+      "min": -4.3883288993210493e-07,
+      "max": 8.356168742744392e-07
+    },
+    "Tstar.npy": {
+      "sha256": "71fdc4471f2768318423e8d71a9b6ab6306ed02953ddc892068a02427250055c",
+      "shape": [
+        10201
+      ],
+      "dof_count": 10201,
+      "space": "P1",
+      "units": "J^-1",
+      "min": 4.1021381360408455e-14,
+      "max": 4.240062487881991e-11
+    },
+    "pstar.npy": {
+      "sha256": "b3780865e4e08af60cca206b57e089cba1811f3eca8239ee97d48896a53debf7",
+      "shape": [
+        10201
+      ],
+      "dof_count": 10201,
+      "space": "P1",
+      "units": "kg^-1",
+      "min": -0.009389037931234705,
+      "max": 0.008214727964694048
+    }
+  },
+  "derived_velocity_magnitude_dof_range": [
+    8.48588946012198e-38,
+    8.457430052933723e-07
+  ],
+  "original_thesis_pdf_sha256": {
+    "velocity_streamlines.pdf": "09c00dc90804c6924f6f03c8b07799d2bcfd8ae5a239fd9025c213d9faff82f9",
+    "temperature_Tstar.pdf": "53076aedbb9642b2315bade38d9d9606aca78ce9dc14ea70441de38505d658be",
+    "pressure_pstar.pdf": "c28c66421e2ccc116bceb24917a7e26f09220ce5bd706f2bb6fe59566651ef11"
+  },
+  "figure_labels": {
+    "velocity_magnitude": "||u*|| (10^-7 s kg^-1 m^-1)",
+    "temperature": "T* (10^-11 J^-1)",
+    "pressure": "p* (kg^-1)"
+  },
+  "temperature_display_note": "Original thesis colourbar shows an upper extension arrow and ticks 0.4, 0.8, 1.2 in units of 1e-11 J^-1; raw Tstar max is 4.24006e-11 J^-1, so the original map clips/saturates above its displayed upper bound. Choose and label a full-range or intentionally clipped scale for the restyle.",
+  "velocity_grid": {
+    "method": "FreeFem++ 4.17 exports P2 DOF coordinates via Vh xx=x, yy=y. Exact permutation onto the 201x201 grid, no interpolation or PDE solve.",
+    "shape": [
+      201,
+      201
+    ],
+    "indexing": "ux[y_index,x_index], uy[y_index,x_index]",
+    "validation": "40401 distinct coordinate pairs; all raw P2 values recovered bit-for-bit by coordinate lookup. P1 coordinates equal the original mesh vertices in order; raw pressure equals pressure.json bit-for-bit.",
+    "coordinate_export_sha256": "7b52a7796e33ff4717849c964c95ab944fe7ce765edf972708269c6ebaf4eb7c",
+    "freefem_export_script": "fespace V2(Th,P2), V1(Th,P1); V2 xx=x,yy=y; V1 xx1=x,yy1=y; export DOF coordinates",
+    "npz_sha256": "b079401a52a40eb3120e11c8ee90e9c46da393b42421ce10b80ad9d302bf4ddc"
+  }
+}

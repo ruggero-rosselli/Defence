@@ -1,11 +1,42 @@
 {
-  "source_sha256": "5484cd650033db9490ac9fe40027057c2c4f552ea8891aa676741f23ea6a8ce6",
-  "output_sha256": "298981670c8eb74f031aa58283fc9a1f83a5cb6d6b13f7f96a5fa119e4ec5422",
-  "colormap": "RdBu_r",
-  "limits": [
-    -0.01,
-    0.01
-  ],
-  "data_min": -0.009389037931234705,
-  "data_max": 0.008214727964694048
+  "source_sha256": "87057d52d03440b61390d21374cb7aff0fed19969e403a3500206c8279de4067",
+  "outputs": {
+    "velocity": "e7a7a91e944d8eb1a33fff51be9dd543c580d12e9289aacec32b911bcb852e8e",
+    "pressure": "ac886a3d7a597263e00df5a9726799911027db8f93f24903f6004d6f1925ce41",
+    "temperature": "484581a6226cd07407a87c9d5445cb45021cb75afdd0210bb77980388add9585"
+  },
+  "display_limits": {
+    "velocity": [
+      0,
+      9
+    ],
+    "pressure": [
+      -10,
+      10
+    ],
+    "temperature": [
+      0,
+      1.6
+    ]
+  },
+  "display_scales": {
+    "velocity": 1e-07,
+    "pressure": 0.001,
+    "temperature": 1e-11
+  },
+  "data_ranges": {
+    "velocity_grid": [
+      8.48588946012198e-38,
+      8.457430052933723e-07
+    ],
+    "pressure": [
+      -0.009389037931234705,
+      0.008214727964694048
+    ],
+    "temperature": [
+      4.1021381360408455e-14,
+      4.240062487881991e-11
+    ]
+  },
+  "temperature_saturation": "Colourbar upper extension denotes values above 1.6e-11 J^-1."
 }

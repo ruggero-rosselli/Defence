@@ -2,14 +2,14 @@
 \begin{frame}[c]{Thermal-hydraulic fields of the reactivity adjoint}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{.30\textwidth}
-      \physicsfieldpanel{Velocity \(u^*\)}{flow field heading}{assets/external/thesis-cavity-adjoint-velocity.pdf}
+      \physicsfieldpanel{Velocity \(u^*\)}{flow field heading}{assets/authored/adjoint-pressure/velocity.pdf}
     \end{column}
     \begin{column}{.30\textwidth}
       \physicsfieldpanel{Pressure \(p^*\)}{flow field heading}{assets/authored/adjoint-pressure/pressure.pdf}
     \end{column}
     \begin{column}{.30\textwidth}
-      \physicsfieldpanel{Temperature \(T^*\)}{energy field heading}{assets/external/thesis-cavity-adjoint-temperature.pdf}
+      \physicsfieldpanel{Temperature \(T^*\)}{energy field heading}{assets/authored/adjoint-pressure/temperature.pdf}
     \end{column}
   \end{columns}
-  \note{Show the computed adjoint fields at the same Step 1.4 reference point, with a lid speed of 0.5 metres per second and 1 gigawatt fission power. The velocity adjoint weights the momentum balance, and the pressure adjoint is the multiplier for incompressibility. The velocity plot shows magnitude and adjoint streamlines. The wall-normal gradient of the velocity adjoint enters the lid-speed derivative. With the plus-residual Lagrangian convention, positive T star means a local positive heat source decreases reactivity to first order. These maps are fields from the coupled adjoint solve used in the parameter sensitivities that follow.}
+  \note{Show the computed adjoint fields at the same Step 1.4 reference point, with a lid speed of 0.5 metres per second and 1 gigawatt fission power. The velocity adjoint weights the momentum balance, and the pressure adjoint is the multiplier for incompressibility. The velocity plot shows magnitude and adjoint streamlines. All three fields are redrawn from the same original 2026-10-08 snapshot. The temperature scale saturates above 1.6e-11 J inverse, indicated by the colourbar extension; the raw maximum is 4.24006e-11. The wall-normal gradient of the velocity adjoint enters the lid-speed derivative. With the plus-residual Lagrangian convention, positive T star means a local positive heat source decreases reactivity to first order. These maps are fields from the coupled adjoint solve used in the parameter sensitivities that follow.}
 \end{frame}
