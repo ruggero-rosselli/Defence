@@ -36,12 +36,12 @@ def command(args):
 
 def main():
     source = SOURCE.read_bytes()
-    remote = command(['ssh', 'fisso', 'mktemp -d /tmp/defense-poisson.XXXXXXXX']).strip()
-    if not re.fullmatch(r'/tmp/defense-poisson\.[A-Za-z0-9]+', remote):
+    remote = command(['ssh', 'fisso', 'mktemp -d /tmp/defence-poisson.XXXXXXXX']).strip()
+    if not re.fullmatch(r'/tmp/defence-poisson\.[A-Za-z0-9]+', remote):
         raise RuntimeError(f'Unexpected temporary directory: {remote!r}')
     # Disable core dumps and graphics; no interactive display is needed.
     run = f'cd {shlex.quote(remote)} && ulimit -c 0 && {BINARY} -nw -v 1 run.edp'
-    with tempfile.TemporaryDirectory(prefix='defense-poisson-') as local:
+    with tempfile.TemporaryDirectory(prefix='defence-poisson-') as local:
         local = Path(local)
         combined = local / 'run.edp'
         combined.write_bytes(source + b'\n' + EXPORT.encode('utf-8'))

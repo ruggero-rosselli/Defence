@@ -74,20 +74,6 @@
       "sha256": "de53970ea66f24f217a96e3128b9583e383d711d1214398d19532a52d9a8f772"
     },
     {
-      "asset": "assets/external/thesis-coupled-physics.pdf",
-      "credit": "Ruggero Rosselli",
-      "source_title": "PhD thesis, Figure 2.9: Neutronic - thermal hydraulic couplings",
-      "source_path": "../adjoint-msr-thesis/figures/background/coupled_physics.tex",
-      "source_sha256": "5d89e7c01f646fc0d836ff304038e0b17a8f38741db5a6abbc49e97eedea6e77",
-      "generator_sha256": "09a4c5ddc9cb86b91e02e675bf15a2d60854b545c57c64686902f7cdf5418f5f",
-      "figure": "2.9",
-      "adaptation": "Compact layout with verbal labels, uniform arrow styles and the original coupling directions.",
-      "build_command": "python tools/import_thesis_couplings.py",
-      "font_policy": "defensefonts.sty",
-      "font_policy_sha256": "55c6778b3d95bf510b6aba9c1af390f9c7f6f95f69563c4c0c8f66858591f810",
-      "sha256": "81a7fa218bf7fa9dd551c0b1efb85c890139a1127e0452feccab4d7ce8611f83"
-    },
-    {
       "asset": "assets/external/msbr-iaea.png",
       "credit": "J. K\u0159epel / PSI",
       "source_title": "IAEA TRS 489, Status of Molten Salt Reactor Technology (2023)",
@@ -174,6 +160,20 @@
       "source_path": "../adjoint-msr-thesis/figures/adjoint_freefem/fields/precursors.pdf",
       "source_sha256": "9d38b47b4e94cce2e109186cbd75876cb08b3ce2a43633d72daa292f0cee27a3",
       "sha256": "9d38b47b4e94cce2e109186cbd75876cb08b3ce2a43633d72daa292f0cee27a3"
+    },
+    {
+      "asset": "assets/external/thesis-coupled-physics.pdf",
+      "credit": "Ruggero Rosselli",
+      "source_title": "PhD thesis, Figure 2.9: Neutronic - thermal hydraulic couplings",
+      "source_path": "../adjoint-msr-thesis/figures/background/coupled_physics.tex",
+      "source_sha256": "5d89e7c01f646fc0d836ff304038e0b17a8f38741db5a6abbc49e97eedea6e77",
+      "generator_sha256": "9e457ab7282b06da22eb090d4b7cc07a79a940c406f7022de5b7b337168dab8b",
+      "figure": "2.9",
+      "adaptation": "Compact layout with verbal labels, uniform arrow styles and the original coupling directions.",
+      "build_command": "python tools/import_thesis_couplings.py",
+      "font_policy": "defencefonts.sty",
+      "font_policy_sha256": "553a2acb8245ff323e6548413ee0a990dbaf3651831752b77fef009c632a0aa2",
+      "sha256": "942e523a045b404e1a02a213010df4fb180a41f5093916a07386e90ab8ea6e88"
     }
   ]
 }

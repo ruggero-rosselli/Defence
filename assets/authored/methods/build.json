@@ -1,18 +1,18 @@
 {
-  "source_sha256": "8c81da7dc10366a2898ab6c07502b0e8dc70dde8bfbd26cb96ac2e699a0a4f99",
+  "source_sha256": "a7afb6ca95a9d7b1e5efd9a0aa1c45f2c52949afc01233830bf97a4a627476c9",
   "matplotlib": "3.11.2",
   "tex_engine": "pdflatex",
   "outputs": {
-    "method-1.pdf": "740b4ec44ad2f1814932f113025907822d0f9985c109cc98d742470f7d35000e",
-    "method-2.pdf": "389de807fa4a1b6403f5486de2c8ad3a364b76b553fb18fcb6e6de941bb21892",
-    "method-3.pdf": "801ce956aa8ef5224a06413b52ced6f9ef72238f30125a7a9059f4006dd76148",
-    "method-3-backward.pdf": "54ed5a0575c3e6671b79d9cf251e08f661e7c1a0a473f9c099ac92d158aafd23",
-    "method-3-centred.pdf": "576bf652187de72daea3211f2dd27ae45f1d7a7a2c620cfad69507a2a8137587",
-    "method-4.pdf": "672dad0b62e2524d23e4172ca5d63fa4f6bf54ef65fbc4b5a40904797fc5c377",
-    "method-4-operators.pdf": "975b3117085fb5c1009af1a18b9c64c8ed72307cb7f94a40a5d4ab1111d7692c",
-    "method-4-cost.pdf": "99cd95d9a1200fff81fd74282c822c91656b7f0b314becda8b138883291dcf79",
-    "method-5.pdf": "935f91a658cf2743baf30effff514d916660b4201a132b5998d9530409115716",
-    "fd-step-small.pdf": "a7a73ac63dd8f6bd087d21817a41fd84a66abf6219e79ac59dee817c6ee60525",
-    "fd-step-full.pdf": "c3bbacf72b4c09e67ae5992de7a153da73bac28a947615ff552a7c18c65891f1"
+    "method-1.pdf": "9637a74ebaeaff8add488473d907c9765e9f57ee10394b8e3b2320fc8944239c",
+    "method-2.pdf": "300d7efb1365ddfba58ff5ce339eb43c027bedfca95c872c204a57294b64f22e",
+    "method-3.pdf": "db87328677f311863d5d8b2d25dbf3688f3ff3cbb024c7b81db8970481616f98",
+    "method-3-backward.pdf": "36b6daa947c79589d987ece7688c8f81a51541a171a8213d1919220aac558385",
+    "method-3-centred.pdf": "4d29c13e43b077ef0bb3f7c73fa2c77a2371cafb09249d03dc9295119d63f680",
+    "method-4.pdf": "95f7b7fab226da46a75a039c8d0c1f8b854913252d1dd346828a1c2ca0ae19ec",
+    "method-4-operators.pdf": "7e109225034ec0f22442ce4e0bdc676bf8ea7bdecb9e6d1e2058724b405f2b3c",
+    "method-4-cost.pdf": "2ec0519c35789aadf2b2531845c601d168fdf3246ad2459ec45a41224bb87ead",
+    "method-5.pdf": "3d73402d237214cb7c39914db64130cca81316c4bc995019e6c614b9a6b773f8",
+    "fd-step-small.pdf": "115e36aad259457f1d5e0a56c975ad557ac206f01f9051be1c80ef9a8b112324",
+    "fd-step-full.pdf": "adbf5b8ef53d2cfc3714811f4f481f04d76fc12b1b784aa1f3c8094c6665da3c"
   }
 }

@@ -1,10 +1,10 @@
 # Material and locations
 
-Inventory checked on 12 November 2026. Local paths are relative to the Defense repository root. Git revisions are recorded in [sources.lock.json](../sources.lock.json).
+Inventory checked on 12 November 2026. Local paths are relative to the Defence repository root. Git revisions are recorded in [sources.lock.json](../sources.lock.json).
 
 | Repository | Location | Role |
 | --- | --- | --- |
-| `Defense` | `.` | Defense argument, subsequent presentation and selected assets; private GitHub repository |
+| `Defence` | `.` | Defence argument, subsequent presentation and selected assets; public GitHub repository |
 | `adjoint-msr-thesis` | `../adjoint-msr-thesis` | Primary scientific and numerical source |
 | `beamercea` | `../beamercea` | CEA Beamer structure, theme and institutional graphics |
 | `GT_SELTICS_26` | `../GT_SELTICS_26` | Existing presentation, including sensitivity plots in its appendix |
@@ -23,7 +23,7 @@ The separate article repositories (`mc2025-article`, `mc2025-extended`, `physor-
 
 The active manuscript is defined by `adjoint-msr-thesis/main.tex`. Its `drafts/` directory is exploratory material excluded from that build. The active manuscript takes precedence over earlier presentation wording and numerical exports.
 
-The presentations provide candidate explanations and assets. Their existing order does not determine the defense order. In particular, their cavity-heavy structure and brief treatment of the 1D work reflect the purposes of those talks.
+The presentations provide candidate explanations and assets. Their existing order does not determine the defence order. In particular, their cavity-heavy structure and brief treatment of the 1D work reflect the purposes of those talks.
 
 The PHYSOR paper and the thesis describe different scalar discretisations: the paper reports the earlier unstabilised P2 results, whereas the thesis discusses P1 with SUPG. Figures and tables must retain that distinction when reused.
 

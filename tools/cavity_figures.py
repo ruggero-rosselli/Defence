@@ -17,7 +17,7 @@ LID_STUDY = OUT / 'lid-study.json'
 
 def source_hash():
     sources = (Path(__file__), ROOT / 'tools/opening_figures.py',
-               ROOT / 'defensefonts.sty', ROOT / 'tools/physics_palette.py', ROOT / 'requirements-figures.txt', LID_STUDY)
+               ROOT / 'defencefonts.sty', ROOT / 'tools/physics_palette.py', ROOT / 'requirements-figures.txt', LID_STUDY)
     return hashlib.sha256(''.join(path.read_text(encoding='utf-8')
                                   for path in sources).encode() + json.dumps(PHYSICS, sort_keys=True).encode()).hexdigest()
 
@@ -49,7 +49,7 @@ def generate():
 
     mpl.rcParams.update({
         'pgf.texsystem': 'pdflatex', 'pgf.rcfonts': False,
-        'pgf.preamble': r'\usepackage[T1]{fontenc}\usepackage{defensefonts}',
+        'pgf.preamble': r'\usepackage[T1]{fontenc}\usepackage{defencefonts}',
         'font.family': 'serif', 'font.serif': ['Latin Modern Roman'],
         'font.size': 10, 'text.color': INK, 'text.usetex': True,
         'savefig.transparent': True,

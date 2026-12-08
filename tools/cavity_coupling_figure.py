@@ -18,7 +18,7 @@ OUT = ROOT / 'assets/authored/cavity/physics-coupling.pdf'
 
 def ensure_figure():
     key = hashlib.sha256(SOURCE.read_bytes() + Path(__file__).read_bytes()
-                         + (ROOT / 'defensefonts.sty').read_bytes()
+                         + (ROOT / 'defencefonts.sty').read_bytes()
                          + json.dumps(PHYSICS, sort_keys=True).encode()).hexdigest()
     manifest = OUT.with_suffix('.json')
     if manifest.exists() and OUT.exists():
@@ -87,7 +87,7 @@ def ensure_figure():
     for name, text, centre_x, centre_y in labels:
         (work / f'{name}.tex').write_text(
             r'\documentclass[12pt,border=0pt]{standalone}' '\n'
-            r'\usepackage[T1]{fontenc}\usepackage{defensefonts}' '\n'
+            r'\usepackage[T1]{fontenc}\usepackage{defencefonts}' '\n'
             r'\begin{document}' + text + r'\end{document}' '\n')
         result = subprocess.run(['pdflatex', '-interaction=nonstopmode', '-halt-on-error', f'{name}.tex'],
             cwd=work, capture_output=True,

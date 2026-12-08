@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{defensefonts}[2026/11/17 Consistent small text proportions]
+\ProvidesPackage{defencefonts}[2026/11/17 Consistent small text proportions]
 \RequirePackage{lmodern}
 
 % Load both families before overriding their size-dependent text shapes.
@@ -10,11 +10,11 @@
 
 % Small optical designs are wider. Scale the normal 10 pt text design instead,
 % while preserving the larger title designs and the mathematical italic fonts.
-\newcommand{\defense@textshapes}[2]{%
+\newcommand{\defence@textshapes}[2]{%
   \DeclareFontShape{#1}{lmr}{m}{n}{<-11> #2-lmr10 <11-15> #2-lmr12 <15-> #2-lmr17}{}%
   \DeclareFontShape{#1}{lmr}{m}{it}{<-11> #2-lmri10 <11-> #2-lmri12}{}%
   \DeclareFontShape{#1}{lmr}{m}{sl}{<-11> #2-lmro10 <11-15> #2-lmro12 <15-> #2-lmro17}{}%
   \DeclareFontShape{#1}{lmr}{bx}{n}{<-11> #2-lmbx10 <11-> #2-lmbx12}{}%
 }
-\defense@textshapes{T1}{ec}
-\defense@textshapes{OT1}{rm}
+\defence@textshapes{T1}{ec}
+\defence@textshapes{OT1}{rm}

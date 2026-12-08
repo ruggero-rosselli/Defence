@@ -4,15 +4,15 @@
   "latex-workshop.latex.recipe.default": "first",
   "latex-workshop.latex.recipes": [
     {
-      "name": "Defense or script (current LaTeX root)",
+      "name": "Defence or script (current LaTeX root)",
       "tools": [
-        "defense-build"
+        "defence-build"
       ]
     }
   ],
   "latex-workshop.latex.tools": [
     {
-      "name": "defense-build",
+      "name": "defence-build",
       "command": "python",
       "args": [
         "%DIR%/tools/build.py",

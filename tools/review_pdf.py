@@ -5,7 +5,7 @@ import pymupdf
 from PIL import Image, ImageDraw
 
 root = Path(__file__).resolve().parents[1]
-pdf = root/'output/pdf/defense.pdf'
+pdf = root/'output/pdf/defence.pdf'
 out = root/'build/qa'
 out.mkdir(parents=True, exist_ok=True)
 doc = pymupdf.open(pdf)

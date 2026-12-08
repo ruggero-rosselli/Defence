@@ -14,7 +14,7 @@ COLOURS = {'p1_supg': BLUE, 'p2_unstabilised': RED, 'reference': '#969ca3'}
 
 
 def source_hash():
-    paths = [Path(__file__), OUT/'profiles.json', ROOT/'defensefonts.sty',
+    paths = [Path(__file__), OUT/'profiles.json', ROOT/'defencefonts.sty',
              ROOT/'requirements-figures.txt', ROOT/'tools/opening_figures.py']
     return hashlib.sha256(''.join(p.read_text(encoding='utf-8-sig') for p in paths).encode()).hexdigest()
 
@@ -41,7 +41,7 @@ def generate():
     import numpy as np
     mpl.rcParams.update({
         'pgf.texsystem': 'pdflatex', 'pgf.rcfonts': False, 'text.usetex': True,
-        'pgf.preamble': r'\usepackage[T1]{fontenc}\usepackage{defensefonts}\usepackage{amsmath}',
+        'pgf.preamble': r'\usepackage[T1]{fontenc}\usepackage{defencefonts}\usepackage{amsmath}',
         'font.family': 'serif', 'font.size': 9, 'savefig.transparent': True,
     })
     data = json.loads((OUT/'profiles.json').read_text())

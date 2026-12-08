@@ -13,10 +13,10 @@
   "source_files": {
     "script.tex": "1aec2adf6fd45d8a9510233a29df7dda51ab8beff0bfb9dd617775a4c85915dd",
     "latexmkrc": "d2f7da33fbad67ff399b40977981a7a8b58c8a158f5645e2ec251acacff5f371",
-    "tools/build.py": "27b746cc74652bf86bace19480d6cf2a43d828e97e1b71e3748db8413e543565",
-    "tools/format_tex.py": "e1f13efbbbb8afd507a136907056f8b40f417c889e526cfcb76cb8a1c93d327a",
+    "tools/build.py": "a5213e30ff7ea4dc7598960910b053e3e1f00538daacf9226537474b6e6643da",
+    "tools/format_tex.py": "87bb91e1234dbfe765c7a3d6e82e8e463dc5d3bc9fe4abcb027e981f6b402993",
     ".latexindent.yaml": "00ac7be92523b8824570baa19721bc82ce3f217e0a34249f9c470a87bebcbf06",
-    "AGENTS.md": "d55077a257d8693720b6cbeaa55b328deb54a4f5aa96d3fe868f97373d03ad35",
-    ".vscode/settings.json": "d05929546e6f824cd224eff5ca4ee663460f175c46334195a5317476527cfb7c"
+    "AGENTS.md": "9365b17f56dc152a1c3e1c66262cd59d389f2227d814ff215607c8c871234315",
+    ".vscode/settings.json": "39e34d30bc025a7f76c5cd43417f48a054582020d35778f3064a80b155c0799a"
   }
 }

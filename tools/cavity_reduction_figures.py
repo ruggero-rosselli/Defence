@@ -24,7 +24,7 @@ PANELS=(
 
 
 def source_hash():
-    paths=[Path(__file__),ROOT/'defensefonts.sty',ROOT/'requirements-figures.txt',
+    paths=[Path(__file__),ROOT/'defencefonts.sty',ROOT/'requirements-figures.txt',
            OUT/'sensitivities.csv',OUT/'provenance.json',OUT/'eigen-checks.json']
     return hashlib.sha256(b''.join(p.read_bytes() for p in paths)).hexdigest()
 
@@ -48,7 +48,7 @@ def generate():
     import matplotlib.pyplot as plt
     from matplotlib.ticker import FixedLocator,LogFormatterMathtext,LogLocator,NullFormatter
     mpl.rcParams.update({'pgf.texsystem':'pdflatex','pgf.rcfonts':False,
-      'pgf.preamble':r'\usepackage[T1]{fontenc}\usepackage{defensefonts}\usepackage{amsmath}',
+      'pgf.preamble':r'\usepackage[T1]{fontenc}\usepackage{defencefonts}\usepackage{amsmath}',
       'font.family':'serif','font.size':9,'text.color':INK,'text.usetex':True,
       'savefig.transparent':True})
     rows=list(csv.DictReader((OUT/'sensitivities.csv').open()))

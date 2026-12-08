@@ -1,6 +1,6 @@
 {
-  "source_sha256": "00c592faaab2f009d33d7030e4f4c2bad312b92ca689798d005c714b19ff0bb7",
+  "source_sha256": "f9e8685f5827a91dc59ebff38b258383aec2626235af21d6e1472660ca1721b4",
   "source_pdf": "assets/external/thesis-cavity-coupling.pdf",
   "adaptation": "Half flux-blue, half DNP-lilac fill; combined label names Neutronics + DNPs; tuple reordered to (keff,phi,c); other paths and text preserved.",
-  "output_sha256": "3129243721bbcd603a3c4df7f82b4c7131e670a458866e98d0c7d88365e5f4ca"
+  "output_sha256": "51772fcddfe35c66f43e82c432ed0ba927251e14d6d022a5284fd5fca1998269"
 }

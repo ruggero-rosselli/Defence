@@ -9,7 +9,7 @@ from pathlib import Path
 import pymupdf
 
 ROOT = Path(__file__).resolve().parents[1]
-source = ROOT / 'output/pdf/defense.pdf'
+source = ROOT / 'output/pdf/defence.pdf'
 tex = ROOT / 'slides/loop/06-iterative-solution-scheme-for-the-coupled-adjoint.tex'
 out = ROOT / 'assets/authored/cavity/loop-shift-recall.pdf'
 doc = pymupdf.open(source)

@@ -51,7 +51,7 @@ def results():
 
 
 def source_hash():
-    files=[Path(__file__),ROOT/'defensefonts.sty',ROOT/'requirements-figures.txt',
+    files=[Path(__file__),ROOT/'defencefonts.sty',ROOT/'requirements-figures.txt',
            OUT/'nominal.jsonl',OUT/'fd.jsonl',OUT/'fd-scaling.jsonl',
            OUT/'quality.jsonl',OUT/'provenance.json',OUT/'scaling-provenance.json']
     return hashlib.sha256(b''.join(p.read_bytes() for p in files)).hexdigest()
@@ -76,7 +76,7 @@ def generate():
     import matplotlib.pyplot as plt
     from matplotlib.ticker import LogLocator,NullFormatter
     mpl.rcParams.update({'pgf.texsystem':'pdflatex','pgf.rcfonts':False,
-      'pgf.preamble':r'\usepackage[T1]{fontenc}\usepackage{defensefonts}\usepackage{amsmath}',
+      'pgf.preamble':r'\usepackage[T1]{fontenc}\usepackage{defencefonts}\usepackage{amsmath}',
       'font.family':'serif','font.size':10,'text.color':INK,'text.usetex':True,
       'savefig.transparent':True})
     data,batches,gaps=results()

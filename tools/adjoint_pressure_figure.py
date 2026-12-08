@@ -12,7 +12,7 @@ NAMES = ('velocity', 'pressure', 'temperature')
 
 
 def source_hash():
-    paths = [Path(__file__), OUT/'pressure.json', OUT/'fields.npz', OUT/'fields-provenance.json', ROOT/'defensefonts.sty',
+    paths = [Path(__file__), OUT/'pressure.json', OUT/'fields.npz', OUT/'fields-provenance.json', ROOT/'defencefonts.sty',
              ROOT/'requirements-figures.txt']
     return hashlib.sha256(b''.join(p.read_bytes() for p in paths)).hexdigest()
 
@@ -37,7 +37,7 @@ def generate():
     import numpy as np
     from matplotlib.ticker import FixedLocator, FormatStrFormatter, AutoMinorLocator
     mpl.rcParams.update({'pgf.texsystem':'pdflatex', 'pgf.rcfonts':False,
-        'pgf.preamble':r'\usepackage[T1]{fontenc}\usepackage{defensefonts}\usepackage{amsmath}',
+        'pgf.preamble':r'\usepackage[T1]{fontenc}\usepackage{defencefonts}\usepackage{amsmath}',
         'font.family':'serif', 'font.serif':['Latin Modern Roman'],
         'font.size':12, 'text.usetex':True, 'savefig.transparent':True})
     record = json.loads((OUT/'pressure.json').read_text())

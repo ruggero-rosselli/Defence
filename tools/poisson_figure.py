@@ -13,7 +13,7 @@ SOURCE = ROOT/'examples/poisson.edp'
 
 def source_hash():
     paths = [Path(__file__), OUT/'solution.json', SOURCE,
-             ROOT/'defensefonts.sty', ROOT/'requirements-figures.txt']
+             ROOT/'defencefonts.sty', ROOT/'requirements-figures.txt']
     return hashlib.sha256(b''.join(p.read_bytes() for p in paths)).hexdigest()
 
 
@@ -41,7 +41,7 @@ def generate():
     import numpy as np
     mpl.rcParams.update({
         'pgf.texsystem': 'pdflatex', 'pgf.rcfonts': False, 'text.usetex': True,
-        'pgf.preamble': r'\usepackage[T1]{fontenc}\usepackage{defensefonts}\usepackage{amsmath}',
+        'pgf.preamble': r'\usepackage[T1]{fontenc}\usepackage{defencefonts}\usepackage{amsmath}',
         'font.family': 'serif', 'font.size': 9, 'savefig.transparent': True,
     })
     record = json.loads((OUT/'solution.json').read_text())

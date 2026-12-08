@@ -20,11 +20,11 @@ from mesh_performance_figures import ensure_figures as ensure_mesh_performance
 from cavity_reduction_figures import ensure_figure as ensure_cavity_reduction
 
 ROOT = Path(__file__).resolve().parents[1]
-name = Path(sys.argv[1]).stem if len(sys.argv) == 2 else 'defense'
+name = Path(sys.argv[1]).stem if len(sys.argv) == 2 else 'defence'
 if name == 'handout':
-    name = 'defense-handout'
-if len(sys.argv) > 2 or name not in {'defense', 'script', 'defense-handout'}:
-    sys.exit('Usage: python tools/build.py [defense|script|handout|path-to-root.tex]')
+    name = 'defence-handout'
+if len(sys.argv) > 2 or name not in {'defence', 'script', 'defence-handout'}:
+    sys.exit('Usage: python tools/build.py [defence|script|handout|path-to-root.tex]')
 BUILD = ROOT / 'build' / 'latex'
 OUT = ROOT / 'output' / 'pdf'
 BUILD.mkdir(parents=True, exist_ok=True)
@@ -48,11 +48,11 @@ if name != 'script':
     ensure_sensitivity_validation()
     ensure_mesh_performance()
     ensure_cavity_reduction()
-    if name == 'defense-handout':
+    if name == 'defence-handout':
         from build_handout import ensure_assets
         ensure_assets()
 command = ['latexmk', '-norc', '-r', 'latexmkrc', f'{name}.tex']
-if name == 'defense-handout':
+if name == 'defence-handout':
     # Keep the distribution export and its auxiliary files separate from the talk.
     command[4:4] = ['-outdir=build/handout', '-auxdir=build/handout/latex']
 result = subprocess.run(command, cwd=ROOT)
@@ -60,23 +60,23 @@ if result.returncode:
     sys.exit(result.returncode)
 target = OUT / f'{name}.pdf'
 selection = None
-if name == 'defense-handout':
+if name == 'defence-handout':
     from build_handout import export
     selection = export()
 checksum = hashlib.sha256(target.read_bytes()).hexdigest()
 (OUT / 'SHA256SUMS').write_text(''.join(
     f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n'
-    for p in [OUT / f'{stem}.pdf' for stem in ('defense', 'script', 'defense-handout')]
+    for p in [OUT / f'{stem}.pdf' for stem in ('defence', 'script', 'defence-handout')]
     if p.exists()), encoding='utf-8')
 sources = [ROOT/f'{name}.tex', ROOT/'latexmkrc', ROOT/'tools/build.py',
            ROOT/'tools/format_tex.py', ROOT/'.latexindent.yaml',
            ROOT/'AGENTS.md', ROOT/'.vscode/settings.json']
 if name != 'script':
-    if name == 'defense-handout':
-        sources += [ROOT/'defense.tex', ROOT/'defensehandout.sty',
+    if name == 'defence-handout':
+        sources += [ROOT/'defence.tex', ROOT/'defencehandout.sty',
                     ROOT/'tools/build_handout.py', ROOT/'tools/handout-stages.json']
     sources += [ROOT/'preamble.tex', ROOT/'references.bib',
-                ROOT/'beamerthemeCEA23.sty', ROOT/'defensestyle.sty', ROOT/'defensefonts.sty', ROOT/'tools/opening_figures.py',
+                ROOT/'beamerthemeCEA23.sty', ROOT/'defencestyle.sty', ROOT/'defencefonts.sty', ROOT/'tools/opening_figures.py',
                 ROOT/'tools/import_thesis_couplings.py', ROOT/'tools/sensitivity_figures.py', ROOT/'tools/method_figures.py',
                 ROOT/'requirements-figures.txt',
                 *sorted((ROOT/'assets/authored/opening').glob('*')),
@@ -116,8 +116,8 @@ metadata = {
         for p in sources
     },
 }
-info = 'build-info.json' if name == 'defense' else 'script-build-info.json'
-if name == 'defense-handout':
+info = 'build-info.json' if name == 'defence' else 'script-build-info.json'
+if name == 'defence-handout':
     info = 'handout-build-info.json'
     metadata['selection'] = selection
 (OUT / info).write_text(json.dumps(metadata, indent=2)+'\n', encoding='utf-8')

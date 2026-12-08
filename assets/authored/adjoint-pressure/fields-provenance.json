@@ -17,7 +17,7 @@
       0,
       2
     ],
-    "Tstar_and_pstar_vertex_alignment": "P1 arrays have one DOF per mesh vertex and match vertices order in Defense/assets/authored/adjoint-pressure/pressure.json",
+    "Tstar_and_pstar_vertex_alignment": "P1 arrays have one DOF per mesh vertex and match vertices order in Defence/assets/authored/adjoint-pressure/pressure.json",
     "Ustarx_Ustary": "P2 Taylor-Hood velocity fields; 40401 DOFs each; no pre-evaluated grid included"
   },
   "fields": {

@@ -32,7 +32,7 @@ These are possible explanations to choose among, rather than an instruction to i
 
 `GT_SELTICS_26/gt_seltics_26.tex` and `SINET_26/sinet_2026.tex` already explain inputs, state and responses, introduce the Lagrangian, and present the cavity and adjoint solution sequence. These can supply explanations and assets after the narrative is agreed. The GT presentation additionally collects neutron-data sensitivity plots in its appendix.
 
-Their main order is sensitivity introduction, cavity/direct benchmark, then adjoint application. The 1D work appears largely as previous work in an overview. The proposed defense gives that application an explicit role in establishing and testing the constrained formulation.
+Their main order is sensitivity introduction, cavity/direct benchmark, then adjoint application. The 1D work appears largely as previous work in an overview. The proposed defence gives that application an explicit role in establishing and testing the constrained formulation.
 
 The PHYSOR repository contains an earlier SINET source as well as the paper and posters. These versions should not be treated as independent evidence merely because they occur in separate repositories.
 
@@ -42,11 +42,11 @@ Before reusing presentation material:
 - Check numerical figures against the active thesis and distinguish earlier unstabilised P2 exports from the updated P1–SUPG results.
 - Use the thesis's qualified treatment of remaining discrepancies and continuous/discrete derivatives.
 - Check notation, units and constraints. In particular, the scalar cavity table uses dimensionless reactivity, while many plots use pcm, and the 1D tables report scaled sensitivities.
-- Update personal and event metadata when authoring the defense. Existing presentation dates and professional contact addresses are historical.
+- Update personal and event metadata when authoring the defence. Existing presentation dates and professional contact addresses are historical.
 
 ## Material not adopted as results
 
-The cavity working tree on `fisso` contains ongoing convergence and finite-difference work. It was inspected only for Git status. Its uncommitted results or methods have not been incorporated into this argument. If later calculations resolve a discrepancy, record the code revision, settings and output before updating the defense claim.
+The cavity working tree on `fisso` contains ongoing convergence and finite-difference work. It was inspected only for Git status. Its uncommitted results or methods have not been incorporated into this argument. If later calculations resolve a discrepancy, record the code revision, settings and output before updating the defence claim.
 
 No new simulations, slide compilation or figure reproduction was needed for this narrative draft. Detailed proofs, all appendices, and excluded thesis drafts have not been exhaustively audited.
 

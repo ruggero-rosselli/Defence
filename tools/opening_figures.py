@@ -23,7 +23,7 @@ PALETTE = {'fuel_tint': '#fff1f3', 'fuel_fragments': '#f9cdd2', 'cool_tint': '#f
 
 def source_hash():
     # Canonical newlines keep the committed figure cache portable across checkouts.
-    inputs = [Path(__file__), ROOT / 'tools/physics_palette.py', ROOT / 'requirements-figures.txt', ROOT / 'defensefonts.sty']
+    inputs = [Path(__file__), ROOT / 'tools/physics_palette.py', ROOT / 'requirements-figures.txt', ROOT / 'defencefonts.sty']
     content = ''.join(p.read_text(encoding='utf-8') for p in inputs)
     return hashlib.sha256((content + json.dumps(PHYSICS, sort_keys=True)).encode('utf-8')).hexdigest()
 
@@ -55,7 +55,7 @@ def generate(only_fuel=False):
 
     mpl.rcParams.update({
         'pgf.texsystem': 'pdflatex', 'pgf.rcfonts': False,
-        'pgf.preamble': r'\usepackage[T1]{fontenc}\usepackage{defensefonts}',
+        'pgf.preamble': r'\usepackage[T1]{fontenc}\usepackage{defencefonts}',
         'font.family': 'serif', 'font.serif': ['Latin Modern Roman'],
         'font.size': 9, 'text.color': INK, 'text.usetex': True,
         'savefig.transparent': True,

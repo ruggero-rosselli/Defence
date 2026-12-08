@@ -16,7 +16,7 @@ NAMES = ('system.pdf', 'neutronics.pdf')
 
 def source_hash():
     paths = [Path(__file__), ROOT/'tools/opening_figures.py',
-             ROOT/'defensefonts.sty', ROOT/'tools/physics_palette.py', ROOT/'requirements-figures.txt']
+             ROOT/'defencefonts.sty', ROOT/'tools/physics_palette.py', ROOT/'requirements-figures.txt']
     return hashlib.sha256((''.join(p.read_text(encoding='utf-8-sig') for p in paths)
                            + json.dumps(PHYSICS, sort_keys=True)).encode()).hexdigest()
 
@@ -43,7 +43,7 @@ def generate():
     from copy import copy
     mpl.rcParams.update({
         'pgf.texsystem': 'pdflatex', 'pgf.rcfonts': False, 'text.usetex': True,
-        'pgf.preamble': r'\usepackage[T1]{fontenc}\usepackage{defensefonts}\usepackage{amsmath,amssymb}',
+        'pgf.preamble': r'\usepackage[T1]{fontenc}\usepackage{defencefonts}\usepackage{amsmath,amssymb}',
         'font.family': 'serif', 'font.size': 10, 'text.color': INK,
         'savefig.transparent': True,
     })

@@ -53,8 +53,8 @@ def normalise(text):
 def export():
     import pymupdf
 
-    source = STAGING / 'defense-handout.pdf'
-    nav = STAGING / 'latex' / 'defense-handout.nav'
+    source = STAGING / 'defence-handout.pdf'
+    nav = STAGING / 'latex' / 'defence-handout.nav'
     policy_path = ROOT / 'tools' / 'handout-stages.json'
     policy = json.loads(policy_path.read_text(encoding='utf-8'))
     document = pymupdf.open(source)
@@ -113,7 +113,7 @@ def export():
     metadata = document.metadata.copy()
     metadata.update(subject='Jury handout: cumulative reveals collapsed; replacement content retained')
     output.set_metadata(metadata)
-    target = OUT / 'defense-handout.pdf'
+    target = OUT / 'defence-handout.pdf'
     output.save(target, garbage=4, deflate=True)
     output.close()
     with pymupdf.open(target) as verified:

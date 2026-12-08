@@ -11,7 +11,7 @@
 \AtBeginDocument{\RenewCommandCopy\qty\SI}
 
 \usetheme{CEA23}
-\usepackage{defensestyle}
+\usepackage{defencestyle}
 \def\otherlogos{\includegraphics[height=0.9cm]{graphics/logo_ipp.png}}
 
 \usepackage[british]{babel}
@@ -19,7 +19,7 @@
 
 
 
-\newcommand{\defenseroadmap}[1][currentsection,currentsubsection,sectionstyle=show/shaded,subsectionstyle=show/shaded/hide]{%
+\newcommand{\defenceroadmap}[1][currentsection,currentsubsection,sectionstyle=show/shaded,subsectionstyle=show/shaded/hide]{%
   \begin{frame}[plain,noframenumbering]{Table of contents}
     \begin{tikzpicture}[remember picture,overlay]
       \node[at=(current page.center)] {\includegraphics[width=\paperwidth]{graphics/background-toc}};
@@ -27,8 +27,8 @@
     \tableofcontents[#1]
   \end{frame}
 }
-\AtBeginSection[]{\defenseroadmap[currentsection,sectionstyle=show/shaded,subsectionstyle=show/show/hide]}
-\AtBeginSubsection[]{\defenseroadmap}
+\AtBeginSection[]{\defenceroadmap[currentsection,sectionstyle=show/shaded,subsectionstyle=show/show/hide]}
+\AtBeginSubsection[]{\defenceroadmap}
 \setbeamertemplate{section in toc shaded}[default][60]
 \setbeamertemplate{subsection in toc shaded}[default][65]
 \setbeamerfont{subsection in toc}{size=\normalsize}
@@ -43,7 +43,7 @@
 \begin{document}
 \title{Adjoint Sensitivity Method for the Multiphysics\\Modelling of a Molten Salt Reactor}
 \subtitle{A Lagrangian Framework for Coupled Neutronics and Thermal Hydraulics}
-\newcommand{\defenseplace}{Amphith\'e\^atre Jules Horowitz, INSTN}
+\newcommand{\defenceplace}{Amphith\'e\^atre Jules Horowitz, INSTN}
 \date[07/12/2026]{7 December 2026}
 \author{Ruggero Rosselli}
 \titlepagelogo{\includegraphics[height=24mm]{graphics/ORIGINAL/ISAS.png}}
@@ -53,7 +53,7 @@
 \addr{91\,191 Gif-sur-Yvette Cedex\\France}
 \CEAemail{}
 \input{slides/titlepage}
-\defenseroadmap[sectionstyle=show,subsectionstyle=hide]
+\defenceroadmap[sectionstyle=show,subsectionstyle=hide]
 \input{slides/01-introduction}
 \input{slides/coupled-model}
 \input{slides/02-loop}

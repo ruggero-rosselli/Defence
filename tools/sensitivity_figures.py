@@ -25,8 +25,8 @@ SIGMA_T = abs(SLOPE) * SIGMA_G
 
 
 def source_hash():
-    inputs = [Path(__file__), ROOT/'tools/opening_figures.py',ROOT/'tools/physics_palette.py',ROOT/'defensestyle.sty',
-              ROOT/'requirements-figures.txt', ROOT/'defensefonts.sty']
+    inputs = [Path(__file__), ROOT/'tools/opening_figures.py',ROOT/'tools/physics_palette.py',ROOT/'defencestyle.sty',
+              ROOT/'requirements-figures.txt', ROOT/'defencefonts.sty']
     return hashlib.sha256(''.join(p.read_text(encoding='utf-8') for p in inputs).encode()
                           + (ROOT/'assets/authored/opening/coupled-physics.pdf').read_bytes()).hexdigest()
 
@@ -89,7 +89,7 @@ def generate():
     from matplotlib.patches import FancyArrowPatch, Rectangle
     mpl.rcParams.update({
         'pgf.texsystem': 'pdflatex', 'pgf.rcfonts': False,
-        'pgf.preamble': r'\usepackage[T1]{fontenc}\usepackage{defensefonts}\usepackage{graphicx}',
+        'pgf.preamble': r'\usepackage[T1]{fontenc}\usepackage{defencefonts}\usepackage{graphicx}',
         'font.family': 'serif', 'font.serif': ['Latin Modern Roman'],
         'font.size': 9, 'text.color': INK, 'axes.labelcolor': INK,
         'xtick.color': INK, 'ytick.color': INK, 'text.usetex': True,

@@ -25,7 +25,7 @@ NAMES = (*STAGES, 'fd-step-small.pdf', 'fd-step-full.pdf')
 
 def source_hash():
     inputs = [Path(__file__), ROOT/'tools/opening_figures.py',
-              ROOT/'requirements-figures.txt', ROOT/'defensefonts.sty', STEP_DATA]
+              ROOT/'requirements-figures.txt', ROOT/'defencefonts.sty', STEP_DATA]
     return hashlib.sha256(''.join(p.read_text(encoding='utf-8') for p in inputs).encode()).hexdigest()
 
 
@@ -90,7 +90,7 @@ def generate():
     from matplotlib.path import Path as PlotPath
     mpl.rcParams.update({
         'pgf.texsystem':'pdflatex', 'pgf.rcfonts':False,
-        'pgf.preamble':r'\usepackage[T1]{fontenc}\usepackage{defensefonts}\usepackage{amsmath,amssymb,physics,xcolor}',
+        'pgf.preamble':r'\usepackage[T1]{fontenc}\usepackage{defencefonts}\usepackage{amsmath,amssymb,physics,xcolor}',
         'font.family':'serif','font.serif':['Latin Modern Roman'],
         'font.size':10,'text.color':INK,'text.usetex':True,
         'savefig.transparent':True,

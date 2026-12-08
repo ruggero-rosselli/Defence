@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{defensehandout}[2026/12/08 Jury handout without focus fading]
+\ProvidesPackage{defencehandout}[2026/12/08 Jury handout without focus fading]
 
 % Keep presentation-mode replacement logic; tools/build_handout.py selects stages.
 \renewcommand<>{\alert}[1]{#1}
@@ -9,7 +9,7 @@
 \renewcommand{\mutedblock}{}
 \renewcommand<>{\focusfigure}[1]{\fuelgraphic{#1}}
 \renewcommand<>{\conceptlist}[1]{%
-    \par\begingroup\centering\small\color{defenseMuted}#1\par\endgroup}
+    \par\begingroup\centering\small\color{defenceMuted}#1\par\endgroup}
 \renewcommand<>{\focusmessage}[1]{%
     \par\begingroup\centering\color{CEAred}#1\par\endgroup}
 

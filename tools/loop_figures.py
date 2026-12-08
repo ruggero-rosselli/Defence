@@ -22,13 +22,13 @@ def source_hash():
     # Sweep figures depend only on shared setup and their own drawing code.
     source = Path(__file__).read_text(encoding='utf-8').split('\n    def log_grid(axis):', 1)[0]
     inputs = [ROOT / 'tools/physics_palette.py', ROOT / 'requirements-figures.txt',
-              ROOT / 'defensefonts.sty', ROOT / 'tools/opening_figures.py']
+              ROOT / 'defencefonts.sty', ROOT / 'tools/opening_figures.py']
     content = source + ''.join(path.read_text(encoding='utf-8') for path in inputs) + json.dumps(PHYSICS, sort_keys=True)
     return hashlib.sha256(content.encode('utf-8')).hexdigest()
 
 
 def verification_source_hash():
-    paths = [Path(__file__), ROOT / 'tools/physics_palette.py', ROOT / 'requirements-figures.txt', ROOT / 'defensefonts.sty',
+    paths = [Path(__file__), ROOT / 'tools/physics_palette.py', ROOT / 'requirements-figures.txt', ROOT / 'defencefonts.sty',
              ROOT / 'tools/opening_figures.py', VERIFICATION_SOURCE]
     return hashlib.sha256(''.join(p.read_text(encoding='utf-8') for p in paths).encode('utf-8')).hexdigest()
 
@@ -92,7 +92,7 @@ def generate(only_adjoint_sweep=False, only_verification=False, only_coupling=Fa
 
     mpl.rcParams.update({
         'pgf.texsystem': 'pdflatex', 'pgf.rcfonts': False, 'text.usetex': True,
-        'pgf.preamble': r'\usepackage[T1]{fontenc}\usepackage{defensefonts}\usepackage{amsmath}',
+        'pgf.preamble': r'\usepackage[T1]{fontenc}\usepackage{defencefonts}\usepackage{amsmath}',
         'font.family': 'serif', 'font.size': 10, 'text.color': INK,
     })
     OUT.mkdir(parents=True, exist_ok=True)

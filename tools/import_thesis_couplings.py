@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 source = ROOT.parent / 'adjoint-msr-thesis/figures/background/coupled_physics.tex'
 asset = ROOT / 'assets/external/thesis-coupled-physics.pdf'
 manifest = ROOT / 'assets/external/provenance.json'
-font_policy = ROOT / 'defensefonts.sty'
+font_policy = ROOT / 'defencefonts.sty'
 relative = asset.relative_to(ROOT).as_posix()
 generator_sha256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 if '--if-stale' in sys.argv and manifest.exists() and asset.exists():
@@ -54,7 +54,7 @@ legend_start = diagram.index(r'\node[anchor=west,inner sep=0pt]')
 legend_end = diagram.index('% Reserve exactly', legend_start)
 diagram = diagram[:legend_start] + diagram[legend_end:]
 driver = (r'\documentclass[10pt,border=3pt]{standalone}' '\n'
-          r'\usepackage[T1]{fontenc}\usepackage{defensefonts,physics,tikz}' '\n'
+          r'\usepackage[T1]{fontenc}\usepackage{defencefonts,physics,tikz}' '\n'
           r'\usetikzlibrary{arrows.meta}' '\n'
           r'\begin{document}\begin{minipage}{15cm}' '\n' + diagram + '\n'
           r'\end{minipage}\end{document}' '\n')
@@ -76,7 +76,7 @@ record['figures'].append({
     'figure': '2.9',
     'adaptation': 'Compact layout with verbal labels, uniform arrow styles and the original coupling directions.',
     'build_command': 'python tools/import_thesis_couplings.py',
-    'font_policy': 'defensefonts.sty',
+    'font_policy': 'defencefonts.sty',
     'font_policy_sha256': hashlib.sha256(font_policy.read_bytes()).hexdigest(),
     'sha256': hashlib.sha256(asset.read_bytes()).hexdigest(),
 })
