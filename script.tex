@@ -388,7 +388,7 @@ The main contribution is a continuous adjoint for coupled neutronics and thermal
 
 The one-dimensional loop gave me a first verification, including a derivative with respect to the position of the core outlet. All sixteen comparisons with centred finite differences agreed within $0.01\%$. In the CNRS cavity I benchmarked the direct FreeFEM solver, then included momentum and incompressibility in the adjoint. Flow changes therefore contribute through both heat and precursor transport. One coupled adjoint gave 103 reactivity derivatives. The comparison with finite differences supports the formulation and identifies where the numerical agreement needs more work.
 
-The diffusion feedback illustrates a broader numerical lesson. Differentiating its weak form gives a product of direct and adjoint flux gradients. The way those gradients are represented in the numerical model matters for the derivative, so I check the sensitivities against finite differences.
+Temperature dependence of neutron diffusion introduces the term $\sum_g (\partial D^g/\partial T)\nabla\phi_g\cdot\nabla\phi_g^*$ in the thermal adjoint source. Its discretisation required an additional step in the finite volume implementation.
 
 \subsubsection*{Where to take the method next}
 

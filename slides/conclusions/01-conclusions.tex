@@ -9,9 +9,9 @@
   \begin{block}{2D cavity}
     Benchmarked the FreeFEM direct solver. Included the flow response and obtained 103 reactivity derivatives from one coupled adjoint.
   \end{block}
-  \begin{exampleblock}{Differentiate and discretise with care}
-    Temperature feedback in neutron diffusion gives a weak gradient product,
-    \(\sum_g \frac{\partial D^g}{\partial T}\nabla\phi_g\cdot\nabla\phi_g^*\).
-    Check how the numerical model represents it.
+  \begin{exampleblock}{Discretising the adjoint source terms}
+    E.g., an additional step was needed to discretise the thermal adjoint source term
+    \(\sum_g \frac{\partial D^g}{\partial T}\nabla\phi_g\cdot\nabla\phi_g^*\)
+    with the finite volume scheme.
   \end{exampleblock}
 \end{frame}

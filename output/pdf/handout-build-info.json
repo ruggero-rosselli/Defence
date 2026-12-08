@@ -11,7 +11,7 @@
     "defense-handout.tex"
   ],
   "latexmk": "Initial Win CP for (console input, console output, system): (CP850, CP65001, CP1252)\nI changed them all to CP1252\nLatexmk, John Collins, 9 March 2026. Version 4.88",
-  "sha256": "32ebdee919b008de6aecaecf8a127eff200c44e7469b12dc49df62ea4d05ae6f",
+  "sha256": "24c7fa86290334563097949639bc59d010446f8b23664f18995814d642483869",
   "source_files": {
     "defense-handout.tex": "b21bf7f5bef1deda884507a5f62283c3a00f4e9c708267e40382263498593505",
     "latexmkrc": "d2f7da33fbad67ff399b40977981a7a8b58c8a158f5645e2ec251acacff5f371",
@@ -217,7 +217,7 @@
     "slides/cavity/04-stabilising-heat-and-precursor-transport.tex": "29ce328b6a7cb5a14c6ec17ffe23dbc8ae7745a915945b50aba98802b98c2b18",
     "slides/cavity/05-reactivity-effect-across-the-benchmark.tex": "1b9fbddf4759f4f6d84b1f8bb93a8579cb380c20cb4f67036a892353516ce882",
     "slides/cavity/06-the-fully-coupled-reference-state.tex": "a831decb55e039d1f70f40cdb617a4704653aac448fd2f71e4d4965a04a467b6",
-    "slides/conclusions/01-conclusions.tex": "f1b32bda9dccc9a52b2b34ae0383aba8e209e61b3ab21b144d48baafbe0f8117",
+    "slides/conclusions/01-conclusions.tex": "0e8ecb69270a7f8ec10a31a1f0cb19fb009cdc44ea3c67f60cee6870437b55d5",
     "slides/conclusions/02-perspectives.tex": "39315493370422f892002003f8c60fa974e56718b85423edf9a4c192cdfa24d6",
     "slides/conclusions/03-publications.tex": "b61eb4ec7ac0993ee58df5e679e4c377e98acfc45bc625f4fe41f12c075108b9",
     "slides/conclusions/04-thank-you.tex": "5b257efbcba7c954a3715a25e67caecb5f993e130d094a618ba14c2538c3f2a7",
@@ -252,7 +252,7 @@
   "selection": {
     "source_pages": 130,
     "handout_pages": 75,
-    "staging_sha256": "77c69c071dcce7e31f741404b7f7600ae3caf581cbd57e544f421d4c7f0c77ef",
+    "staging_sha256": "227c50487d53ac7415afc51f413df2c71d7faec3d891051305f9075d9d29157d",
     "policy_sha256": "8085167c926b5503594a4090f4aaf9386ca6558f930ed99dcf8e7355715f5273",
     "frames": [
       {
