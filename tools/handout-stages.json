@@ -1,0 +1,22 @@
+{
+  "description": "Retain distinct equations, methods, plots and cases; collapse cumulative reveals and focus changes. Keep only the initial complete table of contents.",
+  "frames": [
+    {"title": "What about the fuel?", "overlays": 2, "keep": [2]},
+    {"title": "Example of shape optimisation", "overlays": 2, "keep": [2]},
+    {"title": "Example of uncertainty propagation", "overlays": 2, "keep": [2]},
+    {"title": "Sensitivity analysis methods", "overlays": 15, "keep": [1, 2, 4, 5, 6, 8, 14, 15]},
+    {"title": "Adjoint methods in neutronics", "overlays": 3, "keep": [3]},
+    {"title": "Recent examples from reactor physics", "overlays": 2, "keep": [2]},
+    {"title": "Building a coupled model", "overlays": 18, "keep": [2, 7, 10, 11, 13, 18]},
+    {"title": "The Lagrangian framework", "overlays": 4, "keep": [4]},
+    {"title": "Two routes to the adjoint", "overlays": 2, "keep": [2]},
+    {"title": "The coupled adjoint of the fuel loop", "overlays": 3, "keep": [3]},
+    {"title": "Why the adjoint neutronics operator is singular", "overlays": 3, "keep": [3]},
+    {"title": "Iterative solution scheme for the coupled adjoint", "overlays": 4, "keep": [4]},
+    {"title": "A geometric sensitivity: move the core outlet", "overlays": 2, "keep": [1, 2]},
+    {"title": "Split the adjoint neutronics solve", "overlays": 4, "keep": [1, 3, 4]},
+    {"title": "Establish a reliable finite-difference reference", "overlays": 5, "keep": [1, 2, 4, 5]},
+    {"title": "Reactivity sensitivities to neutronics data", "overlays": 2, "keep": [1, 2]},
+    {"title": "Lid speed enters through the boundary", "overlays": 3, "keep": [2, 3]}
+  ]
+}

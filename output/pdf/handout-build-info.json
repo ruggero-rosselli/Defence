@@ -1,0 +1,1159 @@
+{
+  "engine": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)",
+  "language": "British English",
+  "build_command": [
+    "latexmk",
+    "-norc",
+    "-r",
+    "latexmkrc",
+    "-outdir=build/handout",
+    "-auxdir=build/handout/latex",
+    "defense-handout.tex"
+  ],
+  "latexmk": "Initial Win CP for (console input, console output, system): (CP850, CP65001, CP1252)\nI changed them all to CP1252\nLatexmk, John Collins, 9 March 2026. Version 4.88",
+  "sha256": "32ebdee919b008de6aecaecf8a127eff200c44e7469b12dc49df62ea4d05ae6f",
+  "source_files": {
+    "defense-handout.tex": "b21bf7f5bef1deda884507a5f62283c3a00f4e9c708267e40382263498593505",
+    "latexmkrc": "d2f7da33fbad67ff399b40977981a7a8b58c8a158f5645e2ec251acacff5f371",
+    "tools/build.py": "27b746cc74652bf86bace19480d6cf2a43d828e97e1b71e3748db8413e543565",
+    "tools/format_tex.py": "e1f13efbbbb8afd507a136907056f8b40f417c889e526cfcb76cb8a1c93d327a",
+    ".latexindent.yaml": "00ac7be92523b8824570baa19721bc82ce3f217e0a34249f9c470a87bebcbf06",
+    "AGENTS.md": "d55077a257d8693720b6cbeaa55b328deb54a4f5aa96d3fe868f97373d03ad35",
+    ".vscode/settings.json": "d05929546e6f824cd224eff5ca4ee663460f175c46334195a5317476527cfb7c",
+    "defense.tex": "422bfdaaa43db699c190f68287b2f619796ecd32709673963671c8bcc313cd52",
+    "defensehandout.sty": "d7914c3eb47fc073fe73d761ba06829dea8bd1205dd3c996ac994c7ebbb877ce",
+    "tools/build_handout.py": "e32968a9b6593e391909c92a0d861a40dc6aea8ee826151ca41ecb56a010c67f",
+    "tools/handout-stages.json": "8085167c926b5503594a4090f4aaf9386ca6558f930ed99dcf8e7355715f5273",
+    "preamble.tex": "37897412bea257281dbbac4fdea70204e49e03bdd0cfa69f3fa021953b85320f",
+    "references.bib": "60002557f5f117f74f344592db7b3b0314ab34b122ffd96d8654a473bca4e6f8",
+    "beamerthemeCEA23.sty": "7fc3a19f0f8758f125238ca31c52e7de1e0d4ae43b08fa4e744b2394434dcec6",
+    "defensestyle.sty": "0526a8858566c491525bd7f75c377f29fa4d6b550631f849d133e7fe4f8785ae",
+    "defensefonts.sty": "55c6778b3d95bf510b6aba9c1af390f9c7f6f95f69563c4c0c8f66858591f810",
+    "tools/opening_figures.py": "0929b598fe87c8c4eef9f43ebf84e7964bd1a9c5d6eb4df73a63692161bffd32",
+    "tools/import_thesis_couplings.py": "09a4c5ddc9cb86b91e02e675bf15a2d60854b545c57c64686902f7cdf5418f5f",
+    "tools/sensitivity_figures.py": "cb760cf91207c322150c79b004d9fda53b990e04c3047d9b8b197735acf6f4e9",
+    "tools/method_figures.py": "b549c354670ecae1090b8fdc346de67ec8e95ee18f888064d137c2ce2803c7fa",
+    "requirements-figures.txt": "de950d3b75e4ad1a760c121533e06390c84574f7dd0b53c0eaa742ab6d5c2f38",
+    "assets/authored/opening/build.json": "56e3636b9c86319e528da6f2f16aa1cb16d2052fa4013969d1eb812723baa564",
+    "assets/authored/opening/coupled-physics.pdf": "0260bbecc17864881cb4cb3ca26eaf56e665d21478ce7e50f234beac4d45a248",
+    "assets/authored/opening/fission.pdf": "1735536b9a2aa7a137de1770c9020c6a4f4ac14a7f67a8c2d3269eadf0634a77",
+    "assets/authored/opening/fuel-circuit.pdf": "2d69e4c64f75dd8a1e2c658bce7fcab92fb90d59cc8ee78d05869aeb1a013f8a",
+    "assets/authored/opening/liquid-fuel-muted.pdf": "2d6ca5de1bc9a1498a646636031829ac51d743d0f99db2953beaddd843163aaa",
+    "assets/authored/opening/liquid-fuel.pdf": "ee2cb1c7a09defed0e4ad148e7b2f53cb9048d3cbcd4f84c688bd173a5548e13",
+    "assets/authored/opening/npp-schematic.pdf": "2481a2213416a8266cea2afbaf1fceb8d317e7204a715b98da4dfc767d8f19d9",
+    "assets/authored/opening/solid-fuel-muted.pdf": "795f3faa1c36923c18ef9611596aa5a26c5fc278cc152800ce1eb68625199f76",
+    "assets/authored/opening/solid-fuel.pdf": "4719a0928c9e57cc5efed641bb2ff891a7f9eea1867bbe7b34bac5220634a1f5",
+    "assets/authored/sensitivity/build.json": "8493bf5666ce69cbb30b8dcc85a0637e2e9a8e4833fbe108cb682f60ae37133d",
+    "assets/authored/sensitivity/nuclear-data-input.pdf": "ae609161c39d3995bd81ca842d0392f22d42268e33237e068f42687367f0750d",
+    "assets/authored/sensitivity/nuclear-data-propagation.pdf": "54a0f38a8eee4e624ad3755ff5213fdf5394252a14af4edb5b60b1951c779509",
+    "assets/authored/sensitivity/uncertainty-input.pdf": "83e92176e6ca2d10c90554db2123c00b7a4a598f8afcffb2054e4b60159c6d97",
+    "assets/authored/sensitivity/uncertainty-propagation.pdf": "5516375a7b54357de85d10e81855767f3681772aafdf5948454745c680065c4d",
+    "assets/authored/methods/build.json": "246548f00545b2c97344203d709aab96a54a7c259d0a375655af4504ecbee7f9",
+    "assets/authored/methods/fd-step-full.pdf": "c3bbacf72b4c09e67ae5992de7a153da73bac28a947615ff552a7c18c65891f1",
+    "assets/authored/methods/fd-step-small.pdf": "a7a73ac63dd8f6bd087d21817a41fd84a66abf6219e79ac59dee817c6ee60525",
+    "assets/authored/methods/fd-step-velocity.json": "70700d327a6746b3740583709cc2d6d75b9603f8dfc7a04aa611db5225f39f15",
+    "assets/authored/methods/method-1.pdf": "740b4ec44ad2f1814932f113025907822d0f9985c109cc98d742470f7d35000e",
+    "assets/authored/methods/method-2.pdf": "389de807fa4a1b6403f5486de2c8ad3a364b76b553fb18fcb6e6de941bb21892",
+    "assets/authored/methods/method-3-backward.pdf": "54ed5a0575c3e6671b79d9cf251e08f661e7c1a0a473f9c099ac92d158aafd23",
+    "assets/authored/methods/method-3-centred.pdf": "576bf652187de72daea3211f2dd27ae45f1d7a7a2c620cfad69507a2a8137587",
+    "assets/authored/methods/method-3.pdf": "801ce956aa8ef5224a06413b52ced6f9ef72238f30125a7a9059f4006dd76148",
+    "assets/authored/methods/method-4-cost.pdf": "99cd95d9a1200fff81fd74282c822c91656b7f0b314becda8b138883291dcf79",
+    "assets/authored/methods/method-4-operators.pdf": "975b3117085fb5c1009af1a18b9c64c8ed72307cb7f94a40a5d4ab1111d7692c",
+    "assets/authored/methods/method-4.pdf": "672dad0b62e2524d23e4172ca5d63fa4f6bf54ef65fbc4b5a40904797fc5c377",
+    "assets/authored/methods/method-5.pdf": "935f91a658cf2743baf30effff514d916660b4201a132b5998d9530409115716",
+    "tools/cavity_figures.py": "3a08e31ead68911a573b01a496e8f48cc0d0d3f77131da5ab7483e7af139d858",
+    "tools/cavity_coupling_figure.py": "20ed6c71a935fd73794e12f529e39acb7dbbf3d74cfb659b8727827786236f5e",
+    "tools/capture_loop_shift.py": "292c1f9a928c1254d46877346d735ac3ff94f14dbd0fb977e528e1dd7f6bfa2c",
+    "assets/authored/cavity/build.json": "1a567207055c631771b8924a66e4936924c1e19ad83147f83bb91757ad79f816",
+    "assets/authored/cavity/lid-profile.pdf": "9227976a0ede480ccbc92fcb8ca45044a95e0fc1a92b9e0c4ac2a5bdb049b449",
+    "assets/authored/cavity/lid-study.json": "53c68c50fcf407130d825fca074870b4b4a9d8609c2c705beb6fc2e07880b0b1",
+    "assets/authored/cavity/lid.pdf": "353d9e0c5876162700f995a5523bc0db460df759de14c45455da09d099e22088",
+    "assets/authored/cavity/loop-shift-recall.json": "fb7feb0ae006de6028e5a829f192304c8819a6f4e62d159c3d542e7172db507e",
+    "assets/authored/cavity/loop-shift-recall.pdf": "b0df73ff77fb2187d0f65b6f891601aac3f1451ef793c28a8836b192663dc17b",
+    "assets/authored/cavity/physics-coupling.json": "e2f296b0f117f2592541482d9781fe296dca6fea44a23b68627a309894a927bb",
+    "assets/authored/cavity/physics-coupling.pdf": "3129243721bbcd603a3c4df7f82b4c7131e670a458866e98d0c7d88365e5f4ca",
+    "assets/authored/cavity/split-flux.pdf": "e9e83eeb5b254f194a24449c64051143b0b87595cdce7ee4e0a5a68867ee43a3",
+    "assets/authored/cavity/split-normalise.pdf": "dca4a8e029dd25fdabe95fc54a4d9c37d6b76c24b6031e71d6bc52e0edb8c6e9",
+    "assets/authored/cavity/split-precursors.pdf": "1fab4d000e1c87fcea61209d78dcc1f10b1ab2de0cd82a0ad2f1625b5ff00de6",
+    "assets/authored/cavity/split-thermal.pdf": "489db6aadfd4e0c6701b2e3e598f568d676504879fc0715c6563093fede78324",
+    "tools/loop_figures.py": "9c951019ac992aaea39854837757c65f16c5e1246a65562e7a89fba0cf3f5f80",
+    "tools/loop_adjoint_figures.py": "482d1e302f61534889b15544b6481d6bb93ffe6bb180a9a14066d8c3f6a287ca",
+    "tools/physics_palette.py": "7225216a2686c223acdb5b231c3538d2ca9ea8db4ed4dcfbf8f8c6025668ca53",
+    "tools/poisson_figure.py": "2df5c658d3c40405caec822c8178100ecb6d5c04191249fb65a276c4e451d876",
+    "tools/run_poisson_example.py": "2dfeb9cf78b2da85bd4423a61be3dfa8f15eb60aa3f0e41c8977e76b90070604",
+    "tools/adjoint_pressure_figure.py": "37ffd00be132b664d614623bbd82daea3f1ddaff358c5b0eee16fae36f09f25f",
+    "tools/supg_figures.py": "43ffac237bf5d40989d3db93a06ef77dc5127817ec7839ab97f3b7d0080d06ba",
+    "tools/import_supg_profiles.py": "7ff9cf26ff640023e2d383472e1eac833bed8d227aa8390d7133d8c6fbd6090b",
+    "tools/sensitivity_validation_figures.py": "218f1c94135a00c6dd7d7630ef9e3f07ef64874d8d380ad7a56f5abcaf55b2b5",
+    "tools/mesh_performance_figures.py": "80c6492fa4ea4cde319b498e04194da0ec0a02490e699648bb91cfc541ae1839",
+    "tools/run_loop_performance.py": "cbc1782967fbbe55b8d8b9410361e8464d92fd655d7060a68fbb26f63b51c748",
+    "assets/authored/loop-performance/build.json": "1842730cc02f00899904590671b1a9b96fb9604c71e56eee2437cb69d2b49206",
+    "assets/authored/loop-performance/fd-scaling.jsonl": "a8be0f2f31a14b8341131c5462f32d04b47eddf4af15aa94e1853ec71e9856d0",
+    "assets/authored/loop-performance/fd-steps.json": "984a9bcef443df9ded9df7716ee6c57e156f1cdfaa7712469c4b1daba42e1211",
+    "assets/authored/loop-performance/fd.jsonl": "e3b820ba2add9c19f40ae990d7ea06507572a131068fb6029d1c514286d7155d",
+    "assets/authored/loop-performance/mesh-convergence.pdf": "4b298b3b7afcf85f48f170bd0007d1b6d85af93a1c945c69ccdf4f4930f87213",
+    "assets/authored/loop-performance/nominal.jsonl": "a5dcadbdcfcb95c1e546939e20e3940634cd926ae54c68b828211fb84586e65f",
+    "assets/authored/loop-performance/provenance.json": "aeac0c7f1a8b7576a726bb7d9efefd7c3e1b2467ac2965e174a922d8775d9fca",
+    "assets/authored/loop-performance/quality-failure.json": "98677254b1fc182193632d00b7d10f7d059331097aa12b3d0dc740080662ecbd",
+    "assets/authored/loop-performance/quality.jsonl": "caf4356c1130558ae5410405197abc416040588b2f8e2d8b79eb5a9e8925d58b",
+    "assets/authored/loop-performance/reproduction.zip": "102e1a71944eb654ebab8fd6aa42ecde38a47dbe3142a263e1305b83ba98d66e",
+    "assets/authored/loop-performance/scaling-provenance.json": "bec7f8de48aecc408f5144de7ac6ff1434c744c0c7191c1a8a6082cefa91603d",
+    "assets/authored/loop-performance/study-summary.json": "6acc6ef0e4e88e26a8933e6ffca5cdd8eaf2ca965b11df7ea9d4b77c6e35c276",
+    "assets/authored/loop-performance/timing-scaling.pdf": "46863d16859efe935dd143e23707adf9e57efc80eab62ad6e1f4964939d9a35e",
+    "tools/cavity_reduction_figures.py": "5e5280ccbee573c9861044a8c2a843aeb8d27ee5b6237e6ca3aca4146a70f91a",
+    "assets/authored/cavity-reduction/advection-form-comparison.csv": "3fa8b18f6562fe4acdf6bf08a0fb52135cb3893692a360035d4f430fafc48341",
+    "assets/authored/cavity-reduction/build.json": "cb8deee027d8553735fe04e0ff83e28ecf987e38118f8461a2ab91641b9a612b",
+    "assets/authored/cavity-reduction/comparison.pdf": "cb00705b53201a1ded5081cc9e5c327f4477704da2e64b55764a35a01dd29519",
+    "assets/authored/cavity-reduction/eigen-checks.json": "47acde84bfbd514a8fbb5ab8b184fc43cd2a88243fa096064e99ac169d413d99",
+    "assets/authored/cavity-reduction/full-reproduction.json": "3430b1933737bf8f252d2b28424842169a79012bad721159f48074e6ca8e8a4b",
+    "assets/authored/cavity-reduction/outside-cohort.csv": "ced5ca02fd8f9d85c577634dcdea479f9f3d890c1f3a4d9093da8bac4577c069",
+    "assets/authored/cavity-reduction/provenance.json": "41003cd7a4c1310bfbe0f03f8c4ab6c2b3c1962a5fe6c51da319bf75b0290e1e",
+    "assets/authored/cavity-reduction/reproduction.zip": "bde378f07d105500385a55db49cc1fafc3ee12faba9259611be16c37045c6b8a",
+    "assets/authored/cavity-reduction/sensitivities.csv": "b0b91a400d43da2c9f5668f4cd5bda9fd0a8a10a384942fd9c27e9c52fbc34f1",
+    "assets/authored/cavity-reduction/summary.json": "3bfd631789b87181581c4a26c7beacdd2c956769dd6f7f72c9efd01f9fc328d1",
+    "assets/authored/sensitivity-validation/build.json": "fa71b98e7e91105c0ea038935cefc17f8211a65b61518bb001a4bc9f78f7887e",
+    "assets/authored/sensitivity-validation/fd-adapted.pdf": "98f83c2fb0e5f3cd8abed7161693bb4a093af89ce2667386fa73c53a0c6859bd",
+    "assets/authored/sensitivity-validation/fd-forward-step.pdf": "7a036a82fef2b920cd3378fb8a2972769e311eaffce5ffe48b165de794cbe8c5",
+    "assets/authored/sensitivity-validation/fd-forward.pdf": "9b37b49ae25ad96c19d788e617cce45784eed0a2dc847a5af6de5d7f48bbf343",
+    "assets/authored/sensitivity-validation/fd-step-provenance.json": "18c4c1e609d87aaf9f398302ef02d9466f0f1934c562017ad747957c248a6e81",
+    "assets/authored/sensitivity-validation/fd-step-trials.csv": "85b98778ee0cc76634367e9a41987d9e77e37924e102366aa694f428bc73d4a0",
+    "assets/authored/sensitivity-validation/fd-uniform-step.pdf": "3e9d77aafbe9b51affbab679ebdac8abbea5e07f9066207ef6c871ee29ea718e",
+    "assets/authored/sensitivity-validation/fd-uniform.pdf": "4872141e9fd271eab90d9ee013b16c2e5ea522698b5fca35207b2eb2a5aec469",
+    "assets/authored/sensitivity-validation/forward-fd-vs-centred-fd.csv": "870e746b5b2976452c03d2509014a816c2076ca709843344df031f519b972a22",
+    "assets/authored/sensitivity-validation/provenance.json": "d33bceba493308e2b7baf7c05356b288881dac7db2b86ca19e02493dfa80efa8",
+    "assets/authored/sensitivity-validation/reactivity-provenance.json": "1d79834c2f405b06430f9051c0024bf480e494b71498a088e4715802f0cfa624",
+    "assets/authored/sensitivity-validation/reactivity-sensitivities.csv": "45fd6d569de252e319a681ee56aba506fc3a15b5d32f43b3153d7852222c2ea1",
+    "assets/authored/sensitivity-validation/sharp-vs-smooth-lid-sensitivities.csv": "ea811db7db1a1e756b05916a1f7d4bb4739296c13c76c907f840951b86834ee7",
+    "assets/authored/sensitivity-validation/sharp.pdf": "2be71f0e51b8d25f01303f70caa9c1ec8ec84f8f17b7da48a68986c59dd93723",
+    "assets/authored/sensitivity-validation/smooth.pdf": "0e4e3f832c78984de069c1e1a31330da904309c637ac6ae48856a24439fc5e14",
+    "assets/authored/supg/build.json": "25de97b6b9e7970f50df32a4fd1fa79c17c101c910a6827dae2056bfcff8625e",
+    "assets/authored/supg/comparison.pdf": "1b0573254277d1a5722a53e8a6db0279ee4365a56e13a1a5a8167aeb8ad3e53f",
+    "assets/authored/supg/profiles.json": "746f01b29f738dbb588af890dbfaee63c26e4bae48b0c71c9370c41fdea739b6",
+    "assets/authored/adjoint-pressure/build.json": "74aa372bf9636a5ca44ff3808073ca6081561f381ff23d59144c91ae0b7c96b7",
+    "assets/authored/adjoint-pressure/fields-provenance.json": "8e766e71d2c2a9518d86ab53ad1431df799ade2e9d3fc4d7ebf9d21e54473609",
+    "assets/authored/adjoint-pressure/fields.npz": "b079401a52a40eb3120e11c8ee90e9c46da393b42421ce10b80ad9d302bf4ddc",
+    "assets/authored/adjoint-pressure/pressure.json": "4951aa6b4d30319d6f16e50d694e2b4b00b9fd6c53685dd9d8a35160ea095918",
+    "assets/authored/adjoint-pressure/pressure.pdf": "ac886a3d7a597263e00df5a9726799911027db8f93f24903f6004d6f1925ce41",
+    "assets/authored/adjoint-pressure/temperature.pdf": "484581a6226cd07407a87c9d5445cb45021cb75afdd0210bb77980388add9585",
+    "assets/authored/adjoint-pressure/velocity.pdf": "e7a7a91e944d8eb1a33fff51be9dd543c580d12e9289aacec32b911bcb852e8e",
+    "assets/authored/poisson/build.json": "d709419ed5f24765bb27e7942d1d504e39acd3f61cd79943387834d4393a33a0",
+    "assets/authored/poisson/solution.json": "9b69639bd49fb0cf87e5f9ebb2221109c3a674f0146557e35c42e4051ee90451",
+    "assets/authored/poisson/solution.pdf": "acc0047a2f4339de198f43cddb8032adf4cf3c80c716042eccb428d48d44aade",
+    "assets/authored/loop-adjoint/build.json": "40c7722e7e2f04bc16dd50cc7e3ef76293024b5315ff061324f5584d514dd70f",
+    "assets/authored/loop-adjoint/neutronics.pdf": "7734633e22ee6cc1918eeb1a4a987a858de4546a77bc01fcc19e29ee080024ae",
+    "assets/authored/loop-adjoint/system.pdf": "5e1b09cc1849b6fb72f22a80a71845d03329bedc1858521a9e9f513ae0dfbfda",
+    "assets/authored/loop/adjoint-sweep-build.json": "2ebe89697f6a9114d0b5d7c1c8a9a4d98f147ad05fd40b87603c7b59a99e345a",
+    "assets/authored/loop/adjoint-sweep-neutronics.pdf": "90478797793264a871681e536b1370e170f0237278ccdd2771800da0c69d1866",
+    "assets/authored/loop/adjoint-sweep.pdf": "1e23733d82cd99b93725d0d79f91935e0ff9d8d1583b0c31c63b3f2e96b04905",
+    "assets/authored/loop/coupling-build.json": "845a5fddc40cca6357d1350eb0d31f189ba81b01465aacd097b7bc41d5a5efd1",
+    "assets/authored/loop/coupling.pdf": "e876124dbf6e07d650cdfcf08269209af2edb47b96653896244330104b5e5fdc",
+    "assets/authored/loop/direct-convergence.json": "fccc9ebb64ea616fd489439656ee53fbcb70fe12b2216a27395a0095967eaced",
+    "assets/authored/loop/fixed-budget-adjoint-summary.json": "c0074f53c54bb67b0c3636464b7690263a008924e46fdc4dc2f00c98366a9b71",
+    "assets/authored/loop/outlet.pdf": "6ff6de8478f7a8dd526c85c24b1b22d4df8a03e53d8459278f8e28430777d6e4",
+    "assets/authored/loop/reference-probe.jsonl": "597b254ef40b5df5519d9e09476aae89e242517b6531dea52ba4d1f09e83e8fc",
+    "assets/authored/loop/shift-convergence.pdf": "1c0eec709a4b46399e7e68a6a61855c76e4b5689b0fb92851559ee5c47cec549",
+    "assets/authored/loop/shift-floor.pdf": "aea2b75c1e43d5a940ed6fac193e979f5917d9b521b0dffe41041d70e99ca85b",
+    "assets/authored/loop/shift-residuals.pdf": "ac36c68e6be05237c58b6947f8f617f8794a45764bfa0238c8b0300797e6b8b7",
+    "assets/authored/loop/shift-study.pdf": "b4ca5168948a2ba6d86b8bd4581f65234ec9948ac50f002f83cd0f0fa91951d6",
+    "assets/authored/loop/shift-updates.pdf": "f43f6903367bbb13b6988c1bdac691eebd758cb45b1637c074b934e2a07e6be4",
+    "assets/authored/loop/temperature.pdf": "949367861ccf5df0da637494b11bbe5a6aa2f65f0f4f3ff920ab9e5c50ab24f7",
+    "assets/authored/loop/verification-build.json": "77cea1b68fb9064863c691f084249e3e6964a877c6731cb171f4bfde8e3e7b28",
+    "assets/authored/loop/verification.pdf": "028fb63d475c22aa7dea0b480bb903f8d4ce0f5c428dd9b730a9d48a46bdb714",
+    "assets/optimisation/sodium_opti.png": "4b704a928bc6f5dcbbfeee846b788f8d68499112fc0fff8819084b4fda9e5155",
+    "assets/external/aramis-a.jpeg": "490abf601ca82ebc50e9d87214fd36f214a3159dcd8e5d23d5977fa93d55a096",
+    "assets/external/gandini-1975-title.png": "db102358d729cfb24a4e2dba40cb4913a78a4dd0d7233cb91a2094e6025fb6e1",
+    "assets/external/gandini-1987-title.png": "b76cb79fb99effa96df09e90578c141f8bdff1cb79b437faa1d0bc18b6da53f8",
+    "assets/external/hermes-kairos.png": "b05340486442c97ea4c8d70b319ca6c5f668cfa75b344905d42f6593f9099d22",
+    "assets/external/jeong-2019-title.png": "273b5a75d87b7f7240f9322a9c17688e3942ae6e4338f50eab4c19fcb8f0ee90",
+    "assets/external/msbr-iaea.png": "f45216b39a2fc3754c9386edac5f0401d678ed89cc14d080a731f7c3b3c7ac23",
+    "assets/external/perko-2013-title.png": "6d5e2ac0199f7cee5799a874b663ae7e06fb478a1e7e1ef0ca09b45d934c7150",
+    "assets/external/provenance.json": "5f355c9bcc98845015da62fcbf2d7b23e491278bf69a175b8a4c6c328de6f8b1",
+    "assets/external/ssrw-moltex.png": "248133c52804f99811d5f75ac6e0ba612aac4ea29317775a8ed0902da9f8104e",
+    "assets/external/stellarium.jpeg": "7b98b9ac9978858cefb2733145b36bae50c3928e508d14a7ecc1e1db353b197f",
+    "assets/external/thesis-cavity-adjoint-fluxes.pdf": "0b75f6b7699c10157488558e500f1622388153128be6987ef0c5d9b0df4e2361",
+    "assets/external/thesis-cavity-adjoint-precursors.pdf": "9d38b47b4e94cce2e109186cbd75876cb08b3ce2a43633d72daa292f0cee27a3",
+    "assets/external/thesis-cavity-adjoint-pressure.pdf": "c28c66421e2ccc116bceb24917a7e26f09220ce5bd706f2bb6fe59566651ef11",
+    "assets/external/thesis-cavity-adjoint-temperature.pdf": "53076aedbb9642b2315bade38d9d9606aca78ce9dc14ea70441de38505d658be",
+    "assets/external/thesis-cavity-adjoint-velocity.pdf": "09c00dc90804c6924f6f03c8b07799d2bcfd8ae5a239fd9025c213d9faff82f9",
+    "assets/external/thesis-cavity-coupling.pdf": "8e01e813944243a64c74fa13a243f5d5594d9b35bd23307bb8e0cebaabf38305",
+    "assets/external/thesis-cavity-dnp-activity.pdf": "de53970ea66f24f217a96e3128b9583e383d711d1214398d19532a52d9a8f772",
+    "assets/external/thesis-cavity-geometry.pdf": "79ad63455d48e00e0ced37f77f05f17a168493605f5910afcd80e5cd5bf912d9",
+    "assets/external/thesis-cavity-power.pdf": "c1bcd5c0f870b3597304171dbe064ab8a35f0c0da83059bf50c78af24fb821b8",
+    "assets/external/thesis-cavity-streamlines.pdf": "6585d1b8b271de8f7a7df03415a5d76a0b12bb2712503552929e91143550199b",
+    "assets/external/thesis-cavity-temperature.pdf": "d6be0e348279752aa8f713818811d31f6a3f23c5d1b92f13f3f362c79b7af156",
+    "assets/external/thesis-coupled-physics.pdf": "81a7fa218bf7fa9dd551c0b1efb85c890139a1127e0452feccab4d7ce8611f83",
+    "assets/external/thorizon-cartridges.png": "533f2bf7e003f9dc491a7fb8c24a3f250561ae8c4b52d1b5babe9eeafc3cdcde",
+    "assets/external/wigner-1945-title.png": "8ca0ff3d8be316c2b33a1af79b2b9c8da9155034a97ea314e7a7e695f2233696",
+    "assets/external/williams-1978-title.png": "e05e3c69492650193909de64a17e2e6e10bbee7b22f301e6e01d0866cd03fe83",
+    "examples/poisson.edp": "c83cca4debd23749c93995634390f6ed8cc319c2d58b3a2a29df720f44b6f93b",
+    "slides/01-introduction.tex": "dd0c1722397d047e66c5f9a14efe12fd7b652bbbbab81a46231abea387256548",
+    "slides/02-loop.tex": "c1c8550231f702d4a13bd754f5a7b3ff4a378d7ac7fd70c1a92c7558a02b3858",
+    "slides/03-cavity.tex": "198f6af90ae13aebf625515a0905ea8341d3f7ecf3a619a17cc175577c5ea39f",
+    "slides/04-adjoint.tex": "6671f4be8c7aac4ba1d790d3f8721d69409793cb770adedd68a32ee1eef2686f",
+    "slides/05-conclusions.tex": "c53088dd8528e0cf2b36d01a57d8b214ac4832f0ed3d15287f523a17dc5343e4",
+    "slides/adjoint/01-from-the-lagrangian-to-the-navier-stokes-adjoint.tex": "4f567966288c5260fb9d189b6c951b16ed190f1d362c19df09069fc4d2cf63a1",
+    "slides/adjoint/02-split-the-adjoint-neutronics-solve.tex": "9bc53b53690d0056fbeb5ea57be68111bb788c2768b1b08843b59777fdaad306",
+    "slides/adjoint/03-thermal-hydraulic-fields-of-the-reactivity-adjoint.tex": "e2fdc9da2bc2001b131699b3584af5735661bbf31a768d5d9686445d2e1fda92",
+    "slides/adjoint/03a-neutron-and-precursor-adjoint-fields.tex": "6b09806a8140205b395daa0e4a0d150082cf05bcca27fc89485d0b7ec9c3a0da",
+    "slides/adjoint/04-reactivity-sensitivities-to-neutronics-data.tex": "385ff73aeefa4fa78abb725909ee77be54f71d3013f2e64ce678dfeb501631d6",
+    "slides/adjoint/04a-establish-the-fd-reference.tex": "7d1b33e2a6b07fa1d7a7d0fc46792b01d252641a849f513483f8100da4d3dd53",
+    "slides/adjoint/05-precursor-sensitivities-and-discrepancies.tex": "11a88d1a7d766adb01676ff692e775272a2497648b5d83c5d5497b70ab729d8f",
+    "slides/adjoint/05a-sharp-lid-discrepancies.tex": "5e1489344290461c42330d122a1a46498f2eaecaa328112c7375c1e904cfddd7",
+    "slides/adjoint/06-lid-speed-enters-through-the-boundary.tex": "2971bbc6c4200290f6dfc667885938bb4f968f0dd5dd4bc9c9769583c7210ec9",
+    "slides/adjoint/07-smooth-lid-discrepancies.tex": "87368a7fe5dfd608bf058e6f0e217b53a086b9c675a997d83f1c2e4b49110318",
+    "slides/backup/01-sensitivity-to-diffusion-and-cross-sections.tex": "233df64bfb36187ccd5b5ef931f016d19f222caef9830fcfcb7e7592ade72c41",
+    "slides/backup/02-sensitivity-to-neutron-production-and-fission-energy.tex": "65ca0bd2b27a63bd210ecf41fd85a0ca260776fce698edb7c603735c98fbc407",
+    "slides/backup/03-sensitivity-to-delayed-neutron-precursor-data.tex": "b7961c121ad72921a5874fc6896f7bcb440565eb05785ffd6ff7d8827a6c04b2",
+    "slides/backup/04-finite-difference-step-selection-in-the-fuel-loop.tex": "99ed5d8ed8c72506b9e4173336ea914d2bf1e8bfe3a03d6f89a5f025324668d5",
+    "slides/backup/05-why-the-prompt-adjoint-block-is-invertible.tex": "ab31c57405cb9e11ed3c5825557081a7aab89eea7d14c3542b81e04695b7b53b",
+    "slides/backup/06-splitting-as-an-effective-shift.tex": "72e7cf194c9f9a1305a2bedac0b5fc77cf793c5ed8d29648688e8ac5f34e3e07",
+    "slides/backup/07-mesh-accuracy-and-computing-time.tex": "67d3e1953eb8de793ac1b3d0cb473d0ed5a948844076d4a48b2f41252e4dc021",
+    "slides/backup/08-measured-cost-of-sixteen-sensitivities.tex": "a2e7557bcd096c02587970c36aba4825774ae5631cf8f47d5f8a7be566586322",
+    "slides/backup/09-frozen-fields-in-the-cavity.tex": "8c9a712bc6e3f840f5f8a807b7384fdbee070c897e22d4702f74b50e7b6c95f3",
+    "slides/backup.tex": "5a64a905261b9780b8e0acc0d966b5f2a982b72b8481d530f827d1eb98c1f5f4",
+    "slides/cavity/01-freefem-for-the-coupled-cavity.tex": "a46f04716e3c501d479b434c8a7364b7e9f7e8d0822427c08a83d830794321a0",
+    "slides/cavity/02-the-cnrs-cavity-benchmark.tex": "a44bf88ed641906a0004c0662b6d520b013768db1ee5a82dc6440915e52c8b8f",
+    "slides/cavity/03-the-cavity-closes-the-flow-feedback-loop.tex": "39c40aaf4918ec35d5cabcd0915872376ed7a124b90c5a3694b571721986d9d8",
+    "slides/cavity/04-stabilising-heat-and-precursor-transport.tex": "29ce328b6a7cb5a14c6ec17ffe23dbc8ae7745a915945b50aba98802b98c2b18",
+    "slides/cavity/05-reactivity-effect-across-the-benchmark.tex": "1b9fbddf4759f4f6d84b1f8bb93a8579cb380c20cb4f67036a892353516ce882",
+    "slides/cavity/06-the-fully-coupled-reference-state.tex": "a831decb55e039d1f70f40cdb617a4704653aac448fd2f71e4d4965a04a467b6",
+    "slides/conclusions/01-conclusions.tex": "f1b32bda9dccc9a52b2b34ae0383aba8e209e61b3ab21b144d48baafbe0f8117",
+    "slides/conclusions/02-perspectives.tex": "39315493370422f892002003f8c60fa974e56718b85423edf9a4c192cdfa24d6",
+    "slides/conclusions/03-publications.tex": "b61eb4ec7ac0993ee58df5e679e4c377e98acfc45bc625f4fe41f12c075108b9",
+    "slides/conclusions/04-thank-you.tex": "5b257efbcba7c954a3715a25e67caecb5f993e130d094a618ba14c2538c3f2a7",
+    "slides/coupled-model.tex": "7afe945692473ad65e149e984ea4c0f249119f8df23bfbe2c572e60afabf621b",
+    "slides/intro-circuit.tex": "ff5c975692190d088c638f56c5ae0977a547717e4dae2408b388a05e0dbf8165",
+    "slides/introduction/01-what-is-a-nuclear-reactor.tex": "199375c9daa4834989fdb63afbf05d9f761d655b0c4364cda401f452a6409b71",
+    "slides/introduction/02-what-about-the-fuel.tex": "42bdfe91675c9534b24f5be71a3e9015bfb66491400489a5df50dead0191d4fa",
+    "slides/introduction/03-history-of-molten-salt-reactors.tex": "48860463d50807c87a75532fc0dca5623aa215dc7f679fe79f934a0f5e529684",
+    "slides/introduction/04-the-molten-salt-reactor-family.tex": "fa9b4df8b027595fa116be952ce8b2fe8a1c9635963093b70e8d8c041c89538c",
+    "slides/introduction/05-open-cavity-molten-salt-reactors.tex": "373185061616ae31fbd00c83c44c62d0fe62af06921e76b44e7b490902c16e2f",
+    "slides/introduction/06-coupled-physics-of-circulating-fuel.tex": "a80d0876ab2c8b5f301e428e85defc8e927969ced1a3396f614e9578e1dd55f6",
+    "slides/introduction/07-example-of-shape-optimisation.tex": "cc35d27a81bc68399e616f9a1bb020141cd7294a6e2f8e1046384d08b62848fd",
+    "slides/introduction/08-example-of-uncertainty-propagation.tex": "d6b0f1886f2341f43bf5f6a4c3fbcada7d6e30dc23e3c382b28cf112a48c5662",
+    "slides/introduction/09-sensitivity-analysis-methods.tex": "29030052d3fe100414753d39d4a2a35a64550ac1ccde8d82f761b90dc972e79a",
+    "slides/introduction/10-adjoint-methods-in-neutronics.tex": "3793e9dfd193823b655e479d62353bd41465b84e8e97ee76fc8207366c18f014",
+    "slides/introduction/11-recent-examples-from-reactor-physics.tex": "9eb2364b2a5c0ea2dd0b4db655a674ec60813cadf8afe2ab9c9aaa25f27666e9",
+    "slides/introduction/12-phd-objective-and-overview.tex": "482792318a357c0aa6bd7b5cf3f64e5f1f3259d16915be047765573a8b05fdab",
+    "slides/loop/01-a-periodic-fuel-loop.tex": "69d4629c5d3bc823399ec3b52d277961c7c26dc81fd99f26a9ca6421709ec61e",
+    "slides/loop/02-three-coupled-balances.tex": "e2f66b1085309ef32ace8e2b197c39e246817b4d81f528ca4ef4961e85e2ebf3",
+    "slides/loop/03-the-direct-solution-in-the-fuel-loop.tex": "8cf9c8665f83a0a5ac11b89df5835a6fe4ba2901288c491aa39ebbd6973f7f7a",
+    "slides/loop/04-the-coupled-adjoint-of-the-fuel-loop.tex": "d24e1f31d7f8561ed24c23ec5a0d0f4395a1e5b7af2a20459ec73a081a676d59",
+    "slides/loop/05-why-the-adjoint-neutronics-operator-is-singular.tex": "c203e4c3a21f4b36d4647b1e374ca0acfcc5a6d84dbdd4a32c39fd04aa0367fe",
+    "slides/loop/06-iterative-solution-scheme-for-the-coupled-adjoint.tex": "b154929ed03b88142623670e8097a5ca6a39883842a84827e69ad2ccf1b5a6cd",
+    "slides/loop/07-effect-of-the-shift-on-adjoint-convergence.tex": "6c2d150bf5a0fca60df44b29ea51c95f457fa5b47cb85ec8a9777612c87ad3e8",
+    "slides/loop/08-a-geometric-sensitivity-move-the-core-outlet.tex": "711e1156a6e6d2bc7ce24f0129bb3f1b46437f738c9d46c11e1902542a5d6db9",
+    "slides/loop/09-sixteen-reactivity-sensitivities-from-one-adjoint.tex": "94ece291927879509e7af6fa1fac640cb209a072760b7e751a92dfbad03bd1c7",
+    "slides/methodology/01-building-the-coupled-model.tex": "9856c93308d6e8d855de4864dda1327b288bb72ee479fb08726e5f4588ae8627",
+    "slides/methodology/02-the-lagrangian-framework.tex": "94ef0e7e4ec10dd6c8a55c2bcb233e38fdaa7df96feb6623a8b2982e85b01003",
+    "slides/methodology/03-two-routes-to-the-adjoint.tex": "01889dc965f7289ae7cb6d97e2864deb2a5be040151a55fa3c387cd4778c2881",
+    "slides/titlepage.tex": "d9a329ecf8deec87a81ce5d11d7f41cc16a0c960755b9f1b33ff40da0032ea6f"
+  },
+  "selection": {
+    "source_pages": 130,
+    "handout_pages": 75,
+    "staging_sha256": "77c69c071dcce7e31f741404b7f7600ae3caf581cbd57e544f421d4c7f0c77ef",
+    "policy_sha256": "8085167c926b5503594a4090f4aaf9386ca6558f930ed99dcf8e7355715f5273",
+    "frames": [
+      {
+        "title": "Adjoint Sensitivity Method for the Multiphysics",
+        "source_pages": [
+          1,
+          1
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          1
+        ]
+      },
+      {
+        "title": "Table of contents",
+        "source_pages": [
+          2,
+          2
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          2
+        ]
+      },
+      {
+        "title": "Table of contents",
+        "source_pages": [
+          3,
+          3
+        ],
+        "retained_overlays": [],
+        "handout_pages": []
+      },
+      {
+        "title": "Table of contents",
+        "source_pages": [
+          4,
+          4
+        ],
+        "retained_overlays": [],
+        "handout_pages": []
+      },
+      {
+        "title": "What is a nuclear reactor?",
+        "source_pages": [
+          5,
+          5
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          3
+        ]
+      },
+      {
+        "title": "What about the fuel?",
+        "source_pages": [
+          6,
+          7
+        ],
+        "retained_overlays": [
+          2
+        ],
+        "handout_pages": [
+          4
+        ]
+      },
+      {
+        "title": "History of Molten Salt Reactors",
+        "source_pages": [
+          8,
+          8
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          5
+        ]
+      },
+      {
+        "title": "The molten salt reactor family",
+        "source_pages": [
+          9,
+          9
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          6
+        ]
+      },
+      {
+        "title": "Open-cavity molten salt reactors",
+        "source_pages": [
+          10,
+          10
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          7
+        ]
+      },
+      {
+        "title": "Coupled physics of circulating fuel",
+        "source_pages": [
+          11,
+          11
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          8
+        ]
+      },
+      {
+        "title": "Table of contents",
+        "source_pages": [
+          12,
+          12
+        ],
+        "retained_overlays": [],
+        "handout_pages": []
+      },
+      {
+        "title": "Example of shape optimisation",
+        "source_pages": [
+          13,
+          14
+        ],
+        "retained_overlays": [
+          2
+        ],
+        "handout_pages": [
+          9
+        ]
+      },
+      {
+        "title": "Example of uncertainty propagation",
+        "source_pages": [
+          15,
+          16
+        ],
+        "retained_overlays": [
+          2
+        ],
+        "handout_pages": [
+          10
+        ]
+      },
+      {
+        "title": "Sensitivity analysis methods",
+        "source_pages": [
+          17,
+          31
+        ],
+        "retained_overlays": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          8,
+          14,
+          15
+        ],
+        "handout_pages": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ]
+      },
+      {
+        "title": "Adjoint methods in neutronics",
+        "source_pages": [
+          32,
+          34
+        ],
+        "retained_overlays": [
+          3
+        ],
+        "handout_pages": [
+          19
+        ]
+      },
+      {
+        "title": "Recent examples from reactor physics",
+        "source_pages": [
+          35,
+          36
+        ],
+        "retained_overlays": [
+          2
+        ],
+        "handout_pages": [
+          20
+        ]
+      },
+      {
+        "title": "PhD objective and overview",
+        "source_pages": [
+          37,
+          37
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          21
+        ]
+      },
+      {
+        "title": "Table of contents",
+        "source_pages": [
+          38,
+          38
+        ],
+        "retained_overlays": [],
+        "handout_pages": []
+      },
+      {
+        "title": "Table of contents",
+        "source_pages": [
+          39,
+          39
+        ],
+        "retained_overlays": [],
+        "handout_pages": []
+      },
+      {
+        "title": "Building a coupled model",
+        "source_pages": [
+          40,
+          57
+        ],
+        "retained_overlays": [
+          2,
+          7,
+          10,
+          11,
+          13,
+          18
+        ],
+        "handout_pages": [
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ]
+      },
+      {
+        "title": "Table of contents",
+        "source_pages": [
+          58,
+          58
+        ],
+        "retained_overlays": [],
+        "handout_pages": []
+      },
+      {
+        "title": "The Lagrangian framework",
+        "source_pages": [
+          59,
+          62
+        ],
+        "retained_overlays": [
+          4
+        ],
+        "handout_pages": [
+          28
+        ]
+      },
+      {
+        "title": "Two routes to the adjoint",
+        "source_pages": [
+          63,
+          64
+        ],
+        "retained_overlays": [
+          2
+        ],
+        "handout_pages": [
+          29
+        ]
+      },
+      {
+        "title": "Table of contents",
+        "source_pages": [
+          65,
+          65
+        ],
+        "retained_overlays": [],
+        "handout_pages": []
+      },
+      {
+        "title": "Table of contents",
+        "source_pages": [
+          66,
+          66
+        ],
+        "retained_overlays": [],
+        "handout_pages": []
+      },
+      {
+        "title": "A periodic fuel loop",
+        "source_pages": [
+          67,
+          67
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          30
+        ]
+      },
+      {
+        "title": "Three coupled balances",
+        "source_pages": [
+          68,
+          68
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          31
+        ]
+      },
+      {
+        "title": "The direct solution in the fuel loop",
+        "source_pages": [
+          69,
+          69
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          32
+        ]
+      },
+      {
+        "title": "Table of contents",
+        "source_pages": [
+          70,
+          70
+        ],
+        "retained_overlays": [],
+        "handout_pages": []
+      },
+      {
+        "title": "The coupled adjoint of the fuel loop",
+        "source_pages": [
+          71,
+          73
+        ],
+        "retained_overlays": [
+          3
+        ],
+        "handout_pages": [
+          33
+        ]
+      },
+      {
+        "title": "Why the adjoint neutronics operator is singular",
+        "source_pages": [
+          74,
+          76
+        ],
+        "retained_overlays": [
+          3
+        ],
+        "handout_pages": [
+          34
+        ]
+      },
+      {
+        "title": "Iterative solution scheme for the coupled adjoint",
+        "source_pages": [
+          77,
+          80
+        ],
+        "retained_overlays": [
+          4
+        ],
+        "handout_pages": [
+          35
+        ]
+      },
+      {
+        "title": "Effect of the shift on adjoint convergence",
+        "source_pages": [
+          81,
+          81
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          36
+        ]
+      },
+      {
+        "title": "Table of contents",
+        "source_pages": [
+          82,
+          82
+        ],
+        "retained_overlays": [],
+        "handout_pages": []
+      },
+      {
+        "title": "A geometric sensitivity: move the core outlet",
+        "source_pages": [
+          83,
+          84
+        ],
+        "retained_overlays": [
+          1,
+          2
+        ],
+        "handout_pages": [
+          37,
+          38
+        ]
+      },
+      {
+        "title": "Sixteen reactivity sensitivities from one adjoint",
+        "source_pages": [
+          85,
+          85
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          39
+        ]
+      },
+      {
+        "title": "Table of contents",
+        "source_pages": [
+          86,
+          86
+        ],
+        "retained_overlays": [],
+        "handout_pages": []
+      },
+      {
+        "title": "Table of contents",
+        "source_pages": [
+          87,
+          87
+        ],
+        "retained_overlays": [],
+        "handout_pages": []
+      },
+      {
+        "title": "The FreeFEM code",
+        "source_pages": [
+          88,
+          88
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          40
+        ]
+      },
+      {
+        "title": "The CNRS cavity benchmark",
+        "source_pages": [
+          89,
+          89
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          41
+        ]
+      },
+      {
+        "title": "The cavity closes the flow feedback loop",
+        "source_pages": [
+          90,
+          90
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          42
+        ]
+      },
+      {
+        "title": "Table of contents",
+        "source_pages": [
+          91,
+          91
+        ],
+        "retained_overlays": [],
+        "handout_pages": []
+      },
+      {
+        "title": "Stabilising heat and precursor transport",
+        "source_pages": [
+          92,
+          92
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          43
+        ]
+      },
+      {
+        "title": "Reactivity effect across the benchmark",
+        "source_pages": [
+          93,
+          93
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          44
+        ]
+      },
+      {
+        "title": "The fully coupled reference state",
+        "source_pages": [
+          94,
+          94
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          45
+        ]
+      },
+      {
+        "title": "Table of contents",
+        "source_pages": [
+          95,
+          95
+        ],
+        "retained_overlays": [],
+        "handout_pages": []
+      },
+      {
+        "title": "Include the flow response in the adjoint",
+        "source_pages": [
+          96,
+          96
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          46
+        ]
+      },
+      {
+        "title": "Split the adjoint neutronics solve",
+        "source_pages": [
+          97,
+          100
+        ],
+        "retained_overlays": [
+          1,
+          3,
+          4
+        ],
+        "handout_pages": [
+          47,
+          48,
+          49
+        ]
+      },
+      {
+        "title": "Table of contents",
+        "source_pages": [
+          101,
+          101
+        ],
+        "retained_overlays": [],
+        "handout_pages": []
+      },
+      {
+        "title": "Neutronic fields of the reactivity adjoint",
+        "source_pages": [
+          102,
+          102
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          50
+        ]
+      },
+      {
+        "title": "Thermal-hydraulic fields of the reactivity adjoint",
+        "source_pages": [
+          103,
+          103
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          51
+        ]
+      },
+      {
+        "title": "Establish a reliable finite-difference reference",
+        "source_pages": [
+          104,
+          108
+        ],
+        "retained_overlays": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "handout_pages": [
+          52,
+          53,
+          54,
+          55
+        ]
+      },
+      {
+        "title": "Reactivity sensitivities to neutronics data",
+        "source_pages": [
+          109,
+          110
+        ],
+        "retained_overlays": [
+          1,
+          2
+        ],
+        "handout_pages": [
+          56,
+          57
+        ]
+      },
+      {
+        "title": "Reactivity sensitivities to delayed-neutron data",
+        "source_pages": [
+          111,
+          111
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          58
+        ]
+      },
+      {
+        "title": "103 sensitivities from one coupled adjoint",
+        "source_pages": [
+          112,
+          112
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          59
+        ]
+      },
+      {
+        "title": "Lid speed enters through the boundary",
+        "source_pages": [
+          113,
+          115
+        ],
+        "retained_overlays": [
+          2,
+          3
+        ],
+        "handout_pages": [
+          60,
+          61
+        ]
+      },
+      {
+        "title": "Sensitivity agreement with a smooth lid",
+        "source_pages": [
+          116,
+          116
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          62
+        ]
+      },
+      {
+        "title": "Table of contents",
+        "source_pages": [
+          117,
+          117
+        ],
+        "retained_overlays": [],
+        "handout_pages": []
+      },
+      {
+        "title": "Conclusions",
+        "source_pages": [
+          118,
+          118
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          63
+        ]
+      },
+      {
+        "title": "Perspectives",
+        "source_pages": [
+          119,
+          119
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          64
+        ]
+      },
+      {
+        "title": "Publications",
+        "source_pages": [
+          120,
+          120
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          65
+        ]
+      },
+      {
+        "title": "Thank you !",
+        "source_pages": [
+          121,
+          121
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          66
+        ]
+      },
+      {
+        "title": "Sensitivity to diffusion and cross-sections",
+        "source_pages": [
+          122,
+          122
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          67
+        ]
+      },
+      {
+        "title": "Sensitivity to neutron production and fission energy",
+        "source_pages": [
+          123,
+          123
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          68
+        ]
+      },
+      {
+        "title": "Sensitivity to delayed-neutron precursor data",
+        "source_pages": [
+          124,
+          124
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          69
+        ]
+      },
+      {
+        "title": "Finite-difference step selection in the fuel loop",
+        "source_pages": [
+          125,
+          125
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          70
+        ]
+      },
+      {
+        "title": "Why the prompt adjoint block is invertible",
+        "source_pages": [
+          126,
+          126
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          71
+        ]
+      },
+      {
+        "title": "The split as an effective shift",
+        "source_pages": [
+          127,
+          127
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          72
+        ]
+      },
+      {
+        "title": "Mesh convergence of responses and sensitivities",
+        "source_pages": [
+          128,
+          128
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          73
+        ]
+      },
+      {
+        "title": "Execution times versus number of cells",
+        "source_pages": [
+          129,
+          129
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          74
+        ]
+      },
+      {
+        "title": "Frozen temperature and flow: sensitivity changes",
+        "source_pages": [
+          130,
+          130
+        ],
+        "retained_overlays": [
+          1
+        ],
+        "handout_pages": [
+          75
+        ]
+      }
+    ]
+  }
+}

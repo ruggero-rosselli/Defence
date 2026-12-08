@@ -5,6 +5,7 @@ Preparation of Ruggero Rosselli's 45–60 minute doctoral defense on adjoint sen
 The current draft uses GT SELTICS as its presentation base, with a five-minute general introduction drawn from the thesis, a dedicated 1D section and updating contents pages at every subsection transition.
 
 - [Review PDF](output/pdf/defense.pdf)
+- [Jury handout PDF](output/pdf/defense-handout.pdf): cumulative reveals and focus changes collapsed; distinct replacement equations, plots and cases retained.
 - [Slide source](defense.tex) and the section files under `slides/`
 - [Rehearsal script PDF](output/pdf/script.pdf) and [LaTeX source](script.tex): the spoken argument, developed before the accompanying slides, with preparation notes and the remaining outline.
 - [Slide reuse map](docs/reuse-map.json)
@@ -56,6 +57,8 @@ The build wrapper first runs `latexindent` on changed authored TeX sources, usin
 The versioned `latexmkrc` selects pdfLaTeX, enables SyncTeX and lets latexmk run Biber and repeat LaTeX until references and the contents converge. Auxiliary files go to `build/latex/`. The PDF and SyncTeX file go to `output/pdf/`. The wrapper also refreshes `SHA256SUMS` and `build-info.json`. Requirements: Python 3 and a TeX installation providing latexmk, latexindent, pdfLaTeX and Biber (tested with TeX Live 2026).
 
 For the rehearsal script, run `python tools/build.py script`. This compiles `script.tex` to the stable `output/pdf/script.pdf`, using the same formatter and latexmk configuration. Its source hashes are recorded in `output/pdf/script-build-info.json`; `SHA256SUMS` covers both PDFs. The opening is drafted, while the rest is a provisional outline in the preparation section.
+
+For distribution to the jury, run `python tools/build.py handout` (requires PyMuPDF and the Matplotlib figure environment described below). This produces `output/pdf/defense-handout.pdf`, retaining the original slide numbers and the backups. `defense-handout.tex` reuses the talk sources with `defensehandout.sty` removing transient highlighting and focus fading. The reviewed overlay policy in `tools/handout-stages.json` collapses additive reveals, keeps distinct replacement content and retains only the initial complete contents page. A changed overlay count or a new animated frame stops the export for review. The intermediate stage PDF, unfaded method figures and selection map stay under `build/handout/`; source hashes and the selected stages are recorded in `output/pdf/handout-build-info.json`. The normal presentation PDF is unaffected. Open `defense-handout.tex` to use the same LaTeX Workshop recipe for this export.
 
 In VS Code, open this repository folder, then `defense.tex` or `script.tex`. Use **LaTeX Workshop: Build LaTeX project** (`Ctrl+Alt+B`). The workspace recipe **Defense or script (current LaTeX root)** passes the current document root to the same Python entry point. **View LaTeX PDF** (`Ctrl+Alt+V`) opens that document's stable PDF in an editor tab and supports SyncTeX. The extension is recommended in `.vscode/extensions.json`.
 

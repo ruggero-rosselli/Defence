@@ -13,8 +13,8 @@
   "source_files": {
     "script.tex": "ae70fb60436b77ec9eb607503606ebad4a6a6a39d16ccc7c1907ed0c3c974339",
     "latexmkrc": "d2f7da33fbad67ff399b40977981a7a8b58c8a158f5645e2ec251acacff5f371",
-    "tools/build.py": "3ebb97e4b412355a804b80cf717bf71c7109b4afcbc01103402e96c652f5b86e",
-    "tools/format_tex.py": "a6af74bf0f8b92e263abbd588bc2efe8a79dcc2cc96725d78c485818695c0c69",
+    "tools/build.py": "27b746cc74652bf86bace19480d6cf2a43d828e97e1b71e3748db8413e543565",
+    "tools/format_tex.py": "e1f13efbbbb8afd507a136907056f8b40f417c889e526cfcb76cb8a1c93d327a",
     ".latexindent.yaml": "00ac7be92523b8824570baa19721bc82ce3f217e0a34249f9c470a87bebcbf06",
     "AGENTS.md": "d55077a257d8693720b6cbeaa55b328deb54a4f5aa96d3fe868f97373d03ad35",
     ".vscode/settings.json": "d05929546e6f824cd224eff5ca4ee663460f175c46334195a5317476527cfb7c"

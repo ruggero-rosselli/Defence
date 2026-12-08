@@ -1,0 +1,48 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{defensehandout}[2026/12/08 Jury handout without focus fading]
+
+% Keep presentation-mode replacement logic; tools/build_handout.py selects stages.
+\renewcommand<>{\alert}[1]{#1}
+\renewcommand<>{\modelproduction}[1]{#1}
+\renewcommand<>{\modeldecay}[1]{#1}
+\renewcommand{\modelother}[1]{#1}
+\renewcommand{\mutedblock}{}
+\renewcommand<>{\focusfigure}[1]{\fuelgraphic{#1}}
+\renewcommand<>{\conceptlist}[1]{%
+    \par\begingroup\centering\small\color{defenseMuted}#1\par\endgroup}
+\renewcommand<>{\focusmessage}[1]{%
+    \par\begingroup\centering\color{CEAred}#1\par\endgroup}
+
+% Some frames locally request transparency. Covered cumulative text stays legible.
+\let\handoutsetcovered\setbeamercovered
+\renewcommand{\setbeamercovered}[1]{\handoutsetcovered{transparent=100}}
+\setbeamercovered{transparent=100}
+\tikzset{
+  adjoint faded node/.style={adjoint route node},
+  adjoint faded arrow/.style={adjoint route arrow},
+  adjoint faded label/.style={adjoint route label}}
+
+% Use unfaded artwork when a focus-only variant replaces the full diagram.
+\NewCommandCopy\handoutloopadjointfigure\loopadjointfigure
+\renewcommand{\loopadjointfigure}[1]{\handoutloopadjointfigure{system}}
+\NewCommandCopy\handoutloopfigure\loopfigure
+\renewcommand{\loopfigure}[2][3.85cm]{%
+  \ifstrequal{#2}{adjoint-sweep-neutronics}%
+  {\handoutloopfigure[#1]{adjoint-sweep}}{\handoutloopfigure[#1]{#2}}}
+
+% The upper model chain remains readable beside each sensitivity method.
+\def\handoutmethodpath assets/authored/methods/#1\relax{build/handout/methods/#1}
+\renewcommand{\analysisfigure}[1]{%
+  \noindent\includegraphics[width=\linewidth]{\handoutmethodpath#1\relax}}
+\renewcommand{\analysisbridgefigure}[1]{%
+  \noindent\includegraphics[trim=0 1.02cm 0 0,clip,width=\linewidth]{\handoutmethodpath#1\relax}}
+
+% One complete iteration diagram replaces the progressively coloured variants.
+\NewCommandCopy\handoutcavityfigure\cavityfigure
+\renewcommand{\cavityfigure}[2][4.75cm]{%
+  \ifboolexpr{test {\ifstrequal{#2}{assets/authored/cavity/split-thermal.pdf}} or
+    test {\ifstrequal{#2}{assets/authored/cavity/split-precursors.pdf}}}%
+  {\handoutcavityfigure[#1]{assets/authored/cavity/split-normalise.pdf}}%
+  {\handoutcavityfigure[#1]{#2}}%
+  \ifstrequal{#2}{assets/authored/cavity/lid.pdf}%
+  {\openingcaption{Uniform lid: \(f=1\) along the top wall.}}{}}
